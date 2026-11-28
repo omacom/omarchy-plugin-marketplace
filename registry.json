@@ -456190,6 +456190,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/fbnmtz/fbnmtz.audio",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T20:05:12.353Z",
+      "listingValidatedCommit": "b081361c5723c8bf06abed234fbf9fcad0c9c1ac",
+      "listingValidatedAt": "2026-11-28T20:05:12.353Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fbnmtz/fbnmtz.audio",
+        "pluginIds": [
+          "fbnmtz.audio"
+        ],
+        "commit": "b081361c5723c8bf06abed234fbf9fcad0c9c1ac",
+        "checkedAt": "2026-11-28T20:05:12.191Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fbnmtz/fbnmtz.audio",
+        "pluginIds": [
+          "fbnmtz.audio"
+        ],
+        "commit": "b081361c5723c8bf06abed234fbf9fcad0c9c1ac",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-28T20:05:12.191Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T19:58:17.477Z",
+        "requestEventId": 37571883492,
+        "requestedAt": "2026-11-28T20:04:37Z",
+        "reviewedAt": "2026-11-28T20:05:12.191Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "fbnmtz.audio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
