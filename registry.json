@@ -456511,6 +456511,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/vuhungthang/omarchy-pet-studio",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T23:08:33.074Z",
+      "listingValidatedCommit": "b8b5f06f0aa56c193e08d0f7b7253c8159990829",
+      "listingValidatedAt": "2026-11-28T23:08:33.074Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vuhungthang/omarchy-pet-studio",
+        "pluginIds": [
+          "io.github.vuhungthang.pet-studio"
+        ],
+        "commit": "b8b5f06f0aa56c193e08d0f7b7253c8159990829",
+        "checkedAt": "2026-11-28T23:08:32.901Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vuhungthang/omarchy-pet-studio",
+        "pluginIds": [
+          "io.github.vuhungthang.pet-studio"
+        ],
+        "commit": "b8b5f06f0aa56c193e08d0f7b7253c8159990829",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-28T23:08:32.901Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T17:59:05.422Z",
+        "requestEventId": 37579833206,
+        "requestedAt": "2026-11-28T23:07:58Z",
+        "reviewedAt": "2026-11-28T23:08:32.901Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.vuhungthang.pet-studio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "hyprland",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
