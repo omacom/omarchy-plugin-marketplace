@@ -456608,6 +456608,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/vitorlc/omarchy-display-layouts",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T23:49:25.246Z",
+      "listingValidatedCommit": "e508ed58771480742e31fee88f6cecda8dff268b",
+      "listingValidatedAt": "2026-11-28T23:49:25.246Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vitorlc/omarchy-display-layouts",
+        "pluginIds": [
+          "display.layouts"
+        ],
+        "commit": "e508ed58771480742e31fee88f6cecda8dff268b",
+        "checkedAt": "2026-11-28T23:49:25.069Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vitorlc/omarchy-display-layouts",
+        "pluginIds": [
+          "display.layouts"
+        ],
+        "commit": "e508ed58771480742e31fee88f6cecda8dff268b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-28T23:49:25.069Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T21:39:40.204Z",
+        "requestEventId": 37581456541,
+        "requestedAt": "2026-11-28T23:48:46Z",
+        "reviewedAt": "2026-11-28T23:49:25.069Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "display.layouts": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
