@@ -456378,6 +456378,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/duderik/omahours",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T21:20:22.550Z",
+      "listingValidatedCommit": "0a9d4da1066090ac85e92c0cf1e05e07b317c08a",
+      "listingValidatedAt": "2026-11-28T21:20:22.550Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "duderik/omahours",
+        "pluginIds": [
+          "io.github.duderik.omahours"
+        ],
+        "commit": "0a9d4da1066090ac85e92c0cf1e05e07b317c08a",
+        "checkedAt": "2026-11-28T21:20:22.347Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.duderik.omahours": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
