@@ -456303,6 +456303,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/SonOfMaaJo/omarchy-gopass",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T20:31:01.858Z",
+      "listingValidatedCommit": "fbf68bc991eea93adb2f0abc690aba796f47f467",
+      "listingValidatedAt": "2026-11-28T20:31:01.858Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sonofmaajo/omarchy-gopass",
+        "pluginIds": [
+          "sonofmaajo.gopass"
+        ],
+        "commit": "fbf68bc991eea93adb2f0abc690aba796f47f467",
+        "checkedAt": "2026-11-28T20:31:01.695Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "sonofmaajo.gopass": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "security",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
