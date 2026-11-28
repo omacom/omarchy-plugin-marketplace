@@ -456076,6 +456076,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/drfreema/standup-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-11-28",
+      "listedAt": "2026-11-28T19:19:28.077Z",
+      "listingValidatedCommit": "4a1ea619f0efe281a1f943ec1068cd18c8222258",
+      "listingValidatedAt": "2026-11-28T19:19:28.077Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "drfreema/standup-plugin",
+        "pluginIds": [
+          "drfreema.standup"
+        ],
+        "commit": "4a1ea619f0efe281a1f943ec1068cd18c8222258",
+        "checkedAt": "2026-11-28T19:19:27.904Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "drfreema/standup-plugin",
+        "pluginIds": [
+          "drfreema.standup"
+        ],
+        "commit": "4a1ea619f0efe281a1f943ec1068cd18c8222258",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-28T19:19:27.904Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T19:02:27.252Z",
+        "requestEventId": 37569809358,
+        "requestedAt": "2026-11-28T19:18:56Z",
+        "reviewedAt": "2026-11-28T19:19:27.904Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "drfreema.standup": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
