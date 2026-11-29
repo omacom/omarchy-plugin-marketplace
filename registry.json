@@ -456732,6 +456732,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jasonwheritage/omarchy-lexicon",
+      "type": "plugin-source",
+      "addedAt": "2026-11-29",
+      "listedAt": "2026-11-29T00:33:59.010Z",
+      "listingValidatedCommit": "36e5db561caaca0ca957431ebc8f862c93b4320f",
+      "listingValidatedAt": "2026-11-29T00:33:59.010Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jasonwheritage/omarchy-lexicon",
+        "pluginIds": [
+          "acme.lexicon"
+        ],
+        "commit": "36e5db561caaca0ca957431ebc8f862c93b4320f",
+        "checkedAt": "2026-11-29T00:33:58.803Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jasonwheritage/omarchy-lexicon",
+        "pluginIds": [
+          "acme.lexicon"
+        ],
+        "commit": "36e5db561caaca0ca957431ebc8f862c93b4320f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-29T00:33:58.803Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T00:18:44.524Z",
+        "requestEventId": 37583219968,
+        "requestedAt": "2026-11-29T00:33:12Z",
+        "reviewedAt": "2026-11-29T00:33:58.803Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "acme.lexicon": {
+          "category": "Productivity",
+          "tags": [
+            "education",
+            "hyprland",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
