@@ -457044,6 +457044,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/zoltanf/omarchy-netvpn",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T20:39:19.526Z",
+      "listingValidatedCommit": "b20ca44e6456333353565f86225fee5fe64c9854",
+      "listingValidatedAt": "2026-11-30T20:39:19.526Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "zoltanf/omarchy-netvpn",
+        "pluginIds": [
+          "zoltanf.netvpn"
+        ],
+        "commit": "b20ca44e6456333353565f86225fee5fe64c9854",
+        "checkedAt": "2026-11-30T20:39:19.359Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "zoltanf/omarchy-netvpn",
+        "pluginIds": [
+          "zoltanf.netvpn"
+        ],
+        "commit": "b20ca44e6456333353565f86225fee5fe64c9854",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T20:39:19.359Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T20:32:40.744Z",
+        "requestEventId": 37747760501,
+        "requestedAt": "2026-11-30T20:38:35Z",
+        "reviewedAt": "2026-11-30T20:39:19.359Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "zoltanf.netvpn": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "vpn",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
