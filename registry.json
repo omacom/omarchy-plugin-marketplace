@@ -457172,6 +457172,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/0xBreadguy/loupe",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T21:03:42.713Z",
+      "listingValidatedCommit": "156fe391ae662c5e911f366b9746b8675826c7b1",
+      "listingValidatedAt": "2026-11-30T21:03:42.713Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "0xbreadguy/loupe",
+        "pluginIds": [
+          "0xbreadguy.loupe"
+        ],
+        "commit": "156fe391ae662c5e911f366b9746b8675826c7b1",
+        "checkedAt": "2026-11-30T21:03:42.594Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "0xbreadguy/loupe",
+        "pluginIds": [
+          "0xbreadguy.loupe"
+        ],
+        "commit": "156fe391ae662c5e911f366b9746b8675826c7b1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T21:03:42.594Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T20:30:57.111Z",
+        "requestEventId": 37750076314,
+        "requestedAt": "2026-11-30T21:03:10Z",
+        "reviewedAt": "2026-11-30T21:03:42.594Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "0xbreadguy.loupe": {
+          "category": "Widgets",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
