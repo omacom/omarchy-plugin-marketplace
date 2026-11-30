@@ -457509,6 +457509,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nikhill-666/omarchy-opencode-agent-cues",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T21:40:32.819Z",
+      "listingValidatedCommit": "e606f68f18a8495741ce95b93d1ece0408974149",
+      "listingValidatedAt": "2026-11-30T21:40:32.819Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nikhill-666/omarchy-opencode-agent-cues",
+        "pluginIds": [
+          "io.github.nikhill-666.opencode-agent-cues"
+        ],
+        "commit": "e606f68f18a8495741ce95b93d1ece0408974149",
+        "checkedAt": "2026-11-30T21:40:32.650Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nikhill-666/omarchy-opencode-agent-cues",
+        "pluginIds": [
+          "io.github.nikhill-666.opencode-agent-cues"
+        ],
+        "commit": "e606f68f18a8495741ce95b93d1ece0408974149",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T21:40:32.650Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T17:27:05.386Z",
+        "requestEventId": 37751977303,
+        "requestedAt": "2026-11-30T21:23:14Z",
+        "reviewedAt": "2026-11-30T21:40:32.650Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.nikhill-666.opencode-agent-cues": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
