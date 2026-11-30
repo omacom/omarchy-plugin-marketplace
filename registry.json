@@ -457334,6 +457334,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Blackthoarne/omarchy-proton-drive",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T21:23:52.402Z",
+      "listingValidatedCommit": "108ece5392dc04ae1904d843ac2e6e755314d2f9",
+      "listingValidatedAt": "2026-11-30T21:23:52.402Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "blackthoarne/omarchy-proton-drive",
+        "pluginIds": [
+          "blackthoarne.proton-drive"
+        ],
+        "commit": "108ece5392dc04ae1904d843ac2e6e755314d2f9",
+        "checkedAt": "2026-11-30T21:23:52.273Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "blackthoarne/omarchy-proton-drive",
+        "pluginIds": [
+          "blackthoarne.proton-drive"
+        ],
+        "commit": "108ece5392dc04ae1904d843ac2e6e755314d2f9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T21:23:52.273Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T03:57:48.306Z",
+        "requestEventId": 37751419062,
+        "requestedAt": "2026-11-30T21:17:22Z",
+        "reviewedAt": "2026-11-30T21:23:52.273Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "blackthoarne.proton-drive": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
