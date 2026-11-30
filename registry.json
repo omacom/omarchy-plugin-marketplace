@@ -456801,6 +456801,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/AlexanderSmyslowski/omarchy-drive-backup",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T19:48:31.956Z",
+      "listingValidatedCommit": "0551ee4e94cf6e650c91de0118813b6a7b6286d7",
+      "listingValidatedAt": "2026-11-30T19:48:31.956Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "alexandersmyslowski/omarchy-drive-backup",
+        "pluginIds": [
+          "io.github.alexandersmyslowski.drive-backup"
+        ],
+        "commit": "0551ee4e94cf6e650c91de0118813b6a7b6286d7",
+        "checkedAt": "2026-11-30T19:48:31.778Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "alexandersmyslowski/omarchy-drive-backup",
+        "pluginIds": [
+          "io.github.alexandersmyslowski.drive-backup"
+        ],
+        "commit": "0551ee4e94cf6e650c91de0118813b6a7b6286d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T19:48:31.778Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T09:40:41.531Z",
+        "requestEventId": 37742930773,
+        "requestedAt": "2026-11-30T19:47:55Z",
+        "reviewedAt": "2026-11-30T19:48:31.778Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.alexandersmyslowski.drive-backup": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
