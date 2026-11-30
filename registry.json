@@ -457395,6 +457395,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/uBruckhaus/omarchy-chords",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T21:28:32.618Z",
+      "listingValidatedCommit": "7394f7b3c584a96855d118cf981561b745b0fed4",
+      "listingValidatedAt": "2026-11-30T21:28:32.618Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ubruckhaus/omarchy-chords",
+        "pluginIds": [
+          "ubruckhaus.chords"
+        ],
+        "commit": "7394f7b3c584a96855d118cf981561b745b0fed4",
+        "checkedAt": "2026-11-30T21:28:32.410Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ubruckhaus/omarchy-chords",
+        "pluginIds": [
+          "ubruckhaus.chords"
+        ],
+        "commit": "7394f7b3c584a96855d118cf981561b745b0fed4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T21:28:32.410Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T20:33:21.730Z",
+        "requestEventId": 37751687963,
+        "requestedAt": "2026-11-30T21:20:06Z",
+        "reviewedAt": "2026-11-30T21:28:32.411Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ubruckhaus.chords": {
+          "category": "Other",
+          "tags": [
+            "media",
+            "education",
+            "ai"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
