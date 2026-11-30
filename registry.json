@@ -457719,6 +457719,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Aprabin98/omarchy-ytmusic",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T22:07:26.228Z",
+      "listingValidatedCommit": "82d4228a2f618e479498282a288b0aa1dd4fde7d",
+      "listingValidatedAt": "2026-11-30T22:07:26.228Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "aprabin98/omarchy-ytmusic",
+        "pluginIds": [
+          "aprabin98.ytmusic"
+        ],
+        "commit": "82d4228a2f618e479498282a288b0aa1dd4fde7d",
+        "checkedAt": "2026-11-30T22:07:26.074Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aprabin98/omarchy-ytmusic",
+        "pluginIds": [
+          "aprabin98.ytmusic"
+        ],
+        "commit": "82d4228a2f618e479498282a288b0aa1dd4fde7d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T22:07:26.074Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-24T20:10:45.699Z",
+        "requestEventId": 37755599073,
+        "requestedAt": "2026-11-30T22:03:19Z",
+        "reviewedAt": "2026-11-30T22:07:26.074Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "aprabin98.ytmusic": {
+          "category": "Widgets",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
