@@ -457103,6 +457103,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Davidxap/ikai-shell",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T20:45:53.117Z",
+      "listingValidatedCommit": "f5b340b546a9f8b30ed4813e03f8dc86785a8ea6",
+      "listingValidatedAt": "2026-11-30T20:45:53.117Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "davidxap/ikai-shell",
+        "pluginIds": [
+          "davidxap.ito-verse-shell"
+        ],
+        "commit": "f5b340b546a9f8b30ed4813e03f8dc86785a8ea6",
+        "checkedAt": "2026-11-30T20:45:52.895Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "davidxap/ikai-shell",
+        "pluginIds": [
+          "davidxap.ito-verse-shell"
+        ],
+        "commit": "f5b340b546a9f8b30ed4813e03f8dc86785a8ea6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T20:45:52.895Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T20:28:19.990Z",
+        "requestEventId": 37747769571,
+        "requestedAt": "2026-11-30T20:38:40Z",
+        "reviewedAt": "2026-11-30T20:45:52.895Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "davidxap.ito-verse-shell": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "workspaces",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
