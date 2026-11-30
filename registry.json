@@ -456918,6 +456918,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Roddygithub/omautoclicker",
+      "type": "plugin-source",
+      "addedAt": "2026-11-30",
+      "listedAt": "2026-11-30T20:16:24.923Z",
+      "listingValidatedCommit": "0f83d89f68c8388857280af6c141333953f1979c",
+      "listingValidatedAt": "2026-11-30T20:16:24.923Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "roddygithub/omautoclicker",
+        "pluginIds": [
+          "roddy.omautoclicker"
+        ],
+        "commit": "0f83d89f68c8388857280af6c141333953f1979c",
+        "checkedAt": "2026-11-30T20:16:24.753Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "roddygithub/omautoclicker",
+        "pluginIds": [
+          "roddy.omautoclicker"
+        ],
+        "commit": "0f83d89f68c8388857280af6c141333953f1979c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-11-30T20:16:24.753Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-10T16:41:04.261Z",
+        "requestEventId": 37745236623,
+        "requestedAt": "2026-11-30T20:11:43Z",
+        "reviewedAt": "2026-11-30T20:16:24.753Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "roddy.omautoclicker": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
