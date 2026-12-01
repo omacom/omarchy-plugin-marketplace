@@ -8,6 +8,7 @@
     "arbi.media-hub",
     "ayande.tokentracker",
     "azeroht.idler",
+    "azeroht.no-rgb",
     "better.displays",
     "blindtype",
     "bt.codecs",
@@ -18,9 +19,11 @@
     "com.github.linuxgameruk.ollama-status",
     "com.github.linuxgameruk.omadeck",
     "com.github.linuxgameruk.omafinsight",
+    "com.github.linuxgameruk.omallamacpp",
     "com.zondor.tidalweb",
     "cswap.accounts",
     "daedalus.razer",
+    "damir.ytmusic",
     "data-goblin.fileblade",
     "data-goblin.fileblade-hooks",
     "data-goblin.fileblade-mcp",
@@ -33,6 +36,16 @@
     "felixzsh.rails",
     "fr.rvier.planova",
     "fsavoia.ai-usagebar",
+    "grivera.agents",
+    "grivera.airwaves",
+    "grivera.jarvis",
+    "grivera.kartchaos",
+    "grivera.matchday",
+    "grivera.omapier",
+    "grivera.solitaire",
+    "grivera.spacex",
+    "grivera.switchboard",
+    "heast13.downtime",
     "hide.learn",
     "ignotas.mouse-sacrifice",
     "io.github.0w3n-n.inkcast",
@@ -46,6 +59,7 @@
     "io.github.amitcpatel.homearchy",
     "io.github.amitcpatel.omabar-drawer",
     "io.github.amitcpatel.xeneon-edge",
+    "io.github.archlatam.flatpak",
     "io.github.asdecided.wayfinder",
     "io.github.callmeathul.brand-effects",
     "io.github.ch3w3y.wallpaper-gallery",
@@ -69,6 +83,7 @@
     "io.github.jccl1706.localsend",
     "io.github.jkro.miners",
     "io.github.ks7-10.pulse",
+    "io.github.linuxgameruk.dual-monitor-workspaces",
     "io.github.linuxgameruk.ollama-cloud-api",
     "io.github.lubabs770.gamut",
     "io.github.lukebest.omartwins",
@@ -83,6 +98,7 @@
     "io.github.prostratepossum.starwatch-lock",
     "io.github.pxllbt.gpu-screen-recorder",
     "io.github.ramackersjp.agenttalk",
+    "io.github.sabb4th.powerkit",
     "io.github.sadraalikhah.emoji-keep",
     "io.github.scttymn.float-snap",
     "io.github.seyhunak.oma",
@@ -108,6 +124,7 @@
     "m4teo.omaspotify",
     "marchybar.touchbar",
     "mathew.breathe",
+    "mindwtr",
     "mluva.dictation",
     "modoterra.omabench",
     "multi-monitor.workspaces",
@@ -116,6 +133,7 @@
     "nagualcode.speakercorners",
     "nagualcode.thetinybuttons",
     "nagualcode.touchflow",
+    "nobelc.hdmiaudio",
     "oma.borg",
     "omaplug",
     "omarchy-wvkbd",
@@ -141,6 +159,7 @@
     "sisyphus.papyrus",
     "somethim.browser-status",
     "sphiment.omavcam",
+    "subjektivdk.dr-lyd",
     "taildrop",
     "tech.greyforge.grabbar",
     "tenzin.animechy",
@@ -148,6 +167,7 @@
     "terminal.2048",
     "theme-picker",
     "tomstiani.netbird",
+    "ubruckhaus.hue-lights",
     "ucmz851.omatorrent",
     "vitals",
     "wallpapermanager",
@@ -265849,73 +265869,6 @@
       }
     },
     {
-      "repo": "https://github.com/azeroht/omarchy-no-rgb",
-      "type": "plugin-source",
-      "addedAt": "2026-09-27",
-      "listedAt": "2026-09-27T00:01:51.809Z",
-      "listingValidatedCommit": "1f96ca2fce54f591d652e284828607daa6ad1b7b",
-      "listingValidatedAt": "2026-09-27T00:01:51.809Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "azeroht/omarchy-no-rgb",
-        "pluginIds": [
-          "azeroht.no-rgb"
-        ],
-        "commit": "1f96ca2fce54f591d652e284828607daa6ad1b7b",
-        "checkedAt": "2026-09-27T00:01:51.721Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "azeroht/omarchy-no-rgb",
-        "pluginIds": [
-          "azeroht.no-rgb"
-        ],
-        "commit": "1f96ca2fce54f591d652e284828607daa6ad1b7b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-27T00:01:51.721Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-26T21:02:47.946Z",
-        "requestEventId": 31911525061,
-        "requestedAt": "2026-09-26T23:58:34Z",
-        "reviewedAt": "2026-09-27T00:01:51.721Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "azeroht.no-rgb": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/aganet/omarchy-sysmon",
       "type": "plugin-source",
       "addedAt": "2026-09-27",
@@ -277397,112 +277350,6 @@
       ]
     },
     {
-      "repo": "https://github.com/subjektivdk/omarchy-dr-lyd",
-      "type": "plugin-source",
-      "addedAt": "2026-09-28",
-      "listedAt": "2026-09-28T00:59:20.502Z",
-      "listingValidatedCommit": "6eb9ec2c7485ada0e0651ee06c1087673c443173",
-      "listingValidatedAt": "2026-10-01T11:47:33.470Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "subjektivdk/omarchy-dr-lyd",
-        "pluginIds": [
-          "subjektivdk.dr-lyd"
-        ],
-        "commit": "6eb9ec2c7485ada0e0651ee06c1087673c443173",
-        "checkedAt": "2026-10-01T11:47:33.470Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "subjektivdk.dr-lyd": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "media",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "subjektivdk/omarchy-dr-lyd",
-        "pluginIds": [
-          "subjektivdk.dr-lyd"
-        ],
-        "commit": "6eb9ec2c7485ada0e0651ee06c1087673c443173",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T11:47:33.470Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T08:09:10.078Z",
-        "requestEventId": 32246291559,
-        "requestedAt": "2026-10-01T11:26:24Z",
-        "reviewedAt": "2026-10-01T11:47:33.470Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "3294f3e8c6c0c401baef947736f7fe0c1c2a5e7f",
-          "validatedAt": "2026-09-28T00:59:20.502Z",
-          "branch": "main",
-          "supersededAt": "2026-10-01T11:47:33.470Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "subjektivdk/omarchy-dr-lyd",
-            "pluginIds": [
-              "subjektivdk.dr-lyd"
-            ],
-            "commit": "3294f3e8c6c0c401baef947736f7fe0c1c2a5e7f",
-            "checkedAt": "2026-09-28T00:59:20.392Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "subjektivdk/omarchy-dr-lyd",
-            "pluginIds": [
-              "subjektivdk.dr-lyd"
-            ],
-            "commit": "3294f3e8c6c0c401baef947736f7fe0c1c2a5e7f",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-09-28T00:59:20.392Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-09-28T00:55:54.696Z",
-            "requestEventId": 31955069474,
-            "requestedAt": "2026-09-28T00:57:12Z",
-            "reviewedAt": "2026-09-28T00:59:20.392Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/alshareedah22/omarchy-power-menu",
       "type": "plugin-source",
       "addedAt": "2026-09-28",
@@ -284036,65 +283883,6 @@
           }
         }
       }
-    },
-    {
-      "repo": "https://github.com/ssalentin/omarchy-mindwtr",
-      "type": "plugin-source",
-      "addedAt": "2026-09-28",
-      "listedAt": "2026-09-28T19:21:06.816Z",
-      "listingValidatedCommit": "b5c15f4db0f8cc8bd11c64e4cbc5a3fd86298a9f",
-      "listingValidatedAt": "2026-09-29T12:39:03.594Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ssalentin/omarchy-mindwtr",
-        "pluginIds": [
-          "mindwtr"
-        ],
-        "commit": "b5c15f4db0f8cc8bd11c64e4cbc5a3fd86298a9f",
-        "checkedAt": "2026-09-29T12:39:03.594Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "mindwtr": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "361b0f158efb75674282a1d9a61803cf33cad20a",
-          "validatedAt": "2026-09-28T19:21:06.816Z",
-          "branch": "main",
-          "supersededAt": "2026-09-29T12:39:03.594Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ssalentin/omarchy-mindwtr",
-            "pluginIds": [
-              "mindwtr"
-            ],
-            "commit": "361b0f158efb75674282a1d9a61803cf33cad20a",
-            "checkedAt": "2026-09-28T19:21:06.706Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/ofelcan164/muster-omarchy",
@@ -291223,73 +291011,6 @@
             "bar",
             "security",
             "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/archlatam/flatpak",
-      "type": "plugin-source",
-      "addedAt": "2026-10-01",
-      "listedAt": "2026-10-01T01:51:56.890Z",
-      "listingValidatedCommit": "e724b2d5421d6ad39a83d5273026df27d69d807c",
-      "listingValidatedAt": "2026-10-01T01:51:56.890Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "archlatam/flatpak",
-        "pluginIds": [
-          "io.github.archlatam.flatpak"
-        ],
-        "commit": "e724b2d5421d6ad39a83d5273026df27d69d807c",
-        "checkedAt": "2026-10-01T01:51:56.779Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "archlatam/flatpak",
-        "pluginIds": [
-          "io.github.archlatam.flatpak"
-        ],
-        "commit": "e724b2d5421d6ad39a83d5273026df27d69d807c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T01:51:56.779Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T01:47:59.018Z",
-        "requestEventId": 32214891765,
-        "requestedAt": "2026-10-01T01:51:26Z",
-        "reviewedAt": "2026-10-01T01:51:56.780Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.archlatam.flatpak": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "system",
-            "quickshell"
           ],
           "manifestPath": "manifest.json",
           "installation": {
@@ -301600,63 +301321,6 @@
       ]
     },
     {
-      "repo": "https://github.com/LinuxGamerUK/omarchy-dual-monitor-workspaces",
-      "type": "plugin-source",
-      "addedAt": "2026-10-02",
-      "listedAt": "2026-10-02T01:45:48.944Z",
-      "listingValidatedCommit": "8eae6dffc936dead7ac13288cc45cc479e2d6ee3",
-      "listingValidatedAt": "2026-10-02T01:45:48.944Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "linuxgameruk/omarchy-dual-monitor-workspaces",
-        "pluginIds": [
-          "io.github.linuxgameruk.dual-monitor-workspaces"
-        ],
-        "commit": "8eae6dffc936dead7ac13288cc45cc479e2d6ee3",
-        "checkedAt": "2026-10-02T01:45:48.807Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "linuxgameruk/omarchy-dual-monitor-workspaces",
-        "pluginIds": [
-          "io.github.linuxgameruk.dual-monitor-workspaces"
-        ],
-        "commit": "8eae6dffc936dead7ac13288cc45cc479e2d6ee3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T01:45:48.807Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T01:17:40.554Z",
-        "requestEventId": 32301518777,
-        "requestedAt": "2026-10-02T01:22:16Z",
-        "reviewedAt": "2026-10-02T01:45:48.807Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.linuxgameruk.dual-monitor-workspaces": {
-          "category": "Desktop",
-          "tags": [
-            "hyprland",
-            "quickshell",
-            "workspaces"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/0xQuan93/omarchy-pixel-spirit",
       "type": "plugin-source",
       "addedAt": "2026-10-02",
@@ -308785,70 +308449,6 @@
       }
     },
     {
-      "repo": "https://github.com/LinuxGamerUK/omallamacpp",
-      "type": "plugin-source",
-      "addedAt": "2026-10-02",
-      "listedAt": "2026-10-02T19:40:42.228Z",
-      "listingValidatedCommit": "d77082f44a71f544d96d0ead2d626c3a303ec247",
-      "listingValidatedAt": "2026-10-02T19:40:42.228Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "linuxgameruk/omallamacpp",
-        "pluginIds": [
-          "com.github.linuxgameruk.omallamacpp"
-        ],
-        "commit": "d77082f44a71f544d96d0ead2d626c3a303ec247",
-        "checkedAt": "2026-10-02T19:40:42.127Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "linuxgameruk/omallamacpp",
-        "pluginIds": [
-          "com.github.linuxgameruk.omallamacpp"
-        ],
-        "commit": "d77082f44a71f544d96d0ead2d626c3a303ec247",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T19:40:42.127Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T16:35:34.238Z",
-        "requestEventId": 32359281603,
-        "requestedAt": "2026-10-02T19:15:48Z",
-        "reviewedAt": "2026-10-02T19:40:42.127Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "com.github.linuxgameruk.omallamacpp": {
-          "category": "System",
-          "tags": [
-            "ai",
-            "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/TechLuddite/luddite-pxe-dust",
       "type": "plugin-source",
       "addedAt": "2026-10-02",
@@ -310948,115 +310548,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/NobelC/omarchy-audio-switch",
-      "type": "plugin-source",
-      "addedAt": "2026-10-02",
-      "listedAt": "2026-10-02T22:43:28.762Z",
-      "listingValidatedCommit": "c2e4537718ce76d3459fa13262e3e90d1fa18155",
-      "listingValidatedAt": "2026-10-07T20:45:07.733Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "nobelc/omarchy-audio-switch",
-        "pluginIds": [
-          "nobelc.hdmiaudio"
-        ],
-        "commit": "c2e4537718ce76d3459fa13262e3e90d1fa18155",
-        "checkedAt": "2026-10-07T20:45:07.733Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "nobelc.hdmiaudio": {
-          "category": "System",
-          "tags": [
-            "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "1f3afe728923cb02c5cba6cf65116a51b20420a1",
-          "validatedAt": "2026-10-02T22:43:28.762Z",
-          "branch": "main",
-          "supersededAt": "2026-10-04T17:41:27.294Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "nobelc/omarchy-audio-switch",
-            "pluginIds": [
-              "nobelc.hdmiaudio"
-            ],
-            "commit": "1f3afe728923cb02c5cba6cf65116a51b20420a1",
-            "checkedAt": "2026-10-02T22:43:28.637Z",
-            "outcome": "needs-fixes",
-            "enforcementMode": "selective",
-            "findings": [
-              "remote-git-execution-unpinned"
-            ],
-            "capabilities": [
-              "privilege",
-              "remote-build",
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "nobelc/omarchy-audio-switch",
-            "pluginIds": [
-              "nobelc.hdmiaudio"
-            ],
-            "commit": "1f3afe728923cb02c5cba6cf65116a51b20420a1",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-02T22:43:28.637Z",
-            "baselineOutcome": "needs-fixes",
-            "findings": [
-              "remote-git-execution-unpinned"
-            ],
-            "capabilities": [
-              "privilege",
-              "remote-build",
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-02T22:34:42.669Z",
-            "requestEventId": 32370306881,
-            "requestedAt": "2026-10-02T22:42:49Z",
-            "reviewedAt": "2026-10-02T22:43:28.637Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "4d0ec9d20783c3b8c0ba69da3da6965bbbc8cb96",
-          "validatedAt": "2026-10-04T17:41:27.294Z",
-          "branch": "main",
-          "supersededAt": "2026-10-07T20:45:07.733Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "nobelc/omarchy-audio-switch",
-            "pluginIds": [
-              "nobelc.hdmiaudio"
-            ],
-            "commit": "4d0ec9d20783c3b8c0ba69da3da6965bbbc8cb96",
-            "checkedAt": "2026-10-04T17:41:27.294Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/Xarishark/Language-and-Input-Omarchy",
@@ -325931,67 +325422,6 @@
       }
     },
     {
-      "repo": "https://github.com/Damir-VistaBlox/omarchy-ytmusic",
-      "type": "plugin-source",
-      "addedAt": "2026-10-05",
-      "listedAt": "2026-10-05T12:00:43.664Z",
-      "listingValidatedCommit": "14b8dda4f59e399ea6f797229fe39915761f55da",
-      "listingValidatedAt": "2026-10-05T12:00:43.664Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "damir-vistablox/omarchy-ytmusic",
-        "pluginIds": [
-          "damir.ytmusic"
-        ],
-        "commit": "14b8dda4f59e399ea6f797229fe39915761f55da",
-        "checkedAt": "2026-10-05T12:00:43.569Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "damir-vistablox/omarchy-ytmusic",
-        "pluginIds": [
-          "damir.ytmusic"
-        ],
-        "commit": "14b8dda4f59e399ea6f797229fe39915761f55da",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-05T12:00:43.569Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-05T11:53:39.603Z",
-        "requestEventId": 32505088421,
-        "requestedAt": "2026-10-05T11:58:32Z",
-        "reviewedAt": "2026-10-05T12:00:43.569Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "damir.ytmusic": {
-          "category": "Widgets",
-          "tags": [
-            "media",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/vidasleimonas-png/omarchy-cava-visualizer",
       "type": "plugin-source",
       "addedAt": "2026-10-05",
@@ -328125,81 +327555,6 @@
       ]
     },
     {
-      "repo": "https://github.com/grivera82/omarchy-agents",
-      "type": "plugin-source",
-      "addedAt": "2026-10-05",
-      "listedAt": "2026-10-05T21:35:29.180Z",
-      "listingValidatedCommit": "df0a4fe5b34ca360d1ae8d41e88be2fb82cd95a2",
-      "listingValidatedAt": "2026-10-09T19:13:49.958Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-agents",
-        "pluginIds": [
-          "grivera.agents"
-        ],
-        "commit": "df0a4fe5b34ca360d1ae8d41e88be2fb82cd95a2",
-        "checkedAt": "2026-10-09T19:13:49.958Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.agents": {
-          "category": "Developer Tools",
-          "tags": [
-            "ai",
-            "bar"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "17ef61d08b9aef6331868b05c633206c67b026af",
-          "validatedAt": "2026-10-05T21:35:29.180Z",
-          "branch": "main",
-          "supersededAt": "2026-10-07T04:48:31.930Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-agents",
-            "pluginIds": [
-              "grivera.agents"
-            ],
-            "commit": "17ef61d08b9aef6331868b05c633206c67b026af",
-            "checkedAt": "2026-10-05T21:35:29.063Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "ab5294b66c4c1a3f8dd8aac5cfecd07e1c4eb6fd",
-          "validatedAt": "2026-10-07T04:48:31.930Z",
-          "branch": "main",
-          "supersededAt": "2026-10-09T19:13:49.958Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-agents",
-            "pluginIds": [
-              "grivera.agents"
-            ],
-            "commit": "ab5294b66c4c1a3f8dd8aac5cfecd07e1c4eb6fd",
-            "checkedAt": "2026-10-07T04:48:31.930Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/henrysommer/omarchy-minidj",
       "type": "plugin-source",
       "addedAt": "2026-10-05",
@@ -329029,62 +328384,6 @@
       }
     },
     {
-      "repo": "https://github.com/grivera82/omarchy-solitaire",
-      "type": "plugin-source",
-      "addedAt": "2026-10-06",
-      "listedAt": "2026-10-06T10:09:12.459Z",
-      "listingValidatedCommit": "58b5b48ca7aa64973b4e24e45b5910eea5d0d645",
-      "listingValidatedAt": "2026-10-07T04:38:03.034Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-solitaire",
-        "pluginIds": [
-          "grivera.solitaire"
-        ],
-        "commit": "58b5b48ca7aa64973b4e24e45b5910eea5d0d645",
-        "checkedAt": "2026-10-07T04:38:03.033Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.solitaire": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "games",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "bea7bdd3e5caecba2ab8beb75ddfcc2abcfe25b8",
-          "validatedAt": "2026-10-06T10:09:12.459Z",
-          "branch": "main",
-          "supersededAt": "2026-10-07T04:38:03.034Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-solitaire",
-            "pluginIds": [
-              "grivera.solitaire"
-            ],
-            "commit": "bea7bdd3e5caecba2ab8beb75ddfcc2abcfe25b8",
-            "checkedAt": "2026-10-06T10:09:12.334Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/second-state/omarchy-remote-plugin",
       "type": "plugin-source",
       "addedAt": "2026-10-06",
@@ -329699,101 +328998,6 @@
             "requestedAt": "2026-10-06T10:28:29Z",
             "reviewedAt": "2026-10-06T10:58:16.090Z",
             "reviewer": "HANCORE-linux"
-          }
-        }
-      ]
-    },
-    {
-      "repo": "https://github.com/grivera82/omarchy-matchday",
-      "type": "plugin-source",
-      "addedAt": "2026-10-06",
-      "listedAt": "2026-10-06T11:07:58.918Z",
-      "listingValidatedCommit": "b5e17f106401991fc9166ff5d46602217b1874c6",
-      "listingValidatedAt": "2026-10-11T05:17:42.630Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-matchday",
-        "pluginIds": [
-          "grivera.matchday"
-        ],
-        "commit": "b5e17f106401991fc9166ff5d46602217b1874c6",
-        "checkedAt": "2026-10-11T05:17:42.630Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.matchday": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "bc6da27f995e3e2ac703672060e302332538878b",
-          "validatedAt": "2026-10-06T11:07:58.918Z",
-          "branch": "main",
-          "supersededAt": "2026-10-06T18:59:45.791Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-matchday",
-            "pluginIds": [
-              "grivera.matchday"
-            ],
-            "commit": "bc6da27f995e3e2ac703672060e302332538878b",
-            "checkedAt": "2026-10-06T11:07:58.804Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "74c9156840fcb3d20dcb4541b36ab16e039a52c3",
-          "validatedAt": "2026-10-06T18:59:45.791Z",
-          "branch": "main",
-          "supersededAt": "2026-10-07T04:45:02.887Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-matchday",
-            "pluginIds": [
-              "grivera.matchday"
-            ],
-            "commit": "74c9156840fcb3d20dcb4541b36ab16e039a52c3",
-            "checkedAt": "2026-10-06T18:59:45.791Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "8200f531d0e5f253c60569e5dac9d6a3e9744ede",
-          "validatedAt": "2026-10-07T04:45:02.887Z",
-          "branch": "main",
-          "supersededAt": "2026-10-11T05:17:42.630Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-matchday",
-            "pluginIds": [
-              "grivera.matchday"
-            ],
-            "commit": "8200f531d0e5f253c60569e5dac9d6a3e9744ede",
-            "checkedAt": "2026-10-07T04:45:02.887Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
           }
         }
       ]
@@ -333205,62 +332409,6 @@
       ]
     },
     {
-      "repo": "https://github.com/grivera82/omarchy-airwaves",
-      "type": "plugin-source",
-      "addedAt": "2026-10-07",
-      "listedAt": "2026-10-07T04:06:37.634Z",
-      "listingValidatedCommit": "e165e256a5e4b31897d4da173837e87098535189",
-      "listingValidatedAt": "2026-10-09T19:18:52.325Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-airwaves",
-        "pluginIds": [
-          "grivera.airwaves"
-        ],
-        "commit": "e165e256a5e4b31897d4da173837e87098535189",
-        "checkedAt": "2026-10-09T19:18:52.324Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.airwaves": {
-          "category": "Widgets",
-          "tags": [
-            "media",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "c66a9fa2cb0e42c4f08cdd6d444368822b72dcbe",
-          "validatedAt": "2026-10-07T04:06:37.634Z",
-          "branch": "main",
-          "supersededAt": "2026-10-09T19:18:52.325Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-airwaves",
-            "pluginIds": [
-              "grivera.airwaves"
-            ],
-            "commit": "c66a9fa2cb0e42c4f08cdd6d444368822b72dcbe",
-            "checkedAt": "2026-10-07T04:06:37.506Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/juancasanueva/omarchy-tensio",
       "type": "plugin-source",
       "addedAt": "2026-10-07",
@@ -333725,137 +332873,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/grivera82/omarchy-kartchaos",
-      "type": "plugin-source",
-      "addedAt": "2026-10-07",
-      "listedAt": "2026-10-07T04:32:18.679Z",
-      "listingValidatedCommit": "49366aa6b25520ce9597a909ab4a344b126f11e0",
-      "listingValidatedAt": "2026-10-08T23:48:10.138Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-kartchaos",
-        "pluginIds": [
-          "grivera.kartchaos"
-        ],
-        "commit": "49366aa6b25520ce9597a909ab4a344b126f11e0",
-        "checkedAt": "2026-10-08T23:48:10.138Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.kartchaos": {
-          "category": "Widgets",
-          "tags": [
-            "games",
-            "bar"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "34f6f81973d83e8ff6bb919a47b093a4d1aac01c",
-          "validatedAt": "2026-10-07T04:32:18.679Z",
-          "branch": "main",
-          "supersededAt": "2026-10-07T05:25:09.684Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-kartchaos",
-            "pluginIds": [
-              "grivera.kartchaos"
-            ],
-            "commit": "34f6f81973d83e8ff6bb919a47b093a4d1aac01c",
-            "checkedAt": "2026-10-07T04:32:18.589Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "f201259505ecc102db758d697587ac347bda1b23",
-          "validatedAt": "2026-10-07T05:25:09.684Z",
-          "branch": "main",
-          "supersededAt": "2026-10-08T23:48:10.138Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-kartchaos",
-            "pluginIds": [
-              "grivera.kartchaos"
-            ],
-            "commit": "f201259505ecc102db758d697587ac347bda1b23",
-            "checkedAt": "2026-10-07T05:25:09.684Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
-      "repo": "https://github.com/grivera82/omapier",
-      "type": "plugin-source",
-      "addedAt": "2026-10-07",
-      "listedAt": "2026-10-07T04:35:10.899Z",
-      "listingValidatedCommit": "3437c334038ed16ac0c97a2debb860137f0868d0",
-      "listingValidatedAt": "2026-10-12T00:13:18.602Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omapier",
-        "pluginIds": [
-          "grivera.omapier"
-        ],
-        "commit": "3437c334038ed16ac0c97a2debb860137f0868d0",
-        "checkedAt": "2026-10-12T00:13:18.602Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.omapier": {
-          "category": "Desktop",
-          "tags": [
-            "launcher",
-            "quickshell",
-            "hyprland"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "2ebc567314c2d207f09dd2d87d71e5d3e1bc454c",
-          "validatedAt": "2026-10-07T04:35:10.899Z",
-          "branch": "main",
-          "supersededAt": "2026-10-12T00:13:18.602Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omapier",
-            "pluginIds": [
-              "grivera.omapier"
-            ],
-            "commit": "2ebc567314c2d207f09dd2d87d71e5d3e1bc454c",
-            "checkedAt": "2026-10-07T04:35:10.796Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/saigkill/omarchy-lifechart",
@@ -336688,61 +335705,6 @@
       }
     },
     {
-      "repo": "https://github.com/grivera82/omarchy-spacex",
-      "type": "plugin-source",
-      "addedAt": "2026-10-07",
-      "listedAt": "2026-10-07T15:56:35.441Z",
-      "listingValidatedCommit": "8dbc2725a706367777c1e448fa6932bf0be48634",
-      "listingValidatedAt": "2026-10-11T05:21:14.912Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-spacex",
-        "pluginIds": [
-          "grivera.spacex"
-        ],
-        "commit": "8dbc2725a706367777c1e448fa6932bf0be48634",
-        "checkedAt": "2026-10-11T05:21:14.912Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.spacex": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "media"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "a6424351b4e6b0b3ff7148647e18fa331debeaf7",
-          "validatedAt": "2026-10-07T15:56:35.441Z",
-          "branch": "main",
-          "supersededAt": "2026-10-11T05:21:14.912Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-spacex",
-            "pluginIds": [
-              "grivera.spacex"
-            ],
-            "commit": "a6424351b4e6b0b3ff7148647e18fa331debeaf7",
-            "checkedAt": "2026-10-07T15:56:35.302Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/mrjohnnycake/omarchy-bluetooth-plus",
       "type": "plugin-source",
       "addedAt": "2026-10-07",
@@ -337557,40 +336519,6 @@
             "mode": "manual",
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/grivera82/omarchy-plugin-switchboard",
-      "type": "plugin-source",
-      "addedAt": "2026-10-08",
-      "listedAt": "2026-10-08T01:17:07.778Z",
-      "listingValidatedCommit": "a69104ea53a0ad96cf1a22ef32dd91f8b3eda0ec",
-      "listingValidatedAt": "2026-10-08T01:17:07.778Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-plugin-switchboard",
-        "pluginIds": [
-          "grivera.switchboard"
-        ],
-        "commit": "a69104ea53a0ad96cf1a22ef32dd91f8b3eda0ec",
-        "checkedAt": "2026-10-08T01:17:07.651Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "grivera.switchboard": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
         }
       }
     },
@@ -339289,249 +338217,6 @@
       ]
     },
     {
-      "repo": "https://github.com/heast13/omarchy-downtime",
-      "type": "plugin-source",
-      "addedAt": "2026-10-08",
-      "listedAt": "2026-10-08T12:59:46.421Z",
-      "listingValidatedCommit": "0c66bac0ffddd9839f135abee5cd363b5a8c80e2",
-      "listingValidatedAt": "2026-10-30T21:41:08.239Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "heast13/omarchy-downtime",
-        "pluginIds": [
-          "heast13.downtime"
-        ],
-        "commit": "0c66bac0ffddd9839f135abee5cd363b5a8c80e2",
-        "checkedAt": "2026-10-30T21:41:08.239Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "plugins": {
-        "heast13.downtime": {
-          "category": "System",
-          "tags": [
-            "power-management",
-            "hyprland",
-            "bar"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "8b74e084fd6b02bab79700f1bec60632996b2191",
-          "validatedAt": "2026-10-08T12:59:46.421Z",
-          "branch": "main",
-          "supersededAt": "2026-10-08T17:46:06.895Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "8b74e084fd6b02bab79700f1bec60632996b2191",
-            "checkedAt": "2026-10-08T12:59:46.314Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "8b74e084fd6b02bab79700f1bec60632996b2191",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-08T12:59:46.314Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-08T12:50:59.970Z",
-            "requestEventId": 32789014531,
-            "requestedAt": "2026-10-08T12:57:40Z",
-            "reviewedAt": "2026-10-08T12:59:46.314Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "dd7b1d81dd2c0f419cda5c32c4a0281a5bc0c288",
-          "validatedAt": "2026-10-08T17:46:06.895Z",
-          "branch": "main",
-          "supersededAt": "2026-10-11T07:07:37.944Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "dd7b1d81dd2c0f419cda5c32c4a0281a5bc0c288",
-            "checkedAt": "2026-10-08T17:46:06.895Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "dd7b1d81dd2c0f419cda5c32c4a0281a5bc0c288",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-08T17:46:06.895Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-08T17:03:54.534Z",
-            "requestEventId": 32812039676,
-            "requestedAt": "2026-10-08T17:45:31Z",
-            "reviewedAt": "2026-10-08T17:46:06.895Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "a67dad63b9aeec9ecde1dcd2316c6e40344de86e",
-          "validatedAt": "2026-10-11T07:07:37.944Z",
-          "branch": "main",
-          "supersededAt": "2026-10-28T20:59:31.715Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "a67dad63b9aeec9ecde1dcd2316c6e40344de86e",
-            "checkedAt": "2026-10-11T07:07:37.944Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "a67dad63b9aeec9ecde1dcd2316c6e40344de86e",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-11T07:07:37.944Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-11T06:38:49.355Z",
-            "requestEventId": 32975046077,
-            "requestedAt": "2026-10-11T07:07:02Z",
-            "reviewedAt": "2026-10-11T07:07:37.944Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "92ac100ba2afe3e88a9cf53008ac597fd27c4b44",
-          "validatedAt": "2026-10-28T20:59:31.715Z",
-          "branch": "main",
-          "supersededAt": "2026-10-30T21:41:08.239Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "92ac100ba2afe3e88a9cf53008ac597fd27c4b44",
-            "checkedAt": "2026-10-28T20:59:31.715Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "heast13/omarchy-downtime",
-            "pluginIds": [
-              "heast13.downtime"
-            ],
-            "commit": "92ac100ba2afe3e88a9cf53008ac597fd27c4b44",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-28T20:59:31.715Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-24T04:08:25.027Z",
-            "requestEventId": 34514571223,
-            "requestedAt": "2026-10-28T19:55:20Z",
-            "reviewedAt": "2026-10-28T20:59:31.715Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "heast13/omarchy-downtime",
-        "pluginIds": [
-          "heast13.downtime"
-        ],
-        "commit": "0c66bac0ffddd9839f135abee5cd363b5a8c80e2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-30T21:41:08.239Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-30T16:11:45.641Z",
-        "requestEventId": 34731960134,
-        "requestedAt": "2026-10-30T20:56:58Z",
-        "reviewedAt": "2026-10-30T21:41:08.239Z",
-        "reviewer": "HANCORE-linux"
-      }
-    },
-    {
       "repo": "https://github.com/Rthierry/omarchy-t2-thermal",
       "type": "plugin-source",
       "addedAt": "2026-10-08",
@@ -339970,112 +338655,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/grivera82/omarchy-jarvis",
-      "type": "plugin-source",
-      "addedAt": "2026-10-08",
-      "listedAt": "2026-10-08T16:40:17.375Z",
-      "listingValidatedCommit": "1162dffe5c0d5388cff0f3b25b050a56480e0739",
-      "listingValidatedAt": "2026-10-11T06:05:25.661Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "grivera82/omarchy-jarvis",
-        "pluginIds": [
-          "grivera.jarvis"
-        ],
-        "commit": "1162dffe5c0d5388cff0f3b25b050a56480e0739",
-        "checkedAt": "2026-10-11T06:05:25.661Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "grivera.jarvis": {
-          "category": "Productivity",
-          "tags": [
-            "ai",
-            "hyprland",
-            "media"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "grivera82/omarchy-jarvis",
-        "pluginIds": [
-          "grivera.jarvis"
-        ],
-        "commit": "1162dffe5c0d5388cff0f3b25b050a56480e0739",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-11T06:05:25.661Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-11T04:18:34.574Z",
-        "requestEventId": 32973341385,
-        "requestedAt": "2026-10-11T06:04:58Z",
-        "reviewedAt": "2026-10-11T06:05:25.661Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "97f4c28f99d1bbf9adf3fda5468980941786c535",
-          "validatedAt": "2026-10-08T16:40:17.375Z",
-          "branch": "main",
-          "supersededAt": "2026-10-11T06:05:25.661Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "grivera82/omarchy-jarvis",
-            "pluginIds": [
-              "grivera.jarvis"
-            ],
-            "commit": "97f4c28f99d1bbf9adf3fda5468980941786c535",
-            "checkedAt": "2026-10-08T16:40:17.272Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "package-manager"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "grivera82/omarchy-jarvis",
-            "pluginIds": [
-              "grivera.jarvis"
-            ],
-            "commit": "97f4c28f99d1bbf9adf3fda5468980941786c535",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-08T16:40:17.272Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "package-manager"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-08T16:27:54.449Z",
-            "requestEventId": 32807280149,
-            "requestedAt": "2026-10-08T16:39:40Z",
-            "reviewedAt": "2026-10-08T16:40:17.272Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/tomtorggler/omarchy-asana",
@@ -347702,161 +346281,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/uBruckhaus/omarchy-hue-lights",
-      "type": "plugin-source",
-      "addedAt": "2026-10-10",
-      "listedAt": "2026-10-10T17:09:24.781Z",
-      "listingValidatedCommit": "653751583b6e51950b31bb4d0c7bccb4c0ab6fd1",
-      "listingValidatedAt": "2026-11-16T07:19:08.509Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ubruckhaus/omarchy-hue-lights",
-        "pluginIds": [
-          "ubruckhaus.hue-lights"
-        ],
-        "commit": "653751583b6e51950b31bb4d0c7bccb4c0ab6fd1",
-        "checkedAt": "2026-11-16T07:19:08.509Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "ubruckhaus.hue-lights": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "1790be45b00c4c37144ebfc57d3bc512d5baa1ae",
-          "validatedAt": "2026-10-10T17:09:24.781Z",
-          "branch": "main",
-          "supersededAt": "2026-10-12T01:39:25.809Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "1790be45b00c4c37144ebfc57d3bc512d5baa1ae",
-            "checkedAt": "2026-10-10T17:09:24.700Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "874cf2151ce5e49b0908cde38592451bf684ea57",
-          "validatedAt": "2026-10-12T01:39:25.809Z",
-          "branch": "main",
-          "supersededAt": "2026-10-15T21:08:47.795Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "874cf2151ce5e49b0908cde38592451bf684ea57",
-            "checkedAt": "2026-10-12T01:39:25.809Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "fa93ac7534b0085ac508905eb1dfcd839c1f1ef0",
-          "validatedAt": "2026-10-15T21:08:47.795Z",
-          "branch": "main",
-          "supersededAt": "2026-10-17T22:52:27.457Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "fa93ac7534b0085ac508905eb1dfcd839c1f1ef0",
-            "checkedAt": "2026-10-15T21:08:47.795Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "28851e9489ff0c0d6c8369b6e3c6c239b82332bf",
-          "validatedAt": "2026-10-17T22:52:27.457Z",
-          "branch": "main",
-          "supersededAt": "2026-10-22T11:41:37.665Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "28851e9489ff0c0d6c8369b6e3c6c239b82332bf",
-            "checkedAt": "2026-10-17T22:52:27.457Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "5eb1d931babd81c9eed1e8e82eea7cbcda558a66",
-          "validatedAt": "2026-10-22T11:41:37.665Z",
-          "branch": "main",
-          "supersededAt": "2026-10-26T15:12:05.375Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "5eb1d931babd81c9eed1e8e82eea7cbcda558a66",
-            "checkedAt": "2026-10-22T11:41:37.665Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "1604e1b5585a221c8100bb39fb9a92b8dfc0db4a",
-          "validatedAt": "2026-10-26T15:12:05.375Z",
-          "branch": "main",
-          "supersededAt": "2026-11-16T07:19:08.509Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "ubruckhaus/omarchy-hue-lights",
-            "pluginIds": [
-              "ubruckhaus.hue-lights"
-            ],
-            "commit": "1604e1b5585a221c8100bb39fb9a92b8dfc0db4a",
-            "checkedAt": "2026-10-26T15:12:05.375Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/flyingtulipdotcom/omarchy-ft-bar",
@@ -365179,171 +363603,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
-    },
-    {
-      "repo": "https://github.com/sabb4th/omarchy-powerkit",
-      "type": "plugin-source",
-      "addedAt": "2026-10-16",
-      "listedAt": "2026-10-16T18:12:25.396Z",
-      "listingValidatedCommit": "bbae012a674ce27d59cde5709a233d0fdb872f12",
-      "listingValidatedAt": "2026-10-21T20:34:12.596Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "sabb4th/omarchy-powerkit",
-        "pluginIds": [
-          "io.github.sabb4th.powerkit"
-        ],
-        "commit": "bbae012a674ce27d59cde5709a233d0fdb872f12",
-        "checkedAt": "2026-10-21T20:34:12.596Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer",
-          "service-management"
-        ]
-      },
-      "plugins": {
-        "io.github.sabb4th.powerkit": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "power-management",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "4f3295f61f63586d65d47d54fd76b544300a8a09",
-          "validatedAt": "2026-10-16T18:12:25.396Z",
-          "branch": "main",
-          "supersededAt": "2026-10-19T23:17:00.817Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "sabb4th/omarchy-powerkit",
-            "pluginIds": [
-              "io.github.sabb4th.powerkit"
-            ],
-            "commit": "4f3295f61f63586d65d47d54fd76b544300a8a09",
-            "checkedAt": "2026-10-16T18:12:25.277Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "package-manager",
-              "privilege",
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "sabb4th/omarchy-powerkit",
-            "pluginIds": [
-              "io.github.sabb4th.powerkit"
-            ],
-            "commit": "4f3295f61f63586d65d47d54fd76b544300a8a09",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-16T18:12:25.277Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "package-manager",
-              "privilege",
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-16T18:08:42.235Z",
-            "requestEventId": 33471196048,
-            "requestedAt": "2026-10-16T18:10:12Z",
-            "reviewedAt": "2026-10-16T18:12:25.277Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "22fef4f379e3fc4578182792c4c13aa0273341c2",
-          "validatedAt": "2026-10-19T23:17:00.817Z",
-          "branch": "main",
-          "supersededAt": "2026-10-21T20:34:12.596Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "sabb4th/omarchy-powerkit",
-            "pluginIds": [
-              "io.github.sabb4th.powerkit"
-            ],
-            "commit": "22fef4f379e3fc4578182792c4c13aa0273341c2",
-            "checkedAt": "2026-10-19T23:17:00.817Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "privilege",
-              "package-manager",
-              "installer",
-              "service-management"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "sabb4th/omarchy-powerkit",
-            "pluginIds": [
-              "io.github.sabb4th.powerkit"
-            ],
-            "commit": "22fef4f379e3fc4578182792c4c13aa0273341c2",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-10-19T23:17:00.817Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "privilege",
-              "package-manager",
-              "installer",
-              "service-management"
-            ],
-            "reviewedBaselineCheckedAt": "2026-10-18T23:35:58.705Z",
-            "requestEventId": 33693378210,
-            "requestedAt": "2026-10-19T23:08:09Z",
-            "reviewedAt": "2026-10-19T23:17:00.817Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sabb4th/omarchy-powerkit",
-        "pluginIds": [
-          "io.github.sabb4th.powerkit"
-        ],
-        "commit": "bbae012a674ce27d59cde5709a233d0fdb872f12",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T20:34:12.596Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-21T19:24:30.851Z",
-        "requestEventId": 33884004622,
-        "requestedAt": "2026-10-21T20:01:36Z",
-        "reviewedAt": "2026-10-21T20:34:12.596Z",
-        "reviewer": "HANCORE-linux"
       }
     },
     {
