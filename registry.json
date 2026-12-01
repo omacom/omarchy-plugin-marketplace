@@ -272460,8 +272460,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:23:28.783Z",
-      "listingValidatedCommit": "123cc8aecde8d394006f962770f87a27a2e62939",
-      "listingValidatedAt": "2026-10-10T19:35:46.954Z",
+      "listingValidatedCommit": "5186a699b407319939aca88e16981e2cb2b99155",
+      "listingValidatedAt": "2026-12-01T06:10:25.818Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -272470,12 +272470,14 @@
         "pluginIds": [
           "foamy.weather"
         ],
-        "commit": "123cc8aecde8d394006f962770f87a27a2e62939",
-        "checkedAt": "2026-10-10T19:35:46.954Z",
-        "outcome": "passed",
+        "commit": "5186a699b407319939aca88e16981e2cb2b99155",
+        "checkedAt": "2026-12-01T06:10:25.818Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
       },
       "plugins": {
         "foamy.weather": {
@@ -272527,8 +272529,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "123cc8aecde8d394006f962770f87a27a2e62939",
+          "validatedAt": "2026-10-10T19:35:46.954Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T06:10:25.818Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-weather",
+            "pluginIds": [
+              "foamy.weather"
+            ],
+            "commit": "123cc8aecde8d394006f962770f87a27a2e62939",
+            "checkedAt": "2026-10-10T19:35:46.954Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-weather",
+        "pluginIds": [
+          "foamy.weather"
+        ],
+        "commit": "5186a699b407319939aca88e16981e2cb2b99155",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:10:25.818Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-16T09:12:57.740Z",
+        "requestEventId": 37789460562,
+        "requestedAt": "2026-12-01T05:52:00Z",
+        "reviewedAt": "2026-12-01T06:10:25.818Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/NeatOuk/citadel",
