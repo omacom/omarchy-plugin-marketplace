@@ -458664,6 +458664,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ShahinMohamed/omarchy-cpu-control",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T02:06:17.833Z",
+      "listingValidatedCommit": "7d7b1eb9bb4d412b3a43ef3c58f786b2436c6bb9",
+      "listingValidatedAt": "2026-12-01T02:06:17.833Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "shahinmohamed/omarchy-cpu-control",
+        "pluginIds": [
+          "shahin.thermal"
+        ],
+        "commit": "7d7b1eb9bb4d412b3a43ef3c58f786b2436c6bb9",
+        "checkedAt": "2026-12-01T02:06:17.640Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "shahinmohamed/omarchy-cpu-control",
+        "pluginIds": [
+          "shahin.thermal"
+        ],
+        "commit": "7d7b1eb9bb4d412b3a43ef3c58f786b2436c6bb9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T02:06:17.640Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T17:14:54.372Z",
+        "requestEventId": 37772876499,
+        "requestedAt": "2026-12-01T01:47:31Z",
+        "reviewedAt": "2026-12-01T02:06:17.640Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "shahin.thermal": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "power-management",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
