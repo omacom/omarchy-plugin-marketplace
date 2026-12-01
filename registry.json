@@ -196816,8 +196816,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-14",
       "listedAt": "2026-09-14T23:39:57.744Z",
-      "listingValidatedCommit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
-      "listingValidatedAt": "2026-10-03T02:24:41.607Z",
+      "listingValidatedCommit": "60b755e7f0349d9d336551e861f08db86a3b7f08",
+      "listingValidatedAt": "2026-12-01T16:09:47.024Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -196826,8 +196826,8 @@
         "pluginIds": [
           "io.github.danielkillenberger.distraction-space"
         ],
-        "commit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
-        "checkedAt": "2026-10-03T02:24:41.607Z",
+        "commit": "60b755e7f0349d9d336551e861f08db86a3b7f08",
+        "checkedAt": "2026-12-01T16:09:47.024Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -196848,30 +196848,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "danielkillenberger/omarchy-distraction-space",
-        "pluginIds": [
-          "io.github.danielkillenberger.distraction-space"
-        ],
-        "commit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-03T02:24:41.607Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "sudoers-modification",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T09:57:39.525Z",
-        "requestEventId": 32378021777,
-        "requestedAt": "2026-10-03T02:21:59Z",
-        "reviewedAt": "2026-10-03T02:24:41.607Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -196922,8 +196898,81 @@
             "reviewedAt": "2026-09-14T23:39:57.696Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
+          "validatedAt": "2026-10-03T02:24:41.607Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T16:09:47.024Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "danielkillenberger/omarchy-distraction-space",
+            "pluginIds": [
+              "io.github.danielkillenberger.distraction-space"
+            ],
+            "commit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
+            "checkedAt": "2026-10-03T02:24:41.607Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "danielkillenberger/omarchy-distraction-space",
+            "pluginIds": [
+              "io.github.danielkillenberger.distraction-space"
+            ],
+            "commit": "3694ffcb33ee3fbb505d11f64266ad31e3521327",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-03T02:24:41.607Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T09:57:39.525Z",
+            "requestEventId": 32378021777,
+            "requestedAt": "2026-10-03T02:21:59Z",
+            "reviewedAt": "2026-10-03T02:24:41.607Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "danielkillenberger/omarchy-distraction-space",
+        "pluginIds": [
+          "io.github.danielkillenberger.distraction-space"
+        ],
+        "commit": "60b755e7f0349d9d336551e861f08db86a3b7f08",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T16:09:47.024Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-14T00:11:07.955Z",
+        "requestEventId": 37848920335,
+        "requestedAt": "2026-12-01T15:54:47Z",
+        "reviewedAt": "2026-12-01T16:09:47.024Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/dreed47/omarchy-makerworld",
