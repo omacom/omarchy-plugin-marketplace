@@ -459169,6 +459169,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Lik1ch/omarchy-kerma",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:01:27.972Z",
+      "listingValidatedCommit": "299152ffc041bfef991fb824720a6d522e4af505",
+      "listingValidatedAt": "2026-12-01T15:01:27.972Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lik1ch/omarchy-kerma",
+        "pluginIds": [
+          "io.github.lik1ch.kerma"
+        ],
+        "commit": "299152ffc041bfef991fb824720a6d522e4af505",
+        "checkedAt": "2026-12-01T15:01:27.814Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lik1ch/omarchy-kerma",
+        "pluginIds": [
+          "io.github.lik1ch.kerma"
+        ],
+        "commit": "299152ffc041bfef991fb824720a6d522e4af505",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:01:27.814Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T12:46:23.587Z",
+        "requestEventId": 37842510547,
+        "requestedAt": "2026-12-01T15:00:20Z",
+        "reviewedAt": "2026-12-01T15:01:27.814Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.lik1ch.kerma": {
+          "category": "System",
+          "tags": [
+            "hyprland",
+            "security",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
