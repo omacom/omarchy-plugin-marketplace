@@ -204103,8 +204103,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T07:27:10.894Z",
-      "listingValidatedCommit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
-      "listingValidatedAt": "2026-09-16T07:27:10.894Z",
+      "listingValidatedCommit": "89fb6c8df4c1c4f2ac7f0d65c9623759717f4205",
+      "listingValidatedAt": "2026-12-01T15:04:10.508Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -204113,35 +204113,14 @@
         "pluginIds": [
           "nzkritik.fastestvpn"
         ],
-        "commit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
-        "checkedAt": "2026-09-16T07:27:10.817Z",
+        "commit": "89fb6c8df4c1c4f2ac7f0d65c9623759717f4205",
+        "checkedAt": "2026-12-01T15:04:10.508Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "nzkritik/omarchy-fastestvpn",
-        "pluginIds": [
-          "nzkritik.fastestvpn"
-        ],
-        "commit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-16T07:27:10.817Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-16T05:29:31.922Z",
-        "requestEventId": 31227482795,
-        "requestedAt": "2026-09-16T07:25:51Z",
-        "reviewedAt": "2026-09-16T07:27:10.817Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "nzkritik.fastestvpn": {
@@ -204153,7 +204132,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nzkritik/omarchy-fastestvpn",
+        "pluginIds": [
+          "nzkritik.fastestvpn"
+        ],
+        "commit": "89fb6c8df4c1c4f2ac7f0d65c9623759717f4205",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:04:10.508Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-10-23T03:51:55.800Z",
+        "requestEventId": 37842672194,
+        "requestedAt": "2026-12-01T15:01:35Z",
+        "reviewedAt": "2026-12-01T15:04:10.508Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
+          "validatedAt": "2026-09-16T07:27:10.894Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T15:04:10.508Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "nzkritik/omarchy-fastestvpn",
+            "pluginIds": [
+              "nzkritik.fastestvpn"
+            ],
+            "commit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
+            "checkedAt": "2026-09-16T07:27:10.817Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "nzkritik/omarchy-fastestvpn",
+            "pluginIds": [
+              "nzkritik.fastestvpn"
+            ],
+            "commit": "a722f627bec19adcf46d1c792f2fd7b426641e9f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-16T07:27:10.817Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-16T05:29:31.922Z",
+            "requestEventId": 31227482795,
+            "requestedAt": "2026-09-16T07:25:51Z",
+            "reviewedAt": "2026-09-16T07:27:10.817Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/spuder/omarchy-google-drives",
