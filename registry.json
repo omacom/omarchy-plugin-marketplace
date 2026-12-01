@@ -167247,7 +167247,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This widget requires the separate OmaCalendar desktop app and its omacalendard.socket user daemon. Install the OmaCalendar app, enable the daemon socket, and add your calendars before enabling the widget. Follow the upstream installation instructions."
+          }
         }
       },
       "listingValidationHistory": [
@@ -223637,7 +223641,11 @@
             "media",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Needs TDLib, which Arch does not package, so TDLib must be built locally using the plugin's TDLib build script (requires git, cmake, gperf, clang, openssl, and zlib) before Omagram can start. Follow the upstream README for full installation and build steps."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -226701,7 +226709,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Hermes Companion needs Hermes Agent 0.21.7 or newer, installed separately. Enabling the plugin opens its installer, which adds Hermes's voice extra, a systemd user service and keybindings. Follow the upstream installation instructions."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -237844,7 +237856,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Botty requires the Hermes CLI with a configured botty profile before the widget can answer, along with ffmpeg, grim, wl-clipboard, and openssl. Follow the upstream README for full installation and setup instructions."
+          }
         }
       },
       "listingValidationHistory": [
@@ -450393,7 +450409,7 @@
           "manifestPath": "manifest.json",
           "installation": {
             "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+            "note": "Use the guide at https://vadim82.github.io/panora/ to add Panora's signed package repository. Update Omarchy, install the Panora package, then open Panora from the launcher. On Omarchy 4.5, the bar widget appears on first launch."
           }
         }
       }

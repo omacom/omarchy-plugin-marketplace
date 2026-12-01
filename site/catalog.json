@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:40:44.085Z",
+  "generatedAt": "2026-12-01T10:31:34.186Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -143504,9 +143504,9 @@
       "addedAt": "2026-09-08",
       "listedAt": "2026-09-08T12:40:11.102Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/brdweb/omacalendar-widget.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This widget requires the separate OmaCalendar desktop app and its omacalendard.socket user daemon. Install the OmaCalendar app, enable the daemon socket, and add your calendars before enabling the widget. Follow the upstream installation instructions.",
       "category": "Widgets",
       "tags": [
         "bar",
@@ -143541,9 +143541,9 @@
       "upstreamValidatedCommit": "631312a96da2a81b3e147b368f1b0b981a939629",
       "upstreamValidatedAt": "2026-11-16T23:01:25.424Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "d0a9c0f93cbbb03d08a1b9f078cf45c2065e3f736cc4deb46792efbe0fef33ef",
+      "upstreamSourceFingerprint": "06c6b109997381f58426e7f4e879c62a27392e4b569edf0606ec7731ab83bd51",
       "versionUpdatedAt": "2026-11-16T23:01:25.424Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.cfaulkingham.quickmap",
@@ -191756,9 +191756,9 @@
       "addedAt": "2026-09-19",
       "listedAt": "2026-09-19T20:28:33.574Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/ReidenXerx/omarchy-omagram.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Needs TDLib, which Arch does not package, so TDLib must be built locally using the plugin's TDLib build script (requires git, cmake, gperf, clang, openssl, and zlib) before Omagram can start. Follow the upstream README for full installation and build steps.",
       "category": "Productivity",
       "tags": [
         "bar",
@@ -191789,9 +191789,9 @@
       "upstreamValidatedCommit": "d574e61a8b4f4e9d558869276bebf447f0b2e77b",
       "upstreamValidatedAt": "2026-12-01T09:01:30.527Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "b656470652ddd4e93de24be4829eef119947a6f1e57d502ca94c72281bbc1d6d",
+      "upstreamSourceFingerprint": "658cd95dd177086e504f7c115f735e93c3e03e6105d0e9df531d6ae177450d21",
       "versionUpdatedAt": "2026-11-12T14:23:58.241Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.mousefirst.controls",
@@ -194309,9 +194309,9 @@
       "addedAt": "2026-09-20",
       "listedAt": "2026-09-20T10:47:26.591Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/PSthelyBlog/omarchy-hermes-companion.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Hermes Companion needs Hermes Agent 0.21.7 or newer, installed separately. Enabling the plugin opens its installer, which adds Hermes's voice extra, a systemd user service and keybindings. Follow the upstream installation instructions.",
       "category": "Productivity",
       "tags": [
         "ai",
@@ -194347,9 +194347,9 @@
       "upstreamValidatedCommit": "de82bf8bebf3b1cac3a9bfd9cc81e8cd6e62e44b",
       "upstreamValidatedAt": "2026-11-15T11:56:15.844Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "fa5d953605e70d0cceae78ec7ceaa791e20be9a91d0874e7210222c17c93b519",
+      "upstreamSourceFingerprint": "9e688a26d8d63fae39a47f6d026789646041566ef2435fbd48db412eaf4a5889",
       "versionUpdatedAt": "2026-11-15T11:56:15.844Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "lessunderrated.omaswipe",
@@ -204157,9 +204157,9 @@
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T04:29:10.971Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/meviusisback/botty.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Botty requires the Hermes CLI with a configured botty profile before the widget can answer, along with ffmpeg, grim, wl-clipboard, and openssl. Follow the upstream README for full installation and setup instructions.",
       "category": "Widgets",
       "tags": [
         "ai",
@@ -204190,9 +204190,9 @@
       "upstreamValidatedCommit": "6ce8ee5e5d5897f9783e812091facde1d9c0208a",
       "upstreamValidatedAt": "2026-11-29T13:21:59.967Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "e13dc294edc1e2e4408356fa9af8f5d8e7f36766a3090b9d168bdf1b1ac64cdb",
+      "upstreamSourceFingerprint": "2cbd74f1fa61cd0d309a96debc8a487a95754e039b27eba191cd6f0db5b5cc65",
       "versionUpdatedAt": "2026-11-29T13:21:59.967Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "olauncher",
@@ -390558,7 +390558,7 @@
       "repositoryLayout": "root-plugin",
       "installAvailable": false,
       "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installNote": "Use the guide at https://vadim82.github.io/panora/ to add Panora's signed package repository. Update Omarchy, install the Panora package, then open Panora from the launcher. On Omarchy 4.5, the bar widget appears on first launch.",
       "category": "Appearance",
       "tags": [
         "bar",
@@ -390594,7 +390594,7 @@
       "upstreamValidatedCommit": "7c62ff34c3720fd581338e61c958f76983654cb7",
       "upstreamValidatedAt": "2026-12-01T09:01:30.527Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "344225caad15e15e9fad3b2965621935a2712049f6547f8d57a4500839e27ddd",
+      "upstreamSourceFingerprint": "f6a9eccbc1e838b965f8c2097f678c97bebcdf11d13120a6d73273a09cc026fa",
       "status": "Manual setup"
     },
     {
