@@ -1508,13 +1508,12 @@ test("entry modules and their shared dependency use one cache key", async () => 
   for (const page of [files.index, files.plugin, files.publish, files.develop, files.explore]) {
     assert.doesNotMatch(page, /omarchy-brand-(?:action|logo)/);
   }
-  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
-  assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 3);
+  assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 2);
   assert.doesNotMatch(files.index, /id="hero-status-pill"/);
-  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Build &amp; Publish[\s\S]*class="market-hero-sublink"[\s\S]*href="explore\.html">Explore the map[\s\S]*href="publish\.html#agent-prompt">AI plugin prompt/);
+  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Build &amp; Publish[\s\S]*class="market-hero-sublink"[\s\S]*href="publish\.html#check-plugin">Check a plugin \(4\.5\+\)/);
   assert.match(files.index, /class="mobile-bottom"[\s\S]*>Home<[\s\S]*>Browse<[\s\S]*href="explore\.html"[\s\S]*>Explore<[\s\S]*>Publish</);
   for (const page of [files.plugin, files.develop, files.publish]) assert.match(page, /class="sidebar-link" href="explore\.html">Explore plugins<\/a>/);
-  assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*class="market-nav-cta" href="publish\.html" aria-label="Build and publish a plugin">Build &amp; Publish/);
+  assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*href="publish\.html#check-plugin" aria-label="Check plugin compatibility for Omarchy 4\.5\+">Check[\s\S]*class="market-nav-cta" href="publish\.html" aria-label="Build and publish a plugin">Build &amp; Publish/);
   assert.match(files.develop, /class="sidebar-link active" href="develop\.html" aria-current="page">Development guide<\/a>/);
   assert.match(files.develop, /<span class="status"><i class="status-dot" aria-hidden="true"><\/i>Stable<\/span>/);
   assert.match(files.develop, /<dt>Status<\/dt><dd><span class="status-label">Stable<\/span><\/dd>/);
@@ -1873,7 +1872,8 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.pluginJs, /Compatibility[\s\S]*Last checked[\s\S]*check\.commitLabel[\s\S]*snapshotVerified \? "Verified snapshot" : "Listing snapshot"[\s\S]*Branch[\s\S]*Upstream changes/);
   assert.match(files.pluginJs, /\/compare\/\$\{comparedCommits\.listingCommit\}\.\.\.\$\{comparedCommits\.upstreamCommit\}/);
   assert.doesNotMatch(files.pluginJs, /Listing provenance/);
-  assert.match(files.index, /class="market-hero-wordmark"[\s\S]*<canvas class="market-hero-wordmark-canvas" width="852" height="216"><\/canvas>[\s\S]*<h1>Discover Omarchy Plugins<\/h1>/);
+  assert.match(files.index, /class="market-hero-wordmark"[\s\S]*<canvas class="market-hero-wordmark-canvas" width="972" height="228"><\/canvas>[\s\S]*<h1>Discover <a class="hero-omarchy-link" href="https:\/\/omarchy\.org\/"[^>]*><span class="hero-omarchy-text">Omarchy<\/span><span class="omarchy-wordmark hero-omarchy-mark" aria-hidden="true"><\/span><\/a> <span class="hero-plugins-slot">Plugins<\/span><\/h1>/);
+  assert.match(files.app, /function setupHeroHeader\(\)/);
   assert.match(files.app, /function setupHeroGrid\(\)/);
   assert.match(files.app, /function setupHeroWordmark\(\)/);
   assert.match(files.app, /!catalog \|\| !Array\.isArray\(catalog\.plugins\)/);
@@ -2183,17 +2183,17 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(styles, /\.plugin-author button \{[\s\S]*z-index: 3/);
   assert.match(styles, /\.plugin-author button \{[\s\S]*min-height: 24px/);
   assert.match(styles, /\.plugin-author button:hover, \.plugin-author button:focus-visible \{ color: var\(--accent\); \}/);
-  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
   for (const page of [files.index, files.explore]) {
     assert.match(page, /class="footer-status"/);
-    assert.match(page, /HANCORE[\s\S]*<a class="footer-wordmark-link" href="https:\/\/omarchy\.org\/"[^>]*aria-label="Visit Omarchy">[\s\S]*<img src="assets\/img\/omarchy-wordmark\.png" alt="" width="656" height="192">\s*<\/a>[\s\S]*GITHUB/);
+    assert.match(page, /HANCORE[\s\S]*<a class="footer-wordmark-link" href="https:\/\/omarchy\.org\/"[^>]*aria-label="Visit Omarchy">[\s\S]*<span class="omarchy-wordmark" aria-hidden="true"><\/span>\s*<\/a>[\s\S]*GITHUB/);
     assert.doesNotMatch(page, /omarchy-footer(?:-still)?\.svg/);
     assert.equal((page.match(/<span>PLUGIN MARKETPLACE<\/span>/g) || []).length, 1);
   }
   assert.doesNotMatch(styles, /omarchy-brand-(?:action|logo)/);
+  assert.match(styles, /\.omarchy-wordmark \{[\s\S]*background: var\(--accent\);[\s\S]*mask: url\("\.\.\/img\/omarchy-wordmark\.svg"\) center \/ contain no-repeat;/);
   assert.match(styles, /\.footer-wordmark-link \{ display: block; border: 0; background: transparent; line-height: 0; \}/);
-  assert.match(styles, /\.footer-wordmark-link img \{[\s\S]*width: 82px; height: 24px;[\s\S]*image-rendering: pixelated;/);
-  assert.match(styles, /\.footer-wordmark-link:hover img \{ filter: brightness\(1\.15\); \}/);
+  assert.match(styles, /\.footer-wordmark-link \.omarchy-wordmark \{ width: 82px; height: 19px; \}/);
+  assert.match(styles, /\.footer-wordmark-link:hover \.omarchy-wordmark \{ filter: brightness\(1\.15\); \}/);
   assert.doesNotMatch(styles, /\.footer-wordmark-link[^}]*padding|\.footer-wordmark-link:hover[^}]*background/);
   assert.doesNotMatch(`${files.app}${files.exploreJs}${styles}`, /FooterWordmarkDecrypt|footer-wordmark-decrypt|is-decrypting/);
   assert.match(styles, /\.footer-status::before \{[\s\S]*background: linear-gradient/);
@@ -2244,7 +2244,7 @@ test("site themes stay consistent between the theme list, stylesheet, previews, 
   assert.equal(stored.get("omarchy-theme"), "kanagawa");
   for (const page of ["index", "explore", "plugin", "develop", "publish"]) {
     const html = await readFile(new URL(`site/${page}.html`, root), "utf8");
-    assert.match(html, /\/\^\[a-z0-9-\]\{1,32\}\$\/\.test\(t\|\|""\)\?t:"dark"/);
+    assert.match(html, /\/\^\[a-z0-9-\]\{1,32\}\$\/\.test\(t\|\|""\)\?t:"hackerman"/);
     assert.match(html, /class="square-action theme-toggle" type="button" aria-label="Choose color theme"[\s\S]*class="theme-toggle-label">Theme</);
     assert.doesNotMatch(html, /sun-icon|moon-icon/);
   }

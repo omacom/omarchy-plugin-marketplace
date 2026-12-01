@@ -1918,8 +1918,8 @@ function runVisibleAnimation(element, draw, framesPerSecond = 60) {
 function renderHeroStats() {
   const community = state.plugins.filter((plugin) => (plugin.sourceType || "community") === "community");
   if (!community.length) return;
+  const countText = community.length.toLocaleString("en-US");
   if (heroBrowseLabel) {
-    const countText = community.length.toLocaleString("en-US");
     heroBrowseLabel.textContent = `Browse ${countText} ${community.length === 1 ? "plugin" : "plugins"}`;
   }
   const authorCount = catalogAuthorCount(community);
@@ -1928,6 +1928,17 @@ function renderHeroStats() {
     heroAuthorStat.hidden = false;
     heroAuthorSep.hidden = false;
   }
+}
+
+function setupHeroHeader() {
+  const hero = document.querySelector(".market-hero");
+  const sync = () => {
+    document.body.classList.toggle("is-scrolled", window.scrollY > 12);
+    document.body.classList.toggle("is-past-hero", Boolean(hero && hero.getBoundingClientRect().bottom <= 48));
+  };
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
 }
 
 function setupHeroGrid() {
@@ -1943,11 +1954,13 @@ function setupHeroGrid() {
   let width = 0;
   let height = 0;
   let cells = [];
-  let accentColorValue = "#ff5a36";
+  let accentColorValue = "#82fb9c";
+  let sparkColorValue = "#ddf7ff";
   let isLight = false;
   let pointerX = -9999;
   let pointerY = -9999;
   let pointerActive = false;
+  let lastSparkAt = 0;
   const startedAt = performance.now();
 
   const hash2 = (x, y) => {
@@ -1957,8 +1970,9 @@ function setupHeroGrid() {
 
   const updateColors = () => {
     const styles = getComputedStyle(document.documentElement);
-    isLight = document.documentElement.getAttribute("data-theme") === "light";
+    isLight = styles.colorScheme === "light";
     accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
+    sparkColorValue = styles.getPropertyValue(isLight ? "--text" : "--heading").trim() || sparkColorValue;
   };
 
   const rebuild = () => {
@@ -1980,13 +1994,13 @@ function setupHeroGrid() {
         const nx = (col + 0.5) / Math.max(1, cols);
         // Keep a wide clean open stage in the center for wordmark, copy, and buttons
         const cx = (nx - 0.5) / 0.36;
-        const cy = (ny - 0.44) / 0.44;
+        const cy = (ny - 0.48) / 0.44;
         const centerDist = Math.hypot(cx, cy);
         if (centerDist < 0.96) continue;
 
         const edgeX = Math.abs(nx - 0.5) * 2;
         const bottomWeight = Math.pow(ny, 1.8) * 0.78;
-        const topWeight = Math.pow(1 - ny, 2.2) * 0.42;
+        const topWeight = Math.pow(1 - ny, 2.0) * 0.46;
         const cornerScore = edgeX * 0.42 + bottomWeight * edgeX + topWeight * edgeX;
 
         const noise = hash2(col, row);
@@ -1994,14 +2008,16 @@ function setupHeroGrid() {
         const threshold = 1.12 - cornerScore * 0.68;
         if (cluster < threshold) continue;
 
-        const baseAlpha = Math.min(0.32, 0.04 + (cluster - threshold) * 0.52 + bottomWeight * edgeX * 0.14);
+        const baseAlpha = Math.min(0.36, 0.06 + (cluster - threshold) * 0.56 + bottomWeight * edgeX * 0.16);
         nextCells.push({
           x: col * pitch + 2,
           y: row * pitch + 2,
           baseAlpha,
-          twinkle: noise > 0.58,
+          glow: 0,
+          spark: 0,
+          twinkle: noise > 0.45,
           phase: noise * Math.PI * 2,
-          speed: 0.45 + hash2(col + 19, row + 7) * 0.75,
+          speed: 0.65 + hash2(col + 19, row + 7) * 0.85,
         });
       }
     }
@@ -2011,23 +2027,42 @@ function setupHeroGrid() {
   const draw = (now) => {
     context.clearRect(0, 0, width, height);
     const t = (now - startedAt) * 0.001;
-    const themeScale = isLight ? 0.55 : 1;
-    context.fillStyle = accentColorValue;
+    const themeScale = isLight ? 0.62 : 1;
+
+    // Trigger calm, steady telemetry flashes across the side pixel fields
+    if (!reducedMotion && cells.length && now - lastSparkAt >= 220) {
+      const burst = 1 + Math.floor(Math.random() * 2);
+      for (let b = 0; b < burst; b += 1) {
+        const pick = cells[Math.floor(Math.random() * cells.length)];
+        if (pick) pick.spark = 0.78 + Math.random() * 0.22;
+      }
+      lastSparkAt = now;
+    }
 
     for (let index = 0; index < cells.length; index += 1) {
       const cell = cells[index];
       let alpha = cell.baseAlpha;
       if (cell.twinkle && !reducedMotion) {
         const wave = 0.5 + 0.5 * Math.sin(t * cell.speed + cell.phase);
-        alpha *= 0.45 + wave * 1.15;
+        alpha *= 0.45 + wave * 1.25;
       }
-      if (pointerActive && !reducedMotion) {
-        const d = Math.hypot(cell.x + square * 0.5 - pointerX, cell.y + square * 0.5 - pointerY);
-        if (d < 110) {
-          alpha += (1 - d / 110) * 0.24;
+      if (!reducedMotion) {
+        if (pointerActive) {
+          const d = Math.hypot(cell.x + square * 0.5 - pointerX, cell.y + square * 0.5 - pointerY);
+          if (d < 135) {
+            const hit = Math.pow(1 - d / 135, 1.35) * 0.65;
+            if (hit > cell.glow) cell.glow = hit;
+          }
         }
+        cell.glow *= 0.92;
+        if (cell.glow < 0.004) cell.glow = 0;
+        cell.spark *= 0.92;
+        if (cell.spark < 0.008) cell.spark = 0;
+        alpha += cell.glow + cell.spark * 0.85;
       }
-      context.globalAlpha = Math.min(0.62, alpha * themeScale);
+      const hot = !reducedMotion && (cell.spark > 0.58 || cell.glow > 0.48);
+      context.fillStyle = hot ? sparkColorValue : accentColorValue;
+      context.globalAlpha = Math.min(0.95, alpha * themeScale);
       context.fillRect(cell.x, cell.y, square, square);
     }
     context.globalAlpha = 1;
@@ -2066,7 +2101,7 @@ function setupHeroGrid() {
   rebuild();
   draw(startedAt);
   if (!reducedMotion) {
-    runVisibleAnimation(hero, draw, 12);
+    runVisibleAnimation(hero, draw, 24);
   }
 }
 
@@ -2077,180 +2112,126 @@ function setupHeroWordmark() {
   const context = canvas.getContext("2d");
   if (!context) return;
 
-  const letters = [
-    [
-      ".######..",
-      "########.",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "########.",
-      "#######..",
-      "###......",
-      "###......",
-      "###......",
-      "###......",
-      "###......",
-      "###......",
-      "###......",
-      "###......",
-    ],
-    [
-      ".##.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "###.....",
-      "########",
-      ".#######",
-      "........",
-    ],
-    [
-      ".##...##.",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      ".#######.",
-      "..#####..",
-      ".........",
-    ],
-    [
-      "..#####..",
-      ".#######.",
-      "###...###",
-      "###...###",
-      "###...##.",
-      "###......",
-      "###......",
-      "###..####",
-      "###.#####",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      ".#######.",
-      "..#####..",
-      ".........",
-    ],
-    [
-      "#####",
-      "#####",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      ".###.",
-      "#####",
-      "#####",
-      ".....",
-    ],
-    [
-      ".##....##.",
-      "####...###",
-      "####...###",
-      "#####..###",
-      "#####..###",
-      "###.##.###",
-      "###.##.###",
-      "###.##.###",
-      "###..#####",
-      "###..#####",
-      "###...####",
-      "###...####",
-      "###....###",
-      "###....###",
-      "###....###",
-      ".##....##.",
-      "..........",
-    ],
-    [
-      "..#####..",
-      ".#######.",
-      "###...###",
-      "###...###",
-      "###...##.",
-      "###......",
-      ".######..",
-      "..######.",
-      "......###",
-      "......###",
-      ".##...###",
-      "###...###",
-      "###...###",
-      "###...###",
-      ".#######.",
-      "..#####..",
-      ".........",
-    ],
+  // Official OMARCHY brand wordmark pixel matrix (81 cols x 19 rows, from omarchy-wordmark.svg)
+  const wordmark = [
+    "                 ###                                                             ",
+    "  #####      ###########      #######    #######    #######    #   #      #   #  ",
+    " #######    #############    ########   ########   ########   ##   ##    ##   ## ",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ##   ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   #    ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###        ###   ###  ###   ###",
+    "###   ###  ###   ###   ### ########## #########   ###       ########### #########",
+    "###   ###  ###   ###   ### ########## ########    ###      ###########  #########",
+    "###   ###  ###   ###   ###  ###   ###  ###        ###        ###   ###        ###",
+    "###   ###  ###   ###   ###  ###   ### ##########  ###   #    ###   ###   ##   ###",
+    "###   ###  ###   ###   ###  ###   ### ##########  ###   ##   ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    " #######    ##   ###   ##   ###   ##   ###   ###  ########   ###   ##    ####### ",
+    "  #####      #   ###   #    ###   #    ###   ###  #######    ###   #      #####  ",
+    "                                       ###   ##                                  ",
+    "                                       ###   #                                   ",
   ];
 
+  // Signature omarchy.org wordmark etch effects (random on load & click, or ?etch=<name>)
+  const effects = ["laseretch", "beams", "rain", "decrypt", "scattered", "middleout", "waves", "wipe"];
+  const rows = wordmark.length;
+  const cols = wordmark[0].length;
   const cells = [];
-  let cursorX = 0;
-  for (const glyph of letters) {
-    const glyphWidth = glyph[0].length;
-    for (let row = 0; row < glyph.length; row += 1) {
-      const line = glyph[row];
-      for (let col = 0; col < glyphWidth; col += 1) {
-        if (line[col] !== "#") continue;
-        const x = cursorX + col;
-        const y = row + 1;
-        const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-        cells.push({ x, y, hash });
-      }
+  for (let y = 0; y < rows; y += 1) {
+    const line = wordmark[y];
+    for (let x = 0; x < cols; x += 1) {
+      if (line[x] === " ") continue;
+      const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+      const hash2 = Math.abs(Math.sin(x * 39.3468 + y * 11.135) * 24634.6345) % 1;
+      cells.push({
+        x,
+        y,
+        order: cells.length,
+        hash,
+        scatterX: (hash - 0.5) * cols * 1.15,
+        scatterY: (hash2 - 0.5) * rows * 2.2,
+      });
     }
-    cursorX += glyphWidth + 2;
   }
-
-  const cols = cursorX - 2;
-  const rows = 18;
+  const totalCells = cells.length;
   const cellSize = 12;
   const logicalWidth = cols * cellSize;
   const logicalHeight = rows * cellSize;
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let accentColorValue = "#ff5a36";
-  let sparkColorValue = "#ffffff";
+  let accentColorValue = "#9ece6a";
+  let sparkColorValue = "#daecc6";
+  let bandPalette = ["#daecc6", "#bbdd97", "#9ece6a", "#678549", "#39482e"];
   let isLight = false;
   let pointerCol = -999;
   let pointerRow = -999;
   let pointerActive = false;
-  let pulseOrigin = -999;
-  let pulseStartedAt = 0;
   const startedAt = performance.now();
+
+  let lastEffect = "";
+  const pickEffect = (preferred = "") => {
+    if (preferred && effects.includes(preferred)) {
+      lastEffect = preferred;
+      return preferred;
+    }
+    const pool = effects.filter((name) => name !== lastEffect);
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    lastEffect = chosen;
+    return chosen;
+  };
+  const requestedEffect = (() => {
+    try {
+      const value = new URLSearchParams(window.location.search).get("etch") || "";
+      return effects.includes(value) ? value : "";
+    } catch {
+      return "";
+    }
+  })();
+
+  let activeEffect = pickEffect(requestedEffect);
+  let effectStartedAt = reducedMotion ? -99999 : startedAt;
+  const effectDuration = (name) => {
+    if (name === "laseretch") return 2.1;
+    if (name === "rain" || name === "scattered") return 1.85;
+    if (name === "decrypt" || name === "beams") return 1.75;
+    return 1.55;
+  };
+
+  const parseHexColor = (value) => {
+    const clean = value.trim();
+    const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(clean);
+    if (!match) return null;
+    const hex = match[1].length === 3
+      ? match[1].split("").map((ch) => ch + ch).join("")
+      : match[1];
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  };
+
+  const mixRgb = (a, b, ratio) => {
+    const ch = (i) => Math.round(a[i] * (1 - ratio) + b[i] * ratio).toString(16).padStart(2, "0");
+    return `#${ch(0)}${ch(1)}${ch(2)}`;
+  };
 
   const updateColors = () => {
     const styles = getComputedStyle(document.documentElement);
-    isLight = document.documentElement.getAttribute("data-theme") === "light";
+    isLight = styles.colorScheme === "light";
     accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
-    sparkColorValue = styles.getPropertyValue(isLight ? "--text" : "--heading").trim() || sparkColorValue;
+    const fieldBg = styles.getPropertyValue("--hero-bg").trim() || styles.getPropertyValue("--bg").trim() || "#0e0e14";
+    const accentRgb = parseHexColor(accentColorValue) || [158, 206, 106];
+    const bgRgb = parseHexColor(fieldBg) || (isLight ? [232, 232, 232] : [14, 14, 20]);
+    const peakRgb = isLight ? [0, 0, 0] : [255, 255, 255];
+    // Exact omarchy.org 5-band stepped palette: crest, hover, lit, mid, dim
+    bandPalette = [
+      mixRgb(accentRgb, peakRgb, 0.62),
+      mixRgb(accentRgb, peakRgb, 0.30),
+      accentColorValue,
+      mixRgb(accentRgb, bgRgb, 0.38),
+      mixRgb(accentRgb, bgRgb, 0.70),
+    ];
+    sparkColorValue = bandPalette[0];
   };
 
   const resize = () => {
@@ -2260,34 +2241,211 @@ function setupHeroWordmark() {
     context.setTransform(density, 0, 0, density, 0, 0);
   };
 
+  const bandColor = (row) => {
+    if (row <= 4) return bandPalette[0];
+    if (row <= 6) return bandPalette[1];
+    if (row <= 10) return bandPalette[2];
+    if (row <= 13) return bandPalette[3];
+    return bandPalette[4];
+  };
+
+  const drawRestCell = (cell, px, py, boost = 0) => {
+    context.globalAlpha = 1;
+    context.fillStyle = boost > 0.55 ? bandPalette[0] : boost > 0.2 ? bandPalette[1] : bandColor(cell.y);
+    context.fillRect(px, py, cellSize, cellSize);
+  };
+
+  const drawSubpixelLace = (cell, px, py, intensity, t) => {
+    const flicker = Math.floor(t * 9 + cell.hash * 29);
+    for (let sy = 0; sy < 3; sy += 1) {
+      for (let sx = 0; sx < 3; sx += 1) {
+        const bit = ((cell.x * 11 + cell.y * 17 + sx * 5 + sy * 7 + flicker) % 13) / 13;
+        if (intensity > 0.68 && bit < 0.42) continue;
+        if (intensity > 0.36 && bit < 0.18) continue;
+        const isSpark = bit > 0.38;
+        context.fillStyle = isSpark ? sparkColorValue : accentColorValue;
+        context.globalAlpha = isSpark ? 0.86 : 0.7;
+        context.fillRect(px + sx * 4 + 1, py + sy * 4 + 1, 2, 2);
+      }
+    }
+  };
+
   const draw = (now) => {
     context.clearRect(0, 0, logicalWidth, logicalHeight);
     const t = (now - startedAt) * 0.001;
-    // Calm omarchy.org-style traveling dissolve window with organic contour
-    const sweepCycle = (t + 1.8) % 10.5;
-    const sweepActive = !reducedMotion && sweepCycle < 5.6;
-    const sweepCol = -9 + (cols + 18) * (sweepCycle / 5.6);
-    const sweepRow = 7.5 + Math.sin(sweepCycle * 1.45) * 3.8;
+    const elapsed = (now - effectStartedAt) * 0.001;
+    const duration = effectDuration(activeEffect);
+    const p = reducedMotion ? 1 : Math.max(0, Math.min(1, elapsed / duration));
+    const etching = !reducedMotion && p < 1;
 
-    const pulseElapsed = (now - pulseStartedAt) * 0.001;
-    const pulseActive = !reducedMotion && pulseStartedAt > 0 && pulseElapsed < 1.3;
-    const pulseRadius = pulseElapsed * 44;
-    const bandAlpha = (row) => {
-      if (isLight) {
-        if (row <= 5) return 0.96;
-        if (row <= 7) return 0.86;
-        if (row <= 11) return 0.76;
-        if (row <= 14) return 0.64;
-        return 0.52;
+    if (etching) {
+      if (activeEffect === "laseretch") {
+        const head = p * totalCells;
+        const headCell = cells[Math.min(totalCells - 1, Math.floor(head))];
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          if (index > head) continue;
+          const dist = head - index;
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          if (dist < 18) {
+            drawRestCell(cell, px, py, 1 - dist / 18);
+          } else {
+            drawRestCell(cell, px, py, 0);
+          }
+        }
+        // Twin laser diagonal beam + sparks at active carve point
+        if (headCell) {
+          const hx = headCell.x * cellSize + cellSize * 0.5;
+          const hy = headCell.y * cellSize + cellSize * 0.5;
+          context.strokeStyle = sparkColorValue;
+          context.lineWidth = 2;
+          context.globalAlpha = 0.82;
+          context.beginPath();
+          context.moveTo(hx - 44, 0);
+          context.lineTo(hx, hy);
+          context.moveTo(hx + 28, 0);
+          context.lineTo(hx, hy);
+          context.stroke();
+          for (let s = 0; s < 10; s += 1) {
+            const ang = (s * 2.1 + t * 22) % (Math.PI * 2);
+            const rad = 6 + ((s * 17 + Math.floor(t * 60)) % 28);
+            context.fillStyle = s % 2 === 0 ? sparkColorValue : accentColorValue;
+            context.globalAlpha = 0.85 * (1 - rad / 36);
+            context.fillRect(hx + Math.cos(ang) * rad, hy + Math.sin(ang) * rad, 3, 3);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
       }
-      if (row <= 5) return 0.92;
-      if (row <= 7) return 0.80;
-      if (row <= 11) return 0.67;
-      if (row <= 14) return 0.54;
-      return 0.42;
-    };
 
-    for (let index = 0; index < cells.length; index += 1) {
+      if (activeEffect === "beams") {
+        const beamCol = p * (cols + 10) - 5;
+        const beamRow = p * (rows + 6) - 3;
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          const dx = cell.x - beamCol;
+          const dy = cell.y - beamRow;
+          const revealed = dx <= 0 || dy <= 0;
+          if (!revealed) continue;
+          const near = Math.max(
+            Math.abs(dx) < 3.5 ? 1 - Math.abs(dx) / 3.5 : 0,
+            Math.abs(dy) < 2.2 ? 1 - Math.abs(dy) / 2.2 : 0,
+          );
+          drawRestCell(cell, px, py, near);
+        }
+        context.globalAlpha = 0.22;
+        context.fillStyle = sparkColorValue;
+        if (beamCol >= 0 && beamCol < cols) context.fillRect(beamCol * cellSize, 0, cellSize * 0.5, logicalHeight);
+        if (beamRow >= 0 && beamRow < rows) context.fillRect(0, beamRow * cellSize, logicalWidth, cellSize * 0.4);
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "rain") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const delay = ((cell.x * 13) % 29) / 29 * 0.36 + (1 - cell.y / rows) * 0.16;
+          const local = Math.max(0, Math.min(1, (p - delay) / 0.48));
+          if (local <= 0) continue;
+          const ease = 1 - Math.pow(1 - local, 2.2);
+          const startY = -rows * 0.7 - cell.hash * 8;
+          const cy = startY + (cell.y - startY) * ease;
+          const px = cell.x * cellSize;
+          const py = cy * cellSize;
+          if (local < 0.92) {
+            context.fillStyle = local < 0.35 ? sparkColorValue : accentColorValue;
+            context.globalAlpha = Math.min(0.95, 0.4 + local * 0.6);
+            context.fillRect(px, py, cellSize, cellSize);
+          } else {
+            drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, (1 - local) * 10);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "decrypt") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const lockAt = 0.24 + cell.hash * 0.56 + (cell.x / cols) * 0.18;
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          if (p < lockAt) {
+            drawSubpixelLace(cell, px, py, 0.55, t * 2.4);
+          } else {
+            const settle = Math.max(0, 1 - (p - lockAt) / 0.16);
+            drawRestCell(cell, px, py, settle);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "scattered") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const delay = cell.hash * 0.25;
+          const local = Math.max(0, Math.min(1, (p - delay) / 0.75));
+          const ease = 1 - Math.pow(1 - local, 3);
+          const cx = cell.x + cell.scatterX * (1 - ease);
+          const cy = cell.y + cell.scatterY * (1 - ease);
+          drawRestCell(cell, cx * cellSize, cy * cellSize, (1 - ease) * 0.75);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "middleout") {
+        const mid = cols * 0.5;
+        const reach = p * (mid + 8);
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const d = Math.abs(cell.x - mid);
+          if (d > reach) continue;
+          const edge = Math.max(0, 1 - (reach - d) / 6.5);
+          drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, edge);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "waves") {
+        const waveFront = p * (cols + 18) - 9;
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const offset = Math.sin(cell.y * 0.55 + p * 8) * 3.5;
+          const d = waveFront - (cell.x + offset);
+          if (d < 0) continue;
+          const crest = d < 8 ? Math.sin((d / 8) * Math.PI) : 0;
+          drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, crest);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      // Default: crisp diagonal wipe
+      const diagFront = p * (cols + rows + 10) - 5;
+      for (let index = 0; index < totalCells; index += 1) {
+        const cell = cells[index];
+        const pos = cell.x + cell.y * 0.9;
+        if (pos > diagFront) continue;
+        const edge = Math.max(0, 1 - (diagFront - pos) / 5.5);
+        drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, edge);
+      }
+      context.globalAlpha = 1;
+      return;
+    }
+
+    // Settled state: crisp 5-band OMARCHY wordmark + calm traveling dissolve & interactive mouse shimmer
+    const sweepCycle = (t + 2.1) % 11.5;
+    const sweepActive = !reducedMotion && sweepCycle < 4.6;
+    const sweepCol = -9 + (cols + 18) * (sweepCycle / 4.6);
+    const sweepRow = 8.5 + Math.sin(sweepCycle * 1.4) * 3.6;
+
+    for (let index = 0; index < totalCells; index += 1) {
       const cell = cells[index];
       const px = cell.x * cellSize;
       const py = cell.y * cellSize;
@@ -2297,50 +2455,18 @@ function setupHeroWordmark() {
 
       let dissolve = 0;
       if (sweepActive) {
-        const dx = (cell.x - sweepCol) / 7.4;
-        const dy = (cell.y - sweepRow) / 7.6;
-        const d = Math.hypot(dx, dy) + organicJitter;
-        if (d < 1.12) {
-          dissolve = Math.max(dissolve, 1 - d / 1.12);
-        }
+        const d = Math.hypot((cell.x - sweepCol) / 7.2, (cell.y - sweepRow) / 7.4) + organicJitter;
+        if (d < 1.08) dissolve = Math.max(dissolve, 1 - d / 1.08);
       }
       if (pointerActive && !reducedMotion) {
         const d = Math.hypot((cell.x - pointerCol) / 5.8, (cell.y - pointerRow) / 5.8) + organicJitter * 0.6;
-        if (d < 1.15) {
-          dissolve = Math.max(dissolve, (1 - d / 1.15) * 1.15);
-        }
-      }
-      if (pulseActive) {
-        const band = Math.abs(Math.abs(cell.x - pulseOrigin) - pulseRadius);
-        if (band < 4.8) {
-          dissolve = Math.max(dissolve, (1 - band / 4.8) * (1 - pulseElapsed / 1.3));
-        }
+        if (d < 1.15) dissolve = Math.max(dissolve, (1 - d / 1.15) * 1.15);
       }
 
       if (dissolve <= 0.18) {
-        context.globalAlpha = bandAlpha(cell.y);
-        context.fillStyle = accentColorValue;
-        context.fillRect(px, py, cellSize, cellSize);
-        if (!isLight && cell.y <= 5) {
-          context.globalAlpha = 0.09;
-          context.fillStyle = sparkColorValue;
-          context.fillRect(px, py, cellSize, cellSize);
-        }
-        continue;
-      }
-
-      // Delicate 3x3 sub-pixel lace grid inside the dissolved zone
-      const flicker = Math.floor(t * 6 + cell.hash * 23);
-      for (let sy = 0; sy < 3; sy += 1) {
-        for (let sx = 0; sx < 3; sx += 1) {
-          const bit = ((cell.x * 11 + cell.y * 17 + sx * 5 + sy * 7 + flicker) % 13) / 13;
-          if (dissolve > 0.68 && bit < 0.42) continue;
-          if (dissolve > 0.38 && bit < 0.18) continue;
-          const isSpark = bit > 0.36;
-          context.fillStyle = isSpark ? sparkColorValue : accentColorValue;
-          context.globalAlpha = isSpark ? 0.82 : 0.68;
-          context.fillRect(px + sx * 4 + 1, py + sy * 4 + 1, 2, 2);
-        }
+        drawRestCell(cell, px, py, 0);
+      } else {
+        drawSubpixelLace(cell, px, py, dissolve, t);
       }
     }
     context.globalAlpha = 1;
@@ -2359,12 +2485,10 @@ function setupHeroWordmark() {
     pointerActive = false;
   });
 
-  frame.addEventListener("click", (event) => {
+  frame.addEventListener("click", () => {
     if (reducedMotion) return;
-    const bounds = canvas.getBoundingClientRect();
-    if (!bounds.width) return;
-    pulseOrigin = ((event.clientX - bounds.left) / bounds.width) * cols;
-    pulseStartedAt = performance.now();
+    activeEffect = pickEffect();
+    effectStartedAt = performance.now();
   });
 
   new MutationObserver(() => {
@@ -2387,6 +2511,7 @@ async function init() {
   renderCatalogLoading();
   setupThemeToggle();
   setupCopyButtons();
+  setupHeroHeader();
   setupHeroGrid();
   setupHeroWordmark();
   document.addEventListener("click", () => closeVerificationTooltips());
