@@ -2817,6 +2817,7 @@ async function init() {
   });
 
   let catalogLoaded = false;
+  let earlySearchEdited = false;
   let wakeHeroQuiet = null;
   const triggerEarlyCatalogReady = () => {
     wakeHeroQuiet?.();
@@ -2827,7 +2828,10 @@ async function init() {
     state.page = 1;
     updateSearchAffordances();
     triggerEarlyCatalogReady();
-    if (!catalogLoaded) return;
+    if (!catalogLoaded) {
+      earlySearchEdited = true;
+      return;
+    }
     render();
     scheduleSearchSuggestions();
   });
@@ -2844,7 +2848,7 @@ async function init() {
     clearCatalogLoading();
     state.engagementEnabled = Boolean(engagementApiBaseUrl());
     restoreUrl();
-    if (earlySearchDraft && !state.query) {
+    if (earlySearchEdited) {
       state.query = earlySearchDraft;
       search.value = earlySearchDraft;
     }
