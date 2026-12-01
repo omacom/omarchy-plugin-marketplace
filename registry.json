@@ -460743,6 +460743,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/brasga-a/wallpaper-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T06:32:33.326Z",
+      "listingValidatedCommit": "9109ce398179fcc5c20cbfd6409d54c7a1e859b4",
+      "listingValidatedAt": "2026-12-01T06:32:33.326Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "brasga-a/wallpaper-omarchy",
+        "pluginIds": [
+          "brasga.wallpaper"
+        ],
+        "commit": "9109ce398179fcc5c20cbfd6409d54c7a1e859b4",
+        "checkedAt": "2026-12-01T06:32:33.162Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "brasga-a/wallpaper-omarchy",
+        "pluginIds": [
+          "brasga.wallpaper"
+        ],
+        "commit": "9109ce398179fcc5c20cbfd6409d54c7a1e859b4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:32:33.162Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T04:16:00.598Z",
+        "requestEventId": 37790193468,
+        "requestedAt": "2026-12-01T06:02:26Z",
+        "reviewedAt": "2026-12-01T06:32:33.162Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "brasga.wallpaper": {
+          "category": "Widgets",
+          "tags": [
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
