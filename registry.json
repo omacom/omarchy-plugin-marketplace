@@ -458551,6 +458551,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dalejandrot/omarchy-azure-bastion",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T13:16:36.886Z",
+      "listingValidatedCommit": "fafb6689706797749647469598b0162e8fed37a9",
+      "listingValidatedAt": "2026-12-01T13:16:36.886Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dalejandrot/omarchy-azure-bastion",
+        "pluginIds": [
+          "io.github.dalejandrot.azure-bastion"
+        ],
+        "commit": "fafb6689706797749647469598b0162e8fed37a9",
+        "checkedAt": "2026-12-01T13:16:36.664Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.dalejandrot.azure-bastion": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "security",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
