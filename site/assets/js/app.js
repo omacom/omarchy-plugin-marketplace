@@ -253,6 +253,7 @@ let showAllVisible = [];
 let showAllRendered = 0;
 let showAllQueryKey = "";
 let pageRenderFrame = 0;
+let hasRenderedCatalog = false;
 let categoryCountsCache = { source: "", plugins: null, filters: null };
 let lastCatalogTotal = 0;
 let lastCatalogPageState = null;
@@ -1730,6 +1731,7 @@ function render({
   preserveShowAllRange = false,
   ensurePluginId = "",
 } = {}) {
+  hasRenderedCatalog = true;
   cancelViewScroll();
   cancelPageBatchRender();
   if (splitView()) state.showAll = false;
@@ -1859,7 +1861,9 @@ function renderSortOptions() {
 }
 
 async function computeCategoryFiltersAsync(plugins, yieldFrame) {
-  if (categoryCountsCache.source === state.source && categoryCountsCache.plugins === state.plugins) {
+  const expectedSource = state.source;
+  const expectedPlugins = state.plugins;
+  if (categoryCountsCache.source === expectedSource && categoryCountsCache.plugins === expectedPlugins) {
     return categoryCountsCache.filters;
   }
   const categoryTotals = catalogCategoryTotals(plugins);
@@ -1878,8 +1882,12 @@ async function computeCategoryFiltersAsync(plugins, yieldFrame) {
     for (let f = 0; f < taxonomyCatalogFilters.length; f += 1) {
       if (taxonomyCatalogFilters[f][1](plugin)) taxonomyCounts[f] += 1;
     }
-    if (yieldFrame && i > 0 && i % chunkSize === 0) await yieldFrame();
+    if (yieldFrame && i > 0 && i % chunkSize === 0) {
+      await yieldFrame();
+      if (state.source !== expectedSource || state.plugins !== expectedPlugins) return null;
+    }
   }
+  if (state.source !== expectedSource || state.plugins !== expectedPlugins) return null;
   const categoryFilters = [...categoryTotals.entries()]
     .filter(([value]) => !taxonomyCatalogFilterNames.has(value))
     .sort(([a], [b]) => textCollator.compare(a, b))
@@ -1904,7 +1912,7 @@ async function computeCategoryFiltersAsync(plugins, yieldFrame) {
     ...tagFilters,
     ...taxonomyFilters,
   ];
-  categoryCountsCache = { source: state.source, plugins: state.plugins, filters };
+  categoryCountsCache = { source: expectedSource, plugins: expectedPlugins, filters };
   return filters;
 }
 
@@ -2423,8 +2431,7 @@ function setupHeroWordmark() {
         if (intensity > 0.68 && bit < 0.42) continue;
         if (intensity > 0.36 && bit < 0.18) continue;
         const isSpark = bit > 0.38;
-        context.fillStyle = isSpark ? sparkColorValue : accentColorValue;
-        context.globalAlpha = isSpark ? 0.86 : 0.7;
+        setFill(isSpark ? sparkColorValue : accentColorValue, isSpark ? 0.86 : 0.7);
         context.fillRect(px + sx * 4 + 1, py + sy * 4 + 1, 2, 2);
       }
     }
@@ -2469,6 +2476,7 @@ function setupHeroWordmark() {
           context.strokeStyle = sparkColorValue;
           context.lineWidth = 2;
           context.globalAlpha = 0.82;
+          lastAlpha = 0.82;
           context.beginPath();
           context.moveTo(hx - 44, 0);
           context.lineTo(hx, hy);
@@ -2478,12 +2486,12 @@ function setupHeroWordmark() {
           for (let s = 0; s < 10; s += 1) {
             const ang = (s * 2.1 + t * 22) % (Math.PI * 2);
             const rad = 6 + ((s * 17 + Math.floor(t * 60)) % 28);
-            context.fillStyle = s % 2 === 0 ? sparkColorValue : accentColorValue;
-            context.globalAlpha = 0.85 * (1 - rad / 36);
+            setFill(s % 2 === 0 ? sparkColorValue : accentColorValue, 0.85 * (1 - rad / 36));
             context.fillRect(hx + Math.cos(ang) * rad, hy + Math.sin(ang) * rad, 3, 3);
           }
         }
         context.globalAlpha = 1;
+        lastAlpha = 1;
         return;
       }
 
@@ -2504,11 +2512,11 @@ function setupHeroWordmark() {
           );
           drawRestCell(cell, px, py, near);
         }
-        context.globalAlpha = 0.22;
-        context.fillStyle = sparkColorValue;
+        setFill(sparkColorValue, 0.22);
         if (beamCol >= 0 && beamCol < cols) context.fillRect(beamCol * cellSize, 0, cellSize * 0.5, logicalHeight);
         if (beamRow >= 0 && beamRow < rows) context.fillRect(0, beamRow * cellSize, logicalWidth, cellSize * 0.4);
         context.globalAlpha = 1;
+        lastAlpha = 1;
         return;
       }
 
@@ -2524,14 +2532,14 @@ function setupHeroWordmark() {
           const px = cell.x * cellSize;
           const py = cy * cellSize;
           if (local < 0.92) {
-            context.fillStyle = local < 0.35 ? sparkColorValue : accentColorValue;
-            context.globalAlpha = Math.min(0.95, 0.4 + local * 0.6);
+            setFill(local < 0.35 ? sparkColorValue : accentColorValue, Math.min(0.95, 0.4 + local * 0.6));
             context.fillRect(px, py, cellSize, cellSize);
           } else {
             drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, (1 - local) * 10);
           }
         }
         context.globalAlpha = 1;
+        lastAlpha = 1;
         return;
       }
 
@@ -2808,16 +2816,38 @@ async function init() {
     tile.scrollIntoView({ block: "nearest" });
   });
 
+  let catalogLoaded = false;
+  let wakeHeroQuiet = null;
+  const triggerEarlyCatalogReady = () => {
+    wakeHeroQuiet?.();
+  };
+
+  search.addEventListener("input", () => {
+    state.query = search.value;
+    state.page = 1;
+    updateSearchAffordances();
+    triggerEarlyCatalogReady();
+    if (!catalogLoaded) return;
+    render();
+    scheduleSearchSuggestions();
+  });
+
   try {
     const catalog = await loadCatalog();
     if (!catalog || !Array.isArray(catalog.plugins)) {
       throw new Error("Catalog response is invalid");
     }
+    const earlySearchDraft = search.value;
     state.plugins = catalog.plugins;
+    catalogLoaded = true;
     renderHeroStats();
     clearCatalogLoading();
     state.engagementEnabled = Boolean(engagementApiBaseUrl());
     restoreUrl();
+    if (earlySearchDraft && !state.query) {
+      state.query = earlySearchDraft;
+      search.value = earlySearchDraft;
+    }
     setCatalogView(readCatalogView());
     viewMode.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -2868,23 +2898,36 @@ async function init() {
     });
     const yieldFrame = () => new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
     const waitForHeroQuiet = () => {
-      if (window.scrollY >= 80 || location.hash || location.search || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (
+        hasRenderedCatalog
+        || state.query.trim()
+        || search.value.trim()
+        || document.activeElement === search
+        || window.scrollY >= 80
+        || location.hash
+        || location.search
+        || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
         return yieldFrame();
       }
       return new Promise((resolve) => {
         let done = false;
+        const heroPrimary = document.querySelector(".market-hero-actions .market-primary");
         const finish = () => {
           if (done) return;
           done = true;
+          wakeHeroQuiet = null;
           window.clearTimeout(timer);
           window.removeEventListener("scroll", finish);
           search?.removeEventListener("focus", finish);
+          heroPrimary?.removeEventListener("click", finish);
           resolve();
         };
+        wakeHeroQuiet = finish;
         const timer = window.setTimeout(finish, 2150);
         window.addEventListener("scroll", finish, { passive: true, once: true });
         search?.addEventListener("focus", finish, { once: true });
-        document.querySelector(".market-hero-actions .market-primary")?.addEventListener("click", finish, { once: true });
+        heroPrimary?.addEventListener("click", finish, { once: true });
       });
     };
     renderSearchTerms();
@@ -2903,10 +2946,16 @@ async function init() {
     renderSourceFilters();
     renderSortOptions();
     await waitForHeroQuiet();
-    await computeCategoryFiltersAsync(sourcePlugins(), yieldFrame);
-    renderCategories();
+    const counted = await computeCategoryFiltersAsync(sourcePlugins(), yieldFrame);
+    if (counted || !hasRenderedCatalog) renderCategories();
     await yieldFrame();
-    render();
+    if (!hasRenderedCatalog) {
+      if (search.value !== state.query) {
+        state.query = search.value;
+        updateSearchAffordances();
+      }
+      render();
+    }
     await yieldFrame();
     if (state.engagementEnabled) {
       loadEngagementStats().then((stats) => {
@@ -2959,14 +3008,6 @@ async function init() {
     empty.querySelector("h3").textContent = "Catalog unavailable";
     empty.querySelector("p").textContent = "The plugin catalog could not be loaded. Please try again.";
   }
-
-  search.addEventListener("input", () => {
-    state.query = search.value;
-    state.page = 1;
-    updateSearchAffordances();
-    render();
-    scheduleSearchSuggestions();
-  });
 
   search.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
