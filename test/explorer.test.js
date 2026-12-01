@@ -536,6 +536,58 @@ test("Explorer builder fetches blobless clone history snapshots in one explicit 
   }
 });
 
+test("Explorer snapshot cache skips completed historical blobs and still fails closed on tampering", () => {
+  const directory = createExplorerBuilderFixture([{ date: "2026-09-03", total: 3, added: 3 }], fixturePlugins(3), {
+    generatedAt: "2026-09-03T12:00:00.000Z", committedAt: "2026-09-03T12:01:00Z",
+  });
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), "explorer-snapshot-cache-"));
+  const cacheFile = path.join(cacheDir, "snapshots.json");
+  try {
+    writeFixtureCatalog(directory, "2026-09-04T12:00:00.000Z", 4);
+    buildFixtureExplorer(directory);
+    commitFixtureSnapshot(directory, "2026-09-04T12:01:00Z");
+
+    writeFixtureCatalog(directory, "2026-09-05T12:00:00.000Z", 5);
+    const output = path.join(directory, "site", "explorer-data.json");
+    const runWithCache = () => spawnSync(process.execPath, ["scripts/build-explorer-data.mjs"], {
+      cwd: directory,
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        MARKETPLACE_EXPLORER_CATALOG_PATH: path.join(directory, "site", "catalog.json"),
+        MARKETPLACE_EXPLORER_OUTPUT_PATH: output,
+        MARKETPLACE_EXPLORER_SNAPSHOT_CACHE: cacheFile,
+      },
+    });
+    const first = runWithCache();
+    assert.equal(first.status, 0, first.stderr);
+    const cached = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+    const firstBlob = execFileSync(
+      "git",
+      ["rev-parse", `${execFileSync("git", ["rev-list", "--max-parents=0", "HEAD"], { cwd: directory, encoding: "utf8" }).trim()}:site/catalog.json`],
+      { cwd: directory, encoding: "utf8" },
+    ).trim();
+    assert.equal(cached[firstBlob], 3);
+
+    // Tampering with a cached completed-day count must fail closed against HEAD:site/explorer-data.json.
+    const beforeTamper = fs.readFileSync(output);
+    fs.writeFileSync(cacheFile, JSON.stringify({ ...cached, [firstBlob]: 999 }));
+    const tampered = runWithCache();
+    assert.notEqual(tampered.status, 0);
+    assert.match(tampered.stderr, /changed or removed a completed UTC day/);
+    assert.deepEqual(fs.readFileSync(output), beforeTamper);
+
+    // Malformed cache files fall back safely to reading Git blobs.
+    fs.writeFileSync(cacheFile, "{not-valid-json");
+    const recovered = runWithCache();
+    assert.equal(recovered.status, 0, recovered.stderr);
+    assert.deepEqual(JSON.parse(fs.readFileSync(output, "utf8")).growth.map(({ total }) => total), [3, 4, 5]);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+    fs.rmSync(cacheDir, { recursive: true, force: true });
+  }
+});
+
 test("explore page exposes graph and date-filtered growth views", () => {
   assert.match(page, /<span class="page-eyebrow">Community registry<\/span>/);
   assert.match(page, /role="tab"[^>]+aria-controls="graph-view"/);

@@ -1,6 +1,6 @@
 import fs from "node:fs";
-import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { execFileSync, spawn } from "node:child_process";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   assertCompleteGitHistory,
@@ -100,13 +100,6 @@ const vectors = documents.map((document) => {
   return vector;
 });
 
-function cosine(first, second) {
-  const [small, large] = first.size < second.size ? [first, second] : [second, first];
-  let score = 0;
-  for (const [token, weight] of small) score += weight * (large.get(token) || 0);
-  return score;
-}
-
 const clusterMembers = new Map(clusterDefinitions.map((cluster) => [cluster.id, []]));
 const assigned = plugins.map((plugin, index) => {
   const cluster = assignCluster(plugin);
@@ -117,15 +110,55 @@ const assigned = plugins.map((plugin, index) => {
 const nearest = plugins.map(() => []);
 function remember(index, candidate, similarity) {
   const list = nearest[index];
-  list.push({ index: candidate, similarity });
-  list.sort((first, second) => second.similarity - first.similarity);
+  if (list.length === 4 && similarity <= list[3].similarity) return;
+  const entry = { index: candidate, similarity };
+  let insertAt = list.length;
+  while (insertAt > 0 && similarity > list[insertAt - 1].similarity) insertAt -= 1;
+  list.splice(insertAt, 0, entry);
   if (list.length > 4) list.length = 4;
 }
 
+// Pairs that share zero tokens have cosine === 0, so their total score is at
+// most 0.035 (< 0.075). An inverted index evaluates only token-sharing pairs.
+const postings = new Map();
+for (let index = 0; index < vectors.length; index++) {
+  for (const [token, weight] of vectors[index]) {
+    if (weight <= 0) continue;
+    let list = postings.get(token);
+    if (!list) {
+      list = [];
+      postings.set(token, list);
+    }
+    list.push(index, weight);
+  }
+}
+const postingCursors = new Map();
+for (const token of postings.keys()) postingCursors.set(token, 0);
+
+const dotScores = new Float64Array(plugins.length);
+const touched = new Int32Array(plugins.length);
 for (let first = 0; first < plugins.length; first++) {
-  for (let second = first + 1; second < plugins.length; second++) {
-    const sameCluster = assigned[first] === assigned[second];
-    const similarity = cosine(vectors[first], vectors[second]) + (sameCluster ? 0.035 : 0);
+  let touchedCount = 0;
+  for (const [token, weight] of vectors[first]) {
+    if (weight <= 0) continue;
+    const list = postings.get(token);
+    let offset = postingCursors.get(token);
+    while (offset < list.length && list[offset] <= first) offset += 2;
+    postingCursors.set(token, offset);
+    for (let cursor = offset; cursor < list.length; cursor += 2) {
+      const second = list[cursor];
+      if (dotScores[second] === 0) touched[touchedCount++] = second;
+      dotScores[second] += weight * list[cursor + 1];
+    }
+  }
+  const candidates = touched.subarray(0, touchedCount);
+  candidates.sort();
+  const firstCluster = assigned[first];
+  for (let index = 0; index < touchedCount; index++) {
+    const second = candidates[index];
+    const dot = dotScores[second];
+    dotScores[second] = 0;
+    const similarity = dot + (firstCluster === assigned[second] ? 0.035 : 0);
     if (similarity < 0.075) continue;
     remember(first, second, similarity);
     remember(second, first, similarity);
@@ -173,6 +206,12 @@ for (const definition of clusterDefinitions) {
   });
 }
 
+const cellSize = 68;
+const cellXs = new Int32Array(plugins.length);
+const cellYs = new Int32Array(plugins.length);
+const gridStride = 65536;
+const gridOffset = 32768;
+
 for (let iteration = 0; iteration < 260; iteration++) {
   const cooling = 1 - iteration / 260;
   for (const edge of edges) {
@@ -189,35 +228,54 @@ for (let iteration = 0; iteration < 260; iteration++) {
     target.vy -= deltaY / distance * force;
   }
 
-  const cellSize = 68;
   const grid = new Map();
-  positions.forEach((position, index) => {
-    const key = `${Math.floor(position.x / cellSize)}:${Math.floor(position.y / cellSize)}`;
-    if (!grid.has(key)) grid.set(key, []);
-    grid.get(key).push(index);
-  });
-  positions.forEach((position, index) => {
+  for (let index = 0; index < positions.length; index++) {
+    const position = positions[index];
     const cellX = Math.floor(position.x / cellSize);
     const cellY = Math.floor(position.y / cellSize);
-    for (let offsetX = -1; offsetX <= 1; offsetX++) for (let offsetY = -1; offsetY <= 1; offsetY++) {
-      for (const otherIndex of grid.get(`${cellX + offsetX}:${cellY + offsetY}`) || []) {
-        if (otherIndex <= index) continue;
-        const other = positions[otherIndex];
-        let deltaX = other.x - position.x;
-        let deltaY = other.y - position.y;
-        let distance = Math.hypot(deltaX, deltaY);
-        if (!distance) { deltaX = .5; deltaY = .5; distance = Math.SQRT1_2; }
-        if (distance >= 54) continue;
-        const force = (54 - distance) * .055;
-        position.vx -= deltaX / distance * force;
-        position.vy -= deltaY / distance * force;
-        other.vx += deltaX / distance * force;
-        other.vy += deltaY / distance * force;
+    cellXs[index] = cellX;
+    cellYs[index] = cellY;
+    const key = (cellX + gridOffset) * gridStride + (cellY + gridOffset);
+    let bucket = grid.get(key);
+    if (!bucket) {
+      bucket = [];
+      grid.set(key, bucket);
+    }
+    bucket.push(index);
+  }
+  for (let index = 0; index < positions.length; index++) {
+    const position = positions[index];
+    const cellX = cellXs[index];
+    const cellY = cellYs[index];
+    for (let offsetX = -1; offsetX <= 1; offsetX++) {
+      const rowKey = (cellX + offsetX + gridOffset) * gridStride + gridOffset;
+      for (let offsetY = -1; offsetY <= 1; offsetY++) {
+        const bucket = grid.get(rowKey + cellY + offsetY);
+        if (!bucket) continue;
+        for (let b = 0; b < bucket.length; b++) {
+          const otherIndex = bucket[b];
+          if (otherIndex <= index) continue;
+          const other = positions[otherIndex];
+          let deltaX = other.x - position.x;
+          if (deltaX >= 54 || deltaX <= -54) continue;
+          let deltaY = other.y - position.y;
+          if (deltaY >= 54 || deltaY <= -54) continue;
+          if (deltaX * deltaX + deltaY * deltaY >= 2916.0001) continue;
+          let distance = Math.hypot(deltaX, deltaY);
+          if (!distance) { deltaX = .5; deltaY = .5; distance = Math.SQRT1_2; }
+          if (distance >= 54) continue;
+          const force = (54 - distance) * .055;
+          position.vx -= deltaX / distance * force;
+          position.vy -= deltaY / distance * force;
+          other.vx += deltaX / distance * force;
+          other.vy += deltaY / distance * force;
+        }
       }
     }
-  });
+  }
 
-  positions.forEach((position, index) => {
+  for (let index = 0; index < positions.length; index++) {
+    const position = positions[index];
     const [targetX, targetY] = targetByCluster[assigned[index]];
     const clusterForce = .0012 + cooling * .0018;
     position.vx += (targetX - position.x) * clusterForce;
@@ -226,7 +284,7 @@ for (let iteration = 0; iteration < 260; iteration++) {
     position.vy *= .82;
     position.x += position.vx;
     position.y += position.vy;
-  });
+  }
 }
 
 const bounds = positions.reduce((result, position) => ({
@@ -318,14 +376,54 @@ function promisorRemote() {
   return promisor ? promisor[0].slice("remote.".length, -".promisor".length) : "";
 }
 
-function prefetchPartialCloneSnapshots(entries) {
-  const remote = promisorRemote();
-  if (!remote || !entries.length) return;
-  const blobs = execFileSync(
+const snapshotCachePath = process.env.MARKETPLACE_EXPLORER_SNAPSHOT_CACHE
+  ? resolve(process.env.MARKETPLACE_EXPLORER_SNAPSHOT_CACHE)
+  : "";
+
+function readSnapshotCountCache() {
+  const counts = new Map();
+  if (!snapshotCachePath) return counts;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(snapshotCachePath, "utf8"));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return counts;
+    for (const [blobOid, total] of Object.entries(parsed)) {
+      if (/^[a-f0-9]{40}$/.test(blobOid) && Number.isInteger(total) && total >= 0) {
+        counts.set(blobOid, total);
+      }
+    }
+  } catch {
+    // Missing or malformed cache files fall back to reading blobs from Git.
+  }
+  return counts;
+}
+
+function writeSnapshotCountCache(counts) {
+  if (!snapshotCachePath || !counts.size) return;
+  const serialized = `${JSON.stringify(Object.fromEntries([...counts.entries()].sort()))}\n`;
+  fs.mkdirSync(dirname(snapshotCachePath), { recursive: true });
+  const tempPath = `${snapshotCachePath}.tmp-${process.pid}`;
+  fs.writeFileSync(tempPath, serialized);
+  fs.renameSync(tempPath, snapshotCachePath);
+}
+
+function resolveSnapshotBlobOids(entries) {
+  if (!entries.length) return [];
+  const output = execFileSync(
     "git",
     ["rev-parse", ...entries.map(({ commit }) => `${commit}:site/catalog.json`)],
     { cwd: projectRoot, encoding: "utf8" },
   ).trim();
+  const oids = output ? output.split("\n") : [];
+  if (oids.length !== entries.length) {
+    throw new Error("Catalog snapshot blob identities are incomplete");
+  }
+  return entries.map((entry, index) => ({ ...entry, blobOid: oids[index].trim().toLowerCase() }));
+}
+
+function prefetchPartialCloneSnapshots(entries) {
+  const remote = promisorRemote();
+  if (!remote || !entries.length) return;
+  const blobs = entries.map(({ blobOid }) => blobOid).join("\n");
   execFileSync(
     "git",
     [
@@ -338,7 +436,102 @@ function prefetchPartialCloneSnapshots(entries) {
   );
 }
 
-function historicalCatalogGrowth() {
+async function readBlobCommunityCounts(entries) {
+  if (!entries.length) return new Map();
+  const results = new Map();
+  await new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn("git", ["cat-file", "--batch"], {
+      cwd: projectRoot,
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let stderr = "";
+    const chunks = [];
+    let bufferedBytes = 0;
+    let expectedSize = -1;
+    let currentIndex = 0;
+    let failed = false;
+
+    const fail = (error) => {
+      if (failed) return;
+      failed = true;
+      child.kill();
+      rejectPromise(error);
+    };
+
+    const coalesce = () => {
+      if (chunks.length === 0) return Buffer.alloc(0);
+      if (chunks.length === 1) return chunks[0];
+      const merged = Buffer.concat(chunks, bufferedBytes);
+      chunks.length = 1;
+      chunks[0] = merged;
+      return merged;
+    };
+
+    const setRemainder = (buffer) => {
+      chunks.length = 0;
+      bufferedBytes = buffer.length;
+      if (buffer.length) chunks.push(buffer);
+    };
+
+    child.stderr.on("data", (chunk) => {
+      stderr += chunk.toString("utf8");
+    });
+    child.on("error", fail);
+    child.stdout.on("data", (chunk) => {
+      if (failed) return;
+      chunks.push(chunk);
+      bufferedBytes += chunk.length;
+      while (!failed && currentIndex < entries.length) {
+        if (expectedSize < 0) {
+          const merged = coalesce();
+          const newline = merged.indexOf(10);
+          if (newline < 0) break;
+          const header = merged.subarray(0, newline).toString("utf8").trim();
+          setRemainder(merged.subarray(newline + 1));
+          const parts = header.split(" ");
+          if (parts.length !== 3 || parts[1] !== "blob") {
+            fail(new Error(`Unexpected git cat-file header: ${header}`));
+            return;
+          }
+          expectedSize = Number(parts[2]);
+          if (!Number.isSafeInteger(expectedSize) || expectedSize < 0) {
+            fail(new Error(`Invalid git blob size: ${header}`));
+            return;
+          }
+        }
+        if (bufferedBytes < expectedSize + 1) break;
+        const merged = coalesce();
+        const payload = merged.subarray(0, expectedSize).toString("utf8");
+        setRemainder(merged.subarray(expectedSize + 1));
+        expectedSize = -1;
+        try {
+          const snapshot = JSON.parse(payload);
+          results.set(entries[currentIndex].blobOid, communityCount(snapshot));
+        } catch (error) {
+          fail(error);
+          return;
+        }
+        currentIndex += 1;
+      }
+    });
+    child.on("close", (code) => {
+      if (failed) return;
+      if (code !== 0) {
+        rejectPromise(new Error(stderr.trim() || `git cat-file exited with status ${code}`));
+        return;
+      }
+      if (currentIndex !== entries.length) {
+        rejectPromise(new Error("git cat-file returned fewer catalog snapshots than requested"));
+        return;
+      }
+      resolvePromise();
+    });
+    child.stdin.end(`${entries.map(({ blobOid }) => blobOid).join("\n")}\n`);
+  });
+  return results;
+}
+
+async function historicalCatalogGrowth() {
   const log = execFileSync(
     "git",
     ["log", "--reverse", "--format=%H%x09%cI", "--", "site/catalog.json"],
@@ -357,18 +550,39 @@ function historicalCatalogGrowth() {
   // A cross-midnight commit must not create a day beyond that catalog's day.
   // Later snapshots become eligible when a later-day catalog is supplied.
   const currentDate = String(catalog.generatedAt).slice(0, 10);
-  const snapshotEntries = [...latestCommitByDay.values()]
-    .filter(({ date }) => date <= currentDate);
-  prefetchPartialCloneSnapshots(snapshotEntries);
-  const snapshots = snapshotEntries
-    .map(({ commit, date }) => {
-      const snapshot = JSON.parse(execFileSync("git", ["show", `${commit}:site/catalog.json`], {
-        cwd: projectRoot,
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
-      }));
-      return { date, total: communityCount(snapshot) };
-    });
+  const previousDate = typeof committedExplorer?.generatedAt === "string"
+    ? committedExplorer.generatedAt.slice(0, 10)
+    : "";
+  const snapshotEntries = resolveSnapshotBlobOids(
+    [...latestCommitByDay.values()].filter(({ date }) => date <= currentDate),
+  );
+  const cachedCounts = readSnapshotCountCache();
+  // Only completed UTC days strictly before the previously provisional day may
+  // reuse cached blob counts; assertGrowthContinuity still checks them against
+  // HEAD:site/explorer-data.json. Current and provisional boundary days always
+  // read their exact Git blob directly.
+  const uncachedEntries = [];
+  const seenUncachedOids = new Set();
+  for (const entry of snapshotEntries) {
+    if (entry.date === currentDate) continue;
+    const cacheEligible = Boolean(previousDate && entry.date < previousDate && cachedCounts.has(entry.blobOid));
+    if (!cacheEligible && !seenUncachedOids.has(entry.blobOid)) {
+      seenUncachedOids.add(entry.blobOid);
+      uncachedEntries.push(entry);
+    }
+  }
+  prefetchPartialCloneSnapshots(uncachedEntries);
+  const freshCounts = await readBlobCommunityCounts(uncachedEntries);
+  for (const [blobOid, total] of freshCounts) cachedCounts.set(blobOid, total);
+
+  const snapshots = snapshotEntries.map(({ date, blobOid }) => {
+    if (date === currentDate) return { date, total: communityCount(catalog) };
+    const total = freshCounts.has(blobOid) ? freshCounts.get(blobOid) : cachedCounts.get(blobOid);
+    if (!Number.isInteger(total)) {
+      throw new Error(`Missing catalog snapshot total for ${date}`);
+    }
+    return { date, total };
+  });
   const current = { date: currentDate, total: communityCount(catalog) };
   const currentIndex = snapshots.findIndex((snapshot) => snapshot.date === currentDate);
   if (currentIndex >= 0) snapshots[currentIndex] = current;
@@ -376,6 +590,7 @@ function historicalCatalogGrowth() {
 
   return {
     growth: dailySeries(snapshots),
+    cachedCounts,
     meta: {
       method: "git-catalog-snapshots",
       label: "End-of-day Git catalog snapshots",
@@ -386,9 +601,10 @@ function historicalCatalogGrowth() {
   };
 }
 
-const growthResult = historicalCatalogGrowth();
 const committedExplorer = readCommittedExplorerData(projectRoot);
+const growthResult = await historicalCatalogGrowth();
 assertGrowthContinuity(committedExplorer, growthResult.growth, catalog.generatedAt);
+writeSnapshotCountCache(growthResult.cachedCounts);
 
 const output = {
   generatedAt: catalog.generatedAt,

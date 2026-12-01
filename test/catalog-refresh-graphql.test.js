@@ -1252,3 +1252,74 @@ test("a policy revalidation larger than the REST budget is spread across refresh
   assert.deepEqual(changed.trees, ["example/a"]);
   assert.equal(changed.plugins.get("example.b").upstreamValidationVersion, outdatedVersion);
 });
+
+test("GraphQL identity waves parallelize within bounded concurrency and stop on low budget", async () => {
+  const sources = ["a", "b", "c", "d"].map((name) => source({
+    repo: `https://github.com/example/${name}`,
+    plugins: { [`example.${name}`]: {} },
+  }));
+  const originalFetch = globalThis.fetch;
+  try {
+    await assert.rejects(
+      resolveFullRefreshIdentities(sources, { batchSize: 1, concurrency: 0, budgetReserve: 0 }),
+      (error) => error instanceof CatalogBuildError && error.code === "github-graphql-invalid",
+    );
+    await assert.rejects(
+      resolveFullRefreshIdentities(sources, { batchSize: 1, concurrency: 99, budgetReserve: 0 }),
+      (error) => error instanceof CatalogBuildError && error.code === "github-graphql-invalid",
+    );
+
+    let inFlight = 0;
+    let peakInFlight = 0;
+    globalThis.fetch = async (_input, init = {}) => {
+      const request = JSON.parse(init.body);
+      if (request.query.includes("CatalogRefreshBudget")) {
+        return jsonResponse({ data: { rateLimit: graphqlRate(4999) } });
+      }
+      inFlight += 1;
+      peakInFlight = Math.max(peakInFlight, inFlight);
+      await new Promise((resolvePromise) => setTimeout(resolvePromise, 10));
+      inFlight -= 1;
+      const slug = `${request.variables.owner0}/${request.variables.name0}`;
+      if (slug === "example/c") {
+        return jsonResponse({
+          data: { r0: null, rateLimit: graphqlRate(4900) },
+          errors: [{ type: "NOT_FOUND", path: ["r0"], message: "not found" }],
+        });
+      }
+      return jsonResponse({
+        data: { r0: graphqlRepository({ nameWithOwner: slug }), rateLimit: graphqlRate(4900) },
+      });
+    };
+    const result = await resolveFullRefreshIdentities(sources, {
+      batchSize: 1,
+      concurrency: 2,
+      budgetReserve: 0,
+    });
+    assert.equal(peakInFlight, 2);
+    assert.equal(result.get("example/a").context.commitSha, commit);
+    assert.equal(result.get("example/b").context.commitSha, commit);
+    assert.equal(result.get("example/c").error.code, "repository-unreachable");
+    assert.equal(result.get("example/d").context.commitSha, commit);
+
+    let identityCalls = 0;
+    globalThis.fetch = async (_input, init = {}) => {
+      const request = JSON.parse(init.body);
+      if (request.query.includes("CatalogRefreshBudget")) {
+        return jsonResponse({ data: { rateLimit: graphqlRate(100) } });
+      }
+      identityCalls += 1;
+      const slug = `${request.variables.owner0}/${request.variables.name0}`;
+      return jsonResponse({
+        data: { r0: graphqlRepository({ nameWithOwner: slug }), rateLimit: graphqlRate(5) },
+      });
+    };
+    await assert.rejects(
+      resolveFullRefreshIdentities(sources, { batchSize: 1, concurrency: 2, budgetReserve: 0 }),
+      (error) => error instanceof CatalogBuildError && error.code === "api-budget-insufficient",
+    );
+    assert.equal(identityCalls, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

@@ -155,14 +155,19 @@ export function projectCatalogVerification(registry, catalog, { generatedAt = ""
     githubRepositoryKey(source.repo),
     source,
   ]));
+  const pluginsByRepository = new Map();
+  for (const plugin of catalog?.plugins || []) {
+    if (plugin?.placeholder || plugin?.builtIn || !isCommunityCatalogEntry(plugin)) continue;
+    const repository = githubRepositoryKey(plugin.repo);
+    let bucket = pluginsByRepository.get(repository);
+    if (!bucket) {
+      bucket = [];
+      pluginsByRepository.set(repository, bucket);
+    }
+    bucket.push(plugin);
+  }
   for (const [repository, source] of sources) {
-    const matchingPlugins = (catalog?.plugins || []).filter((plugin) => (
-      !plugin?.placeholder
-      && !plugin?.builtIn
-      && isCommunityCatalogEntry(plugin)
-      && githubRepositoryKey(plugin.repo) === repository
-    ));
-    assertExactPluginSet(source, matchingPlugins);
+    assertExactPluginSet(source, pluginsByRepository.get(repository) || []);
   }
   let changed = false;
   const plugins = (catalog?.plugins || []).map((plugin) => {
