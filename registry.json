@@ -460411,6 +460411,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Da1NOnlyCheezIt/omarchy-worLock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T16:13:37.249Z",
+      "listingValidatedCommit": "245f17c0db6709048c12710a7ddc879d49632ad9",
+      "listingValidatedAt": "2026-12-01T16:13:37.249Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "da1nonlycheezit/omarchy-worlock",
+        "pluginIds": [
+          "io.github.da1nonlycheezit.worlock"
+        ],
+        "commit": "245f17c0db6709048c12710a7ddc879d49632ad9",
+        "checkedAt": "2026-12-01T16:13:37.116Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.da1nonlycheezit.worlock": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
