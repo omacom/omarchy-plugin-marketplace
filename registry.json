@@ -460305,6 +460305,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Aashutosh31/omarchy-guard",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T16:05:36.237Z",
+      "listingValidatedCommit": "c4b57fecc7a5e7e3c5785b941cb1932169db6cf2",
+      "listingValidatedAt": "2026-12-01T16:05:36.237Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "aashutosh31/omarchy-guard",
+        "pluginIds": [
+          "aashutosh31.guard"
+        ],
+        "commit": "c4b57fecc7a5e7e3c5785b941cb1932169db6cf2",
+        "checkedAt": "2026-12-01T16:05:36.101Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aashutosh31/omarchy-guard",
+        "pluginIds": [
+          "aashutosh31.guard"
+        ],
+        "commit": "c4b57fecc7a5e7e3c5785b941cb1932169db6cf2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T16:05:36.101Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T07:32:37.702Z",
+        "requestEventId": 37847507811,
+        "requestedAt": "2026-12-01T15:42:52Z",
+        "reviewedAt": "2026-12-01T16:05:36.101Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "aashutosh31.guard": {
+          "category": "System",
+          "tags": [
+            "ai",
+            "quickshell",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
