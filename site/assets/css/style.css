@@ -1067,6 +1067,76 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
   padding: 18px 20px; margin: 0; overflow-x: auto; color: var(--text);
   font-family: var(--mono); font-size: 13px; font-weight: 500; line-height: 1.65;
 }
+.prompt-block pre { white-space: pre-wrap; overflow-wrap: break-word; }
+.submit-actions { display: flex; margin-top: 20px; flex-wrap: wrap; gap: 10px; }
+.plugin-check-form {
+  display: flex; margin-top: 18px; border: 1px solid var(--line-strong);
+  background: var(--code-bg); align-items: stretch;
+}
+.plugin-check-form input {
+  min-width: 0; min-height: 44px; padding: 0 14px; border: 0; background: transparent;
+  flex: 1 1 auto; color: var(--text); font-family: var(--mono); font-size: 13px;
+}
+.plugin-check-form input::placeholder { color: var(--faint); }
+.plugin-check-form input:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.plugin-check-form .button {
+  min-height: 44px; padding: 0 18px; border: 0; border-left: 1px solid var(--line-strong);
+  flex: 0 0 auto; white-space: nowrap;
+}
+.plugin-check-result {
+  margin-top: 16px; padding: 16px 18px; border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.plugin-check-result[hidden] { display: none; }
+.plugin-check-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.plugin-check-badge {
+  display: inline-flex; padding: 4px 8px; border: 1px solid var(--line-strong);
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.plugin-check-badge.is-pass {
+  border-color: color-mix(in srgb, var(--stable) 70%, var(--line)); color: var(--stable);
+}
+.plugin-check-badge.is-warn {
+  border-color: color-mix(in srgb, var(--updated) 70%, var(--line)); color: var(--updated);
+}
+.plugin-check-badge.is-fail {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); color: var(--accent);
+}
+.plugin-check-meta {
+  color: var(--muted); font-family: var(--mono); font-size: 11px; overflow-wrap: anywhere;
+}
+.plugin-check-list {
+  display: grid; margin: 14px 0 0; padding: 0; list-style: none; gap: 10px;
+}
+.plugin-check-item {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid var(--line); background: var(--code-bg);
+}
+.plugin-check-mark {
+  display: grid; width: 22px; height: 22px; place-items: center;
+  font-family: var(--mono); font-size: 11px; font-weight: 800;
+}
+.plugin-check-item.is-error .plugin-check-mark { color: var(--accent); }
+.plugin-check-item.is-warning .plugin-check-mark { color: var(--updated); }
+.plugin-check-item strong { display: block; color: var(--text); font-size: 13px; }
+.plugin-check-item p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.plugin-check-clean, .plugin-check-error, .plugin-check-loading {
+  margin: 12px 0 0; color: var(--text); font-size: 13.5px; line-height: 1.6;
+}
+.plugin-check-error { color: var(--accent); }
+.plugin-check-actions { display: flex; margin-top: 14px; flex-wrap: wrap; gap: 10px; }
+.plugin-check-note {
+  margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+  color: var(--faint); font-family: var(--mono); font-size: 11px; line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .plugin-check-form { flex-direction: column; }
+  .plugin-check-form .button { border-top: 1px solid var(--line-strong); border-left: 0; }
+}
 .syntax-key { color: var(--accent); } .syntax-string { color: var(--syntax-string); } .syntax-number { color: var(--stable); }
 .manifest-reference { margin-top: 20px; border: 1px solid var(--line); background: var(--code-bg); }
 .manifest-reference summary {
@@ -1178,6 +1248,13 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 }
 .market-support-link:hover .market-support-dot { background: var(--accent-contrast); }
 .market-nav a.active { color: var(--text); }
+.market-nav a.market-nav-cta {
+  margin-left: 4px; border-color: var(--line-strong); background: var(--panel-2);
+  color: var(--text); font-weight: 600;
+}
+.market-nav a.market-nav-cta:hover {
+  border-color: var(--accent); background: var(--accent); color: var(--accent-contrast);
+}
 .market-nav .square-action { margin-left: 8px; }
 .recent-section, .market-catalog, .market-contribute, .market-hero-inner {
   width: min(1104px, calc(100% - 40px)); margin-right: auto; margin-left: auto;

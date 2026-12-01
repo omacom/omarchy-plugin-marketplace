@@ -1483,6 +1483,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
     files.pluginJs.match(/shared\.js\?v=([^"']+)/)?.[1],
     files.pluginJs.match(/engagement\.js\?v=([^"']+)/)?.[1],
     files.publishJs.match(/shared\.js\?v=([^"']+)/)?.[1],
+    files.publishJs.match(/compat-check\.js\?v=([^"']+)/)?.[1],
     files.developJs.match(/shared\.js\?v=([^"']+)/)?.[1],
     files.exploreJs.match(/shared\.js\?v=([^"']+)/)?.[1],
     files.exploreSearchJs.match(/search\.js\?v=([^"']+)/)?.[1],
@@ -1508,18 +1509,17 @@ test("entry modules and their shared dependency use one cache key", async () => 
     assert.doesNotMatch(page, /omarchy-brand-(?:action|logo)/);
   }
   assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
-  assert.equal((files.index.match(/href="develop\.html"/g) || []).length, 2);
   assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 3);
   assert.doesNotMatch(files.index, /id="hero-status-pill"/);
-  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Publish a plugin[\s\S]*class="market-hero-sublink"[\s\S]*href="explore\.html">Explore the map[\s\S]*href="develop\.html">Develop a plugin/);
+  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Build &amp; Publish[\s\S]*class="market-hero-sublink"[\s\S]*href="explore\.html">Explore the map[\s\S]*href="publish\.html#agent-prompt">AI plugin prompt/);
   assert.match(files.index, /class="mobile-bottom"[\s\S]*>Home<[\s\S]*>Browse<[\s\S]*href="explore\.html"[\s\S]*>Explore<[\s\S]*>Publish</);
   for (const page of [files.plugin, files.develop, files.publish]) assert.match(page, /class="sidebar-link" href="explore\.html">Explore plugins<\/a>/);
-  assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*href="develop\.html" aria-label="Develop a plugin">Develop[\s\S]*aria-label="Contribute a plugin">Contribute[\s\S]*href="publish\.html" aria-label="Publish a plugin">Publish/);
+  assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*class="market-nav-cta" href="publish\.html" aria-label="Build and publish a plugin">Build &amp; Publish/);
   assert.match(files.develop, /class="sidebar-link active" href="develop\.html" aria-current="page">Development guide<\/a>/);
   assert.match(files.develop, /<span class="status"><i class="status-dot" aria-hidden="true"><\/i>Stable<\/span>/);
   assert.match(files.develop, /<dt>Status<\/dt><dd><span class="status-label">Stable<\/span><\/dd>/);
   assert.doesNotMatch(files.develop, />Draft<|status(?:-label)? is-caution[^>]*>Stable/);
-  assert.match(files.publish, /class="sidebar-link active" href="publish\.html" aria-current="page">Publishing guide<\/a>/);
+  assert.match(files.publish, /class="sidebar-link active" href="publish\.html" aria-current="page">Build &amp; Publish hub<\/a>/);
   assert.match(files.index, /id="catalog-pagination"[\s\S]*id="page-previous"[\s\S]*id="page-input"[\s\S]*id="page-total"[\s\S]*id="page-next"/);
   assert.match(files.style, /\.page-input \{\s*width: 28px;/);
   assert.match(files.index, /<\/nav>\s*<div id="catalog-view-toggle" class="catalog-view-toggle" hidden>\s*<button id="catalog-view-button" class="catalog-view-button" type="button" aria-controls="plugin-grid" aria-expanded="false">[\s\S]*id="catalog-view-label">Browse all plugins<[\s\S]*<span id="catalog-result-status" class="sr-only" role="status" aria-live="polite"><\/span>/);
@@ -1645,7 +1645,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.pluginJs, /const targetId = currentHashId\(\);[\s\S]*let allowDeferredScroll = true;[\s\S]*currentHashId\(\) !== targetId[\s\S]*pointerdown[\s\S]*wheel[\s\S]*touchstart[\s\S]*keydown/);
   assert.equal(files.pluginJs.includes(longSecurityNoticeStart), false);
   assert.doesNotMatch(files.pluginJs, /id="trust"|Trust & source|trust-source-note|report suspicious plugins immediately/);
-  assert.match(files.publish, /<title>Publish a Plugin \| Omarchy Plugins<\/title>/);
+  assert.match(files.publish, /<title>Build &amp; Publish a Plugin \| Omarchy Plugins<\/title>/);
   assert.match(files.publish, /class="skip-link" href="#main-content"/);
   assert.match(files.publish, /href="develop\.html">Development guide<\/a>/);
   assert.match(files.develop, /<title>Develop a Plugin \| Omarchy Plugins<\/title>/);
@@ -1794,7 +1794,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
     );
   }
   assert.match(files.develop, /Both files belong to one <code class="inline-code" translate="no">bar-widget<\/code> plugin\./);
-  assert.match(files.publish, /Valid <code class="inline-code" translate="no">manifest\.json<\/code> in the repository root/);
+  assert.match(files.publish, /<code class="inline-code" translate="no">manifest\.json<\/code>, <code class="inline-code" translate="no">README\.md<\/code>, and <code class="inline-code" translate="no">LICENSE<\/code> in the repository root/);
   assert.match(files.develop, /omarchy plugin validate/);
   assert.match(files.develop, /qs log -p/);
   assert.doesNotMatch(files.develop, /<script[^>]+src=["']https?:/);
@@ -1859,10 +1859,14 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true \}\);/);
   assert.match(files.style, /\.button\.publish-primary:hover \{\s*border-color: color-mix\(in srgb, var\(--accent\) 82%, var\(--text\)\);/);
   assert.doesNotMatch(files.style, /#ff795b/);
-  assert.match(files.publish, /<span>3 min read<\/span>/);
-  assert.equal((files.publish.match(/class="docs-section"/g) || []).length, 3);
+  assert.match(files.publish, /<span>5 min read<\/span>/);
+  assert.equal((files.publish.match(/class="docs-section"/g) || []).length, 5);
+  assert.match(files.publish, /id="agent-prompt"[\s\S]*aria-label="Copy AI plugin builder prompt"/);
+  assert.match(files.publish, /id="check-plugin"[\s\S]*id="plugin-check-form"[\s\S]*id="plugin-check-result"/);
+  assert.match(files.publish, /https:\/\/omarchy\.org\/manual\/shell-plugins\//);
+  assert.match(files.publish, /https:\/\/github\.com\/omacom\/omarchy\/blob\/quattro\/docs\/omarchy-shell\.md/);
   assert.match(files.publish, /<details class="manifest-reference">/);
-  assert.doesNotMatch(files.publish, /id="review"|class="review-flow"|step-number">04/);
+  assert.doesNotMatch(files.publish, /id="review"|class="review-flow"/);
   assert.match(files.pluginJs, /document\.title = `\$\{plugin\.name\} \| Omarchy Plugins`/);
   assert.match(files.pluginJs, /<section class="listing-checks" aria-labelledby="listing-checks-title">/);
   assert.match(files.pluginJs, /sectionSelector: "#detail-content \.plugin-detail-article > \[id\]"/);
@@ -1999,12 +2003,13 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(files.pluginJs, /data-verification-tooltip|card-verification-tooltip|bindDetailVerificationTooltip/);
   assert.doesNotMatch(files.publishJs, /left-sidebar \.sidebar-link\[href\^='#'\]/);
   assert.match(files.publishJs, /markerRatio: 0\.25,[\s\S]*markerMax: 160,[\s\S]*activateLastAtPageEnd: true/);
-  assert.match(files.publish, /href="#overview" data-section-ids="overview requirements">Guide<\/a>/);
+  assert.match(files.publish, /href="#overview" data-section-ids="overview agent-prompt">Prompt<\/a>/);
   const sharedJs = await readFile(new URL("site/assets/js/shared.js", root), "utf8");
   assert.match(sharedJs, /markerRatio = 0\.55,[\s\S]*markerMax = Number\.POSITIVE_INFINITY,[\s\S]*activateLastAtPageEnd = true/);
   assert.match(sharedJs, /link\.dataset\.sectionIds[\s\S]*sectionIds\.includes\(id\)/);
   assert.match(sharedJs, /window\.scrollY \+ Math\.min\(markerMax, window\.innerHeight \* markerRatio\)/);
   assert.match(sharedJs, /section\.getBoundingClientRect\(\)\.top \+ window\.scrollY/);
+  assert.match(sharedJs, /toggle\.closest\("\.market-header, \.doc-topbar"\)/);
   assert.match(sharedJs, /`Choose color theme; current \$\{current\.name\}`/);
   assert.match(sharedJs, /applyTheme\(readStoredTheme\(\), \{ persist: false \}\)/);
   assert.match(sharedJs, /Copy failed\. Select and copy manually\./);
@@ -4361,4 +4366,112 @@ test("generated source plugins retain manifest paths and local preview assets", 
   assert.equal(omni.manifestPath, "omni/manifest.json");
   assert.match(lacuna.previewImage, /^assets\/img\/plugins\/.*-detail\.webp$/);
   assert.match(lacuna.previewThumbnail, /^assets\/img\/plugins\/.*-card\.webp$/);
+});
+
+test("static Omarchy 4.5+ compatibility checker validates repos, manifests, and QML patterns", async () => {
+  const {
+    buildFixPrompt,
+    checkQmlCompatibility,
+    checkRepositoryReadiness,
+    parseGitHubRepoInput,
+  } = await import(new URL("../site/assets/js/compat-check.js", import.meta.url));
+
+  assert.deepEqual(parseGitHubRepoInput("https://github.com/acme/omarchy-clock.git"), {
+    owner: "acme",
+    repo: "omarchy-clock",
+    slug: "acme/omarchy-clock",
+    url: "https://github.com/acme/omarchy-clock",
+  });
+  assert.equal(parseGitHubRepoInput("acme/omarchy-clock")?.slug, "acme/omarchy-clock");
+  assert.equal(parseGitHubRepoInput("https://example.com/acme/clock"), null);
+
+  const cleanReport = checkRepositoryReadiness({
+    treeEntries: [
+      { path: "manifest.json", type: "blob", mode: "100644" },
+      { path: "BarWidget.qml", type: "blob", mode: "100644" },
+      { path: "README.md", type: "blob", mode: "100644" },
+      { path: "LICENSE", type: "blob", mode: "100644" },
+      { path: "preview.png", type: "blob", mode: "100644" },
+    ],
+    manifest: {
+      schemaVersion: 1,
+      id: "io.github.acme.clean-widget",
+      name: "Clean Widget",
+      version: "1.0.0",
+      author: "Acme",
+      description: "A clean Omarchy 4.5+ widget.",
+      kinds: ["bar-widget"],
+      entryPoints: { barWidget: "BarWidget.qml" },
+      barWidget: { defaultSection: "centerEnd" },
+    },
+    qmlFiles: [{
+      path: "BarWidget.qml",
+      content: `import QtQuick
+import qs.Commons as Commons
+import qs.Ui
+// Comment mentioning Color.background should not trigger
+BarWidget {
+  readonly property bool isVert: root.vertical
+  Rectangle { color: Commons.Color.background; border.color: root.barForeground }
+}`,
+    }],
+    textFiles: [{ path: "README.md", content: "# Clean Widget\nomarchy plugin add https://github.com/acme/clean-widget.git" }],
+    catalogIds: new Set(["io.github.other.widget"]),
+  });
+  assert.equal(cleanReport.status, "compatible");
+  assert.equal(cleanReport.errors.length, 0);
+  assert.equal(cleanReport.warnings.length, 0);
+  assert.equal(buildFixPrompt("https://github.com/acme/clean-widget", cleanReport), "");
+
+  const brokenQml = checkQmlCompatibility([{
+    path: "Panel.qml",
+    content: `import QtQuick
+import qs.Commons
+import qs.Ui
+Panel {
+  Rectangle { color: Color.background }
+  Text { color: Commons.Color.fg }
+  Component.onCompleted: {
+    shell.serviceFor("omarchy.lock")
+    pluginRegistry.firstPartyPlugins
+    Quickshell.execDetached(["quickshell", "-p", "other.qml"])
+  }
+}`,
+  }], { kinds: ["bar-widget"], entryPoints: { barWidget: "Panel.qml" } });
+  const ids = new Set(brokenQml.map((item) => item.id));
+  assert.ok(ids.has("qt612-unqualified-color"));
+  assert.ok(ids.has("legacy-bg-fg-color-key"));
+  assert.ok(ids.has("third-party-service-restricted"));
+  assert.ok(ids.has("third-party-registry-restricted"));
+  assert.ok(ids.has("second-quickshell-process"));
+  assert.ok(ids.has("bar-widget-no-vertical-support"));
+
+  const brokenRepo = checkRepositoryReadiness({
+    treeEntries: [
+      { path: "manifest.json", type: "blob", mode: "100644" },
+      { path: "link.qml", type: "blob", mode: "120000" },
+    ],
+    manifest: {
+      schemaVersion: "1",
+      id: "omarchy.bad",
+      name: "Bad",
+      version: "1.0.0",
+      kinds: ["bar-widget"],
+      entryPoints: { barWidget: "Missing.qml" },
+    },
+    qmlFiles: [],
+    textFiles: [{ path: "install.sh", content: "echo 'user ALL=(ALL) NOPASSWD: ALL'" }],
+  });
+  assert.equal(brokenRepo.status, "incompatible");
+  const repoErrorIds = new Set(brokenRepo.errors.map((item) => item.id));
+  assert.ok(repoErrorIds.has("repo-symlinks"));
+  assert.ok(repoErrorIds.has("manifest-schema-version"));
+  assert.ok(repoErrorIds.has("manifest-id-reserved"));
+  assert.ok(repoErrorIds.has("manifest-entrypoint-missing"));
+  assert.ok(repoErrorIds.has("repo-readme-missing"));
+  assert.ok(repoErrorIds.has("repo-license-missing"));
+  assert.ok(repoErrorIds.has("security-sudoers-all"));
+  const fixPrompt = buildFixPrompt("https://github.com/acme/bad", brokenRepo);
+  assert.match(fixPrompt, /omarchy plugin validate/);
+  assert.match(fixPrompt, /Unsupported schemaVersion/);
 });
