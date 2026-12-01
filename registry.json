@@ -2,9 +2,12 @@
   "retiredPluginIds": [
     "aaron.substack",
     "aayork.vibeshot",
+    "acp.omascribe",
     "agent-bar.usage",
+    "anothadev.eglo-light",
     "arbi.media-hub",
     "ayande.tokentracker",
+    "azeroht.idler",
     "better.displays",
     "blindtype",
     "bt.codecs",
@@ -14,7 +17,9 @@
     "com.github.linuxgameruk.deepseek-harness-switch",
     "com.github.linuxgameruk.ollama-status",
     "com.github.linuxgameruk.omadeck",
+    "com.github.linuxgameruk.omafinsight",
     "com.zondor.tidalweb",
+    "cswap.accounts",
     "daedalus.razer",
     "data-goblin.fileblade",
     "data-goblin.fileblade-hooks",
@@ -37,6 +42,10 @@
     "io.github.aayush9029.omatype",
     "io.github.aayush9029.super-space",
     "io.github.akton1.hub",
+    "io.github.amitcpatel.elgato-control",
+    "io.github.amitcpatel.homearchy",
+    "io.github.amitcpatel.omabar-drawer",
+    "io.github.amitcpatel.xeneon-edge",
     "io.github.asdecided.wayfinder",
     "io.github.callmeathul.brand-effects",
     "io.github.ch3w3y.wallpaper-gallery",
@@ -56,8 +65,10 @@
     "io.github.itsdotdev.dock",
     "io.github.itsdotdev.youtube-music",
     "io.github.itsgg.readline-keys",
+    "io.github.jalv13.roku",
     "io.github.jccl1706.localsend",
     "io.github.jkro.miners",
+    "io.github.ks7-10.pulse",
     "io.github.linuxgameruk.ollama-cloud-api",
     "io.github.lubabs770.gamut",
     "io.github.lukebest.omartwins",
@@ -78,9 +89,14 @@
     "io.github.sykesthelord.bar-drawer",
     "io.github.sykesthelord.workspaces",
     "io.github.taisau.location",
+    "io.github.terrifiedbug.omayap",
+    "io.github.thebenwalther.switchboard",
+    "io.github.thomasvez.depaudit",
+    "io.github.thomasvez.proximity",
     "io.github.tonybeal40.fieldknown",
     "io.github.tymurbogach.any-monitor",
     "io.github.weedwhitesandwine.plug",
+    "jalv13.token-maxxer-hub",
     "jfarr.drawer",
     "kc.omarchy-menubar-manager",
     "keasbeexd.hskmouse",
@@ -100,10 +116,13 @@
     "nagualcode.speakercorners",
     "nagualcode.thetinybuttons",
     "nagualcode.touchflow",
+    "oma.borg",
+    "omaplug",
     "omarchy-wvkbd",
     "ompom.bar",
     "ompom.engine",
     "ozdil.omasend",
+    "paisen.japanese-ime",
     "paisen.omo-anitrack",
     "pick.screenshot",
     "plugin.hider",
@@ -130,6 +149,7 @@
     "theme-picker",
     "tomstiani.netbird",
     "ucmz851.omatorrent",
+    "vitals",
     "wallpapermanager",
     "wallpaperomarchymanager",
     "warexpor.bar",
@@ -4394,25 +4414,6 @@
       }
     },
     {
-      "repo": "https://github.com/Jalv13/omarchy-roku-remote",
-      "type": "plugin-source",
-      "addedAt": "2026-08-12",
-      "listedAt": "2026-08-12T04:54:49.868Z",
-      "listingValidatedCommit": "eee991425b7a4432d769cf65dde0c711c88f73fb",
-      "listingValidatedAt": "2026-08-12T04:54:49.868Z",
-      "listingValidatedBranch": "main",
-      "plugins": {
-        "io.github.jalv13.roku": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "media",
-            "quickshell"
-          ]
-        }
-      }
-    },
-    {
       "repo": "https://github.com/ssandys/galley",
       "type": "plugin-source",
       "addedAt": "2026-08-12",
@@ -5306,23 +5307,6 @@
           "category": "Widgets",
           "tags": [
             "media"
-          ]
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/niraletter/vitals",
-      "type": "plugin-source",
-      "addedAt": "2026-08-12",
-      "listedAt": "2026-08-12T20:20:17.707Z",
-      "listingValidatedCommit": "08f8edaba81738d14a123aacc3f0c905634e8fb8",
-      "listingValidatedAt": "2026-08-12T20:20:17.707Z",
-      "listingValidatedBranch": "main",
-      "plugins": {
-        "vitals": {
-          "category": "System",
-          "tags": [
-            "system"
           ]
         }
       }
@@ -15295,40 +15279,6 @@
           "tags": [
             "quickshell",
             "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/Jalv13/token-maxxer-hub",
-      "type": "plugin-source",
-      "addedAt": "2026-08-17",
-      "listedAt": "2026-08-17T02:31:36.319Z",
-      "listingValidatedCommit": "75f34d6171e6a420c41149900cd3c1a8fdb81b51",
-      "listingValidatedAt": "2026-08-17T02:31:36.319Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jalv13/token-maxxer-hub",
-        "pluginIds": [
-          "jalv13.token-maxxer-hub"
-        ],
-        "commit": "75f34d6171e6a420c41149900cd3c1a8fdb81b51",
-        "checkedAt": "2026-08-16T18:02:36.714Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "jalv13.token-maxxer-hub": {
-          "category": "Developer Tools",
-          "tags": [
-            "ai",
-            "bar",
-            "quickshell"
           ],
           "manifestPath": "manifest.json"
         }
@@ -40177,40 +40127,6 @@
       }
     },
     {
-      "repo": "https://github.com/amitcpatel/omarchy-elgato-control",
-      "type": "plugin-source",
-      "addedAt": "2026-08-21",
-      "listedAt": "2026-08-21T00:30:01.977Z",
-      "listingValidatedCommit": "5170907ff657499e61ea7a4dd81cccb730ef52ca",
-      "listingValidatedAt": "2026-08-21T00:30:01.977Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "amitcpatel/omarchy-elgato-control",
-        "pluginIds": [
-          "io.github.amitcpatel.elgato-control"
-        ],
-        "commit": "5170907ff657499e61ea7a4dd81cccb730ef52ca",
-        "checkedAt": "2026-08-21T00:30:01.954Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.amitcpatel.elgato-control": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/RobGilto/ask-omarchy",
       "type": "plugin-source",
       "addedAt": "2026-08-21",
@@ -40419,112 +40335,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/amitcpatel/omascribe",
-      "type": "plugin-source",
-      "addedAt": "2026-08-21",
-      "listedAt": "2026-08-21T00:38:33.149Z",
-      "listingValidatedCommit": "b31f65dfa3f3d52bbc28bec55ea0d90e89fd46f7",
-      "listingValidatedAt": "2026-08-23T01:34:25.777Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "amitcpatel/omascribe",
-        "pluginIds": [
-          "acp.omascribe"
-        ],
-        "commit": "b31f65dfa3f3d52bbc28bec55ea0d90e89fd46f7",
-        "checkedAt": "2026-08-23T01:34:25.776Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "acp.omascribe": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell",
-            "ai"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "amitcpatel/omascribe",
-        "pluginIds": [
-          "acp.omascribe"
-        ],
-        "commit": "b31f65dfa3f3d52bbc28bec55ea0d90e89fd46f7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-23T01:34:25.776Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-23T00:47:35.877Z",
-        "requestEventId": 29861305817,
-        "requestedAt": "2026-08-23T01:33:52Z",
-        "reviewedAt": "2026-08-23T01:34:25.777Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "7ef83a85912215b860b215eccab0932a1e7475a1",
-          "validatedAt": "2026-08-21T00:38:33.149Z",
-          "branch": "main",
-          "supersededAt": "2026-08-23T01:34:25.777Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "amitcpatel/omascribe",
-            "pluginIds": [
-              "acp.omascribe"
-            ],
-            "commit": "7ef83a85912215b860b215eccab0932a1e7475a1",
-            "checkedAt": "2026-08-21T00:38:33.127Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "amitcpatel/omascribe",
-            "pluginIds": [
-              "acp.omascribe"
-            ],
-            "commit": "7ef83a85912215b860b215eccab0932a1e7475a1",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-08-21T00:38:33.127Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "service-management",
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-08-21T00:36:48.864Z",
-            "requestEventId": 29776369150,
-            "requestedAt": "2026-08-21T00:38:15Z",
-            "reviewedAt": "2026-08-21T00:38:33.127Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/boyoyooo/glucomarchy",
@@ -47647,39 +47457,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/amitcpatel/omabar-drawer",
-      "type": "plugin-source",
-      "addedAt": "2026-08-21",
-      "listedAt": "2026-08-21T15:27:28.776Z",
-      "listingValidatedCommit": "4d0a8fd68ab47d9e4c60ae0f1f2468fa105719b2",
-      "listingValidatedAt": "2026-08-21T15:27:28.776Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "amitcpatel/omabar-drawer",
-        "pluginIds": [
-          "io.github.amitcpatel.omabar-drawer"
-        ],
-        "commit": "4d0a8fd68ab47d9e4c60ae0f1f2468fa105719b2",
-        "checkedAt": "2026-08-21T15:27:28.758Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.amitcpatel.omabar-drawer": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/Roman-Weisman/ovaxry",
@@ -56018,62 +55795,6 @@
       }
     },
     {
-      "repo": "https://github.com/amitcpatel/omarchy-homearchy",
-      "type": "plugin-source",
-      "addedAt": "2026-08-22",
-      "listedAt": "2026-08-22T20:32:23.203Z",
-      "listingValidatedCommit": "94b7b1be9703e48ed1c2af3172d507632a3fe918",
-      "listingValidatedAt": "2026-08-23T01:35:44.121Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "amitcpatel/omarchy-homearchy",
-        "pluginIds": [
-          "io.github.amitcpatel.homearchy"
-        ],
-        "commit": "94b7b1be9703e48ed1c2af3172d507632a3fe918",
-        "checkedAt": "2026-08-23T01:35:44.121Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.amitcpatel.homearchy": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "57f731700f66822b03bd9a0e9856d05988cd1cec",
-          "validatedAt": "2026-08-22T20:32:23.203Z",
-          "branch": "main",
-          "supersededAt": "2026-08-23T01:35:44.121Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "amitcpatel/omarchy-homearchy",
-            "pluginIds": [
-              "io.github.amitcpatel.homearchy"
-            ],
-            "commit": "57f731700f66822b03bd9a0e9856d05988cd1cec",
-            "checkedAt": "2026-08-22T20:32:23.180Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/brianspragge/videocorner",
       "type": "plugin-source",
       "addedAt": "2026-08-22",
@@ -57820,40 +57541,6 @@
       ]
     },
     {
-      "repo": "https://github.com/thebenwalther/omarchy-switchboard",
-      "type": "plugin-source",
-      "addedAt": "2026-08-22",
-      "listedAt": "2026-08-22T23:22:18.695Z",
-      "listingValidatedCommit": "0ead290b18e35ab994404b9e9bcffc8f6e5987e5",
-      "listingValidatedAt": "2026-08-22T23:22:18.695Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "thebenwalther/omarchy-switchboard",
-        "pluginIds": [
-          "io.github.thebenwalther.switchboard"
-        ],
-        "commit": "0ead290b18e35ab994404b9e9bcffc8f6e5987e5",
-        "checkedAt": "2026-08-22T23:22:18.669Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.thebenwalther.switchboard": {
-          "category": "Desktop",
-          "tags": [
-            "hyprland",
-            "quickshell",
-            "workspaces"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/adamritter/omarchy-agent-threads",
       "type": "plugin-source",
       "addedAt": "2026-08-22",
@@ -58841,291 +58528,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/fross100/omaplug",
-      "type": "plugin-source",
-      "addedAt": "2026-08-23",
-      "listedAt": "2026-08-23T02:15:01.426Z",
-      "listingValidatedCommit": "64df56e876846247ded550890c52b7b190776b3e",
-      "listingValidatedAt": "2026-10-06T02:13:16.196Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "fross100/omaplug",
-        "pluginIds": [
-          "omaplug"
-        ],
-        "commit": "64df56e876846247ded550890c52b7b190776b3e",
-        "checkedAt": "2026-10-06T02:13:16.196Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "omaplug": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "eb235969af427646ebd7b00082b44effe49efb5b",
-          "validatedAt": "2026-08-23T02:15:01.426Z",
-          "branch": "main",
-          "supersededAt": "2026-08-23T09:49:45.032Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "eb235969af427646ebd7b00082b44effe49efb5b",
-            "checkedAt": "2026-08-23T02:15:01.399Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "d2f60f34a8da8270db40414052b150df6d5eabc5",
-          "validatedAt": "2026-08-23T09:49:45.032Z",
-          "branch": "main",
-          "supersededAt": "2026-08-23T16:14:47.752Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "d2f60f34a8da8270db40414052b150df6d5eabc5",
-            "checkedAt": "2026-08-23T09:49:45.031Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "b47520e888793eddfedbac27f9252c6456a05739",
-          "validatedAt": "2026-08-23T16:14:47.752Z",
-          "branch": "main",
-          "supersededAt": "2026-08-23T17:39:20.421Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "b47520e888793eddfedbac27f9252c6456a05739",
-            "checkedAt": "2026-08-23T16:14:47.751Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "8af78d97ec1e34ca7f65ca5a785dd26828ecbdd4",
-          "validatedAt": "2026-08-23T17:39:20.421Z",
-          "branch": "main",
-          "supersededAt": "2026-08-26T21:02:35.180Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "8af78d97ec1e34ca7f65ca5a785dd26828ecbdd4",
-            "checkedAt": "2026-08-23T17:39:20.421Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "529190428a227ee162bcc42f3246e37274531758",
-          "validatedAt": "2026-08-26T21:02:35.180Z",
-          "branch": "main",
-          "supersededAt": "2026-08-27T17:21:58.955Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "529190428a227ee162bcc42f3246e37274531758",
-            "checkedAt": "2026-08-26T21:02:35.180Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        },
-        {
-          "commit": "7059e0fba661f7c1ce0d6a7309aad3879274c1e1",
-          "validatedAt": "2026-08-27T17:21:58.955Z",
-          "branch": "main",
-          "supersededAt": "2026-09-02T02:25:55.878Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "7059e0fba661f7c1ce0d6a7309aad3879274c1e1",
-            "checkedAt": "2026-08-27T17:21:58.955Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "7059e0fba661f7c1ce0d6a7309aad3879274c1e1",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-08-27T17:21:58.955Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-08-26T23:47:14.067Z",
-            "requestEventId": 30117395478,
-            "requestedAt": "2026-08-27T16:35:35Z",
-            "reviewedAt": "2026-08-27T17:21:58.955Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "c8c53ecb1cc8afa39e6698b6ae7e6f780183630f",
-          "validatedAt": "2026-09-02T02:25:55.878Z",
-          "branch": "main",
-          "supersededAt": "2026-09-13T11:23:42.265Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "c8c53ecb1cc8afa39e6698b6ae7e6f780183630f",
-            "checkedAt": "2026-09-02T02:25:55.878Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "c8c53ecb1cc8afa39e6698b6ae7e6f780183630f",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-09-02T02:25:55.878Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-09-01T16:30:55.159Z",
-            "requestEventId": 30383447382,
-            "requestedAt": "2026-09-02T00:47:09Z",
-            "reviewedAt": "2026-09-02T02:25:55.878Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "efa46690991ea59c3c290456807545dd7350dc03",
-          "validatedAt": "2026-09-13T11:23:42.265Z",
-          "branch": "main",
-          "supersededAt": "2026-10-02T08:55:27.469Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "efa46690991ea59c3c290456807545dd7350dc03",
-            "checkedAt": "2026-09-13T11:23:42.265Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "efa46690991ea59c3c290456807545dd7350dc03",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-09-13T11:23:42.265Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "installer"
-            ],
-            "reviewedBaselineCheckedAt": "2026-09-12T09:45:36.528Z",
-            "requestEventId": 31050360893,
-            "requestedAt": "2026-09-13T11:14:32Z",
-            "reviewedAt": "2026-09-13T11:23:42.265Z",
-            "reviewer": "HANCORE-linux"
-          }
-        },
-        {
-          "commit": "9da73fc13fc2027be5b44915b4ab89440beb74ab",
-          "validatedAt": "2026-10-02T08:55:27.469Z",
-          "branch": "main",
-          "supersededAt": "2026-10-06T02:13:16.196Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "fross100/omaplug",
-            "pluginIds": [
-              "omaplug"
-            ],
-            "commit": "9da73fc13fc2027be5b44915b4ab89440beb74ab",
-            "checkedAt": "2026-10-02T08:55:27.469Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/flaviomedeiros/rssheadlines",
@@ -111943,63 +111345,6 @@
       }
     },
     {
-      "repo": "https://github.com/thomasvez/omarchy-depaudit",
-      "type": "plugin-source",
-      "addedAt": "2026-08-30",
-      "listedAt": "2026-08-30T07:20:33.971Z",
-      "listingValidatedCommit": "b02a9861db75d5b359772784e2c4494d65052b89",
-      "listingValidatedAt": "2026-08-30T07:20:33.971Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "thomasvez/omarchy-depaudit",
-        "pluginIds": [
-          "io.github.thomasvez.depaudit"
-        ],
-        "commit": "b02a9861db75d5b359772784e2c4494d65052b89",
-        "checkedAt": "2026-08-30T07:20:33.921Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "thomasvez/omarchy-depaudit",
-        "pluginIds": [
-          "io.github.thomasvez.depaudit"
-        ],
-        "commit": "b02a9861db75d5b359772784e2c4494d65052b89",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-30T07:20:33.921Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-29T16:57:07.958Z",
-        "requestEventId": 30229800124,
-        "requestedAt": "2026-08-30T06:49:03Z",
-        "reviewedAt": "2026-08-30T07:20:33.922Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.thomasvez.depaudit": {
-          "category": "Developer Tools",
-          "tags": [
-            "security",
-            "bar",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/evertonmj/ever-telemetry",
       "type": "plugin-source",
       "addedAt": "2026-08-30",
@@ -117312,46 +116657,6 @@
           "category": "Productivity",
           "tags": [
             "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/5t0ll1/omaborg",
-      "repositoryIdentity": {
-        "schemaVersion": 1,
-        "nodeId": "R_kgDOUE3qkQ",
-        "databaseId": 1347283601,
-        "previousRepositories": [
-          "5t0ll1/oma-borg"
-        ]
-      },
-      "type": "plugin-source",
-      "addedAt": "2026-08-30",
-      "listedAt": "2026-08-30T17:06:56.683Z",
-      "listingValidatedCommit": "30860a7c8537cf32d03d4b285e4022c9817db351",
-      "listingValidatedAt": "2026-08-30T17:06:56.683Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "5t0ll1/oma-borg",
-        "pluginIds": [
-          "oma.borg"
-        ],
-        "commit": "30860a7c8537cf32d03d4b285e4022c9817db351",
-        "checkedAt": "2026-08-30T17:06:56.627Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "oma.borg": {
-          "category": "System",
-          "tags": [
-            "system"
           ],
           "manifestPath": "manifest.json"
         }
@@ -127337,67 +126642,6 @@
             "bar",
             "hyprland",
             "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/Praveensenpai/omarchy-japanese-ime",
-      "type": "plugin-source",
-      "addedAt": "2026-08-31",
-      "listedAt": "2026-08-31T23:38:05.180Z",
-      "listingValidatedCommit": "247f30bc88e093be43aa04322fc50253951c2bb5",
-      "listingValidatedAt": "2026-08-31T23:38:05.180Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "praveensenpai/omarchy-japanese-ime",
-        "pluginIds": [
-          "paisen.japanese-ime"
-        ],
-        "commit": "247f30bc88e093be43aa04322fc50253951c2bb5",
-        "checkedAt": "2026-08-31T23:38:05.119Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "praveensenpai/omarchy-japanese-ime",
-        "pluginIds": [
-          "paisen.japanese-ime"
-        ],
-        "commit": "247f30bc88e093be43aa04322fc50253951c2bb5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-31T23:38:05.119Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-31T23:35:07.789Z",
-        "requestEventId": 30311860014,
-        "requestedAt": "2026-08-31T23:37:22Z",
-        "reviewedAt": "2026-08-31T23:38:05.119Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "paisen.japanese-ime": {
-          "category": "Widgets",
-          "tags": [
-            "bar"
           ],
           "manifestPath": "manifest.json",
           "installation": {
@@ -148615,44 +147859,6 @@
       }
     },
     {
-      "repo": "https://github.com/amitcpatel/omarchy-xeneon-edge",
-      "type": "plugin-source",
-      "addedAt": "2026-09-04",
-      "listedAt": "2026-09-04T20:42:18.992Z",
-      "listingValidatedCommit": "01ac7119ab183a020bd89672b92e7723cbe3b532",
-      "listingValidatedAt": "2026-09-04T20:42:18.992Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "amitcpatel/omarchy-xeneon-edge",
-        "pluginIds": [
-          "io.github.amitcpatel.xeneon-edge"
-        ],
-        "commit": "01ac7119ab183a020bd89672b92e7723cbe3b532",
-        "checkedAt": "2026-09-04T20:42:18.928Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.amitcpatel.xeneon-edge": {
-          "category": "Hardware",
-          "tags": [
-            "hyprland",
-            "system",
-            "power-management"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/DanSmith888/omarchy-bandwidth",
       "type": "plugin-source",
       "addedAt": "2026-09-04",
@@ -157068,63 +156274,6 @@
       }
     },
     {
-      "repo": "https://github.com/Hylkw213/omaclaude-swap",
-      "type": "plugin-source",
-      "addedAt": "2026-09-06",
-      "listedAt": "2026-09-06T02:43:55.507Z",
-      "listingValidatedCommit": "8c17c9953d88876e9cc010635d840bb2961707f0",
-      "listingValidatedAt": "2026-09-06T02:43:55.507Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "hylkw213/omaclaude-swap",
-        "pluginIds": [
-          "cswap.accounts"
-        ],
-        "commit": "8c17c9953d88876e9cc010635d840bb2961707f0",
-        "checkedAt": "2026-09-06T02:43:55.443Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hylkw213/omaclaude-swap",
-        "pluginIds": [
-          "cswap.accounts"
-        ],
-        "commit": "8c17c9953d88876e9cc010635d840bb2961707f0",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-06T02:43:55.443Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-05T14:51:59.532Z",
-        "requestEventId": 30627673512,
-        "requestedAt": "2026-09-06T02:28:54Z",
-        "reviewedAt": "2026-09-06T02:43:55.443Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "cswap.accounts": {
-          "category": "Productivity",
-          "tags": [
-            "ai"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/0-CYBERDYNE-SYSTEMS-0/terminal-theme-studio",
       "type": "plugin-source",
       "addedAt": "2026-09-06",
@@ -164690,63 +163839,6 @@
             "bar",
             "ai",
             "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/thomasvez/omarchy-bluetooth-proximity-lock",
-      "type": "plugin-source",
-      "addedAt": "2026-09-08",
-      "listedAt": "2026-09-08T09:42:22.201Z",
-      "listingValidatedCommit": "eba6217e3ee4b0ae406e9550e1e3c506001608cf",
-      "listingValidatedAt": "2026-09-08T09:42:22.201Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "thomasvez/omarchy-bluetooth-proximity-lock",
-        "pluginIds": [
-          "io.github.thomasvez.proximity"
-        ],
-        "commit": "eba6217e3ee4b0ae406e9550e1e3c506001608cf",
-        "checkedAt": "2026-09-08T09:42:22.133Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "thomasvez/omarchy-bluetooth-proximity-lock",
-        "pluginIds": [
-          "io.github.thomasvez.proximity"
-        ],
-        "commit": "eba6217e3ee4b0ae406e9550e1e3c506001608cf",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-08T09:42:22.133Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-07T08:16:04.001Z",
-        "requestEventId": 30744769842,
-        "requestedAt": "2026-09-08T09:41:15Z",
-        "reviewedAt": "2026-09-08T09:42:22.133Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.thomasvez.proximity": {
-          "category": "System",
-          "tags": [
-            "power-management",
-            "bar",
-            "security"
           ],
           "manifestPath": "manifest.json"
         }
@@ -189261,63 +188353,6 @@
       ]
     },
     {
-      "repo": "https://github.com/LinuxGamerUK/omafinsight",
-      "type": "plugin-source",
-      "addedAt": "2026-09-12",
-      "listedAt": "2026-09-12T09:49:30.359Z",
-      "listingValidatedCommit": "b90348cb3463214d119135136da105b572919cbe",
-      "listingValidatedAt": "2026-09-12T09:49:30.359Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "linuxgameruk/omafinsight",
-        "pluginIds": [
-          "com.github.linuxgameruk.omafinsight"
-        ],
-        "commit": "b90348cb3463214d119135136da105b572919cbe",
-        "checkedAt": "2026-09-12T09:49:30.280Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "linuxgameruk/omafinsight",
-        "pluginIds": [
-          "com.github.linuxgameruk.omafinsight"
-        ],
-        "commit": "b90348cb3463214d119135136da105b572919cbe",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-12T09:49:30.280Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-12T09:46:21.239Z",
-        "requestEventId": 31017296094,
-        "requestedAt": "2026-09-12T09:48:13Z",
-        "reviewedAt": "2026-09-12T09:49:30.280Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "com.github.linuxgameruk.omafinsight": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/BibekBhusal0/omarchy-better-media",
       "type": "plugin-source",
       "addedAt": "2026-09-12",
@@ -191551,40 +190586,6 @@
           "category": "Appearance",
           "tags": [
             "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/KS7-10/omarchy-pulse",
-      "type": "plugin-source",
-      "addedAt": "2026-09-13",
-      "listedAt": "2026-09-13T11:58:02.186Z",
-      "listingValidatedCommit": "b9c871219d2865f0c906f041984c95e4b5452881",
-      "listingValidatedAt": "2026-09-13T11:58:02.186Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ks7-10/omarchy-pulse",
-        "pluginIds": [
-          "io.github.ks7-10.pulse"
-        ],
-        "commit": "b9c871219d2865f0c906f041984c95e4b5452881",
-        "checkedAt": "2026-09-13T11:58:02.116Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.ks7-10.pulse": {
-          "category": "System",
-          "tags": [
-            "system",
-            "bar",
-            "quickshell"
           ],
           "manifestPath": "manifest.json"
         }
@@ -200244,69 +199245,6 @@
       }
     },
     {
-      "repo": "https://github.com/TerrifiedBug/omayap",
-      "type": "plugin-source",
-      "addedAt": "2026-09-15",
-      "listedAt": "2026-09-15T19:40:13.595Z",
-      "listingValidatedCommit": "29e33ae5cdbc9c84c34a88e4320e542eeb3f99a6",
-      "listingValidatedAt": "2026-09-15T19:40:13.595Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "terrifiedbug/omayap",
-        "pluginIds": [
-          "io.github.terrifiedbug.omayap"
-        ],
-        "commit": "29e33ae5cdbc9c84c34a88e4320e542eeb3f99a6",
-        "checkedAt": "2026-09-15T19:40:13.511Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "terrifiedbug/omayap",
-        "pluginIds": [
-          "io.github.terrifiedbug.omayap"
-        ],
-        "commit": "29e33ae5cdbc9c84c34a88e4320e542eeb3f99a6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-15T19:40:13.511Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-14T16:40:31.871Z",
-        "requestEventId": 31198512315,
-        "requestedAt": "2026-09-15T19:26:35Z",
-        "reviewedAt": "2026-09-15T19:40:13.511Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.terrifiedbug.omayap": {
-          "category": "Productivity",
-          "tags": [
-            "ai",
-            "media",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/r0b0tlab/omarchy-hermes-usage",
       "type": "plugin-source",
       "addedAt": "2026-09-15",
@@ -205517,64 +204455,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/anothaDev/omarchy-eglo-light",
-      "type": "plugin-source",
-      "addedAt": "2026-09-16",
-      "listedAt": "2026-09-16T08:05:39.054Z",
-      "listingValidatedCommit": "05bf1d088b598adefe5185ae1b48d2862254dd66",
-      "listingValidatedAt": "2026-09-16T08:05:39.054Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "anothadev/omarchy-eglo-light",
-        "pluginIds": [
-          "anothadev.eglo-light"
-        ],
-        "commit": "05bf1d088b598adefe5185ae1b48d2862254dd66",
-        "checkedAt": "2026-09-16T08:05:38.969Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "anothadev/omarchy-eglo-light",
-        "pluginIds": [
-          "anothadev.eglo-light"
-        ],
-        "commit": "05bf1d088b598adefe5185ae1b48d2862254dd66",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-16T08:05:38.969Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-15T18:22:26.080Z",
-        "requestEventId": 31229517720,
-        "requestedAt": "2026-09-16T08:04:10Z",
-        "reviewedAt": "2026-09-16T08:05:38.969Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "anothadev.eglo-light": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/ReidenXerx/omarchy-barber",
@@ -261742,115 +260622,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/azeroht/idler",
-      "type": "plugin-source",
-      "addedAt": "2026-09-25",
-      "listedAt": "2026-09-25T18:13:50.289Z",
-      "listingValidatedCommit": "877f90f042b30ee3ca30a8a1960e41b94d0ea0e5",
-      "listingValidatedAt": "2026-09-29T15:00:42.728Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "azeroht/idler",
-        "pluginIds": [
-          "azeroht.idler"
-        ],
-        "commit": "877f90f042b30ee3ca30a8a1960e41b94d0ea0e5",
-        "checkedAt": "2026-09-29T15:00:42.728Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build"
-        ]
-      },
-      "plugins": {
-        "azeroht.idler": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "azeroht/idler",
-        "pluginIds": [
-          "azeroht.idler"
-        ],
-        "commit": "877f90f042b30ee3ca30a8a1960e41b94d0ea0e5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-29T15:00:42.728Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-28T17:57:28.638Z",
-        "requestEventId": 32084884158,
-        "requestedAt": "2026-09-29T13:51:37Z",
-        "reviewedAt": "2026-09-29T15:00:42.728Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "6586e622b1c92caa355f4e0c57faa8e4a4e9f318",
-          "validatedAt": "2026-09-25T18:13:50.289Z",
-          "branch": "main",
-          "supersededAt": "2026-09-29T15:00:42.728Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "azeroht/idler",
-            "pluginIds": [
-              "azeroht.idler"
-            ],
-            "commit": "6586e622b1c92caa355f4e0c57faa8e4a4e9f318",
-            "checkedAt": "2026-09-25T18:13:50.187Z",
-            "outcome": "review-required",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": [
-              "privilege",
-              "package-manager",
-              "remote-build"
-            ]
-          },
-          "maintainerVerificationReview": {
-            "schemaVersion": 1,
-            "repository": "azeroht/idler",
-            "pluginIds": [
-              "azeroht.idler"
-            ],
-            "commit": "6586e622b1c92caa355f4e0c57faa8e4a4e9f318",
-            "baselineVersion": "3",
-            "enforcementMode": "selective",
-            "baselineCheckedAt": "2026-09-25T18:13:50.187Z",
-            "baselineOutcome": "review-required",
-            "findings": [],
-            "capabilities": [
-              "privilege",
-              "package-manager",
-              "remote-build"
-            ],
-            "reviewedBaselineCheckedAt": "2026-09-25T17:35:20.022Z",
-            "requestEventId": 31854341770,
-            "requestedAt": "2026-09-25T17:46:57Z",
-            "reviewedAt": "2026-09-25T18:13:50.187Z",
-            "reviewer": "HANCORE-linux"
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/grunkan/runalyzer",
