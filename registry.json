@@ -272839,8 +272839,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:40:46.052Z",
-      "listingValidatedCommit": "3f44e8a8332cab0254317dd4404b7c202c662224",
-      "listingValidatedAt": "2026-10-13T15:55:33.244Z",
+      "listingValidatedCommit": "dafaf5eccd157842ad19bb28902c1bf1c02d11f4",
+      "listingValidatedAt": "2026-12-01T05:28:09.061Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -272849,8 +272849,8 @@
         "pluginIds": [
           "foamy.syncthing"
         ],
-        "commit": "3f44e8a8332cab0254317dd4404b7c202c662224",
-        "checkedAt": "2026-10-13T15:55:33.244Z",
+        "commit": "dafaf5eccd157842ad19bb28902c1bf1c02d11f4",
+        "checkedAt": "2026-12-01T05:28:09.061Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -273019,6 +273019,55 @@
             "reviewedAt": "2026-10-10T19:01:43.153Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3f44e8a8332cab0254317dd4404b7c202c662224",
+          "validatedAt": "2026-10-13T15:55:33.244Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T05:28:09.061Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-syncthing",
+            "pluginIds": [
+              "foamy.syncthing"
+            ],
+            "commit": "3f44e8a8332cab0254317dd4404b7c202c662224",
+            "checkedAt": "2026-10-13T15:55:33.244Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foamrider/foamy-syncthing",
+            "pluginIds": [
+              "foamy.syncthing"
+            ],
+            "commit": "3f44e8a8332cab0254317dd4404b7c202c662224",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-13T15:55:33.244Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-13T05:11:57.048Z",
+            "requestEventId": 33149255450,
+            "requestedAt": "2026-10-13T15:52:23Z",
+            "reviewedAt": "2026-10-13T15:55:33.244Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -273027,10 +273076,10 @@
         "pluginIds": [
           "foamy.syncthing"
         ],
-        "commit": "3f44e8a8332cab0254317dd4404b7c202c662224",
+        "commit": "dafaf5eccd157842ad19bb28902c1bf1c02d11f4",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-13T15:55:33.244Z",
+        "baselineCheckedAt": "2026-12-01T05:28:09.061Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -273039,10 +273088,10 @@
           "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-13T05:11:57.048Z",
-        "requestEventId": 33149255450,
-        "requestedAt": "2026-10-13T15:52:23Z",
-        "reviewedAt": "2026-10-13T15:55:33.244Z",
+        "reviewedBaselineCheckedAt": "2026-11-16T09:46:02.294Z",
+        "requestEventId": 37784876226,
+        "requestedAt": "2026-12-01T04:44:30Z",
+        "reviewedAt": "2026-12-01T05:28:09.061Z",
         "reviewer": "HANCORE-linux"
       }
     },
