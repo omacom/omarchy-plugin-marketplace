@@ -12,7 +12,7 @@ import {
 } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import {
@@ -1812,6 +1812,118 @@ test("unlabeled CLI submissions with form errors publish their own failure repor
         assert.equal(await readFile(join(directory, "issue-mutation-stop"), "utf8"), "fallback\n");
         assert.deepEqual(state.comments, [], group);
       }
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  }
+});
+
+test("sparse-checkout workflows include every local module imported by their scripts", async () => {
+  const workflowFiles = (await readdir(new URL(".github/workflows/", root)))
+    .filter((file) => file.endsWith(".yml"))
+    .sort();
+  let checkedWorkflows = 0;
+
+  for (const file of workflowFiles) {
+    const source = await readFile(new URL(`.github/workflows/${file}`, root), "utf8");
+    const sparseMatch = source.match(/sparse-checkout:\s*\|\n((?:[ \t]+\S+\n)+)/);
+    if (!sparseMatch) continue;
+    checkedWorkflows += 1;
+
+    const checkoutPaths = sparseMatch[1]
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const entrypoints = [...new Set(
+      [...source.matchAll(/\bnode\s+(scripts\/[A-Za-z0-9._/-]+\.mjs)\b/g)]
+        .map((match) => match[1]),
+    )];
+    assert.ok(entrypoints.length > 0, `${file} should reference at least one script entrypoint`);
+
+    const seen = new Set();
+    const queue = [...entrypoints];
+    while (queue.length > 0) {
+      const relativePath = queue.shift();
+      if (seen.has(relativePath)) continue;
+      seen.add(relativePath);
+
+      const covered = checkoutPaths.some(
+        (entry) => relativePath === entry || relativePath.startsWith(`${entry}/`),
+      );
+      assert.ok(
+        covered,
+        `${file} sparse-checkout is missing imported module ${relativePath}`,
+      );
+
+      const moduleSource = await readFile(new URL(relativePath, root), "utf8");
+      const baseDir = dirname(relativePath);
+      for (const match of moduleSource.matchAll(
+        /(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?["'](\.[^"']+)["']/g,
+      )) {
+        const resolved = posix.normalize(posix.join(baseDir, match[1]));
+        if (!seen.has(resolved)) queue.push(resolved);
+      }
+    }
+  }
+
+  assert.ok(checkedWorkflows >= 2, "expected sparse-checkout workflows to be verified");
+});
+
+test("validation steps fail loudly when node crashes without emitting a report marker", async () => {
+  const cases = [
+    {
+      workflow: "validate-submission.yml",
+      step: "Validate repository and manifests",
+      marker: "<!-- marketplace-validation -->",
+    },
+    {
+      workflow: "validate-plugin-update.yml",
+      step: "Validate exact plugin update",
+      marker: "<!-- marketplace-update-validation -->",
+    },
+  ];
+
+  for (const item of cases) {
+    const source = await readFile(new URL(`.github/workflows/${item.workflow}`, root), "utf8");
+    const script = workflowStepScript(source, item.step);
+    const directory = await mkdtemp(join(tmpdir(), "marketplace-validate-crash-"));
+    try {
+      const bin = join(directory, "bin");
+      const output = join(directory, "github-output");
+      await mkdir(bin);
+      await writeFile(output, "");
+
+      // Simulate ERR_MODULE_NOT_FOUND: exit code 1 with empty stdout
+      await writeFile(
+        join(bin, "node"),
+        "#!/bin/sh\necho 'Error [ERR_MODULE_NOT_FOUND]' >&2\nexit 1\n",
+      );
+      await chmod(join(bin, "node"), 0o755);
+      const crash = runWorkflowScript(script, {
+        cwd: directory,
+        env: {
+          GITHUB_OUTPUT: output,
+          PATH: `${bin}:${process.env.PATH}`,
+        },
+      });
+      assert.equal(crash.status, 2, `${item.workflow} should fail closed on empty report`);
+      assert.equal(await readFile(output, "utf8"), "", `${item.workflow} must not set needs-fixes`);
+
+      // Simulate legitimate needs-fixes report: exit code 1 with expected marker
+      await writeFile(
+        join(bin, "node"),
+        `#!/bin/sh\nprintf '%s\\n## Report\\n' '${item.marker}'\nexit 1\n`,
+      );
+      await chmod(join(bin, "node"), 0o755);
+      const needsFixes = runWorkflowScript(script, {
+        cwd: directory,
+        env: {
+          GITHUB_OUTPUT: output,
+          PATH: `${bin}:${process.env.PATH}`,
+        },
+      });
+      assert.equal(needsFixes.status, 0, `${item.workflow}: ${needsFixes.stderr}`);
+      assert.equal(await readFile(output, "utf8"), "result=needs-fixes\n");
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
