@@ -458812,6 +458812,68 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/yyhdreaM-dot/PhoneTransferPanel",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T14:31:04.878Z",
+      "listingValidatedCommit": "85103c67ced789dccf2b704d8683fe24470f3962",
+      "listingValidatedAt": "2026-12-01T14:31:04.878Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yyhdream-dot/phonetransferpanel",
+        "pluginIds": [
+          "io.github.dartist.phone-transfer"
+        ],
+        "commit": "85103c67ced789dccf2b704d8683fe24470f3962",
+        "checkedAt": "2026-12-01T14:31:04.703Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yyhdream-dot/phonetransferpanel",
+        "pluginIds": [
+          "io.github.dartist.phone-transfer"
+        ],
+        "commit": "85103c67ced789dccf2b704d8683fe24470f3962",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T14:31:04.703Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T10:50:52.669Z",
+        "requestEventId": 37839037075,
+        "requestedAt": "2026-12-01T14:30:09Z",
+        "reviewedAt": "2026-12-01T14:31:04.703Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dartist.phone-transfer": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
