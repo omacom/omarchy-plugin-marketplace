@@ -459552,6 +459552,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/muadzhdz/omamouse",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:19:59.564Z",
+      "listingValidatedCommit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+      "listingValidatedAt": "2026-12-01T15:19:59.564Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "muadzhdz/omamouse",
+        "pluginIds": [
+          "io.github.muadzhdz.omamouse"
+        ],
+        "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+        "checkedAt": "2026-12-01T15:19:59.390Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "muadzhdz/omamouse",
+        "pluginIds": [
+          "io.github.muadzhdz.omamouse"
+        ],
+        "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:19:59.390Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T08:08:27.339Z",
+        "requestEventId": 37843265917,
+        "requestedAt": "2026-12-01T15:06:33Z",
+        "reviewedAt": "2026-12-01T15:19:59.390Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.muadzhdz.omamouse": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
