@@ -459266,6 +459266,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Rockl0bster/omarchy-floating-controls",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T03:17:02.155Z",
+      "listingValidatedCommit": "a3eddb2ef43ea232723b6264c2ab4891391583dd",
+      "listingValidatedAt": "2026-12-01T03:17:02.155Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rockl0bster/omarchy-floating-controls",
+        "pluginIds": [
+          "io.github.rockl0bster.floating-controls"
+        ],
+        "commit": "a3eddb2ef43ea232723b6264c2ab4891391583dd",
+        "checkedAt": "2026-12-01T03:17:02.010Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rockl0bster/omarchy-floating-controls",
+        "pluginIds": [
+          "io.github.rockl0bster.floating-controls"
+        ],
+        "commit": "a3eddb2ef43ea232723b6264c2ab4891391583dd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T03:17:02.010Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T10:35:36.269Z",
+        "requestEventId": 37777645686,
+        "requestedAt": "2026-12-01T02:56:55Z",
+        "reviewedAt": "2026-12-01T03:17:02.010Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rockl0bster.floating-controls": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
