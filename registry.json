@@ -459815,6 +459815,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Glandular4323/omarchy-streams-radio",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T04:27:36.618Z",
+      "listingValidatedCommit": "cc1bf9abd6b0befa5976cb7391fd654b8e844282",
+      "listingValidatedAt": "2026-12-01T04:27:36.618Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "glandular4323/omarchy-streams-radio",
+        "pluginIds": [
+          "streams.radio"
+        ],
+        "commit": "cc1bf9abd6b0befa5976cb7391fd654b8e844282",
+        "checkedAt": "2026-12-01T04:27:36.454Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "streams.radio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
