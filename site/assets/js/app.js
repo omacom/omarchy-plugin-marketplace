@@ -2507,6 +2507,112 @@ function setupHeroWordmark() {
   }
 }
 
+function setupHeroDecrypt() {
+  const heading = document.querySelector(".hero-decrypt-heading");
+  if (!heading) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const nodes = [
+    heading.querySelector(".hero-decrypt-word"),
+    heading.querySelector(".hero-omarchy-text"),
+    heading.querySelector(".hero-plugins-slot"),
+  ].filter(Boolean);
+  if (!nodes.length) return;
+
+  const segments = nodes.map((el) => ({ el, text: el.textContent || "" }));
+  const totalChars = segments.reduce((sum, seg) => sum + seg.text.length, 0);
+  if (!totalChars) return;
+
+  const upperGlyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#+";
+  const lowerGlyphs = "abcdefghjkmnpqrstuvwxyz0123456789/_-:.";
+  const omarchyLink = heading.querySelector(".hero-omarchy-link");
+  const hero = document.querySelector(".market-hero") || heading;
+
+  let heroVisible = true;
+  let linkActive = false;
+  let rafId = 0;
+
+  if (omarchyLink) {
+    omarchyLink.addEventListener("mouseenter", () => { linkActive = true; restore(); });
+    omarchyLink.addEventListener("mouseleave", () => { linkActive = false; });
+    omarchyLink.addEventListener("focusin", () => { linkActive = true; restore(); });
+    omarchyLink.addEventListener("focusout", () => { linkActive = false; });
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      heroVisible = entries.some((entry) => entry.isIntersecting);
+      if (!heroVisible) restore();
+    }, { threshold: 0.1 }).observe(hero);
+  }
+
+  function randomGlyph(ch) {
+    if (ch === " ") return " ";
+    const pool = ch >= "A" && ch <= "Z" ? upperGlyphs : lowerGlyphs;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function restore() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    for (const seg of segments) {
+      if (seg.el.textContent !== seg.text) seg.el.textContent = seg.text;
+    }
+  }
+
+  function play(mode) {
+    if (document.hidden || !heroVisible || linkActive) return;
+    restore();
+    const duration = mode === "full" ? 1750 : 1500;
+    const waveWidth = 4;
+    const stepMs = 58;
+    const startedAt = performance.now();
+    let lastStep = -stepMs;
+
+    function frame(now) {
+      if (document.hidden || !heroVisible || linkActive) {
+        restore();
+        return;
+      }
+      const elapsed = now - startedAt;
+      if (elapsed >= duration) {
+        restore();
+        return;
+      }
+      if (now - lastStep >= stepMs) {
+        lastStep = now;
+        const progress = elapsed / duration;
+        let offset = 0;
+        for (const seg of segments) {
+          let out = "";
+          for (let i = 0; i < seg.text.length; i += 1) {
+            const globalIdx = offset + i;
+            const ch = seg.text[i];
+            if (mode === "full") {
+              const resolved = progress * (totalChars + 2);
+              out += globalIdx < resolved ? ch : randomGlyph(ch);
+            } else {
+              const head = progress * (totalChars + waveWidth);
+              const inWave = globalIdx <= head && globalIdx > head - waveWidth;
+              out += inWave ? randomGlyph(ch) : ch;
+            }
+          }
+          seg.el.textContent = out;
+          offset += seg.text.length;
+        }
+      }
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  play("full");
+  window.setInterval(() => play("sweep"), 15000);
+}
+
 async function init() {
   renderCatalogLoading();
   setupThemeToggle();
@@ -2514,6 +2620,7 @@ async function init() {
   setupHeroHeader();
   setupHeroGrid();
   setupHeroWordmark();
+  setupHeroDecrypt();
   document.addEventListener("click", () => closeVerificationTooltips());
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeVerificationTooltips();

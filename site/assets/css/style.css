@@ -1340,40 +1340,8 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .market-hero-copy {
   display: flex; width: 100%; min-width: 0; align-items: center; flex-direction: column;
 }
-.hero-nfo-frame {
-  position: relative; max-width: 100%; margin-top: 28px; padding: 12px 26px;
-  border: 1px solid color-mix(in srgb, var(--line-strong) 68%, transparent);
-  background-color: color-mix(in srgb, var(--hero-bg, var(--bg)) 72%, transparent);
-  box-shadow:
-    inset 0 0 0 3px var(--hero-bg, var(--bg)),
-    inset 0 0 0 4px color-mix(in srgb, var(--line) 55%, transparent);
-}
-.hero-nfo-frame::before {
-  --corner-tick: color-mix(in srgb, var(--accent) 72%, var(--line-strong));
-  position: absolute; inset: -1px; content: ""; pointer-events: none;
-  background-image:
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick)),
-    linear-gradient(var(--corner-tick), var(--corner-tick));
-  background-repeat: no-repeat;
-  background-position:
-    top left, top left,
-    top right, top right,
-    bottom left, bottom left,
-    bottom right, bottom right;
-  background-size:
-    8px 1px, 1px 8px,
-    8px 1px, 1px 8px,
-    8px 1px, 1px 8px,
-    8px 1px, 1px 8px;
-}
 .market-hero h1 {
-  max-width: 780px; margin: 0; color: var(--heading);
+  max-width: 780px; margin: 26px 0 0; color: var(--heading);
   font-family: var(--mono); font-size: clamp(22px, 2.4vw, 28px); font-weight: 500;
   line-height: 1.3; letter-spacing: -.02em; text-wrap: balance;
 }
@@ -1394,13 +1362,13 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
   color: var(--accent); font-weight: 600;
 }
 .market-hero-copy > p:not(.market-hero-sublink) {
-  max-width: 650px; margin: 12px 0 0; color: var(--muted); font-family: var(--mono);
-  font-size: 14.5px; line-height: 1.66; text-wrap: balance;
+  max-width: 650px; margin: 10px 0 0; color: var(--muted); font-family: var(--mono);
+  font-size: 13.5px; line-height: 1.55; letter-spacing: .01em; text-wrap: balance;
 }
 .market-hero-copy > p:not(.market-hero-sublink) a { color: var(--accent); }
 .market-hero-copy > p:not(.market-hero-sublink) a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .market-hero-actions {
-  display: flex; margin-top: 26px; flex-wrap: wrap; justify-content: center; gap: 12px;
+  display: flex; margin-top: 24px; flex-wrap: wrap; justify-content: center; gap: 12px;
 }
 .market-hero-actions .button {
   min-height: 42px; padding: 0 22px; justify-content: center; gap: 9px; font-size: 14px;
@@ -2229,9 +2197,8 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   .home-page .market-hero { margin-top: -44px; padding-top: 84px; }
   .market-hero-bg-canvas { opacity: .28; }
   .market-hero-wordmark { width: min(360px, 100%); }
-  .hero-nfo-frame { margin-top: 22px; padding: 12px 16px 14px; }
-  .market-hero h1 { font-size: clamp(19px, 5.4vw, 25px); }
-  .market-hero-copy > p:not(.market-hero-sublink) { font-size: 13.5px; }
+  .market-hero h1 { margin-top: 22px; font-size: clamp(19px, 5.4vw, 25px); }
+  .market-hero-copy > p:not(.market-hero-sublink) { font-size: 13px; }
   .market-hero-actions { width: 100%; max-width: 340px; align-items: stretch; flex-direction: column; }
   .recent-grid, .market-plugin-grid { grid-template-columns: minmax(0, 1fr); }
   .recent-grid.gems-track { gap: 12px; }

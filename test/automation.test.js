@@ -1874,10 +1874,11 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.pluginJs, /Compatibility[\s\S]*Last checked[\s\S]*check\.commitLabel[\s\S]*snapshotVerified \? "Verified snapshot" : "Listing snapshot"[\s\S]*Branch[\s\S]*Upstream changes/);
   assert.match(files.pluginJs, /\/compare\/\$\{comparedCommits\.listingCommit\}\.\.\.\$\{comparedCommits\.upstreamCommit\}/);
   assert.doesNotMatch(files.pluginJs, /Listing provenance/);
-  assert.match(files.index, /class="market-hero-wordmark"[\s\S]*<canvas class="market-hero-wordmark-canvas" width="972" height="228"><\/canvas>[\s\S]*<h1>Discover <a class="hero-omarchy-link" href="https:\/\/omarchy\.org\/"[^>]*><span class="hero-omarchy-text">Omarchy<\/span><span class="omarchy-wordmark hero-omarchy-mark" aria-hidden="true"><\/span><\/a> <span class="hero-plugins-slot">Plugins<\/span><\/h1>/);
+  assert.match(files.index, /class="market-hero-wordmark"[\s\S]*<canvas class="market-hero-wordmark-canvas" width="972" height="228"><\/canvas>[\s\S]*<h1 class="hero-decrypt-heading" aria-live="off"><span class="hero-decrypt-word">Discover<\/span> <a class="hero-omarchy-link" href="https:\/\/omarchy\.org\/"[^>]*><span class="hero-omarchy-text">Omarchy<\/span><span class="omarchy-wordmark hero-omarchy-mark" aria-hidden="true"><\/span><\/a> <span class="hero-plugins-slot">Plugins<\/span><\/h1>[\s\S]*<p class="market-hero-tagline">Community-built plugins for people who love computers\.<\/p>/);
   assert.match(files.app, /function setupHeroHeader\(\)/);
   assert.match(files.app, /function setupHeroGrid\(\)/);
   assert.match(files.app, /function setupHeroWordmark\(\)/);
+  assert.match(files.app, /function setupHeroDecrypt\(\)/);
   assert.match(files.app, /!catalog \|\| !Array\.isArray\(catalog\.plugins\)/);
   assert.match(files.app, /runVisibleAnimation\(frame, draw, 24\)/);
   assert.match(files.app, /const pluginsPerPage = 100/);
