@@ -756,8 +756,14 @@ export function buildVerificationReport(result) {
       : typeof listedPlugin?.repo === "string"
         ? listedPlugin.repo
         : "";
+    const manifestPath = typeof listedPlugin?.manifestPath === "string"
+      ? listedPlugin.manifestPath.trim().replace(/^\.\//, "")
+      : "";
+    const manifestParam = manifestPath && manifestPath !== "manifest.json" && /^[A-Za-z0-9._-]+\/manifest\.json$/i.test(manifestPath)
+      ? `&manifest=${encodeURIComponent(manifestPath)}`
+      : "";
     const checkerUrl = repoUrl.startsWith("https://github.com/")
-      ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+      ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}${manifestParam}#check-plugin`
       : "https://plugins.omarchy.org/publish.html#check-plugin";
     lines.push(
       "",

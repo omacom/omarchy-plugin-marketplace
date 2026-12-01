@@ -2615,7 +2615,13 @@ function flattenGraphqlTree(treeNode, prefix = "") {
 
 async function fetchBackfillTreesGraphql(targets) {
   const treeMap = new Map();
-  if (!process.env.GITHUB_TOKEN || !targets.length) return treeMap;
+  if (!targets.length) return treeMap;
+  if (!process.env.GITHUB_TOKEN) {
+    throw new CatalogBuildError(
+      "github-api-forbidden",
+      "GITHUB_TOKEN is required to run --backfill-compat",
+    );
+  }
   const twoLevelFields = `
     ... on Tree {
       entries {
@@ -2672,15 +2678,16 @@ async function fetchBackfillTreesGraphql(targets) {
   });
   await Promise.all(workers);
 
-  // Resolve any deeper trees via GitHub's recursive git tree REST endpoint so
-  // nested subdirectories (e.g. assets/icons or src/components/...) do not cause
-  // clean plugins to be omitted as incomplete.
-  const incompleteTargets = targets.filter((target) => treeMap.get(target.key)?.incomplete);
-  if (incompleteTargets.length) {
+  // Resolve any missing or deeper trees via GitHub's recursive git tree REST endpoint so
+  // nested subdirectories or GraphQL failures do not cause plugins to be silently skipped.
+  const unresolvedTargets = targets.filter((target) => (
+    !treeMap.has(target.key) || treeMap.get(target.key)?.incomplete
+  ));
+  if (unresolvedTargets.length) {
     let restCursor = 0;
-    const restWorkers = Array.from({ length: Math.min(12, incompleteTargets.length) }, async () => {
-      while (restCursor < incompleteTargets.length) {
-        const target = incompleteTargets[restCursor];
+    const restWorkers = Array.from({ length: Math.min(12, unresolvedTargets.length) }, async () => {
+      while (restCursor < unresolvedTargets.length) {
+        const target = unresolvedTargets[restCursor];
         restCursor += 1;
         try {
           const response = await githubApi(

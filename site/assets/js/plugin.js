@@ -1,5 +1,6 @@
 import {
   accentColor,
+  compatCheckerUrl,
   copyText,
   currentHashId,
   displayTaxonomyTag,
@@ -283,9 +284,7 @@ export function detailTemplate(plugin, engagement, {
     ? `<a href="${escapeHtml(repositoryReleaseUrl)}" target="_blank" rel="noreferrer">${escapeHtml(plugin.repositoryRelease.tag)} <span aria-hidden="true">↗</span></a>`
     : "No release tag";
   const omarchyCompat = pluginOmarchyCompatState(plugin);
-  const inspectCompatUrl = safeGitHubWebUrl(plugin.repo)
-    ? `publish.html?repo=${encodeURIComponent(plugin.repo)}#check-plugin`
-    : "";
+  const inspectCompatUrl = compatCheckerUrl(plugin);
   const compatNote = omarchyCompat
     ? (omarchyCompat.status === "needs-fixes" && omarchyCompat.issueSummaries.length
         ? `${omarchyCompat.issueSummaries.join("; ")} · Static check only, not a security audit.`

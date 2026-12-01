@@ -549,6 +549,26 @@ export function matchesOmarchyCompat(plugin, filter) {
   return plugin?.omarchyCompat?.status === "ready";
 }
 
+export function compatCheckerUrl(plugin) {
+  let safeRepo = "";
+  try {
+    const parsed = new URL(String(plugin?.repo || ""));
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol === "https:" && (host === "github.com" || host === "www.github.com")) {
+      safeRepo = parsed.toString();
+    }
+  } catch {
+    return "";
+  }
+  if (!safeRepo) return "";
+  const params = new URLSearchParams({ repo: safeRepo });
+  const manifestPath = String(plugin?.manifestPath || "").trim().replace(/^\.\//, "");
+  if (manifestPath && manifestPath !== "manifest.json" && /^[A-Za-z0-9._-]+\/manifest\.json$/i.test(manifestPath) && !manifestPath.includes("..")) {
+    params.set("manifest", manifestPath);
+  }
+  return `publish.html?${params.toString()}#check-plugin`;
+}
+
 export function pluginVerificationState(plugin) {
   if (plugin?.builtIn) return null;
   if (plugin?.verificationStatus === "verified") {

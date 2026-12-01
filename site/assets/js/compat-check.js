@@ -433,7 +433,7 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
     }
 
     // 5. Vertical bar awareness check for bar widgets
-    if (isBarWidget && (!barWidgetEntry || path === barWidgetEntry || /BarWidget/i.test(path))) {
+    if (isBarWidget && (!barWidgetEntry || path === barWidgetEntry || path.endsWith(`/${barWidgetEntry}`) || /BarWidget/i.test(path))) {
       if (/\bvertical\b|\bbarSize\b|\bfixedEdge\b/.test(stripped)) {
         barWidgetChecksVertical = true;
       }
@@ -453,9 +453,19 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
   return checks;
 }
 
+export function normalizeManifestPath(value) {
+  const raw = String(value || "").trim().replace(/^\.\//, "");
+  if (!raw || raw === "manifest.json") return "manifest.json";
+  if (/^[A-Za-z0-9._-]+\/manifest\.json$/i.test(raw) && !raw.includes("..")) {
+    return raw;
+  }
+  return "manifest.json";
+}
+
 export function checkRepositoryReadiness({
   treeEntries = [],
   manifest = null,
+  manifestPath = "manifest.json",
   manifestError = "",
   qmlFiles = [],
   textFiles = [],
@@ -467,14 +477,25 @@ export function checkRepositoryReadiness({
     checks.push({ severity, id, title, detail, file });
   };
 
+  const targetManifestPath = normalizeManifestPath(manifestPath);
+  const pluginDirPrefix = targetManifestPath.includes("/")
+    ? targetManifestPath.slice(0, targetManifestPath.lastIndexOf("/") + 1)
+    : "";
+
   const filePaths = new Set();
+  const pluginFilePaths = new Set();
   const symlinks = [];
   for (const entry of treeEntries) {
     if (!entry || !entry.path) continue;
     if (entry.mode === "120000") {
-      symlinks.push(entry.path);
+      if (!pluginDirPrefix || entry.path.startsWith(pluginDirPrefix)) symlinks.push(entry.path);
     } else if (entry.type === "blob" || !entry.type) {
       filePaths.add(entry.path);
+      if (!pluginDirPrefix) {
+        pluginFilePaths.add(entry.path);
+      } else if (entry.path.startsWith(pluginDirPrefix)) {
+        pluginFilePaths.add(entry.path.slice(pluginDirPrefix.length));
+      }
     }
   }
 
@@ -488,13 +509,21 @@ export function checkRepositoryReadiness({
     );
   }
 
-  const hasRootManifest = filePaths.has("manifest.json");
-  if (!hasRootManifest) {
-    add("error", "repo-manifest-missing", "Missing root manifest.json", "Place manifest.json at the root of the public GitHub repository.", "manifest.json");
+  const hasTargetManifest = filePaths.has(targetManifestPath);
+  if (!hasTargetManifest) {
+    add(
+      "error",
+      "repo-manifest-missing",
+      pluginDirPrefix ? `Missing ${targetManifestPath}` : "Missing root manifest.json",
+      pluginDirPrefix
+        ? `Expected plugin manifest at ${targetManifestPath}.`
+        : "Place manifest.json at the root of the public GitHub repository.",
+      targetManifestPath,
+    );
   } else if (manifestError) {
-    add("error", "manifest-parse-error", "Invalid manifest.json JSON", manifestError, "manifest.json");
+    add("error", "manifest-parse-error", `Invalid ${targetManifestPath} JSON`, manifestError, targetManifestPath);
   } else {
-    checks.push(...validatePluginManifest(manifest, filePaths));
+    checks.push(...validatePluginManifest(manifest, pluginFilePaths));
   }
 
   const hasReadme = [...filePaths].some((path) => /^readme(?:\.[a-z0-9]+)?$/i.test(path));

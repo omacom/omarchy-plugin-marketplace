@@ -7,6 +7,7 @@ import {
   comparePluginEngagement,
   compareRecentlyUpdated,
   comparePluginInstallRate,
+  compatCheckerUrl,
   copyText,
   displayTaxonomyTag,
   engagementRanks,
@@ -863,24 +864,11 @@ function verificationBadge(plugin) {
   </span>`;
 }
 
-function safeCompatRepoUrl(value) {
-  try {
-    const parsed = new URL(String(value || ""));
-    if (parsed.protocol !== "https:") return "";
-    const host = parsed.hostname.toLowerCase();
-    if (host !== "github.com" && host !== "www.github.com") return "";
-    return parsed.toString();
-  } catch {
-    return "";
-  }
-}
-
 function compatBadge(plugin) {
   const compat = pluginOmarchyCompatState(plugin);
   if (!compat) return "";
-  const safeRepo = compat.status === "needs-fixes" ? safeCompatRepoUrl(plugin?.repo) : "";
-  if (safeRepo) {
-    const fixHref = `publish.html?repo=${encodeURIComponent(safeRepo)}#check-plugin`;
+  const fixHref = compat.status === "needs-fixes" ? compatCheckerUrl(plugin) : "";
+  if (fixHref) {
     const tooltipText = `${compat.explanation} Click to inspect & get AI fix prompt.`;
     return `<span class="card-compat is-${compat.status}">
       <a class="card-compat-trigger card-compat-link" href="${escapeHtml(fixHref)}" data-compat-link aria-label="${escapeHtml(`Omarchy ${compat.label}. ${tooltipText}`)}">

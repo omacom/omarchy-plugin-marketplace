@@ -4710,6 +4710,18 @@ test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfill
         issues: ["qt612-unqualified-color"],
       });
       assert.equal(updated.plugins[2].omarchyCompat, undefined);
+
+      // Missing GITHUB_TOKEN must fail loudly instead of silently skipping all plugins
+      const previousToken = process.env.GITHUB_TOKEN;
+      delete process.env.GITHUB_TOKEN;
+      try {
+        await assert.rejects(
+          () => backfillOmarchyCompat({ catalogPath: tempCatalogPath }),
+          /GITHUB_TOKEN is required/,
+        );
+      } finally {
+        if (previousToken !== undefined) process.env.GITHUB_TOKEN = previousToken;
+      }
     } finally {
       await rm(tempDir, { recursive: true, force: true });
     }
@@ -4720,9 +4732,14 @@ test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfill
 
 test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned", async () => {
   const {
+    compatCheckerUrl,
     matchesOmarchyCompat,
     pluginOmarchyCompatState,
   } = await import(new URL("../site/assets/js/shared.js", import.meta.url));
+  const {
+    checkRepositoryReadiness,
+    normalizeManifestPath,
+  } = await import(new URL("../site/assets/js/compat-check.js", import.meta.url));
 
   assert.equal(pluginOmarchyCompatState({ builtIn: true, omarchyCompat: { status: "ready" } }), null);
   assert.equal(pluginOmarchyCompatState({ placeholder: true, omarchyCompat: { status: "ready" } }), null);
@@ -4747,6 +4764,44 @@ test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned
   assert.equal(matchesOmarchyCompat({ builtIn: true }, "ready"), true);
   assert.equal(matchesOmarchyCompat({ id: "example.none" }, "all"), true);
 
+  assert.equal(
+    compatCheckerUrl({ repo: "https://github.com/example/root", manifestPath: "manifest.json" }),
+    "publish.html?repo=https%3A%2F%2Fgithub.com%2Fexample%2Froot#check-plugin",
+  );
+  assert.equal(
+    compatCheckerUrl({ repo: "https://github.com/bjarneo/omarchy-shell-plugins", manifestPath: "omni/manifest.json" }),
+    "publish.html?repo=https%3A%2F%2Fgithub.com%2Fbjarneo%2Fomarchy-shell-plugins&manifest=omni%2Fmanifest.json#check-plugin",
+  );
+  assert.equal(compatCheckerUrl({ repo: "https://evil.example/a/b" }), "");
+  assert.equal(normalizeManifestPath("../evil/manifest.json"), "manifest.json");
+  assert.equal(normalizeManifestPath("omni/manifest.json"), "omni/manifest.json");
+
+  const nestedReport = checkRepositoryReadiness({
+    treeEntries: [
+      { path: "README.md", type: "blob", mode: "100644" },
+      { path: "LICENSE", type: "blob", mode: "100644" },
+      { path: "omni/manifest.json", type: "blob", mode: "100644" },
+      { path: "omni/BarWidget.qml", type: "blob", mode: "100644" },
+    ],
+    manifestPath: "omni/manifest.json",
+    manifest: {
+      schemaVersion: 1,
+      id: "omni",
+      name: "Omni",
+      version: "1.0.0",
+      author: "bjarneo",
+      description: "Nested plugin test.",
+      kinds: ["bar-widget"],
+      entryPoints: { barWidget: "BarWidget.qml" },
+    },
+    qmlFiles: [{
+      path: "omni/BarWidget.qml",
+      content: "import qs.Commons as Commons\nBarWidget { readonly property bool v: root.vertical; Rectangle { color: Commons.Color.background } }\n",
+    }],
+  });
+  assert.equal(nestedReport.errors.length, 0);
+  assert.notEqual(nestedReport.status, "incompatible");
+
   const [indexHtml, appJs, pluginJs, publishJs] = await Promise.all([
     readFile(new URL("../site/index.html", import.meta.url), "utf8"),
     readFile(new URL("../site/assets/js/app.js", import.meta.url), "utf8"),
@@ -4756,8 +4811,9 @@ test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned
   assert.match(indexHtml, /id="compat-filter" class="compat-toggle"/);
   assert.match(appJs, /params\.set\("compat", "ready"\)/);
   assert.match(appJs, /params\.get\("compat"\) === "ready"/);
-  assert.match(appJs, /publish\.html\?repo=\$\{encodeURIComponent\(safeRepo\)\}#check-plugin/);
+  assert.match(appJs, /compatCheckerUrl\(plugin\)/);
   assert.match(pluginJs, /Omarchy compatibility/);
-  assert.match(pluginJs, /publish\.html\?repo=\$\{encodeURIComponent\(plugin\.repo\)\}#check-plugin/);
-  assert.match(publishJs, /new URLSearchParams\(location\.search\)\.get\("repo"\)/);
+  assert.match(pluginJs, /compatCheckerUrl\(plugin\)/);
+  assert.match(publishJs, /urlParams\.get\("repo"\)/);
+  assert.match(publishJs, /urlParams\.get\("manifest"\)/);
 });

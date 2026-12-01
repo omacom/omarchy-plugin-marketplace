@@ -416,8 +416,15 @@ export function buildPluginUpdateValidationReport(result) {
       .flatMap((manifest) => manifest.omarchyCompat.issues || []),
   )].sort();
   const repoUrl = typeof result?.request?.repoUrl === "string" ? result.request.repoUrl : "";
+  const flaggedManifests = manifests.filter((manifest) => manifest?.omarchyCompat?.status === "needs-fixes");
+  const singleManifestPath = flaggedManifests.length === 1 && typeof flaggedManifests[0]?.path === "string"
+    ? flaggedManifests[0].path.trim().replace(/^\.\//, "")
+    : "";
+  const manifestParam = singleManifestPath && singleManifestPath !== "manifest.json" && /^[A-Za-z0-9._-]+\/manifest\.json$/i.test(singleManifestPath)
+    ? `&manifest=${encodeURIComponent(singleManifestPath)}`
+    : "";
   const checkerUrl = repoUrl.startsWith("https://github.com/")
-    ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+    ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}${manifestParam}#check-plugin`
     : "https://plugins.omarchy.org/publish.html#check-plugin";
   const compatNoticeLine = hasCompatFixes
     ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at ${checkerUrl}`
