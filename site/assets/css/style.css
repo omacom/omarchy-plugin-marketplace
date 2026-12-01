@@ -1358,8 +1358,10 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .hero-omarchy-link:focus-visible .hero-omarchy-text { opacity: 0; }
 .hero-omarchy-link:hover .hero-omarchy-mark,
 .hero-omarchy-link:focus-visible .hero-omarchy-mark { opacity: 1; }
+.hero-decrypt-heading { contain: layout style; }
+.hero-decrypt-word { display: inline-block; min-width: 8ch; }
 .hero-plugins-slot {
-  color: var(--accent); font-weight: 600;
+  display: inline-block; min-width: 7ch; color: var(--accent); font-weight: 600;
 }
 .market-hero-copy > p:not(.market-hero-sublink) {
   max-width: 650px; margin: 10px 0 0; color: var(--muted); font-family: var(--mono);
@@ -1374,13 +1376,13 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
   min-height: 42px; padding: 0 22px; justify-content: center; gap: 9px; font-size: 14px;
   font-weight: 500; letter-spacing: -.01em; text-transform: none;
 }
-.market-hero-actions .button.market-primary { font-weight: 600; }
+.market-hero-actions .button.market-primary { min-width: 258px; font-weight: 600; }
 .hero-btn-icon {
   width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75;
 }
 .button.market-primary .hero-btn-icon rect { fill: currentColor; stroke: none; }
 .market-hero-sublink {
-  display: inline-flex; margin: 18px 0 0; flex-wrap: wrap; align-items: center;
+  display: inline-flex; min-height: 18px; margin: 18px 0 0; flex-wrap: wrap; align-items: center;
   justify-content: center; gap: 6px 12px; color: var(--faint); font-family: var(--mono);
   font-size: 11px; letter-spacing: .05em; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
@@ -1429,7 +1431,7 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .market-section-head a { color: var(--accent); }
 .market-section-head a:hover { color: color-mix(in srgb, var(--accent) 82%, var(--text)); }
 .recent-section { padding-bottom: 90px; }
-.recent-section .market-section-head { flex-wrap: wrap; gap: 8px 24px; }
+.recent-section .market-section-head { min-height: 28px; flex-wrap: wrap; gap: 8px 24px; }
 .recent-feed-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
 .recent-feed-tab {
   width: auto; min-height: 0; padding: 0; border: 0; background: transparent; color: var(--faint); cursor: pointer;
@@ -2200,6 +2202,7 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   .market-hero h1 { margin-top: 22px; font-size: clamp(19px, 5.4vw, 25px); }
   .market-hero-copy > p:not(.market-hero-sublink) { font-size: 13px; }
   .market-hero-actions { width: 100%; max-width: 340px; align-items: stretch; flex-direction: column; }
+  .market-hero-actions .button.market-primary { min-width: 0; }
   .recent-grid, .market-plugin-grid { grid-template-columns: minmax(0, 1fr); }
   .recent-grid.gems-track { gap: 12px; }
   .gems-track > .plugin-card { flex-basis: 100%; }

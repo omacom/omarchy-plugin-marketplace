@@ -290,7 +290,12 @@ export function removeSearchTermTypeFromDraft(value, type) {
 
 const pluginIdHostSegments = new Set(["io", "com", "org", "net", "dev", "github", "gitlab", "codeberg"]);
 
+const githubRepoFastPattern = /^https?:\/\/github\.com\/([^/?#]+)/i;
+
 export function repositoryPublisher(repo) {
+  if (typeof repo !== "string" || !repo) return "";
+  const fast = githubRepoFastPattern.exec(repo);
+  if (fast && !repo.includes("@")) return fast[1];
   try {
     const url = new URL(repo);
     if (url.hostname.toLowerCase() !== "github.com") return "";

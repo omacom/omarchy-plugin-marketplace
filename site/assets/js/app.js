@@ -42,14 +42,14 @@ import {
   storeCatalogView,
   updateEngagementSummary,
   updatePluginHeart
-} from "./shared.js?v=20261201-02";
+} from "./shared.js?v=20261201-03";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261201-02";
+} from "./engagement.js?v=20261201-03";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -78,13 +78,13 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261201-02";
+} from "./search.js?v=20261201-03";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261201-02";
+} from "./taxonomy.js?v=20261201-03";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -252,6 +252,8 @@ let catalogInView = false;
 let showAllVisible = [];
 let showAllRendered = 0;
 let showAllQueryKey = "";
+let pageRenderFrame = 0;
+let categoryCountsCache = { source: "", plugins: null, filters: null };
 let lastCatalogTotal = 0;
 let lastCatalogPageState = null;
 
@@ -706,22 +708,27 @@ function filteredPlugins() {
   return value;
 }
 
+const textCollator = new Intl.Collator();
+
 function computeFilteredPlugins() {
-  const result = searchScopePlugins().filter((plugin) => pluginMatchesActiveSearch(plugin));
+  const hasSearch = state.terms.length > 0 || Boolean(state.query.trim());
+  const result = hasSearch
+    ? searchScopePlugins().filter((plugin) => pluginMatchesActiveSearch(plugin))
+    : [...searchScopePlugins()];
 
   const ranks = state.sort === "rank" ? catalogRanks() : new Map();
   const sorters = {
-    added: (a, b) => listingTime(b) - listingTime(a) || a.name.localeCompare(b.name),
+    added: (a, b) => listingTime(b) - listingTime(a) || textCollator.compare(a.name, b.name),
     updated: compareRecentlyUpdated,
-    stars: (a, b) => (b.stars || 0) - (a.stars || 0) || a.name.localeCompare(b.name),
+    stars: (a, b) => (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name, b.name),
     views: (a, b) => comparePluginEngagement(a, b, state.engagement, "views"),
     copies: (a, b) => comparePluginEngagement(a, b, state.engagement, "copies"),
     hearts: (a, b) => comparePluginEngagement(a, b, state.engagement, "hearts"),
     installRate: (a, b) => comparePluginInstallRate(a, b, state.engagement),
     rank: (a, b) => (ranks.get(a.id)?.overall || Infinity) - (ranks.get(b.id)?.overall || Infinity)
-      || String(a.name || "").localeCompare(String(b.name || "")),
-    name: (a, b) => a.name.localeCompare(b.name),
-    kind: (a, b) => (a.kind || "").localeCompare(b.kind || "") || a.name.localeCompare(b.name)
+      || textCollator.compare(String(a.name || ""), String(b.name || "")),
+    name: (a, b) => textCollator.compare(a.name, b.name),
+    kind: (a, b) => textCollator.compare(a.kind || "", b.kind || "") || textCollator.compare(a.name, b.name)
   };
 
   const sorter = sorters[state.sort] || sorters[sourceDefaultSort()];
@@ -1675,6 +1682,44 @@ function pageSize() {
   return splitView() ? splitViewPageSize(splitGrid.clientWidth, { rows: splitViewRows }) : pluginsPerPage;
 }
 
+function cancelPageBatchRender() {
+  if (!pageRenderFrame) return;
+  window.cancelAnimationFrame(pageRenderFrame);
+  pageRenderFrame = 0;
+}
+
+function renderCardGridChunked(plugins) {
+  cancelPageBatchRender();
+  const initialBatchSize = 12;
+  if (plugins.length <= initialBatchSize || window.scrollY > 360) {
+    grid.innerHTML = plugins.map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) })).join("");
+    bindCardActions(grid);
+    setupPreviewFlip(grid);
+    return;
+  }
+  grid.innerHTML = plugins.slice(0, initialBatchSize)
+    .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+    .join("");
+  bindCardActions(grid);
+  setupPreviewFlip(grid);
+  let rendered = initialBatchSize;
+  const appendNext = () => {
+    pageRenderFrame = 0;
+    const end = Math.min(plugins.length, rendered + initialBatchSize);
+    const fragment = document.createElement("template");
+    fragment.innerHTML = plugins.slice(rendered, end)
+      .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+      .join("");
+    bindCardActions(fragment.content);
+    grid.append(fragment.content);
+    rendered = end;
+    if (rendered < plugins.length) {
+      pageRenderFrame = window.requestAnimationFrame(appendNext);
+    }
+  };
+  pageRenderFrame = window.requestAnimationFrame(appendNext);
+}
+
 function showAllStateKey() {
   return JSON.stringify([state.source, state.category, state.sort, state.query, state.terms]);
 }
@@ -1686,6 +1731,7 @@ function render({
   ensurePluginId = "",
 } = {}) {
   cancelViewScroll();
+  cancelPageBatchRender();
   if (splitView()) state.showAll = false;
   const visible = filteredPlugins();
   const pageState = paginationState(visible.length, state.page, pageSize());
@@ -1743,9 +1789,7 @@ function render({
     showAllRendered = 0;
     showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
-    grid.innerHTML = pagePlugins.map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) })).join("");
-    bindCardActions(grid);
-    setupPreviewFlip(grid);
+    renderCardGridChunked(pagePlugins);
   }
   grid.hidden = visible.length === 0 || splitView();
   splitRoot.hidden = visible.length === 0 || !splitView();
@@ -1814,25 +1858,44 @@ function renderSortOptions() {
   sort.value = state.sort;
 }
 
-function renderCategories() {
-  const plugins = sourcePlugins();
+async function computeCategoryFiltersAsync(plugins, yieldFrame) {
+  if (categoryCountsCache.source === state.source && categoryCountsCache.plugins === state.plugins) {
+    return categoryCountsCache.filters;
+  }
   const categoryTotals = catalogCategoryTotals(plugins);
+  const tagCounts = new Map(taxonomyFilterTags.map((tag) => [tag, 0]));
+  const taxonomyCounts = taxonomyCatalogFilters.map(() => 0);
+  const chunkSize = 1500;
+  for (let i = 0; i < plugins.length; i += 1) {
+    const plugin = plugins[i];
+    const tags = plugin.tags;
+    if (Array.isArray(tags)) {
+      for (let t = 0; t < tags.length; t += 1) {
+        const tag = tags[t];
+        if (tagCounts.has(tag)) tagCounts.set(tag, tagCounts.get(tag) + 1);
+      }
+    }
+    for (let f = 0; f < taxonomyCatalogFilters.length; f += 1) {
+      if (taxonomyCatalogFilters[f][1](plugin)) taxonomyCounts[f] += 1;
+    }
+    if (yieldFrame && i > 0 && i % chunkSize === 0) await yieldFrame();
+  }
   const categoryFilters = [...categoryTotals.entries()]
     .filter(([value]) => !taxonomyCatalogFilterNames.has(value))
-    .sort(([a], [b]) => a.localeCompare(b))
+    .sort(([a], [b]) => textCollator.compare(a, b))
     .map(([value, total]) => ({ value, label: value, total }));
   const tagFilters = taxonomyFilterTags
     .map((tag) => ({
       value: `tag:${tag}`,
       label: displayTaxonomyTag(tag),
-      total: plugins.filter((plugin) => (plugin.tags || []).includes(tag)).length,
+      total: tagCounts.get(tag) || 0,
     }))
     .filter(({ total }) => total > 0);
   const taxonomyFilters = taxonomyCatalogFilters
-    .map(([value, matches]) => ({
+    .map(([value], index) => ({
       value,
       label: value,
-      total: plugins.filter(matches).length,
+      total: taxonomyCounts[index],
     }))
     .filter(({ total }) => total > 0);
   const filters = [
@@ -1841,6 +1904,61 @@ function renderCategories() {
     ...tagFilters,
     ...taxonomyFilters,
   ];
+  categoryCountsCache = { source: state.source, plugins: state.plugins, filters };
+  return filters;
+}
+
+function computeCategoryFilters(plugins) {
+  if (categoryCountsCache.source === state.source && categoryCountsCache.plugins === state.plugins) {
+    return categoryCountsCache.filters;
+  }
+  const categoryTotals = catalogCategoryTotals(plugins);
+  const tagCounts = new Map(taxonomyFilterTags.map((tag) => [tag, 0]));
+  const taxonomyCounts = taxonomyCatalogFilters.map(() => 0);
+  for (let i = 0; i < plugins.length; i += 1) {
+    const plugin = plugins[i];
+    const tags = plugin.tags;
+    if (Array.isArray(tags)) {
+      for (let t = 0; t < tags.length; t += 1) {
+        const tag = tags[t];
+        if (tagCounts.has(tag)) tagCounts.set(tag, tagCounts.get(tag) + 1);
+      }
+    }
+    for (let f = 0; f < taxonomyCatalogFilters.length; f += 1) {
+      if (taxonomyCatalogFilters[f][1](plugin)) taxonomyCounts[f] += 1;
+    }
+  }
+  const categoryFilters = [...categoryTotals.entries()]
+    .filter(([value]) => !taxonomyCatalogFilterNames.has(value))
+    .sort(([a], [b]) => textCollator.compare(a, b))
+    .map(([value, total]) => ({ value, label: value, total }));
+  const tagFilters = taxonomyFilterTags
+    .map((tag) => ({
+      value: `tag:${tag}`,
+      label: displayTaxonomyTag(tag),
+      total: tagCounts.get(tag) || 0,
+    }))
+    .filter(({ total }) => total > 0);
+  const taxonomyFilters = taxonomyCatalogFilters
+    .map(([value], index) => ({
+      value,
+      label: value,
+      total: taxonomyCounts[index],
+    }))
+    .filter(({ total }) => total > 0);
+  const filters = [
+    { value: "all", label: allCategoryLabel(), total: plugins.length },
+    ...categoryFilters,
+    ...tagFilters,
+    ...taxonomyFilters,
+  ];
+  categoryCountsCache = { source: state.source, plugins: state.plugins, filters };
+  return filters;
+}
+
+function renderCategories() {
+  const plugins = sourcePlugins();
+  const filters = computeCategoryFilters(plugins);
 
   categoriesRoot.innerHTML = filters.map(({ value, label, total }) => `
     <button class="category-button${state.category === value ? " active" : ""}" type="button" data-category="${escapeHtml(value)}" aria-pressed="${state.category === value}">
@@ -2113,6 +2231,8 @@ function setupHeroGrid() {
 
   let resizeTimer = 0;
   new ResizeObserver(() => {
+    const bounds = hero.getBoundingClientRect();
+    if (Math.ceil(bounds.width) === width && Math.ceil(bounds.height) === height) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       rebuild();
@@ -2124,7 +2244,7 @@ function setupHeroGrid() {
   rebuild();
   draw(startedAt);
   if (!reducedMotion) {
-    runVisibleAnimation(hero, draw, 24);
+    runVisibleAnimation(hero, draw, 30);
   }
 }
 
@@ -2215,7 +2335,7 @@ function setupHeroWordmark() {
   })();
 
   let activeEffect = pickEffect(requestedEffect);
-  let effectStartedAt = reducedMotion ? -99999 : startedAt;
+  let effectStartedAt = reducedMotion ? -99999 : 0;
   const effectDuration = (name) => {
     if (name === "laseretch") return 2.1;
     if (name === "rain" || name === "scattered") return 1.85;
@@ -2238,6 +2358,8 @@ function setupHeroWordmark() {
     return `#${ch(0)}${ch(1)}${ch(2)}`;
   };
 
+  let needsRedraw = true;
+
   const updateColors = () => {
     const styles = getComputedStyle(document.documentElement);
     isLight = styles.colorScheme === "light";
@@ -2255,6 +2377,7 @@ function setupHeroWordmark() {
       mixRgb(accentRgb, bgRgb, 0.70),
     ];
     sparkColorValue = bandPalette[0];
+    needsRedraw = true;
   };
 
   const resize = () => {
@@ -2262,6 +2385,7 @@ function setupHeroWordmark() {
     canvas.width = logicalWidth * density;
     canvas.height = logicalHeight * density;
     context.setTransform(density, 0, 0, density, 0, 0);
+    needsRedraw = true;
   };
 
   const bandColor = (row) => {
@@ -2272,9 +2396,22 @@ function setupHeroWordmark() {
     return bandPalette[4];
   };
 
+  let lastFill = "";
+  let lastAlpha = 1;
+  const setFill = (color, alpha = 1) => {
+    if (lastFill !== color) {
+      context.fillStyle = color;
+      lastFill = color;
+    }
+    if (lastAlpha !== alpha) {
+      context.globalAlpha = alpha;
+      lastAlpha = alpha;
+    }
+  };
+
   const drawRestCell = (cell, px, py, boost = 0) => {
-    context.globalAlpha = 1;
-    context.fillStyle = boost > 0.55 ? bandPalette[0] : boost > 0.2 ? bandPalette[1] : bandColor(cell.y);
+    const color = boost > 0.55 ? bandPalette[0] : boost > 0.2 ? bandPalette[1] : bandColor(cell.y);
+    setFill(color, 1);
     context.fillRect(px, py, cellSize, cellSize);
   };
 
@@ -2294,14 +2431,22 @@ function setupHeroWordmark() {
   };
 
   const draw = (now) => {
-    context.clearRect(0, 0, logicalWidth, logicalHeight);
+    if (!effectStartedAt) effectStartedAt = now;
     const t = (now - startedAt) * 0.001;
     const elapsed = (now - effectStartedAt) * 0.001;
     const duration = effectDuration(activeEffect);
     const p = reducedMotion ? 1 : Math.max(0, Math.min(1, elapsed / duration));
     const etching = !reducedMotion && p < 1;
+    const sweepCycle = (t + 2.1) % 11.5;
+    const sweepActive = !reducedMotion && sweepCycle < 4.6;
+
+    if (!etching && !sweepActive && !pointerActive && !needsRedraw) return;
+    context.clearRect(0, 0, logicalWidth, logicalHeight);
+    lastFill = "";
+    lastAlpha = -1;
 
     if (etching) {
+      needsRedraw = true;
       if (activeEffect === "laseretch") {
         const head = p * totalCells;
         const headCell = cells[Math.min(totalCells - 1, Math.floor(head))];
@@ -2463,8 +2608,6 @@ function setupHeroWordmark() {
     }
 
     // Settled state: crisp 5-band OMARCHY wordmark + calm traveling dissolve & interactive mouse shimmer
-    const sweepCycle = (t + 2.1) % 11.5;
-    const sweepActive = !reducedMotion && sweepCycle < 4.6;
     const sweepCol = -9 + (cols + 18) * (sweepCycle / 4.6);
     const sweepRow = 8.5 + Math.sin(sweepCycle * 1.4) * 3.6;
 
@@ -2493,6 +2636,7 @@ function setupHeroWordmark() {
       }
     }
     context.globalAlpha = 1;
+    needsRedraw = sweepActive || pointerActive;
   };
 
   frame.addEventListener("pointermove", (event) => {
@@ -2502,16 +2646,19 @@ function setupHeroWordmark() {
     pointerCol = ((event.clientX - bounds.left) / bounds.width) * cols;
     pointerRow = ((event.clientY - bounds.top) / bounds.height) * rows;
     pointerActive = true;
+    needsRedraw = true;
   });
 
   frame.addEventListener("pointerleave", () => {
     pointerActive = false;
+    needsRedraw = true;
   });
 
   frame.addEventListener("click", () => {
     if (reducedMotion) return;
     activeEffect = pickEffect();
     effectStartedAt = performance.now();
+    needsRedraw = true;
   });
 
   new MutationObserver(() => {
@@ -2524,9 +2671,10 @@ function setupHeroWordmark() {
 
   updateColors();
   resize();
-  draw(startedAt);
-  if (!reducedMotion) {
-    runVisibleAnimation(frame, draw, 24);
+  if (reducedMotion) {
+    draw(startedAt);
+  } else {
+    runVisibleAnimation(frame, draw, 60);
   }
 }
 
@@ -2718,9 +2866,29 @@ async function init() {
         render({ historyMode: "none" });
       });
     });
+    const yieldFrame = () => new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
+    const waitForHeroQuiet = () => {
+      if (window.scrollY >= 80 || location.hash || location.search || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return yieldFrame();
+      }
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          window.clearTimeout(timer);
+          window.removeEventListener("scroll", finish);
+          search?.removeEventListener("focus", finish);
+          resolve();
+        };
+        const timer = window.setTimeout(finish, 2150);
+        window.addEventListener("scroll", finish, { passive: true, once: true });
+        search?.addEventListener("focus", finish, { once: true });
+        document.querySelector(".market-hero-actions .market-primary")?.addEventListener("click", finish, { once: true });
+      });
+    };
     renderSearchTerms();
     renderRecentlyAdded();
-    renderHiddenGems();
     document.querySelector("#gems-sort-link")?.addEventListener("click", (event) => {
       event.preventDefault();
       state.sort = "installRate";
@@ -2734,8 +2902,12 @@ async function init() {
     });
     renderSourceFilters();
     renderSortOptions();
+    await waitForHeroQuiet();
+    await computeCategoryFiltersAsync(sourcePlugins(), yieldFrame);
     renderCategories();
+    await yieldFrame();
     render();
+    await yieldFrame();
     if (state.engagementEnabled) {
       loadEngagementStats().then((stats) => {
         state.engagement = { ...stats, ...state.engagementAuthoritative };
