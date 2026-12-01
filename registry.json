@@ -459925,6 +459925,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cd-4/omameme",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:43:29.276Z",
+      "listingValidatedCommit": "3300687a88f0e000a685685f62580d178cd62108",
+      "listingValidatedAt": "2026-12-01T15:43:29.276Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cd-4/omameme",
+        "pluginIds": [
+          "cd-4.omameme"
+        ],
+        "commit": "3300687a88f0e000a685685f62580d178cd62108",
+        "checkedAt": "2026-12-01T15:43:29.062Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cd-4/omameme",
+        "pluginIds": [
+          "cd-4.omameme"
+        ],
+        "commit": "3300687a88f0e000a685685f62580d178cd62108",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:43:29.062Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T00:38:16.888Z",
+        "requestEventId": 37846680263,
+        "requestedAt": "2026-12-01T15:35:43Z",
+        "reviewedAt": "2026-12-01T15:43:29.062Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "cd-4.omameme": {
+          "category": "Productivity",
+          "tags": [
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
