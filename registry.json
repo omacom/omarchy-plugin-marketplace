@@ -460448,6 +460448,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/alevyt/omarchy-lviv-power",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T16:22:16.639Z",
+      "listingValidatedCommit": "60de5aaf963f77d3cd70a70d8e99648e73d1e2fc",
+      "listingValidatedAt": "2026-12-01T16:22:16.639Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "alevyt/omarchy-lviv-power",
+        "pluginIds": [
+          "levan.lviv-power"
+        ],
+        "commit": "60de5aaf963f77d3cd70a70d8e99648e73d1e2fc",
+        "checkedAt": "2026-12-01T16:22:16.465Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "levan.lviv-power": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
