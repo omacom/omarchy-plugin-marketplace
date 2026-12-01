@@ -459208,6 +459208,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mikailbayram/omarchy-project-spaces",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T03:04:58.052Z",
+      "listingValidatedCommit": "9de28f32f9802ffca6d649164432c820ae63ff90",
+      "listingValidatedAt": "2026-12-01T03:04:58.052Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mikailbayram/omarchy-project-spaces",
+        "pluginIds": [
+          "mikailbayram.project-spaces"
+        ],
+        "commit": "9de28f32f9802ffca6d649164432c820ae63ff90",
+        "checkedAt": "2026-12-01T03:04:57.883Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "mikailbayram.project-spaces": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
