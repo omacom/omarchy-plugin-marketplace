@@ -6,12 +6,12 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261201-03";
+} from "./shared.js?v=20261201-04";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261201-03";
+} from "./compat-check.js?v=20261201-04";
 
 setupThemeToggle();
 setupCopyButtons();
@@ -170,15 +170,7 @@ function setupPluginChecker() {
     status.textContent = message;
   };
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const parsed = parseGitHubRepoInput(input.value);
-    if (!parsed) {
-      renderError("Enter a public GitHub repository URL such as https://github.com/username/my-plugin.");
-      input.focus();
-      return;
-    }
-
+  const runCheck = async (parsed) => {
     setBusy(true);
     status.textContent = `Checking ${parsed.slug}…`;
     result.hidden = false;
@@ -284,7 +276,30 @@ function setupPluginChecker() {
     } finally {
       setBusy(false);
     }
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const parsed = parseGitHubRepoInput(input.value);
+    if (!parsed) {
+      renderError("Enter a public GitHub repository URL such as https://github.com/username/my-plugin.");
+      input.focus();
+      return;
+    }
+    await runCheck(parsed);
   });
+
+  const requestedRepo = new URLSearchParams(location.search).get("repo");
+  const parsedRequested = requestedRepo ? parseGitHubRepoInput(requestedRepo) : null;
+  if (parsedRequested) {
+    input.value = parsedRequested.url;
+    const section = document.querySelector("#check-plugin");
+    if (section && (!location.hash || location.hash === "#check-plugin")) {
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+      section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+    runCheck(parsedRequested);
+  }
 }
 
 setupPluginChecker();

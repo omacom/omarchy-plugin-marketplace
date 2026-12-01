@@ -739,6 +739,31 @@ export function buildVerificationReport(result) {
       `This source-wide result applies to: ${result.subject.pluginIds.map((id) => `\`${safeInline(id)}\``).join(", ")}.`,
     );
   }
+  const listedPlugin = Array.isArray(result?.catalog?.plugins)
+    ? result.catalog.plugins.find((entry) => entry?.id === result?.request?.pluginId)
+    : null;
+  const omarchyCompat = result?.omarchyCompat || listedPlugin?.omarchyCompat || null;
+  if (
+    omarchyCompat?.status === "needs-fixes"
+    && ["verified", "already-verified", "unverified"].includes(result?.status)
+  ) {
+    const issues = (Array.isArray(omarchyCompat.issues) ? omarchyCompat.issues : [])
+      .map((id) => `\`${safeInline(id)}\``)
+      .filter((id) => id !== "``")
+      .join(", ");
+    const repoUrl = typeof result?.source?.repo === "string"
+      ? result.source.repo
+      : typeof listedPlugin?.repo === "string"
+        ? listedPlugin.repo
+        : "";
+    const checkerUrl = repoUrl.startsWith("https://github.com/")
+      ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+      : "https://plugins.omarchy.org/publish.html#check-plugin";
+    lines.push(
+      "",
+      `Omarchy QML compatibility (informational, non-blocking): static check reported ${issues || "compatibility issues"} — inspect and generate an AI fix prompt at ${checkerUrl}.`,
+    );
+  }
   lines.push(
     "",
     "Verification applies only to the exact listed commit. It is not a security audit, certification, warranty, or endorsement.",

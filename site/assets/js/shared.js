@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20261201-02";
-import { repositoryPublisher } from "./search.js?v=20261201-03";
+import { repositoryPublisher } from "./search.js?v=20261201-04";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -498,6 +498,55 @@ export function matchesVerificationStatus(plugin, status) {
   return !plugin?.builtIn
     && plugin?.repositoryLayout !== "suite"
     && plugin?.verificationStatus === status;
+}
+
+const omarchyCompatIssueLabels = Object.freeze({
+  "qt612-unqualified-color": "Qt 6.12 unqualified Color.*",
+  "legacy-bg-fg-color-key": "removed Color.bg / Color.fg",
+  "third-party-service-restricted": "restricted serviceFor() lookup",
+  "third-party-registry-restricted": "restricted pluginRegistry internal",
+  "second-quickshell-process": "spawns second Quickshell",
+});
+
+export function pluginOmarchyCompatState(plugin) {
+  if (!plugin || plugin.builtIn || plugin.placeholder) return null;
+  const compat = plugin.omarchyCompat;
+  if (!compat || typeof compat !== "object") return null;
+  if (compat.status === "ready") {
+    return {
+      status: "ready",
+      label: "Compatible",
+      detailLabel: "Compatible",
+      tone: "is-passed",
+      issues: [],
+      issueSummaries: [],
+      explanation: "Static QML check passed for current Omarchy. Not a runtime test or security audit.",
+    };
+  }
+  if (compat.status === "needs-fixes") {
+    const issueIds = Array.isArray(compat.issues)
+      ? compat.issues.filter((id) => typeof id === "string" && id.trim())
+      : [];
+    const issueSummaries = issueIds.map((id) => omarchyCompatIssueLabels[id] || id);
+    return {
+      status: "needs-fixes",
+      label: "Needs update",
+      detailLabel: "Needs update",
+      tone: "is-caution",
+      issues: issueIds,
+      issueSummaries,
+      explanation: issueSummaries.length
+        ? `Static check: ${issueSummaries.join("; ")}. Not a runtime test or security audit.`
+        : "Static QML compatibility issues found for current Omarchy. Not a runtime test or security audit.",
+    };
+  }
+  return null;
+}
+
+export function matchesOmarchyCompat(plugin, filter) {
+  if (filter !== "ready") return true;
+  if (plugin?.builtIn) return true;
+  return plugin?.omarchyCompat?.status === "ready";
 }
 
 export function pluginVerificationState(plugin) {

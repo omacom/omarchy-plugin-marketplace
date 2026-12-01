@@ -26,6 +26,7 @@ import {
   sourceRepositoryPluginIds,
   validateRegistryRepositoryMigrations,
 } from "./repository-identity.mjs";
+import { checkQmlCompatibility } from "../site/assets/js/compat-check.js";
 
 export { parseGitHubRepository } from "./github-repository.mjs";
 
@@ -1540,6 +1541,84 @@ function suitePlugin(source, context, preview) {
   };
 }
 
+const omarchyCompatMaxQmlFiles = 120;
+const omarchyCompatMaxBytes = 256 * 1024;
+const omarchyCompatExcludedPath = /(?:^|\/)(?:\.github|test|tests|fixtures|node_modules)\//i;
+
+export async function inspectPluginOmarchyCompat(context, manifest, manifestPath, {
+  treeIncomplete = false,
+} = {}) {
+  const pluginDirectory = dirname(manifestPath || "manifest.json");
+  const dirPrefix = pluginDirectory === "." ? "" : `${pluginDirectory}/`;
+  const entryPointPaths = new Set(
+    Object.values(manifest?.entryPoints || {})
+      .filter((value) => typeof value === "string")
+      .map((value) => value.replace(/^\.\//, "")),
+  );
+  const candidates = [];
+  let oversizedCount = 0;
+
+  for (const entry of context?.tree || []) {
+    if (!isBlob(entry) || typeof entry.path !== "string") continue;
+    if (dirPrefix && !entry.path.startsWith(dirPrefix)) continue;
+    const relativePath = dirPrefix ? entry.path.slice(dirPrefix.length) : entry.path;
+    if (!/\.qml$/i.test(relativePath) || omarchyCompatExcludedPath.test(relativePath)) continue;
+    if (entry.size && entry.size > omarchyCompatMaxBytes) {
+      oversizedCount += 1;
+      continue;
+    }
+    candidates.push({ fullPath: entry.path, relativePath });
+  }
+
+  if (!candidates.length) return null;
+
+  candidates.sort((left, right) => (
+    Number(entryPointPaths.has(right.relativePath)) - Number(entryPointPaths.has(left.relativePath))
+    || left.relativePath.localeCompare(right.relativePath)
+  ));
+  const selected = candidates.slice(0, omarchyCompatMaxQmlFiles);
+  const omittedCount = Math.max(0, candidates.length - selected.length);
+
+  let unreadCount = 0;
+  const readableFiles = [];
+  const downloads = await Promise.all(selected.map(async (item) => {
+    try {
+      const content = await readSnapshotText(context.repository, item.fullPath, context.commitSha);
+      if (Buffer.byteLength(content, "utf8") > omarchyCompatMaxBytes) {
+        return { kind: "oversized" };
+      }
+      return { kind: "ok", path: item.relativePath, content };
+    } catch {
+      return { kind: "unread" };
+    }
+  }));
+
+  for (const item of downloads) {
+    if (item.kind === "ok") readableFiles.push({ path: item.path, content: item.content });
+    else if (item.kind === "oversized") oversizedCount += 1;
+    else unreadCount += 1;
+  }
+
+  const checks = checkQmlCompatibility(readableFiles, manifest);
+  const issues = [...new Set(
+    checks.filter((check) => check.severity === "error").map((check) => check.id),
+  )].sort();
+
+  if (issues.length > 0) {
+    return { status: "needs-fixes", issues };
+  }
+  if (
+    readableFiles.length > 0
+    && unreadCount === 0
+    && omittedCount === 0
+    && oversizedCount === 0
+    && !treeIncomplete
+  ) {
+    return { status: "ready" };
+  }
+  return null;
+}
+
 export async function discoveredPlugins(source, context, preview) {
   const manifestPaths = context.tree
     .filter((entry) => isBlob(entry) && /^(?:[^/]+\/)?manifest\.json$/i.test(entry.path))
@@ -1581,6 +1660,7 @@ export async function discoveredPlugins(source, context, preview) {
       overrides.addedAt || source.addedAt,
       `${context.repository.slug}/${manifest.id}`,
     );
+    const omarchyCompat = await inspectPluginOmarchyCompat(context, manifest, manifestPath);
     plugins.push({
       id: manifest.id,
       name: manifest.name,
@@ -1603,6 +1683,7 @@ export async function discoveredPlugins(source, context, preview) {
       license: manifest.license || "See repository",
       ...repositoryMetadata(context.metadata),
       ...(context.repositoryRelease ? { repositoryRelease: context.repositoryRelease } : {}),
+      ...(omarchyCompat ? { omarchyCompat } : {}),
       accent: accentFor(manifest.id),
       initials: initials(manifest.name),
       kind: kindFor(kinds),
@@ -1786,12 +1867,14 @@ async function inspectPluginManifests(context, { submission = false } = {}) {
     validateManifestFiles(manifest, manifestPath, context, { community: true });
     if (ids.has(manifest.id)) checkError("manifest-invalid", "Duplicate plugin id");
     ids.add(manifest.id);
+    const omarchyCompat = await inspectPluginOmarchyCompat(context, manifest, manifestPath);
     manifests.push({
       path: manifestPath,
       id: manifest.id,
       name: manifest.name,
       version: manifest.version,
       entryPoints: Object.values(manifest.entryPoints),
+      ...(omarchyCompat ? { omarchyCompat } : {}),
     });
   }
   if (!manifests.length) checkError("manifest-invalid", "No valid plugin manifests found");
@@ -2503,6 +2586,222 @@ async function buildCatalogInternal(options = {}) {
   }
 }
 
+function flattenGraphqlTree(treeNode, prefix = "") {
+  const entries = [];
+  let incomplete = false;
+  for (const child of treeNode?.entries || []) {
+    if (!child || typeof child.name !== "string") continue;
+    const path = prefix ? `${prefix}/${child.name}` : child.name;
+    if (child.type === "blob") {
+      entries.push({
+        path,
+        type: "blob",
+        mode: child.mode === 0o120000 ? "120000" : "100644",
+        size: Number(child.object?.byteSize) || 0,
+      });
+    } else if (child.type === "tree") {
+      if (omarchyCompatExcludedPath.test(`${path}/`)) continue;
+      if (Array.isArray(child.object?.entries)) {
+        const nested = flattenGraphqlTree(child.object, path);
+        entries.push(...nested.entries);
+        if (nested.incomplete) incomplete = true;
+      } else {
+        incomplete = true;
+      }
+    }
+  }
+  return { entries, incomplete };
+}
+
+async function fetchBackfillTreesGraphql(targets) {
+  const treeMap = new Map();
+  if (!process.env.GITHUB_TOKEN || !targets.length) return treeMap;
+  const twoLevelFields = `
+    ... on Tree {
+      entries {
+        name
+        type
+        mode
+        object {
+          ... on Tree {
+            entries {
+              name
+              type
+              mode
+            }
+          }
+        }
+      }
+    }
+  `;
+  const fetchBatch = async (batch, fields) => {
+    const aliases = batch.map((target, index) => (
+      `r${index}: repository(owner: ${JSON.stringify(target.repository.owner)}, name: ${JSON.stringify(target.repository.repository)}) { object(expression: ${JSON.stringify(`${target.commitSha}:`)}) { ${fields} } }`
+    ));
+    try {
+      const response = await githubGraphql(`query { rateLimit { cost limit remaining resetAt } ${aliases.join("\n")} }`);
+      const data = response?.data || {};
+      batch.forEach((target, index) => {
+        const node = data[`r${index}`]?.object;
+        if (node && Array.isArray(node.entries)) {
+          treeMap.set(target.key, flattenGraphqlTree(node));
+        }
+      });
+    } catch (error) {
+      if (batch.length > 1) {
+        const mid = Math.ceil(batch.length / 2);
+        await fetchBatch(batch.slice(0, mid), fields);
+        await fetchBatch(batch.slice(mid), fields);
+      } else {
+        console.error(`Backfill GraphQL target failed [${catalogErrorCode(error, "internal-error")}].`);
+      }
+    }
+  };
+  const batchSize = 20;
+  const batches = [];
+  for (let index = 0; index < targets.length; index += batchSize) {
+    batches.push(targets.slice(index, index + batchSize));
+  }
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(4, batches.length) }, async () => {
+    while (cursor < batches.length) {
+      const batch = batches[cursor];
+      cursor += 1;
+      await fetchBatch(batch, twoLevelFields);
+    }
+  });
+  await Promise.all(workers);
+
+  // Resolve any deeper trees via GitHub's recursive git tree REST endpoint so
+  // nested subdirectories (e.g. assets/icons or src/components/...) do not cause
+  // clean plugins to be omitted as incomplete.
+  const incompleteTargets = targets.filter((target) => treeMap.get(target.key)?.incomplete);
+  if (incompleteTargets.length) {
+    let restCursor = 0;
+    const restWorkers = Array.from({ length: Math.min(12, incompleteTargets.length) }, async () => {
+      while (restCursor < incompleteTargets.length) {
+        const target = incompleteTargets[restCursor];
+        restCursor += 1;
+        try {
+          const response = await githubApi(
+            `/repos/${target.repository.owner}/${target.repository.repository}/git/trees/${target.commitSha}?recursive=1`,
+          );
+          if (Array.isArray(response?.tree)) {
+            treeMap.set(target.key, {
+              entries: response.tree,
+              incomplete: Boolean(response.truncated),
+            });
+          }
+        } catch {
+          // Keep the partial GraphQL tree if REST lookup fails; fail-open avoids false ready.
+        }
+      }
+    });
+    await Promise.all(restWorkers);
+  }
+  return treeMap;
+}
+
+export async function backfillOmarchyCompat(options = {}) {
+  const activeCatalogPath = options.catalogPath || catalogPath;
+  const checkedAt = options.checkedAt || new Date().toISOString();
+  const concurrency = Math.max(1, Number(options.concurrency) || 24);
+  const previous = JSON.parse(await readFile(activeCatalogPath, "utf8"));
+  const plugins = Array.isArray(previous?.plugins) ? previous.plugins : [];
+
+  const targetByKey = new Map();
+  const eligible = [];
+  for (const plugin of plugins) {
+    if (!plugin || plugin.builtIn || plugin.placeholder || plugin.upstreamCheckStatus === "unreachable") continue;
+    const commitSha = String(plugin.upstreamObservedCommit || plugin.listingValidatedCommit || "").toLowerCase();
+    if (!/^[a-f0-9]{40}$/.test(commitSha)) continue;
+    let repository;
+    try {
+      repository = parseGitHubRepository(plugin.repo);
+    } catch {
+      continue;
+    }
+    const key = `${repository.slug.toLowerCase()}@${commitSha}`;
+    if (!targetByKey.has(key)) {
+      targetByKey.set(key, { key, repository, commitSha });
+    }
+    eligible.push({ plugin, repository, commitSha, key });
+  }
+
+  const trees = options.trees instanceof Map
+    ? options.trees
+    : await fetchBackfillTreesGraphql([...targetByKey.values()]);
+
+  const compatById = new Map();
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(concurrency, eligible.length || 1) }, async () => {
+    while (cursor < eligible.length) {
+      const item = eligible[cursor];
+      cursor += 1;
+      const treeInfo = trees.get(item.key);
+      if (!treeInfo) continue;
+      const manifestPath = item.plugin.manifestPath || "manifest.json";
+      let manifest;
+      try {
+        manifest = JSON.parse(await readSnapshotText(item.repository, manifestPath, item.commitSha));
+      } catch {
+        continue;
+      }
+      if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) continue;
+      const result = await inspectPluginOmarchyCompat(
+        { repository: item.repository, commitSha: item.commitSha, tree: treeInfo.entries },
+        manifest,
+        manifestPath,
+        { treeIncomplete: treeInfo.incomplete },
+      );
+      if (result) compatById.set(item.plugin.id, result);
+    }
+  });
+  await Promise.all(workers);
+
+  let readyCount = 0;
+  let needsFixesCount = 0;
+  let unchangedCount = 0;
+  const nextPlugins = plugins.map((plugin) => {
+    if (!compatById.has(plugin.id)) {
+      unchangedCount += 1;
+      return plugin;
+    }
+    const omarchyCompat = compatById.get(plugin.id);
+    if (omarchyCompat.status === "ready") readyCount += 1;
+    else if (omarchyCompat.status === "needs-fixes") needsFixesCount += 1;
+    return { ...plugin, omarchyCompat };
+  });
+
+  const changed = JSON.stringify(nextPlugins) !== JSON.stringify(plugins);
+  if (changed) {
+    const next = {
+      ...previous,
+      generatedAt: checkedAt,
+      plugins: nextPlugins,
+    };
+    const serialized = `${JSON.stringify(next, null, 2)}\n`;
+    const tempPath = `${activeCatalogPath}.tmp-${process.pid}`;
+    try {
+      await writeFile(tempPath, serialized, { flag: "wx" });
+      await rename(tempPath, activeCatalogPath);
+    } catch (error) {
+      await rm(tempPath, { force: true });
+      throw error;
+    }
+  }
+  const summary = {
+    changed,
+    eligible: eligible.length,
+    treesResolved: trees.size,
+    ready: readyCount,
+    needsFixes: needsFixesCount,
+    omitted: unchangedCount,
+  };
+  console.log(`Omarchy 4.5 / 4.6+ compatibility backfill: ${JSON.stringify(summary)}`);
+  return summary;
+}
+
 export async function buildCatalog(options = {}) {
   resetCatalogApiUsage();
   try {
@@ -2514,7 +2813,10 @@ export async function buildCatalog(options = {}) {
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (isMain) {
-  buildCatalog().catch((error) => {
+  const runner = process.argv.includes("--backfill-compat")
+    ? backfillOmarchyCompat()
+    : buildCatalog();
+  runner.catch((error) => {
     console.error(`Catalog build failed [${catalogErrorCode(error, "internal-error")}].`);
     if (error instanceof CatalogBuildError) console.error(error.publicMessage);
     process.exitCode = 1;

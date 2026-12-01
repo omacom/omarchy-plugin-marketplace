@@ -1063,6 +1063,13 @@ test("full catalog builds reserve GitHub API requests for exact snapshot checks"
         headers: { "content-length": String(Buffer.byteLength(body)) },
       });
     }
+    if (url === `https://raw.githubusercontent.com/example/target/${targetCommit}/Main.qml`) {
+      const body = "import qs.Commons as Commons\nRectangle { color: Commons.Color.background }\n";
+      return new Response(body, {
+        status: 200,
+        headers: { "content-length": String(Buffer.byteLength(body)) },
+      });
+    }
     throw new Error(`Unexpected fixture request: ${url}`);
   };
 
@@ -1073,6 +1080,7 @@ test("full catalog builds reserve GitHub API requests for exact snapshot checks"
     assert.equal(target?.upstreamObservedCommit, targetCommit);
     assert.equal(target?.upstreamValidatedCommit, targetCommit);
     assert.deepEqual(target?.repositoryRelease, release);
+    assert.deepEqual(target?.omarchyCompat, { status: "ready" });
     assert.deepEqual(
       requestUrls.filter((url) => url.startsWith("https://api.github.com/")),
       [
@@ -1085,7 +1093,7 @@ test("full catalog builds reserve GitHub API requests for exact snapshot checks"
     assert.deepEqual(currentCatalogApiUsage(), {
       graphqlRequests: 2,
       graphqlPoints: 2,
-      rawRequests: 1,
+      rawRequests: 2,
       restOtherRequests: 0,
       restRateLimitRequests: 1,
       restTreeRequests: 1,

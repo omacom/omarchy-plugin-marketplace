@@ -1398,6 +1398,37 @@ test("verification reports state the exact-commit boundary and required disclaim
   });
   assert.match(unverified, /⚪ \*\*Unverified\*\*/);
   assert.match(unverified, /review-required/);
+
+  const withCompatNote = buildVerificationReport({
+    status: "verified",
+    request,
+    source: { repo: "https://github.com/example/plugin" },
+    catalog: {
+      plugins: [{
+        id: request.pluginId,
+        repo: "https://github.com/example/plugin",
+        omarchyCompat: { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+      }],
+    },
+    verification: { status: "verified", method: "automated" },
+  });
+  assert.match(withCompatNote, /Omarchy QML compatibility \(informational, non-blocking\): static check reported `qt612-unqualified-color`/);
+  assert.match(withCompatNote, /https:\/\/plugins\.omarchy\.org\/publish\.html\?repo=https%3A%2F%2Fgithub\.com%2Fexample%2Fplugin#check-plugin/);
+
+  const withReadyCompat = buildVerificationReport({
+    status: "verified",
+    request,
+    source: { repo: "https://github.com/example/plugin" },
+    catalog: {
+      plugins: [{
+        id: request.pluginId,
+        repo: "https://github.com/example/plugin",
+        omarchyCompat: { status: "ready" },
+      }],
+    },
+    verification: { status: "verified", method: "automated" },
+  });
+  assert.doesNotMatch(withReadyCompat, /Omarchy QML compatibility/);
 });
 
 test("queued already-verified reports preserve completed and failed workflow state", async () => {

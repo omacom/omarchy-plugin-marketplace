@@ -21,9 +21,11 @@ import {
   listingAgeLabel,
   listingTime,
   loadCatalog,
+  matchesOmarchyCompat,
   matchesVerificationStatus,
   paginationState,
   pluginHeartButton,
+  pluginOmarchyCompatState,
   pluginVersionLabel,
   pluginVerificationState,
   readCatalogView,
@@ -42,14 +44,14 @@ import {
   storeCatalogView,
   updateEngagementSummary,
   updatePluginHeart
-} from "./shared.js?v=20261201-03";
+} from "./shared.js?v=20261201-04";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261201-03";
+} from "./engagement.js?v=20261201-04";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -78,13 +80,13 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261201-03";
+} from "./search.js?v=20261201-04";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261201-03";
+} from "./taxonomy.js?v=20261201-04";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -174,6 +176,7 @@ const state = {
   terms: [],
   query: "",
   source: "community",
+  compat: "all",
   category: "all",
   sort: "added",
   page: 1,
@@ -197,6 +200,7 @@ const pluginAuthors = document.querySelector("#plugin-authors");
 const pluginAuthorCount = document.querySelector("#plugin-author-count");
 const empty = document.querySelector("#empty-state");
 const sourcesRoot = document.querySelector("#source-filters");
+const compatFilterButton = document.querySelector("#compat-filter");
 const categoriesRoot = document.querySelector("#category-filters");
 const search = document.querySelector("#search-input");
 const searchTerms = document.querySelector("#search-terms");
@@ -254,7 +258,7 @@ let showAllRendered = 0;
 let showAllQueryKey = "";
 let pageRenderFrame = 0;
 let hasRenderedCatalog = false;
-let categoryCountsCache = { source: "", plugins: null, filters: null };
+let categoryCountsCache = { source: "", compat: "", plugins: null, filters: null };
 let lastCatalogTotal = 0;
 let lastCatalogPageState = null;
 
@@ -682,6 +686,7 @@ function searchScopePlugins() {
   return sourcePlugins().filter((plugin) => (
     matchesCatalogFilter(plugin)
     && (!verificationFilters.has(state.sort) || matchesVerificationStatus(plugin, state.sort))
+    && (state.source !== "community" || matchesOmarchyCompat(plugin, state.compat))
   ));
 }
 
@@ -701,7 +706,7 @@ function catalogRanks() {
 
 function filteredPlugins() {
   const key = JSON.stringify([
-    state.plugins.length, state.source, state.category, state.sort, state.terms, state.query, engagementVersion,
+    state.plugins.length, state.source, state.category, state.sort, state.compat, state.terms, state.query, engagementVersion,
   ]);
   if (filteredCache.key === key) return filteredCache.value;
   const value = computeFilteredPlugins();
@@ -755,6 +760,7 @@ function pluginCardFocusToken(element = document.activeElement) {
   let control = "details";
   if (element.matches?.("[data-plugin-heart]")) control = "heart";
   else if (element.matches?.("[data-verification-tooltip]")) control = "verification";
+  else if (element.matches?.("[data-compat-tooltip], [data-compat-link]")) control = "compat";
   else if (element.matches?.("[data-copy-command]")) control = "copy";
   else if (element.matches?.(".plugin-author button")) control = "author";
   else if (element.matches?.(".builtin-source-action")) control = "source";
@@ -768,6 +774,7 @@ function restorePluginCardFocus(token) {
   if (!card) return false;
   const selectors = {
     author: ".plugin-author button",
+    compat: "[data-compat-tooltip], [data-compat-link]",
     copy: "[data-copy-command]",
     details: ".plugin-card-link",
     heart: "[data-plugin-heart]",
@@ -856,11 +863,52 @@ function verificationBadge(plugin) {
   </span>`;
 }
 
+function safeCompatRepoUrl(value) {
+  try {
+    const parsed = new URL(String(value || ""));
+    if (parsed.protocol !== "https:") return "";
+    const host = parsed.hostname.toLowerCase();
+    if (host !== "github.com" && host !== "www.github.com") return "";
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}
+
+function compatBadge(plugin) {
+  const compat = pluginOmarchyCompatState(plugin);
+  if (!compat) return "";
+  const safeRepo = compat.status === "needs-fixes" ? safeCompatRepoUrl(plugin?.repo) : "";
+  if (safeRepo) {
+    const fixHref = `publish.html?repo=${encodeURIComponent(safeRepo)}#check-plugin`;
+    const tooltipText = `${compat.explanation} Click to inspect & get AI fix prompt.`;
+    return `<span class="card-compat is-${compat.status}">
+      <a class="card-compat-trigger card-compat-link" href="${escapeHtml(fixHref)}" data-compat-link aria-label="${escapeHtml(`Omarchy ${compat.label}. ${tooltipText}`)}">
+        <span class="card-compat-marker">${escapeHtml(compat.label)}</span>
+      </a>
+      <span class="card-compat-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tooltipText)}</span>
+    </span>`;
+  }
+  return `<span class="card-compat is-${compat.status}">
+    <button class="card-compat-trigger" type="button" data-compat-tooltip aria-expanded="false" aria-label="${escapeHtml(`Omarchy ${compat.label}. ${compat.explanation}`)}">
+      <span class="card-compat-marker">${escapeHtml(compat.label)}</span>
+    </button>
+    <span class="card-compat-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(compat.explanation)}</span>
+  </span>`;
+}
+
 function closeVerificationTooltips(except = null) {
   document.querySelectorAll("[data-verification-tooltip]").forEach((button) => {
     if (button === except) return;
     button.setAttribute("aria-expanded", "false");
     const container = button.closest(".card-verification");
+    container?.classList.remove("is-open");
+    container?.classList.add("is-dismissed");
+  });
+  document.querySelectorAll("[data-compat-tooltip]").forEach((button) => {
+    if (button === except) return;
+    button.setAttribute("aria-expanded", "false");
+    const container = button.closest(".card-compat");
     container?.classList.remove("is-open");
     container?.classList.add("is-dismissed");
   });
@@ -908,9 +956,10 @@ function pluginCard(plugin, { showNew = false, previewBack = "", gemTimes = null
     : showNew && isRecentlyAdded(plugin)
       ? '<span class="card-activity-state is-new">New</span>'
       : "";
+  const compatState = compatBadge(plugin);
   const verificationState = verificationBadge(plugin);
-  const cardStates = activityState || verificationState
-    ? `<div class="card-status-line">${activityState}${verificationState}</div>`
+  const cardStates = activityState || compatState || verificationState
+    ? `<div class="card-status-line">${activityState}${compatState}${verificationState}</div>`
     : "";
   const previewSource = plugin.previewThumbnail || plugin.previewImage;
   const preview = previewSource
@@ -984,6 +1033,45 @@ function bindCardActions(root) {
       const container = button.closest(".card-verification");
       container?.classList.remove("is-open");
       container?.classList.add("is-dismissed");
+      event.stopPropagation();
+    });
+  });
+  root.querySelectorAll("[data-compat-tooltip]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      closeVerificationTooltips(button);
+      button.setAttribute("aria-expanded", String(expanded));
+      const container = button.closest(".card-compat");
+      container?.classList.toggle("is-open", expanded);
+      container?.classList.toggle("is-dismissed", !expanded);
+    });
+    button.addEventListener("focus", () => {
+      button.closest(".card-compat")?.classList.remove("is-dismissed");
+    });
+    button.addEventListener("pointerenter", () => {
+      button.closest(".card-compat")?.classList.remove("is-dismissed");
+    });
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      button.setAttribute("aria-expanded", "false");
+      const container = button.closest(".card-compat");
+      container?.classList.remove("is-open");
+      container?.classList.add("is-dismissed");
+      event.stopPropagation();
+    });
+  });
+  root.querySelectorAll("[data-compat-link]").forEach((link) => {
+    link.addEventListener("focus", () => {
+      link.closest(".card-compat")?.classList.remove("is-dismissed");
+    });
+    link.addEventListener("pointerenter", () => {
+      link.closest(".card-compat")?.classList.remove("is-dismissed");
+    });
+    link.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      link.closest(".card-compat")?.classList.add("is-dismissed");
       event.stopPropagation();
     });
   });
@@ -1422,12 +1510,12 @@ function splitStatRow(metric, label, icon, rank, value) {
     </div>`;
 }
 
-function renderSplitView(pagePlugins) {
+function renderSplitView(pagePlugins, totalCount = pagePlugins.length) {
   const ranks = catalogRanks();
   if (!pagePlugins.some((plugin) => plugin.id === state.selected)) state.selected = pagePlugins[0]?.id || "";
   splitGrid.innerHTML = pagePlugins.map((plugin) => splitTile(plugin, state.engagementLoaded ? ranks.get(plugin.id) : null)).join("");
   splitGrid.classList.toggle("is-full", pagePlugins.length >= pageSize());
-  splitPanelCount.textContent = `${pagePlugins.length} of ${sourcePlugins().length}`;
+  splitPanelCount.textContent = `${pagePlugins.length} of ${totalCount}`;
   splitTopRank.hidden = !state.engagementEnabled;
   splitTopRank.setAttribute("aria-pressed", String(state.sort === "rank"));
   const tiles = [...splitGrid.querySelectorAll("[data-split-plugin]")];
@@ -1644,6 +1732,7 @@ function focusCatalogResult() {
 
 function catalogControlFocusToken(active) {
   if (active === searchClear) return { type: "search-clear" };
+  if (active === compatFilterButton) return { type: "compat" };
   const sourceButton = active?.closest?.("[data-source]");
   if (sourceButton && sourcesRoot.contains(sourceButton)) return { type: "source" };
   const categoryButton = active?.closest?.("[data-category]");
@@ -1660,6 +1749,8 @@ function restoreCatalogControlFocus(token) {
   let target = null;
   if (token?.type === "search-clear") {
     target = searchClear.hidden ? search : searchClear;
+  } else if (token?.type === "compat") {
+    target = compatFilterButton && !compatFilterButton.hidden ? compatFilterButton : null;
   } else if (token?.type === "source") {
     target = [...sourcesRoot.querySelectorAll("[data-source]")]
       .find((button) => button.dataset.source === state.source);
@@ -1722,7 +1813,7 @@ function renderCardGridChunked(plugins) {
 }
 
 function showAllStateKey() {
-  return JSON.stringify([state.source, state.category, state.sort, state.query, state.terms]);
+  return JSON.stringify([state.source, state.category, state.sort, state.compat, state.query, state.terms]);
 }
 
 function render({
@@ -1743,7 +1834,7 @@ function render({
     : visible.slice(pageState.start, pageState.end);
   const categoryPlugins = sourcePlugins().filter((plugin) => matchesCatalogFilter(plugin));
   const hasSearch = state.terms.length > 0 || Boolean(state.query.trim());
-  const hasResultFilter = hasSearch || verificationFilters.has(state.sort);
+  const hasResultFilter = hasSearch || verificationFilters.has(state.sort) || (state.source === "community" && state.compat === "ready");
   const authorTerm = state.terms.find((term) => term.type === "author");
   catalogTitle.textContent = authorTerm ? `plugins by @${authorTerm.value}` : "browse all plugins";
   count.textContent = hasResultFilter
@@ -1763,7 +1854,7 @@ function render({
     showAllRendered = 0;
     showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
-    renderSplitView(pagePlugins);
+    renderSplitView(pagePlugins, visible.length);
   } else if (state.showAll) {
     const nextKey = showAllStateKey();
     const keepRange = (preserveShowAllRange || showAllQueryKey === nextKey) && showAllRendered > 0;
@@ -1802,6 +1893,21 @@ function render({
   if (announce) catalogResultStatus.textContent = catalogResultMessage(visible.length, pageState);
 }
 
+function renderCompatFilter() {
+  if (!compatFilterButton) return;
+  const readyCount = state.plugins.filter((plugin) => (
+    (plugin.sourceType || "community") === "community" && plugin.omarchyCompat?.status === "ready"
+  )).length;
+  const visible = state.source === "community" && readyCount > 0;
+  compatFilterButton.hidden = !visible;
+  if (!visible) return;
+  const active = state.compat === "ready";
+  compatFilterButton.classList.toggle("active", active);
+  compatFilterButton.setAttribute("aria-pressed", String(active));
+  compatFilterButton.setAttribute("aria-label", `Show only plugins compatible with current Omarchy (${readyCount} community plugins)`);
+  compatFilterButton.innerHTML = `<span class="compat-check" aria-hidden="true"></span><span>Compatible only</span><span>${readyCount}</span>`;
+}
+
 function renderSourceFilters() {
   const totals = {
     community: state.plugins.filter((plugin) => (plugin.sourceType || "community") === "community").length,
@@ -1831,6 +1937,7 @@ function renderSourceFilters() {
         state.terms = state.terms.filter((term) => term.type !== "author");
         state.query = authorFreeDraft;
         search.value = state.query;
+        state.compat = "all";
       }
       state.category = "all";
       state.sort = sourceDefaultSort();
@@ -1849,6 +1956,8 @@ function renderSourceFilters() {
       }
     });
   });
+
+  renderCompatFilter();
 }
 
 function renderSortOptions() {
@@ -1860,10 +1969,21 @@ function renderSortOptions() {
   sort.value = state.sort;
 }
 
+function categoryScopePlugins() {
+  const plugins = sourcePlugins();
+  if (state.source !== "community" || state.compat !== "ready") return plugins;
+  return plugins.filter((plugin) => matchesOmarchyCompat(plugin, state.compat));
+}
+
 async function computeCategoryFiltersAsync(plugins, yieldFrame) {
   const expectedSource = state.source;
+  const expectedCompat = state.compat;
   const expectedPlugins = state.plugins;
-  if (categoryCountsCache.source === expectedSource && categoryCountsCache.plugins === expectedPlugins) {
+  if (
+    categoryCountsCache.source === expectedSource
+    && categoryCountsCache.compat === expectedCompat
+    && categoryCountsCache.plugins === expectedPlugins
+  ) {
     return categoryCountsCache.filters;
   }
   const categoryTotals = catalogCategoryTotals(plugins);
@@ -1884,10 +2004,18 @@ async function computeCategoryFiltersAsync(plugins, yieldFrame) {
     }
     if (yieldFrame && i > 0 && i % chunkSize === 0) {
       await yieldFrame();
-      if (state.source !== expectedSource || state.plugins !== expectedPlugins) return null;
+      if (
+        state.source !== expectedSource
+        || state.compat !== expectedCompat
+        || state.plugins !== expectedPlugins
+      ) return null;
     }
   }
-  if (state.source !== expectedSource || state.plugins !== expectedPlugins) return null;
+  if (
+    state.source !== expectedSource
+    || state.compat !== expectedCompat
+    || state.plugins !== expectedPlugins
+  ) return null;
   const categoryFilters = [...categoryTotals.entries()]
     .filter(([value]) => !taxonomyCatalogFilterNames.has(value))
     .sort(([a], [b]) => textCollator.compare(a, b))
@@ -1912,12 +2040,16 @@ async function computeCategoryFiltersAsync(plugins, yieldFrame) {
     ...tagFilters,
     ...taxonomyFilters,
   ];
-  categoryCountsCache = { source: expectedSource, plugins: expectedPlugins, filters };
+  categoryCountsCache = { source: expectedSource, compat: expectedCompat, plugins: expectedPlugins, filters };
   return filters;
 }
 
 function computeCategoryFilters(plugins) {
-  if (categoryCountsCache.source === state.source && categoryCountsCache.plugins === state.plugins) {
+  if (
+    categoryCountsCache.source === state.source
+    && categoryCountsCache.compat === state.compat
+    && categoryCountsCache.plugins === state.plugins
+  ) {
     return categoryCountsCache.filters;
   }
   const categoryTotals = catalogCategoryTotals(plugins);
@@ -1960,12 +2092,12 @@ function computeCategoryFilters(plugins) {
     ...tagFilters,
     ...taxonomyFilters,
   ];
-  categoryCountsCache = { source: state.source, plugins: state.plugins, filters };
+  categoryCountsCache = { source: state.source, compat: state.compat, plugins: state.plugins, filters };
   return filters;
 }
 
 function renderCategories() {
-  const plugins = sourcePlugins();
+  const plugins = categoryScopePlugins();
   const filters = computeCategoryFilters(plugins);
 
   categoriesRoot.innerHTML = filters.map(({ value, label, total }) => `
@@ -1986,11 +2118,13 @@ function renderCategories() {
 function resetFilters() {
   state.terms = [];
   state.query = "";
+  state.compat = "all";
   state.category = "all";
   state.page = 1;
   search.value = "";
   closeSearchSuggestions();
   renderSearchTerms();
+  renderCompatFilter();
   if (verificationFilters.has(state.sort)) {
     state.sort = sourceDefaultSort();
     renderSortOptions();
@@ -2002,6 +2136,7 @@ function resetFilters() {
 function updateUrl(historyMode = "replace") {
   const params = new URLSearchParams();
   if (state.source === "builtin") params.set("source", "builtin");
+  if (state.source === "community" && state.compat === "ready") params.set("compat", "ready");
   appendSearchState(params, { terms: state.terms, draft: state.query });
   if (state.category !== "all") params.set("category", state.category);
   if (state.sort !== sourceDefaultSort()) params.set("sort", state.sort);
@@ -2014,6 +2149,10 @@ function updateUrl(historyMode = "replace") {
 function restoreUrl() {
   const params = new URLSearchParams(location.search);
   state.source = params.get("source") === "builtin" ? "builtin" : "community";
+  const hasCompatReady = state.plugins.some((plugin) => (
+    (plugin.sourceType || "community") === "community" && plugin.omarchyCompat?.status === "ready"
+  ));
+  state.compat = state.source === "community" && hasCompatReady && params.get("compat") === "ready" ? "ready" : "all";
   const restoredSearch = readSearchState(params);
   state.terms = state.source === "builtin"
     ? restoredSearch.terms.filter((term) => term.type !== "author")
@@ -2947,10 +3086,19 @@ async function init() {
         block: "start",
       });
     });
+    compatFilterButton?.addEventListener("click", () => {
+      if (state.source !== "community") return;
+      wakeHeroQuiet?.();
+      state.compat = state.compat === "ready" ? "all" : "ready";
+      state.page = 1;
+      renderCompatFilter();
+      renderCategories();
+      render({ announce: true });
+    });
     renderSourceFilters();
     renderSortOptions();
     await waitForHeroQuiet();
-    const counted = await computeCategoryFiltersAsync(sourcePlugins(), yieldFrame);
+    const counted = await computeCategoryFiltersAsync(categoryScopePlugins(), yieldFrame);
     if (counted || !hasRenderedCatalog) renderCategories();
     await yieldFrame();
     if (!hasRenderedCatalog) {

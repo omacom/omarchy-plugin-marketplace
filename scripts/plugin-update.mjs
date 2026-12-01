@@ -408,12 +408,26 @@ function safeInline(value) {
 
 export function buildPluginUpdateValidationReport(result) {
   const pluginIds = result.pluginIds.map((id) => `\`${safeInline(id)}\``).join(", ");
+  const manifests = Array.isArray(result.manifests) ? result.manifests : [];
+  const hasCompatFixes = manifests.some((manifest) => manifest?.omarchyCompat?.status === "needs-fixes");
+  const compatIssues = [...new Set(
+    manifests
+      .filter((manifest) => manifest?.omarchyCompat?.status === "needs-fixes")
+      .flatMap((manifest) => manifest.omarchyCompat.issues || []),
+  )].sort();
+  const repoUrl = typeof result?.request?.repoUrl === "string" ? result.request.repoUrl : "";
+  const checkerUrl = repoUrl.startsWith("https://github.com/")
+    ? `https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+    : "https://plugins.omarchy.org/publish.html#check-plugin";
+  const compatNoticeLine = hasCompatFixes
+    ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at ${checkerUrl}`
+    : "";
   return `<!-- marketplace-update-validation -->
 ## Plugin update validation
 
 ✅ Existing plugin source confirmed: [${safeInline(result.request.repository)}](${result.request.repoUrl})
 ✅ Exact configured plugin set confirmed: ${pluginIds}
-✅ Quattro compatibility passed at update commit \`${safeInline(result.request.commitSha.slice(0, 7))}…\`
+✅ Quattro compatibility passed at update commit \`${safeInline(result.request.commitSha.slice(0, 7))}…\`${compatNoticeLine}
 
 **Ready for verified update review.** The automated security baseline must complete before a maintainer applies \`approved-and-verified\`. The current marketplace snapshot remains unchanged until publication succeeds.
 `;
