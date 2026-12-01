@@ -460105,6 +460105,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/1weell/mousectl-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T05:06:24.769Z",
+      "listingValidatedCommit": "519a2c3d2b4c3d7806b25e27f31dff34749ac0bc",
+      "listingValidatedAt": "2026-12-01T05:06:24.769Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "1weell/mousectl-omarchy",
+        "pluginIds": [
+          "io.github.1weell.mousectl"
+        ],
+        "commit": "519a2c3d2b4c3d7806b25e27f31dff34749ac0bc",
+        "checkedAt": "2026-12-01T05:06:24.556Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "1weell/mousectl-omarchy",
+        "pluginIds": [
+          "io.github.1weell.mousectl"
+        ],
+        "commit": "519a2c3d2b4c3d7806b25e27f31dff34749ac0bc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T05:06:24.556Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T02:38:38.135Z",
+        "requestEventId": 37783027224,
+        "requestedAt": "2026-12-01T04:16:52Z",
+        "reviewedAt": "2026-12-01T05:06:24.556Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.1weell.mousectl": {
+          "category": "Widgets",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
