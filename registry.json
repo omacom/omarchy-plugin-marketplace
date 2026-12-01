@@ -461029,6 +461029,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/philippe-nougaillon/hacker-news-reader-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T07:13:24.535Z",
+      "listingValidatedCommit": "2065528c5f85526d6e922f2fd297a11914c80b18",
+      "listingValidatedAt": "2026-12-01T07:13:24.535Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "philippe-nougaillon/hacker-news-reader-plugin",
+        "pluginIds": [
+          "phil.hackernews"
+        ],
+        "commit": "2065528c5f85526d6e922f2fd297a11914c80b18",
+        "checkedAt": "2026-12-01T07:13:24.321Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "phil.hackernews": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
