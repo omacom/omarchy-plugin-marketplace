@@ -459014,6 +459014,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nuo-yi/omarchy-launcher-web-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T14:49:32.348Z",
+      "listingValidatedCommit": "836c641baf3a1c07f0804919d8f1497a24f06334",
+      "listingValidatedAt": "2026-12-01T14:49:32.348Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nuo-yi/omarchy-launcher-web-plugin",
+        "pluginIds": [
+          "rasp.menu"
+        ],
+        "commit": "836c641baf3a1c07f0804919d8f1497a24f06334",
+        "checkedAt": "2026-12-01T14:49:32.166Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nuo-yi/omarchy-launcher-web-plugin",
+        "pluginIds": [
+          "rasp.menu"
+        ],
+        "commit": "836c641baf3a1c07f0804919d8f1497a24f06334",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T14:49:32.166Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T04:07:27.787Z",
+        "requestEventId": 37840967554,
+        "requestedAt": "2026-12-01T14:46:53Z",
+        "reviewedAt": "2026-12-01T14:49:32.166Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "rasp.menu": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
