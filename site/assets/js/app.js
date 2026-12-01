@@ -251,6 +251,7 @@ let searchBlurTimer = 0;
 let catalogInView = false;
 let showAllVisible = [];
 let showAllRendered = 0;
+let showAllQueryKey = "";
 let lastCatalogTotal = 0;
 let lastCatalogPageState = null;
 
@@ -791,7 +792,7 @@ function applyAuthoritativeEngagement(pluginId, result, {
     hearted: hasPluginHeart(pluginId),
   });
   if (state.sort === sortMetric || state.sort === "rank") {
-    render();
+    render({ preserveShowAllRange: true, ensurePluginId: focusToken?.pluginId || pluginId });
     if (!restorePluginCardFocus(focusToken) && focusToken) focusCatalogResult();
   } else if (splitView()) {
     refreshSplitRanks();
@@ -1674,7 +1675,16 @@ function pageSize() {
   return splitView() ? splitViewPageSize(splitGrid.clientWidth, { rows: splitViewRows }) : pluginsPerPage;
 }
 
-function render({ historyMode = "replace", announce = false } = {}) {
+function showAllStateKey() {
+  return JSON.stringify([state.source, state.category, state.sort, state.query, state.terms]);
+}
+
+function render({
+  historyMode = "replace",
+  announce = false,
+  preserveShowAllRange = false,
+  ensurePluginId = "",
+} = {}) {
   cancelViewScroll();
   if (splitView()) state.showAll = false;
   const visible = filteredPlugins();
@@ -1703,11 +1713,23 @@ function render({ historyMode = "replace", announce = false } = {}) {
     grid.innerHTML = "";
     showAllVisible = [];
     showAllRendered = 0;
+    showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
     renderSplitView(pagePlugins);
   } else if (state.showAll) {
+    const nextKey = showAllStateKey();
+    const keepRange = (preserveShowAllRange || showAllQueryKey === nextKey) && showAllRendered > 0;
+    let initialCount = keepRange
+      ? Math.min(visible.length, Math.max(showAllBatchSize, showAllRendered))
+      : Math.min(showAllBatchSize, visible.length);
+    if (ensurePluginId) {
+      const ensuredIndex = visible.findIndex((plugin) => plugin.id === ensurePluginId);
+      if (ensuredIndex >= initialCount) {
+        initialCount = Math.min(visible.length, ensuredIndex + 1);
+      }
+    }
+    showAllQueryKey = nextKey;
     showAllVisible = visible;
-    const initialCount = Math.min(showAllBatchSize, visible.length);
     const initialBatch = visible.slice(0, initialCount);
     grid.innerHTML = initialBatch
       .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
@@ -1719,6 +1741,7 @@ function render({ historyMode = "replace", announce = false } = {}) {
   } else {
     showAllVisible = [];
     showAllRendered = 0;
+    showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
     grid.innerHTML = pagePlugins.map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) })).join("");
     bindCardActions(grid);

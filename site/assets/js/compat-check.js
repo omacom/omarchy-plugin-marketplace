@@ -25,6 +25,15 @@ const kindEntryKeys = Object.freeze({
   bar: "bar",
 });
 
+const manifestFieldLimits = Object.freeze({
+  id: 128,
+  name: 120,
+  version: 64,
+  author: 120,
+  description: 500,
+  license: 120,
+});
+
 const restrictedAuthServices = new Set([
   "omarchy.lock",
   "omarchy.polkit",
@@ -124,6 +133,63 @@ function stripQmlCommentsAndStrings(source) {
   return out;
 }
 
+function stripQmlComments(source) {
+  let out = "";
+  let inBlockComment = false;
+  let inLineComment = false;
+  let quote = "";
+  for (let i = 0; i < source.length; i += 1) {
+    const ch = source[i];
+    const next = source[i + 1] || "";
+    if (inLineComment) {
+      if (ch === "\n") {
+        inLineComment = false;
+        out += "\n";
+      } else {
+        out += " ";
+      }
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === "*" && next === "/") {
+        inBlockComment = false;
+        out += "  ";
+        i += 1;
+      } else {
+        out += ch === "\n" ? "\n" : " ";
+      }
+      continue;
+    }
+    if (quote) {
+      if (ch === "\\" && next) {
+        out += ch + next;
+        i += 1;
+      } else {
+        if (ch === quote) quote = "";
+        out += ch;
+      }
+      continue;
+    }
+    if (ch === "/" && next === "/") {
+      inLineComment = true;
+      out += "  ";
+      i += 1;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      inBlockComment = true;
+      out += "  ";
+      i += 1;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+    }
+    out += ch;
+  }
+  return out;
+}
+
 function lineNumberAt(text, index) {
   let line = 1;
   for (let i = 0; i < index && i < text.length; i += 1) {
@@ -134,10 +200,10 @@ function lineNumberAt(text, index) {
 
 function isSafeRelativePath(value) {
   if (typeof value !== "string" || !value.trim()) return false;
-  if (value.includes("\n") || value.includes("\r") || value.startsWith("/") || value.startsWith("\\")) {
+  if (value.startsWith("/") || value.includes("..") || /[\\:\r\n\0]/.test(value)) {
     return false;
   }
-  return !value.split(/[\\/]/).some((part) => part === "..");
+  return true;
 }
 
 export function validatePluginManifest(manifest, filePaths = new Set()) {
@@ -160,21 +226,54 @@ export function validatePluginManifest(manifest, filePaths = new Set()) {
     );
   }
 
-  for (const field of ["id", "name", "version"]) {
+  for (const field of ["id", "name", "version", "author", "description"]) {
     const val = manifest[field];
     if (typeof val !== "string" || !val.trim()) {
-      add("error", `manifest-missing-${field}`, `Missing required field "${field}"`, `Omarchy requires a non-empty string "${field}" in manifest.json.`);
+      add("error", `manifest-missing-${field}`, `Missing required field "${field}"`, `Marketplace submission requires a non-empty string "${field}" in manifest.json.`);
+      continue;
+    }
+    const normalized = val.trim();
+    if (field === "id" && val !== normalized) {
+      add("error", "manifest-id-whitespace", 'Plugin ID has leading or trailing whitespace', 'Remove leading and trailing spaces from manifest.id.');
+    }
+    if (/[\u0000-\u001f\u007f-\u009f]/u.test(normalized)) {
+      add("error", `manifest-${field}-control-chars`, `Field "${field}" contains control characters`, `Remove control characters from manifest.${field}.`);
+    }
+    if (normalized.length > manifestFieldLimits[field]) {
+      add(
+        "error",
+        `manifest-${field}-length`,
+        `Field "${field}" exceeds ${manifestFieldLimits[field]} characters`,
+        `Marketplace submission limits manifest.${field} to ${manifestFieldLimits[field]} characters.`,
+      );
     }
   }
 
-  if (typeof manifest.version === "string" && manifest.version.length > 64) {
-    add("error", "manifest-version-length", "Version exceeds 64 characters", "Marketplace display limits manifest.version to 64 characters.");
+  if (manifest.license !== undefined) {
+    if (typeof manifest.license !== "string" || !manifest.license.trim()) {
+      add("error", "manifest-license-invalid", 'Invalid "license" field', 'When present, manifest.license must be a non-empty string.');
+    } else {
+      const normalizedLicense = manifest.license.trim();
+      if (/[\u0000-\u001f\u007f-\u009f]/u.test(normalizedLicense)) {
+        add("error", "manifest-license-control-chars", 'Field "license" contains control characters', 'Remove control characters from manifest.license.');
+      }
+      if (normalizedLicense.length > manifestFieldLimits.license) {
+        add(
+          "error",
+          "manifest-license-length",
+          `Field "license" exceeds ${manifestFieldLimits.license} characters`,
+          `Marketplace submission limits manifest.license to ${manifestFieldLimits.license} characters.`,
+        );
+      }
+    }
   }
 
   if (typeof manifest.id === "string" && manifest.id.trim()) {
     const id = manifest.id.trim();
-    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) || id.includes("..")) {
+    if (!/^[a-z0-9][a-z0-9._-]*$/i.test(id) || id.includes("..")) {
       add("error", "manifest-id-format", `Invalid plugin ID "${id}"`, "Use a namespaced identifier such as io.github.yourname.plugin-name.");
+    } else if (id !== id.toLowerCase()) {
+      add("error", "manifest-id-uppercase", `Plugin ID "${id}" must be lowercase`, "Community marketplace plugin IDs must use lowercase characters only.");
     } else if (/^omarchy\./i.test(id)) {
       add("error", "manifest-id-reserved", `Reserved plugin ID "${id}"`, "The omarchy.* namespace is reserved for built-in plugins.");
     }
@@ -200,39 +299,41 @@ export function validatePluginManifest(manifest, filePaths = new Set()) {
         }
       }
     }
-    for (const [key, ep] of Object.entries(manifest.entryPoints)) {
+    const entries = Object.entries(manifest.entryPoints);
+    if (entries.length === 0) {
+      add("error", "manifest-entrypoints-empty", 'Empty "entryPoints" object', "Declare at least one entry point file in manifest.entryPoints.");
+    }
+    for (const [key, ep] of entries) {
       if (!isSafeRelativePath(ep)) {
-        add("error", "manifest-entrypoint-path", `Unsafe entry point path for "${key}"`, "Entry points must be safe relative paths without leading slashes or '..'.");
+        add("error", "manifest-entrypoint-path", `Unsafe entry point path for "${key}"`, "Entry points must be safe relative paths without leading slashes, backslashes, colons, or '..'.");
       } else if (filePaths.size > 0 && !filePaths.has(ep.replace(/^\.\//, ""))) {
         add("error", "manifest-entrypoint-missing", `Entry point file not found: ${ep}`, `entryPoints.${key} points to "${ep}", which does not exist in the repository.`);
       }
     }
   }
 
-  if (manifest.barWidget && typeof manifest.barWidget === "object" && Object.hasOwn(manifest.barWidget, "defaultSection")) {
+  if (
+    manifest.barWidget
+    && typeof manifest.barWidget === "object"
+    && !Array.isArray(manifest.barWidget)
+    && Object.hasOwn(manifest.barWidget, "defaultSection")
+  ) {
     const section = manifest.barWidget.defaultSection;
     if (typeof section !== "string" || !validBarSections.has(section)) {
       add(
         "error",
         "manifest-bar-section",
         `Invalid barWidget.defaultSection "${section}"`,
-        "Allowed sections in Omarchy 4.5+ are left, centerBegin, center, centerEnd, tray, and right.",
+        "Allowed sections in Omarchy 4.5 / 4.6+ are left, centerBegin, center, centerEnd, tray, and right.",
       );
     } else if (section === "center") {
       add(
         "warning",
         "bar-widget-center-section-note",
         'barWidget.defaultSection is "center"',
-        'In Omarchy 4.5+, "center" places widgets in centerEnd beside the clock so the clock stays centered. Use centerEnd explicitly if that is what you intend.',
+        'In Omarchy 4.5 / 4.6+, "center" places widgets in centerEnd beside the clock so the clock stays centered. Use centerEnd explicitly if that is what you intend.',
       );
     }
-  }
-
-  if (typeof manifest.author !== "string" || !manifest.author.trim()) {
-    add("warning", "manifest-author", 'Missing "author" field', "Add manifest.author so the marketplace can display the plugin author.");
-  }
-  if (typeof manifest.description !== "string" || !manifest.description.trim()) {
-    add("warning", "manifest-description", 'Missing "description" field', "Add a concise manifest.description for marketplace cards and search.");
   }
 
   return checks;
@@ -256,6 +357,7 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
   for (const { path, content } of qmlFiles) {
     if (typeof content !== "string" || !content) continue;
     const stripped = stripQmlCommentsAndStrings(content);
+    const withoutComments = stripQmlComments(content);
     const importsCommons = /\bimport\s+qs\.Commons\b/.test(stripped);
     const definesOwnColorProp = /\bproperty\s+\w+\s+Color\b/.test(stripped);
 
@@ -269,7 +371,7 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
           "error",
           "qt612-unqualified-color",
           `Unqualified Color reference in ${path}:${line}`,
-          'Qt 6.12 in Omarchy 4.5+ introduces its own QtQuick.Color type that shadows bare "Color". Add "import qs.Commons as Commons" and use "Commons.Color.*".',
+          'Qt 6.12 in Omarchy 4.5 / 4.6+ introduces its own QtQuick.Color type that shadows bare "Color". Add "import qs.Commons as Commons" and use "Commons.Color.*".',
           path,
         );
       }
@@ -289,17 +391,17 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
     }
 
     // 3. Restricted third-party shell/registry capabilities (1702cf0bee)
-    const crossServiceMatch = /\b(?:serviceFor|firstPartyServiceFor)\s*\(\s*["'](omarchy\.[a-z0-9._-]+)["']\s*\)/i.exec(content);
+    const crossServiceMatch = /\b(?:serviceFor|firstPartyServiceFor)\s*\(\s*["'](omarchy\.[a-z0-9._-]+)["']\s*\)/i.exec(withoutComments);
     if (crossServiceMatch) {
       const targetId = crossServiceMatch[1];
       const blocked = restrictedAuthServices.has(targetId) || !isFullBar;
       if (blocked) {
-        const line = lineNumberAt(content, crossServiceMatch.index);
+        const line = lineNumberAt(withoutComments, crossServiceMatch.index);
         add(
           "error",
           "third-party-service-restricted",
           `Restricted service lookup "${targetId}" in ${path}:${line}`,
-          "Omarchy 4.5+ restricts third-party plugins to their own service via PluginShellApi and blocks authentication services (omarchy.lock, omarchy.polkit, omarchy.fingerprint).",
+          "Omarchy 4.5 / 4.6+ restricts third-party plugins to their own service via PluginShellApi and blocks authentication services (omarchy.lock, omarchy.polkit, omarchy.fingerprint).",
           path,
         );
       }
@@ -312,15 +414,15 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
         "error",
         "third-party-registry-restricted",
         `Host pluginRegistry internal "${hostRegistryMatch[0]}" in ${path}:${line}`,
-        "Omarchy 4.5+ injects a self-scoped PluginRegistryApi facade instead of the raw host PluginRegistry.",
+        "Omarchy 4.5 / 4.6+ injects a self-scoped PluginRegistryApi facade instead of the raw host PluginRegistry.",
         path,
       );
     }
 
     // 4. Spawning a second Quickshell instance
-    const secondQsMatch = /(?:execDetached\s*\(\s*\[?|command\s*:\s*\[)\s*["'](?:quickshell|qs)["']/i.exec(content);
-    if (secondQsMatch && !/\bqs\s+log\b/i.test(content.slice(secondQsMatch.index, secondQsMatch.index + 80))) {
-      const line = lineNumberAt(content, secondQsMatch.index);
+    const secondQsMatch = /(?:execDetached\s*\(\s*\[?|command\s*:\s*\[)\s*["'](?:quickshell|qs)["']/i.exec(withoutComments);
+    if (secondQsMatch && !/\bqs\s+log\b/i.test(withoutComments.slice(secondQsMatch.index, secondQsMatch.index + 80))) {
+      const line = lineNumberAt(withoutComments, secondQsMatch.index);
       add(
         "error",
         "second-quickshell-process",
@@ -343,7 +445,7 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
       "warning",
       "bar-widget-no-vertical-support",
       "No vertical bar layout handling detected",
-      'Omarchy 4.5+ supports vertical bars. Consider checking "root.vertical" (and "root.barSize" / "root.fixedEdge") in your bar widget so it renders cleanly on left/right bars.',
+      'Omarchy 4.5 / 4.6+ supports vertical bars. Consider checking "root.vertical" (and "root.barSize" / "root.fixedEdge") in your bar widget so it renders cleanly on left/right bars.',
       barWidgetEntry || qmlFiles[0].path,
     );
   }
@@ -358,6 +460,7 @@ export function checkRepositoryReadiness({
   qmlFiles = [],
   textFiles = [],
   catalogIds = null,
+  scanMeta = {},
 } = {}) {
   const checks = [];
   const add = (severity, id, title, detail, file = "") => {
@@ -390,7 +493,7 @@ export function checkRepositoryReadiness({
     add("error", "repo-manifest-missing", "Missing root manifest.json", "Place manifest.json at the root of the public GitHub repository.", "manifest.json");
   } else if (manifestError) {
     add("error", "manifest-parse-error", "Invalid manifest.json JSON", manifestError, "manifest.json");
-  } else if (manifest) {
+  } else {
     checks.push(...validatePluginManifest(manifest, filePaths));
   }
 
@@ -419,11 +522,23 @@ export function checkRepositoryReadiness({
     );
   }
 
-  checks.push(...checkQmlCompatibility(qmlFiles, manifest));
+  const readableQmlFiles = qmlFiles.filter((file) => typeof file?.content === "string");
+  const readableTextFiles = textFiles.filter((file) => typeof file?.content === "string");
+  const implicitUnread = [
+    ...qmlFiles.filter((file) => typeof file?.content !== "string").map((file) => file?.path).filter(Boolean),
+    ...textFiles.filter((file) => typeof file?.content !== "string").map((file) => file?.path).filter(Boolean),
+  ];
+  const unreadFiles = [...new Set([...(Array.isArray(scanMeta?.unreadFiles) ? scanMeta.unreadFiles : []), ...implicitUnread])];
+  const omittedQmlCount = Number(scanMeta?.omittedQmlCount) || 0;
+  const omittedScriptCount = Number(scanMeta?.omittedScriptCount) || 0;
+  const oversizedFiles = Array.isArray(scanMeta?.oversizedFiles) ? scanMeta.oversizedFiles : [];
+  const treeTruncated = Boolean(scanMeta?.treeTruncated);
+
+  checks.push(...checkQmlCompatibility(readableQmlFiles, manifest));
 
   // Quick pre-check for blocking Automated Security Baseline patterns
-  for (const { path, content } of textFiles) {
-    if (typeof content !== "string" || !content) continue;
+  for (const { path, content } of readableTextFiles) {
+    if (!content) continue;
     if (/\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b/i.test(content)) {
       add(
         "warning",
@@ -453,36 +568,74 @@ export function checkRepositoryReadiness({
     }
   }
 
+  if (unreadFiles.length > 0) {
+    const sample = unreadFiles.slice(0, 3).join(", ");
+    const extra = unreadFiles.length > 3 ? ` (+${unreadFiles.length - 3} more)` : "";
+    add(
+      "warning",
+      "scan-unread-files",
+      `Could not download ${unreadFiles.length} file${unreadFiles.length === 1 ? "" : "s"} for scanning`,
+      `Skipped unread file(s): ${sample}${extra}. Re-run the check or run omarchy plugin validate and qmllint locally for a complete scan.`,
+      unreadFiles[0],
+    );
+  }
+
+  const omittedReasons = [];
+  if (treeTruncated) omittedReasons.push("GitHub truncated the repository tree");
+  if (omittedQmlCount > 0) omittedReasons.push(`${omittedQmlCount} additional QML file${omittedQmlCount === 1 ? "" : "s"} beyond the browser scan cap`);
+  if (omittedScriptCount > 0) omittedReasons.push(`${omittedScriptCount} additional shell script${omittedScriptCount === 1 ? "" : "s"} beyond the browser scan cap`);
+  if (oversizedFiles.length > 0) omittedReasons.push(`${oversizedFiles.length} file${oversizedFiles.length === 1 ? "" : "s"} over the 256 KB browser scan limit`);
+  if (omittedReasons.length > 0) {
+    add(
+      "warning",
+      "scan-omitted-files",
+      "Partial repository scan",
+      `Not all files were inspected in the browser (${omittedReasons.join("; ")}). Run omarchy plugin validate and qmllint locally for full coverage.`,
+    );
+  }
+
+  const incomplete = unreadFiles.length > 0 || omittedReasons.length > 0;
   const errors = checks.filter((item) => item.severity === "error");
   const warnings = checks.filter((item) => item.severity === "warning");
   const status = errors.length > 0
     ? "incompatible"
-    : warnings.length > 0
-      ? "compatible-with-notes"
-      : "compatible";
+    : incomplete
+      ? "incomplete"
+      : warnings.length > 0
+        ? "compatible-with-notes"
+        : "compatible";
 
   return {
     status,
+    incomplete,
     errors,
     warnings,
     checks,
     summary: {
       errorCount: errors.length,
       warningCount: warnings.length,
-      qmlScanned: qmlFiles.length,
+      qmlScanned: readableQmlFiles.length,
+      unreadCount: unreadFiles.length,
+      omittedCount: omittedQmlCount + omittedScriptCount + oversizedFiles.length,
       hasPreview,
     },
   };
 }
 
 export function buildFixPrompt(repoUrl, report) {
+  const nonFixableIds = new Set([
+    "repo-preview-optional",
+    "catalog-id-exists",
+    "scan-unread-files",
+    "scan-omitted-files",
+  ]);
   const issues = [...(report?.errors || []), ...(report?.warnings || [])]
-    .filter((item) => item.id !== "repo-preview-optional" && item.id !== "catalog-id-exists");
+    .filter((item) => !nonFixableIds.has(item.id));
   if (!issues.length) return "";
   const list = issues
     .map((item, index) => `${index + 1}. [${item.severity.toUpperCase()}] ${item.title}${item.file ? ` (${item.file})` : ""}: ${item.detail}`)
     .join("\n");
-  return `Update my Omarchy shell plugin (${repoUrl}) so it is fully compatible with Omarchy 4.5+ (Qt 6.12) and passes Omarchy Plugin Marketplace validation.
+  return `Update my Omarchy shell plugin (${repoUrl}) so it is fully compatible with Omarchy 4.5 / 4.6+ (Qt 6.12) and passes Omarchy Plugin Marketplace validation.
 
 Before editing, read $OMARCHY_PATH/docs/omarchy-shell.md and $OMARCHY_PATH/shell/Ui/PluginBarApi.qml so the code matches the installed shell contract.
 

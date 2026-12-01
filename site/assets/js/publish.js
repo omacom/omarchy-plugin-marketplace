@@ -54,44 +54,63 @@ async function fetchRawText(owner, repo, ref, filePath) {
 }
 
 function selectFilesToScan(treeEntries, manifest) {
-  const blobs = treeEntries.filter((entry) => entry && entry.type === "blob" && entry.path && (!entry.size || entry.size <= maxFetchedBytes));
+  const allBlobs = treeEntries.filter((entry) => entry && entry.type === "blob" && entry.path);
+  const isCandidateQml = (path) => /\.qml$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures|node_modules)\//i.test(path);
+  const isCandidateScript = (path) => /(?:^|\/)(?:install|setup|uninstall|build)[^/]*\.sh$|\.sh$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures)\//i.test(path);
+  const isRootReadme = (path) => /^readme(?:\.[a-z0-9]+)?$/i.test(path);
+
+  const oversizedFiles = allBlobs
+    .filter((entry) => entry.size > maxFetchedBytes && (isCandidateQml(entry.path) || isCandidateScript(entry.path) || isRootReadme(entry.path)))
+    .map((entry) => entry.path);
+
+  const blobs = allBlobs.filter((entry) => !entry.size || entry.size <= maxFetchedBytes);
   const entryPointPaths = new Set(
     Object.values(manifest?.entryPoints || {})
       .filter((value) => typeof value === "string")
       .map((value) => value.replace(/^\.\//, "")),
   );
 
-  const qmlCandidates = blobs
-    .filter((entry) => /\.qml$/i.test(entry.path) && !/(?:^|\/)(?:test|tests|fixtures|node_modules)\//i.test(entry.path))
+  const allQmlCandidates = blobs
+    .filter((entry) => isCandidateQml(entry.path))
     .sort((a, b) => Number(entryPointPaths.has(b.path)) - Number(entryPointPaths.has(a.path)) || a.path.localeCompare(b.path))
-    .slice(0, maxQmlFiles)
     .map((entry) => entry.path);
+  const qmlCandidates = allQmlCandidates.slice(0, maxQmlFiles);
+  const omittedQmlCount = Math.max(0, allQmlCandidates.length - qmlCandidates.length);
 
   const textCandidates = [];
-  const rootReadme = blobs.find((entry) => /^readme(?:\.[a-z0-9]+)?$/i.test(entry.path));
+  const rootReadme = blobs.find((entry) => isRootReadme(entry.path));
   if (rootReadme) textCandidates.push(rootReadme.path);
-  const scripts = blobs
-    .filter((entry) => /(?:^|\/)(?:install|setup|uninstall|build)[^/]*\.sh$|\.sh$/i.test(entry.path) && !/(?:^|\/)(?:test|tests|fixtures)\//i.test(entry.path))
-    .slice(0, maxScriptFiles)
+  const allScripts = blobs
+    .filter((entry) => isCandidateScript(entry.path))
     .map((entry) => entry.path);
+  const scripts = allScripts.slice(0, maxScriptFiles);
+  const omittedScriptCount = Math.max(0, allScripts.length - scripts.length);
   for (const script of scripts) {
     if (!textCandidates.includes(script)) textCandidates.push(script);
   }
 
-  return { qmlPaths: qmlCandidates, textPaths: textCandidates };
+  return {
+    qmlPaths: qmlCandidates,
+    textPaths: textCandidates,
+    omittedQmlCount,
+    omittedScriptCount,
+    oversizedFiles,
+  };
 }
 
 function renderCheckResult(container, { repo, branch, manifest, report, fixPrompt }) {
   const badgeMap = {
     compatible: { tone: "is-pass", label: "Static checks passed" },
     "compatible-with-notes": { tone: "is-warn", label: "Passed with notes" },
-    incompatible: { tone: "is-fail", label: "Needs fixes for Omarchy 4.5+" },
+    incomplete: { tone: "is-warn", label: "Incomplete static check" },
+    incompatible: { tone: "is-fail", label: "Needs fixes for Omarchy 4.5 / 4.6+" },
   };
   const badge = badgeMap[report.status] || badgeMap.incompatible;
   const metaBits = [
     `${repo.slug}@${branch}`,
     manifest?.id ? `ID: ${manifest.id}` : "",
     `${report.summary.qmlScanned} QML file${report.summary.qmlScanned === 1 ? "" : "s"} scanned`,
+    report.summary.unreadCount ? `${report.summary.unreadCount} unread` : "",
   ].filter(Boolean);
 
   const itemsHtml = report.checks.length
@@ -103,7 +122,7 @@ function renderCheckResult(container, { repo, branch, manifest, report, fixPromp
           <p>${escapeHtml(item.detail)}</p>
         </div>
       </li>`).join("")}</ul>`
-    : `<p class="plugin-check-clean">No manifest, repository, or Omarchy 4.5+ static compatibility issues detected.</p>`;
+    : `<p class="plugin-check-clean">No manifest, repository, or Omarchy 4.5 / 4.6+ static compatibility issues detected.</p>`;
 
   const fixActionHtml = fixPrompt
     ? `<div class="plugin-check-actions">
@@ -118,7 +137,7 @@ function renderCheckResult(container, { repo, branch, manifest, report, fixPromp
     </div>
     ${itemsHtml}
     ${fixActionHtml}
-    <p class="plugin-check-note">Static check only — not a runtime test or security audit. Run <code class="inline-code" translate="no">omarchy plugin validate</code> and <code class="inline-code" translate="no">qmllint -I "$OMARCHY_PATH/shell"</code> locally on Omarchy 4.5+.</p>
+    <p class="plugin-check-note">Static check only — not a runtime test or security audit. Run <code class="inline-code" translate="no">omarchy plugin validate</code> and <code class="inline-code" translate="no">qmllint -I "$OMARCHY_PATH/shell"</code> locally on Omarchy 4.5 / 4.6+.</p>
   `;
   container.hidden = false;
 
@@ -217,12 +236,24 @@ function setupPluginChecker() {
         }
       }
 
-      const { qmlPaths, textPaths } = selectFilesToScan(treeEntries, manifest);
-      const [qmlContents, textContents, catalogIds] = await Promise.all([
-        Promise.all(qmlPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) || "" }))),
-        Promise.all(textPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) || "" }))),
+      const {
+        qmlPaths,
+        textPaths,
+        omittedQmlCount,
+        omittedScriptCount,
+        oversizedFiles,
+      } = selectFilesToScan(treeEntries, manifest);
+      const [qmlDownloads, textDownloads, catalogIds] = await Promise.all([
+        Promise.all(qmlPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) }))),
+        Promise.all(textPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) }))),
         getCatalogIds(),
       ]);
+      const unreadFiles = [
+        ...qmlDownloads.filter((file) => file.content === null).map((file) => file.path),
+        ...textDownloads.filter((file) => file.content === null).map((file) => file.path),
+      ];
+      const qmlContents = qmlDownloads.filter((file) => file.content !== null);
+      const textContents = textDownloads.filter((file) => file.content !== null);
 
       const report = checkRepositoryReadiness({
         treeEntries,
@@ -231,13 +262,22 @@ function setupPluginChecker() {
         qmlFiles: qmlContents,
         textFiles: textContents,
         catalogIds,
+        scanMeta: {
+          unreadFiles,
+          omittedQmlCount,
+          omittedScriptCount,
+          oversizedFiles,
+          treeTruncated: Boolean(treeData.truncated),
+        },
       });
       const fixPrompt = buildFixPrompt(parsed.url, report);
 
       renderCheckResult(result, { repo: parsed, branch, manifest, report, fixPrompt });
       status.textContent = report.status === "incompatible"
         ? `Check finished for ${parsed.slug}: ${report.summary.errorCount} error(s) found.`
-        : `Check finished for ${parsed.slug}: static checks passed with ${report.summary.warningCount} note(s).`;
+        : report.status === "incomplete"
+          ? `Check finished for ${parsed.slug}: incomplete scan (${report.summary.warningCount} note(s)).`
+          : `Check finished for ${parsed.slug}: static checks passed with ${report.summary.warningCount} note(s).`;
     } catch (error) {
       console.error(error);
       renderError("Could not reach GitHub from your browser. Check your connection or validate locally.");
