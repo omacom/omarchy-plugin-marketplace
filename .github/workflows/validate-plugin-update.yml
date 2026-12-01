@@ -65,6 +65,7 @@ jobs:
             package-lock.json
             registry.json
             scripts
+            site/assets/js/compat-check.js
             site/catalog.json
           sparse-checkout-cone-mode: false
 
@@ -91,6 +92,12 @@ jobs:
           node scripts/validate-plugin-update.mjs > update-validation-report.md
           status=$?
           set -e
+          if [ "$status" -eq 0 ] || [ "$status" -eq 1 ]; then
+            if ! IFS= read -r marker < update-validation-report.md || [ "$marker" != '<!-- marketplace-update-validation -->' ]; then
+              echo "Plugin update validation did not produce a valid report." >&2
+              exit 2
+            fi
+          fi
           if [ "$status" -eq 0 ]; then
             echo "result=validated" >> "$GITHUB_OUTPUT"
           elif [ "$status" -eq 1 ]; then
