@@ -460379,6 +460379,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sakezinhaa/isadora-radar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T05:38:15.855Z",
+      "listingValidatedCommit": "a544332c607fb84b243b08cfa350c4ed9378bab5",
+      "listingValidatedAt": "2026-12-01T05:38:15.855Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sakezinhaa/isadora-radar",
+        "pluginIds": [
+          "community.isadora-radar"
+        ],
+        "commit": "a544332c607fb84b243b08cfa350c4ed9378bab5",
+        "checkedAt": "2026-12-01T05:38:15.711Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sakezinhaa/isadora-radar",
+        "pluginIds": [
+          "community.isadora-radar"
+        ],
+        "commit": "a544332c607fb84b243b08cfa350c4ed9378bab5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T05:38:15.711Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T01:27:04.072Z",
+        "requestEventId": 37785348378,
+        "requestedAt": "2026-12-01T04:51:08Z",
+        "reviewedAt": "2026-12-01T05:38:15.711Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "community.isadora-radar": {
+          "category": "Productivity",
+          "tags": [
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
