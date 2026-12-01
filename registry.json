@@ -460139,6 +460139,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/ivancorrea/omarchy-chromeos-lock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:57:28.585Z",
+      "listingValidatedCommit": "1c3707ae64b8a9862fc250a3afef604215ad7a85",
+      "listingValidatedAt": "2026-12-01T15:57:28.585Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ivancorrea/omarchy-chromeos-lock",
+        "pluginIds": [
+          "ivancorrea.chromeos-lock"
+        ],
+        "commit": "1c3707ae64b8a9862fc250a3afef604215ad7a85",
+        "checkedAt": "2026-12-01T15:57:28.405Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ivancorrea/omarchy-chromeos-lock",
+        "pluginIds": [
+          "ivancorrea.chromeos-lock"
+        ],
+        "commit": "1c3707ae64b8a9862fc250a3afef604215ad7a85",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:57:28.405Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T14:57:50.621Z",
+        "requestEventId": 37847234835,
+        "requestedAt": "2026-12-01T15:40:28Z",
+        "reviewedAt": "2026-12-01T15:57:28.405Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ivancorrea.chromeos-lock": {
+          "category": "Appearance",
+          "tags": [
+            "security",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
