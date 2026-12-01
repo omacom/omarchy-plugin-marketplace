@@ -460858,6 +460858,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/passport0819/sunshift",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T06:41:56.135Z",
+      "listingValidatedCommit": "96afb251aedfae1d5c09a0e188069355d4807186",
+      "listingValidatedAt": "2026-12-01T06:41:56.135Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "passport0819/sunshift",
+        "pluginIds": [
+          "passport0819.sunshift"
+        ],
+        "commit": "96afb251aedfae1d5c09a0e188069355d4807186",
+        "checkedAt": "2026-12-01T06:41:55.964Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "passport0819/sunshift",
+        "pluginIds": [
+          "passport0819.sunshift"
+        ],
+        "commit": "96afb251aedfae1d5c09a0e188069355d4807186",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:41:55.964Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T16:53:43.219Z",
+        "requestEventId": 37790370097,
+        "requestedAt": "2026-12-01T06:04:57Z",
+        "reviewedAt": "2026-12-01T06:41:55.964Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "passport0819.sunshift": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
