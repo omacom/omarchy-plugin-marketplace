@@ -459492,6 +459492,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/wstunltd/agent-activity.bar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:17:34.530Z",
+      "listingValidatedCommit": "51685a9bb967eb26ff1e95c1a02f5082e0d54ddc",
+      "listingValidatedAt": "2026-12-01T15:17:34.530Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "wstunltd/agent-activity.bar",
+        "pluginIds": [
+          "agent-activity.bar"
+        ],
+        "commit": "51685a9bb967eb26ff1e95c1a02f5082e0d54ddc",
+        "checkedAt": "2026-12-01T15:17:34.363Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "wstunltd/agent-activity.bar",
+        "pluginIds": [
+          "agent-activity.bar"
+        ],
+        "commit": "51685a9bb967eb26ff1e95c1a02f5082e0d54ddc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:17:34.363Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T08:46:55.044Z",
+        "requestEventId": 37843222299,
+        "requestedAt": "2026-12-01T15:06:11Z",
+        "reviewedAt": "2026-12-01T15:17:34.363Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "agent-activity.bar": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
