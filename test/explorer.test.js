@@ -582,9 +582,172 @@ test("Explorer snapshot cache skips completed historical blobs and still fails c
     const recovered = runWithCache();
     assert.equal(recovered.status, 0, recovered.stderr);
     assert.deepEqual(JSON.parse(fs.readFileSync(output, "utf8")).growth.map(({ total }) => total), [3, 4, 5]);
+
+    // Unwritable optional cache paths warn without blocking Explorer output.
+    const blockerFile = path.join(cacheDir, "not-a-directory");
+    fs.writeFileSync(blockerFile, "blocker");
+    const unwritable = spawnSync(process.execPath, ["scripts/build-explorer-data.mjs"], {
+      cwd: directory,
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        MARKETPLACE_EXPLORER_CATALOG_PATH: path.join(directory, "site", "catalog.json"),
+        MARKETPLACE_EXPLORER_OUTPUT_PATH: output,
+        MARKETPLACE_EXPLORER_SNAPSHOT_CACHE: path.join(blockerFile, "snapshots.json"),
+      },
+    });
+    assert.equal(unwritable.status, 0, unwritable.stderr);
+    assert.match(unwritable.stderr, /unable to write Explorer snapshot cache/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(output, "utf8")).growth.map(({ total }) => total), [3, 4, 5]);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
     fs.rmSync(cacheDir, { recursive: true, force: true });
+  }
+});
+
+test("Explorer graph similarity and layout match direct pairwise reference across token orders and ties", () => {
+  const samplePlugins = [
+    {
+      id: "example.alpha-monitor",
+      name: "Alpha Monitor",
+      author: "Example",
+      description: "CPU memory disk thermal telemetry for Linux desktop.",
+      category: "System",
+      tags: ["system", "monitoring", "cpu"],
+      stars: 20,
+      sourceType: "community",
+    },
+    {
+      id: "example.beta-monitor",
+      name: "Beta Monitor",
+      author: "Example",
+      description: "Thermal telemetry disk memory CPU for Linux desktop.",
+      category: "System",
+      tags: ["cpu", "monitoring", "system"],
+      stars: 10,
+      sourceType: "community",
+    },
+    {
+      id: "example.gamma-monitor",
+      name: "Gamma Monitor",
+      author: "Example",
+      description: "Linux desktop disk thermal memory CPU telemetry.",
+      category: "System",
+      tags: ["monitoring", "system", "cpu"],
+      stars: 10,
+      sourceType: "community",
+    },
+    {
+      id: "example.delta-network",
+      name: "Delta Tunnel",
+      author: "Example",
+      description: "WireGuard VPN proxy firewall telemetry monitor.",
+      category: "Network",
+      tags: ["vpn", "network", "monitoring"],
+      stars: 5,
+      sourceType: "community",
+    },
+    {
+      id: "example.epsilon-audio",
+      name: "Epsilon Audio",
+      author: "Example",
+      description: "MPRIS spotify volume mixer audio playback.",
+      category: "Media",
+      tags: ["audio", "media", "spotify"],
+      stars: 15,
+      sourceType: "community",
+    },
+    {
+      id: "example.zeta-audio",
+      name: "Zeta Audio",
+      author: "Example",
+      description: "Playback audio mixer volume spotify MPRIS.",
+      category: "Media",
+      tags: ["spotify", "media", "audio"],
+      stars: 8,
+      sourceType: "community",
+    },
+  ];
+  const directory = createExplorerBuilderFixture(
+    [{ date: "2026-08-28", total: samplePlugins.length, added: samplePlugins.length }],
+    samplePlugins,
+  );
+  try {
+    const built = buildFixtureExplorer(directory);
+
+    // Direct pairwise TF-IDF reference (matching the original O(N^2) cosine + remember + grid algorithm).
+    const stopWords = new Set("a an and are as at be been by can for from has have in into is it its of on or that the their this to with your you plugin plugins omarchy community bar widget widgets shows show lets using use".split(" "));
+    const docs = samplePlugins.map((plugin) => (
+      ` ${[plugin.name, plugin.id, plugin.category, plugin.description, ...(plugin.tags || [])].filter(Boolean).join(" ").toLowerCase()} `
+        .replaceAll(/[^a-z0-9+#.-]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .map((word) => word.replace(/^[.-]+|[.-]+$/g, ""))
+        .filter((word) => word.length > 2 && !stopWords.has(word))
+    ));
+    const df = new Map();
+    for (const doc of docs) for (const token of new Set(doc)) df.set(token, (df.get(token) || 0) + 1);
+    const vectors = docs.map((doc) => {
+      const counts = new Map();
+      for (const token of doc) counts.set(token, (counts.get(token) || 0) + 1);
+      const vector = new Map();
+      let norm = 0;
+      for (const [token, count] of counts) {
+        const weight = (1 + Math.log(count)) * Math.log((samplePlugins.length + 1) / ((df.get(token) || 0) + 1));
+        vector.set(token, weight);
+        norm += weight * weight;
+      }
+      norm = Math.sqrt(norm) || 1;
+      for (const [token, weight] of vector) vector.set(token, weight / norm);
+      return vector;
+    });
+    const cosineRef = (first, second) => {
+      let score = 0;
+      for (const [token, weight] of first) score += weight * (second.get(token) || 0);
+      return score;
+    };
+    const assigned = built.nodes.map((node) => node.cluster);
+    const nearest = samplePlugins.map(() => []);
+    const rememberRef = (index, candidate, similarity) => {
+      const list = nearest[index];
+      list.push({ index: candidate, similarity });
+      list.sort((left, right) => right.similarity - left.similarity);
+      if (list.length > 4) list.length = 4;
+    };
+    for (let first = 0; first < samplePlugins.length; first++) {
+      for (let second = first + 1; second < samplePlugins.length; second++) {
+        const similarity = cosineRef(vectors[first], vectors[second]) + (assigned[first] === assigned[second] ? 0.035 : 0);
+        if (similarity < 0.075) continue;
+        rememberRef(first, second, similarity);
+        rememberRef(second, first, similarity);
+      }
+    }
+    const edgeKeys = new Set();
+    const expectedEdges = [];
+    nearest.forEach((neighbors, source) => {
+      for (const neighbor of neighbors) {
+        const first = Math.min(source, neighbor.index);
+        const second = Math.max(source, neighbor.index);
+        const key = `${first}:${second}`;
+        if (edgeKeys.has(key)) continue;
+        edgeKeys.add(key);
+        expectedEdges.push({ source: first, target: second, similarity: Number(neighbor.similarity.toFixed(4)) });
+      }
+    });
+    assert.deepEqual(built.edges, expectedEdges);
+    for (let index = 0; index < samplePlugins.length; index++) {
+      assert.deepEqual(
+        built.nodes[index].neighbors,
+        nearest[index].map(({ index: neighbor, similarity }) => ({
+          index: neighbor,
+          similarity: Number(similarity.toFixed(3)),
+        })),
+      );
+      assert.ok(Number.isFinite(built.nodes[index].x) && built.nodes[index].x >= 150);
+      assert.ok(Number.isFinite(built.nodes[index].y) && built.nodes[index].y >= 150);
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
   }
 });
 

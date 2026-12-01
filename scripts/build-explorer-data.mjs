@@ -400,10 +400,19 @@ function readSnapshotCountCache() {
 function writeSnapshotCountCache(counts) {
   if (!snapshotCachePath || !counts.size) return;
   const serialized = `${JSON.stringify(Object.fromEntries([...counts.entries()].sort()))}\n`;
-  fs.mkdirSync(dirname(snapshotCachePath), { recursive: true });
   const tempPath = `${snapshotCachePath}.tmp-${process.pid}`;
-  fs.writeFileSync(tempPath, serialized);
-  fs.renameSync(tempPath, snapshotCachePath);
+  try {
+    fs.mkdirSync(dirname(snapshotCachePath), { recursive: true });
+    fs.writeFileSync(tempPath, serialized);
+    fs.renameSync(tempPath, snapshotCachePath);
+  } catch (error) {
+    try {
+      fs.rmSync(tempPath, { force: true });
+    } catch {
+      // Ignore cleanup failures for optional cache files.
+    }
+    console.warn(`Warning: unable to write Explorer snapshot cache: ${error.message}`);
+  }
 }
 
 function resolveSnapshotBlobOids(entries) {
@@ -604,7 +613,6 @@ async function historicalCatalogGrowth() {
 const committedExplorer = readCommittedExplorerData(projectRoot);
 const growthResult = await historicalCatalogGrowth();
 assertGrowthContinuity(committedExplorer, growthResult.growth, catalog.generatedAt);
-writeSnapshotCountCache(growthResult.cachedCounts);
 
 const output = {
   generatedAt: catalog.generatedAt,
@@ -620,6 +628,7 @@ const output = {
 };
 
 fs.writeFileSync(outputUrl, JSON.stringify(output));
+writeSnapshotCountCache(growthResult.cachedCounts);
 console.log(JSON.stringify({
   plugins: nodes.length,
   edges: edges.length,
