@@ -460923,6 +460923,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/casperstorm/ahprice-linux-widget",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T06:47:28.348Z",
+      "listingValidatedCommit": "fa1e94b68856034002a0fee05165aaa2db039d59",
+      "listingValidatedAt": "2026-12-01T06:47:28.348Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "casperstorm/ahprice-linux-widget",
+        "pluginIds": [
+          "io.github.casperstorm.ahprice"
+        ],
+        "commit": "fa1e94b68856034002a0fee05165aaa2db039d59",
+        "checkedAt": "2026-12-01T06:47:28.165Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "casperstorm/ahprice-linux-widget",
+        "pluginIds": [
+          "io.github.casperstorm.ahprice"
+        ],
+        "commit": "fa1e94b68856034002a0fee05165aaa2db039d59",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:47:28.165Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T15:05:19.561Z",
+        "requestEventId": 37790460503,
+        "requestedAt": "2026-12-01T06:06:13Z",
+        "reviewedAt": "2026-12-01T06:47:28.165Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.casperstorm.ahprice": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "games",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
