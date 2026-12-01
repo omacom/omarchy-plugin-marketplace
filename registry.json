@@ -309574,8 +309574,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T19:37:53.706Z",
-      "listingValidatedCommit": "4ffa2f871198d379f102e4649d2c947ed94995d4",
-      "listingValidatedAt": "2026-10-13T01:30:30.288Z",
+      "listingValidatedCommit": "e30648b4b2b0dcb90baf65386ef8250c9d2253e7",
+      "listingValidatedAt": "2026-12-01T04:47:53.132Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -309584,12 +309584,14 @@
         "pluginIds": [
           "foamy.notifications"
         ],
-        "commit": "4ffa2f871198d379f102e4649d2c947ed94995d4",
-        "checkedAt": "2026-10-13T01:30:30.288Z",
-        "outcome": "passed",
+        "commit": "e30648b4b2b0dcb90baf65386ef8250c9d2253e7",
+        "checkedAt": "2026-12-01T04:47:53.132Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
       },
       "plugins": {
         "foamy.notifications": {
@@ -309661,8 +309663,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "4ffa2f871198d379f102e4649d2c947ed94995d4",
+          "validatedAt": "2026-10-13T01:30:30.288Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T04:47:53.132Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-notifications",
+            "pluginIds": [
+              "foamy.notifications"
+            ],
+            "commit": "4ffa2f871198d379f102e4649d2c947ed94995d4",
+            "checkedAt": "2026-10-13T01:30:30.288Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-notifications",
+        "pluginIds": [
+          "foamy.notifications"
+        ],
+        "commit": "e30648b4b2b0dcb90baf65386ef8250c9d2253e7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T04:47:53.132Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-16T09:45:54.271Z",
+        "requestEventId": 37781622292,
+        "requestedAt": "2026-12-01T03:55:28Z",
+        "reviewedAt": "2026-12-01T04:47:53.132Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/LinuxGamerUK/omallamacpp",
