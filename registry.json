@@ -460802,6 +460802,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/praxis-dev/omarchy-meridian",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T06:36:58.832Z",
+      "listingValidatedCommit": "9c0937f5c4fda450d796ad3518aee850e32ab61c",
+      "listingValidatedAt": "2026-12-01T06:36:58.832Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "praxis-dev/omarchy-meridian",
+        "pluginIds": [
+          "praxis-dev.meridian"
+        ],
+        "commit": "9c0937f5c4fda450d796ad3518aee850e32ab61c",
+        "checkedAt": "2026-12-01T06:36:58.704Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "praxis-dev/omarchy-meridian",
+        "pluginIds": [
+          "praxis-dev.meridian"
+        ],
+        "commit": "9c0937f5c4fda450d796ad3518aee850e32ab61c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:36:58.704Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T04:29:09.264Z",
+        "requestEventId": 37790279642,
+        "requestedAt": "2026-12-01T06:03:40Z",
+        "reviewedAt": "2026-12-01T06:36:58.704Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "praxis-dev.meridian": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
