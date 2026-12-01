@@ -1,5 +1,6 @@
 import {
   accentColor,
+  compatCheckerUrl,
   copyText,
   currentHashId,
   displayTaxonomyTag,
@@ -13,6 +14,7 @@ import {
   listingCommitComparison,
   loadCatalog,
   pluginHeartButton,
+  pluginOmarchyCompatState,
   pluginVerificationDetailState,
   pluginVersionLabel,
   setupControlTooltips,
@@ -21,7 +23,7 @@ import {
   showToast,
   updateEngagementSummary,
   updatePluginHeart
-} from "./shared.js?v=20261201-03";
+} from "./shared.js?v=20261201-04";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -29,8 +31,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261201-03";
-import { repositoryPublisher } from "./search.js?v=20261201-03";
+} from "./engagement.js?v=20261201-04";
+import { repositoryPublisher } from "./search.js?v=20261201-04";
 
 function safeGitHubWebUrl(value) {
   try {
@@ -281,11 +283,22 @@ export function detailTemplate(plugin, engagement, {
   const repositoryRelease = plugin.repositoryRelease?.tag && repositoryReleaseUrl
     ? `<a href="${escapeHtml(repositoryReleaseUrl)}" target="_blank" rel="noreferrer">${escapeHtml(plugin.repositoryRelease.tag)} <span aria-hidden="true">↗</span></a>`
     : "No release tag";
+  const omarchyCompat = pluginOmarchyCompatState(plugin);
+  const inspectCompatUrl = compatCheckerUrl(plugin);
+  const compatNote = omarchyCompat
+    ? (omarchyCompat.status === "needs-fixes" && omarchyCompat.issueSummaries.length
+        ? `${omarchyCompat.issueSummaries.join("; ")} · Static check only, not a security audit.`
+        : "Static QML check passed — not a runtime test or security audit.")
+    : "";
+  const omarchyCompatRow = omarchyCompat
+    ? `<div class="listing-check-row listing-check-compat-row"><dt>Omarchy compatibility</dt><dd><div class="listing-check-compat-head"><span class="listing-check-status ${omarchyCompat.tone}">${escapeHtml(omarchyCompat.detailLabel)}</span>${omarchyCompat.status === "needs-fixes" && inspectCompatUrl ? `<a class="listing-check-action" href="${escapeHtml(inspectCompatUrl)}">Inspect &amp; get AI fix prompt →</a>` : ""}</div><small class="listing-check-detail">${escapeHtml(compatNote)}</small></dd></div>`
+    : "";
   const provenance = !plugin.builtIn && !plugin.placeholder && plugin.listingValidatedCommit
     ? `<section class="listing-checks" aria-labelledby="listing-checks-title">
         <h3 id="listing-checks-title">Listing checks</h3>
         <dl>
           <div class="listing-check-row"><dt>Compatibility</dt><dd><span class="listing-check-status ${check.statusTone}">${check.statusLabel}</span></dd></div>
+          ${omarchyCompatRow}
           <div class="listing-check-row"><dt>Last checked</dt><dd><time datetime="${escapeHtml(plugin.upstreamCheckedAt || "")}">${escapeHtml(formatCheckTime(plugin.upstreamCheckedAt))}</time></dd></div>
           <div class="listing-check-row"><dt>Last known release</dt><dd>${repositoryRelease}</dd></div>
           <div class="listing-check-row"><dt>${check.commitLabel}</dt><dd>${commitLink(check.checkedCommit, `View ${check.commitLabel.toLowerCase()}`)}</dd></div>

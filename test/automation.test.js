@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import sharp from "sharp";
 import {
@@ -25,8 +27,10 @@ import {
 } from "../scripts/approve-submission.mjs";
 import {
   assertRecoverableCatalogError,
+  backfillOmarchyCompat,
   CatalogCheckError,
   discoveredPlugins,
+  inspectPluginOmarchyCompat,
   isListedPlugin,
   manifestFieldLimits,
   maximumManifestVersionLength,
@@ -1490,15 +1494,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261201-03");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-03");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-03");
+  assert.equal(keys[0], "20261201-04");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-04");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-04");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261201-03");
+  assert.equal(styleKeys[0], "20261201-04");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1942,7 +1946,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /class="search-query-summary"/);
   assert.match(files.app, /tabindex="-1" aria-selected="false"/);
   assert.match(files.app, /\$\{visible\.length\} of \$\{categoryPlugins\.length\}/);
-  assert.match(files.app, /const hasResultFilter = hasSearch \|\| verificationFilters\.has\(state\.sort\);[\s\S]*count\.textContent = hasResultFilter/);
+  assert.match(files.app, /const hasResultFilter = hasSearch \|\| verificationFilters\.has\(state\.sort\) \|\| \(state\.source === "community" && state\.compat === "ready"\);[\s\S]*count\.textContent = hasResultFilter/);
   assert.match(files.app, /function pluginMatchesActiveSearch\(plugin\) \{\s*return matchesSearchSelection\(pluginSearchContext\(plugin\), \{\s*terms: state\.terms,\s*draftTerms: parseSearchDraft\(state\.query\),/);
   assert.match(files.app, /function publisherLogin\(plugin\) \{\s*return repositoryPublisher\(plugin\?\.repo\);/);
   assert.doesNotMatch(files.app, /state\.terms\.some\(|function pluginSearchText\(|function searchablePluginId\(/);
@@ -2089,7 +2093,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   const narrowDetailStatusMedia = styles.slice(narrowDetailStatusStart, nextResponsiveMedia);
   assert.match(narrowDetailStatusMedia, /\.right-aside \{ display: none; \}/);
   assert.match(styles, /\.card-verification:hover:not\(\.is-dismissed\) \.card-verification-tooltip,[\s\S]*\.card-verification:focus-within:not\(\.is-dismissed\) \.card-verification-tooltip,[\s\S]*\.card-verification\.is-open \.card-verification-tooltip/);
-  assert.match(files.app, /class="card-status-line">\$\{activityState\}\$\{verificationState\}/);
+  assert.match(files.app, /class="card-status-line">\$\{activityState\}\$\{compatState\}\$\{verificationState\}/);
   assert.doesNotMatch(files.app, /verification-check|✓/);
   assert.match(files.app, /data-verification-tooltip aria-expanded="false" aria-label=/);
   assert.match(files.app, /class="card-install has-control-tooltip"[\s\S]*Copy install[\s\S]*class="control-tooltip" role="tooltip" aria-hidden="true">Copy install command/);
@@ -4568,4 +4572,248 @@ BarWidget {
   assert.equal(unreadReport.summary.unreadCount, 1);
   assert.ok(unreadReport.warnings.some((item) => item.id === "scan-unread-files"));
   assert.ok(unreadReport.warnings.some((item) => item.id === "scan-omitted-files"));
+});
+
+test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfills cleanly", async () => {
+  const manifest = {
+    schemaVersion: 1,
+    id: "io.github.example.clock",
+    name: "Clock",
+    version: "1.0.0",
+    author: "Example",
+    description: "Minimal clock widget.",
+    kinds: ["bar-widget"],
+    entryPoints: { barWidget: "BarWidget.qml" },
+  };
+  const baseContext = {
+    repository: { owner: "example", repository: "clock", slug: "example/clock" },
+    commitSha: "b".repeat(40),
+    tree: [
+      { path: "manifest.json", type: "blob", mode: "100644", size: 250 },
+      { path: "BarWidget.qml", type: "blob", mode: "100644", size: 180 },
+    ],
+  };
+
+  const originalFetch = globalThis.fetch;
+  try {
+    // 1. Clean QML -> ready
+    globalThis.fetch = async () => new Response(
+      'import QtQuick\nimport qs.Commons as Commons\nRectangle { color: Commons.Color.background }\n',
+      { status: 200 },
+    );
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(baseContext, manifest, "manifest.json"),
+      { status: "ready" },
+    );
+
+    // 2. Incomplete tree with no errors -> omitted (null) instead of false ready
+    assert.equal(
+      await inspectPluginOmarchyCompat(baseContext, manifest, "manifest.json", { treeIncomplete: true }),
+      null,
+    );
+
+    // 3. Unqualified Color.* -> needs-fixes even when tree is incomplete
+    globalThis.fetch = async () => new Response(
+      'import QtQuick\nimport qs.Commons\nRectangle { color: Color.background }\n',
+      { status: 200 },
+    );
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(baseContext, manifest, "manifest.json", { treeIncomplete: true }),
+      { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+    );
+
+    // 4. Unreadable QML -> fails open (null)
+    globalThis.fetch = async () => new Response("Not Found", { status: 404 });
+    assert.equal(
+      await inspectPluginOmarchyCompat(baseContext, manifest, "manifest.json"),
+      null,
+    );
+
+    // 5. backfillOmarchyCompat updates catalog atomically without touching other fields
+    const tempDir = await mkdtemp(join(tmpdir(), "omarchy-compat-backfill-"));
+    const tempCatalogPath = join(tempDir, "catalog.json");
+    const sampleCatalog = {
+      generatedAt: "2026-12-01T10:00:00.000Z",
+      stateSchemaVersion: 2,
+      mode: "production",
+      plugins: [
+        {
+          id: "io.github.example.ready",
+          name: "Ready",
+          repo: "https://github.com/example/ready",
+          sourceType: "community",
+          manifestPath: "manifest.json",
+          upstreamObservedCommit: "c".repeat(40),
+          upstreamCheckStatus: "passed",
+        },
+        {
+          id: "io.github.example.broken",
+          name: "Broken",
+          repo: "https://github.com/example/broken",
+          sourceType: "community",
+          manifestPath: "manifest.json",
+          upstreamObservedCommit: "d".repeat(40),
+          upstreamCheckStatus: "passed",
+        },
+        {
+          id: "omarchy.clock",
+          name: "Clock",
+          repo: "https://github.com/omacom/omarchy",
+          sourceType: "builtin",
+          builtIn: true,
+        },
+      ],
+      warnings: [],
+    };
+    await writeFile(tempCatalogPath, `${JSON.stringify(sampleCatalog, null, 2)}\n`, "utf8");
+
+    const trees = new Map([
+      [`example/ready@${"c".repeat(40)}`, {
+        incomplete: false,
+        entries: [
+          { path: "manifest.json", type: "blob", mode: "100644", size: 200 },
+          { path: "BarWidget.qml", type: "blob", mode: "100644", size: 120 },
+        ],
+      }],
+      [`example/broken@${"d".repeat(40)}`, {
+        incomplete: false,
+        entries: [
+          { path: "manifest.json", type: "blob", mode: "100644", size: 200 },
+          { path: "BarWidget.qml", type: "blob", mode: "100644", size: 120 },
+        ],
+      }],
+    ]);
+    globalThis.fetch = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/manifest.json")) {
+        return new Response(JSON.stringify(manifest), { status: 200 });
+      }
+      if (target.includes("/example/ready/")) {
+        return new Response('import qs.Commons as Commons\nRectangle { color: Commons.Color.background }\n', { status: 200 });
+      }
+      return new Response('import qs.Commons\nRectangle { color: Color.background }\n', { status: 200 });
+    };
+    try {
+      const summary = await backfillOmarchyCompat({
+        catalogPath: tempCatalogPath,
+        checkedAt: "2026-12-01T12:00:00.000Z",
+        trees,
+      });
+      assert.equal(summary.changed, true);
+      assert.equal(summary.ready, 1);
+      assert.equal(summary.needsFixes, 1);
+      const updated = JSON.parse(await readFile(tempCatalogPath, "utf8"));
+      assert.equal(updated.generatedAt, "2026-12-01T12:00:00.000Z");
+      assert.deepEqual(updated.plugins[0].omarchyCompat, { status: "ready" });
+      assert.deepEqual(updated.plugins[1].omarchyCompat, {
+        status: "needs-fixes",
+        issues: ["qt612-unqualified-color"],
+      });
+      assert.equal(updated.plugins[2].omarchyCompat, undefined);
+
+      // Missing GITHUB_TOKEN must fail loudly instead of silently skipping all plugins
+      const previousToken = process.env.GITHUB_TOKEN;
+      delete process.env.GITHUB_TOKEN;
+      try {
+        await assert.rejects(
+          () => backfillOmarchyCompat({ catalogPath: tempCatalogPath }),
+          /GITHUB_TOKEN is required/,
+        );
+      } finally {
+        if (previousToken !== undefined) process.env.GITHUB_TOKEN = previousToken;
+      }
+    } finally {
+      await rm(tempDir, { recursive: true, force: true });
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned", async () => {
+  const {
+    compatCheckerUrl,
+    matchesOmarchyCompat,
+    pluginOmarchyCompatState,
+  } = await import(new URL("../site/assets/js/shared.js", import.meta.url));
+  const {
+    checkRepositoryReadiness,
+    normalizeManifestPath,
+  } = await import(new URL("../site/assets/js/compat-check.js", import.meta.url));
+
+  assert.equal(pluginOmarchyCompatState({ builtIn: true, omarchyCompat: { status: "ready" } }), null);
+  assert.equal(pluginOmarchyCompatState({ placeholder: true, omarchyCompat: { status: "ready" } }), null);
+  assert.equal(pluginOmarchyCompatState({ id: "example.none" }), null);
+
+  const ready = pluginOmarchyCompatState({ id: "example.ok", omarchyCompat: { status: "ready" } });
+  assert.equal(ready.status, "ready");
+  assert.equal(ready.label, "Compatible");
+  assert.match(ready.explanation, /Not a runtime test or security audit/);
+
+  const needsFixes = pluginOmarchyCompatState({
+    id: "example.old",
+    omarchyCompat: { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+  });
+  assert.equal(needsFixes.status, "needs-fixes");
+  assert.equal(needsFixes.label, "Needs update");
+  assert.match(needsFixes.explanation, /Qt 6\.12/);
+  assert.match(needsFixes.explanation, /Not a runtime test or security audit/);
+
+  assert.equal(matchesOmarchyCompat({ omarchyCompat: { status: "ready" } }, "ready"), true);
+  assert.equal(matchesOmarchyCompat({ omarchyCompat: { status: "needs-fixes" } }, "ready"), false);
+  assert.equal(matchesOmarchyCompat({ builtIn: true }, "ready"), true);
+  assert.equal(matchesOmarchyCompat({ id: "example.none" }, "all"), true);
+
+  assert.equal(
+    compatCheckerUrl({ repo: "https://github.com/example/root", manifestPath: "manifest.json" }),
+    "publish.html?repo=https%3A%2F%2Fgithub.com%2Fexample%2Froot#check-plugin",
+  );
+  assert.equal(
+    compatCheckerUrl({ repo: "https://github.com/bjarneo/omarchy-shell-plugins", manifestPath: "omni/manifest.json" }),
+    "publish.html?repo=https%3A%2F%2Fgithub.com%2Fbjarneo%2Fomarchy-shell-plugins&manifest=omni%2Fmanifest.json#check-plugin",
+  );
+  assert.equal(compatCheckerUrl({ repo: "https://evil.example/a/b" }), "");
+  assert.equal(normalizeManifestPath("../evil/manifest.json"), "manifest.json");
+  assert.equal(normalizeManifestPath("omni/manifest.json"), "omni/manifest.json");
+
+  const nestedReport = checkRepositoryReadiness({
+    treeEntries: [
+      { path: "README.md", type: "blob", mode: "100644" },
+      { path: "LICENSE", type: "blob", mode: "100644" },
+      { path: "omni/manifest.json", type: "blob", mode: "100644" },
+      { path: "omni/BarWidget.qml", type: "blob", mode: "100644" },
+    ],
+    manifestPath: "omni/manifest.json",
+    manifest: {
+      schemaVersion: 1,
+      id: "omni",
+      name: "Omni",
+      version: "1.0.0",
+      author: "bjarneo",
+      description: "Nested plugin test.",
+      kinds: ["bar-widget"],
+      entryPoints: { barWidget: "BarWidget.qml" },
+    },
+    qmlFiles: [{
+      path: "omni/BarWidget.qml",
+      content: "import qs.Commons as Commons\nBarWidget { readonly property bool v: root.vertical; Rectangle { color: Commons.Color.background } }\n",
+    }],
+  });
+  assert.equal(nestedReport.errors.length, 0);
+  assert.notEqual(nestedReport.status, "incompatible");
+
+  const [indexHtml, appJs, pluginJs, publishJs] = await Promise.all([
+    readFile(new URL("../site/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/app.js", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/plugin.js", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/publish.js", import.meta.url), "utf8"),
+  ]);
+  assert.match(indexHtml, /id="compat-filter" class="compat-toggle"/);
+  assert.match(appJs, /params\.set\("compat", "ready"\)/);
+  assert.match(appJs, /params\.get\("compat"\) === "ready"/);
+  assert.match(appJs, /compatCheckerUrl\(plugin\)/);
+  assert.match(pluginJs, /Omarchy compatibility/);
+  assert.match(pluginJs, /compatCheckerUrl\(plugin\)/);
+  assert.match(publishJs, /urlParams\.get\("repo"\)/);
+  assert.match(publishJs, /urlParams\.get\("manifest"\)/);
 });

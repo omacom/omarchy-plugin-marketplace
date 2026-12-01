@@ -556,3 +556,32 @@ test("plugin update workflows preserve read-only analysis and atomic publication
   assert.match(issueForm, /label: Target commit/);
   assert.match(issueForm, new RegExp(pluginUpdateAcknowledgment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 });
+
+test("plugin update validation report appends informational Omarchy QML compatibility note only when fixes are needed", () => {
+  const base = {
+    pluginIds: ["example.plugin"],
+    request: {
+      repository: "example/plugin",
+      repoUrl: "https://github.com/example/plugin",
+      commitSha: "a".repeat(40),
+    },
+  };
+  const withIssues = buildPluginUpdateValidationReport({
+    ...base,
+    manifests: [{
+      id: "example.plugin",
+      omarchyCompat: { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+    }],
+  });
+  assert.match(withIssues, /Omarchy QML compatibility \(informational, non-blocking\): static check reported `qt612-unqualified-color`/);
+  assert.match(withIssues, /https:\/\/plugins\.omarchy\.org\/publish\.html\?repo=https%3A%2F%2Fgithub\.com%2Fexample%2Fplugin#check-plugin/);
+
+  const ready = buildPluginUpdateValidationReport({
+    ...base,
+    manifests: [{
+      id: "example.plugin",
+      omarchyCompat: { status: "ready" },
+    }],
+  });
+  assert.doesNotMatch(ready, /Omarchy QML compatibility/);
+});

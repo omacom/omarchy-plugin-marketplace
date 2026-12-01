@@ -165,6 +165,8 @@ Never commit credentials, GitHub tokens, temporary issue bodies, downloaded audi
 
 Standard-installation approval may reuse an existing valid, non-revoked installer-only maintainer verification for the exact listed snapshot when a fresh scan matches the accepted evidence under the current policy. Preserve the original attestation and baseline; do not create a new review from the installation label. Findings and additional capabilities remain ineligible for this exception.
 
+Static Omarchy QML compatibility (`omarchyCompat`) is computed automatically during `discoveredPlugins()` in `scripts/build-catalog.mjs` via `checkQmlCompatibility` from `site/assets/js/compat-check.js` (and can be populated for existing unchanged catalog entries via `node scripts/build-catalog.mjs --backfill-compat`). It runs without executing plugin code, fails open when files cannot be read or scans are incomplete, never blocks security verification or approval, and must always state clearly that it is a static QML check only — not a runtime test or security audit. UI labels stay version-agnostic (`Compatible`, `Needs update`, and the `Compatible only` filter `?compat=ready`). Lifecycle policy: Phase 1 keeps all plugins visible with `Compatible only` as an opt-in filter and links `Needs update` plugins to `publish.html?repo=...#check-plugin` for 1-click AI fix prompts; Phase 2 (once Omarchy 4.6 stable is widely adopted) switches `Compatible only` to default-on (with opt-out to view all); Phase 3 selectively removes confirmed dead HTTP 404 or abandoned zero-activity listings through `delist-plugins.yml`.
+
 ## Verification commands
 
 Run the test suite for every code or content change:

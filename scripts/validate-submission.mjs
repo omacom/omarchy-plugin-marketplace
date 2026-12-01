@@ -110,6 +110,15 @@ async function main() {
     const manifestList = result.manifests
       .map((manifest) => `- \`${safeInline(manifest.id)}\` — ${safeMarkdownText(manifest.name)} ${safeMarkdownText(manifest.version)} (\`${safeInline(manifest.path)}\`)`)
       .join("\n");
+    const compatIssues = [...new Set(
+      result.manifests
+        .filter((manifest) => manifest?.omarchyCompat?.status === "needs-fixes")
+        .flatMap((manifest) => manifest.omarchyCompat.issues || []),
+    )].sort();
+    const hasCompatFixes = result.manifests.some((manifest) => manifest?.omarchyCompat?.status === "needs-fixes");
+    const compatNoticeLine = hasCompatFixes
+      ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+      : "";
 
     console.log(`<!-- marketplace-validation -->
 ## Marketplace validation
@@ -118,7 +127,7 @@ async function main() {
 ✅ Found ${result.manifests.length} valid, uniquely identified plugin manifest${result.manifests.length === 1 ? "" : "s"}
 ✅ Root README and license files detected
 ✅ Quattro compatibility passed at commit \`${safeInline(result.commitSha.slice(0, 7))}\`
-${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}
+${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}${compatNoticeLine}
 
 ${manifestList}
 

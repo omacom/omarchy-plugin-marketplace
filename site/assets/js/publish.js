@@ -6,12 +6,13 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261201-03";
+} from "./shared.js?v=20261201-04";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
+  normalizeManifestPath,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261201-03";
+} from "./compat-check.js?v=20261201-04";
 
 setupThemeToggle();
 setupCopyButtons();
@@ -53,10 +54,15 @@ async function fetchRawText(owner, repo, ref, filePath) {
   return text.length <= maxFetchedBytes ? text : text.slice(0, maxFetchedBytes);
 }
 
-function selectFilesToScan(treeEntries, manifest) {
+function selectFilesToScan(treeEntries, manifest, manifestPath = "manifest.json") {
+  const targetManifestPath = normalizeManifestPath(manifestPath);
+  const dirPrefix = targetManifestPath.includes("/")
+    ? targetManifestPath.slice(0, targetManifestPath.lastIndexOf("/") + 1)
+    : "";
   const allBlobs = treeEntries.filter((entry) => entry && entry.type === "blob" && entry.path);
-  const isCandidateQml = (path) => /\.qml$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures|node_modules)\//i.test(path);
-  const isCandidateScript = (path) => /(?:^|\/)(?:install|setup|uninstall|build)[^/]*\.sh$|\.sh$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures)\//i.test(path);
+  const inPluginScope = (path) => !dirPrefix || path.startsWith(dirPrefix);
+  const isCandidateQml = (path) => inPluginScope(path) && /\.qml$/i.test(path) && !/(?:^|\/)(?:\.github|test|tests|fixtures|node_modules)\//i.test(path);
+  const isCandidateScript = (path) => inPluginScope(path) && /(?:^|\/)(?:install|setup|uninstall|build)[^/]*\.sh$|\.sh$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures)\//i.test(path);
   const isRootReadme = (path) => /^readme(?:\.[a-z0-9]+)?$/i.test(path);
 
   const oversizedFiles = allBlobs
@@ -67,7 +73,7 @@ function selectFilesToScan(treeEntries, manifest) {
   const entryPointPaths = new Set(
     Object.values(manifest?.entryPoints || {})
       .filter((value) => typeof value === "string")
-      .map((value) => value.replace(/^\.\//, "")),
+      .map((value) => `${dirPrefix}${value.replace(/^\.\//, "")}`),
   );
 
   const allQmlCandidates = blobs
@@ -170,19 +176,12 @@ function setupPluginChecker() {
     status.textContent = message;
   };
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const parsed = parseGitHubRepoInput(input.value);
-    if (!parsed) {
-      renderError("Enter a public GitHub repository URL such as https://github.com/username/my-plugin.");
-      input.focus();
-      return;
-    }
-
+  const runCheck = async (parsed, manifestPath = "manifest.json") => {
+    const targetManifestPath = normalizeManifestPath(manifestPath);
     setBusy(true);
     status.textContent = `Checking ${parsed.slug}…`;
     result.hidden = false;
-    result.innerHTML = `<p class="plugin-check-loading">Inspecting repository tree, manifest.json, and QML files for ${escapeHtml(parsed.slug)}…</p>`;
+    result.innerHTML = `<p class="plugin-check-loading">Inspecting repository tree, ${escapeHtml(targetManifestPath)}, and QML files for ${escapeHtml(parsed.slug)}…</p>`;
 
     try {
       const repoResponse = await fetch(
@@ -219,19 +218,19 @@ function setupPluginChecker() {
 
       const treeData = await treeResponse.json();
       const treeEntries = Array.isArray(treeData.tree) ? treeData.tree : [];
-      const hasRootManifest = treeEntries.some((entry) => entry?.path === "manifest.json" && entry?.type === "blob");
+      const hasTargetManifest = treeEntries.some((entry) => entry?.path === targetManifestPath && entry?.type === "blob");
 
       let manifest = null;
       let manifestError = "";
-      if (hasRootManifest) {
-        const rawManifest = await fetchRawText(parsed.owner, parsed.repo, branch, "manifest.json");
+      if (hasTargetManifest) {
+        const rawManifest = await fetchRawText(parsed.owner, parsed.repo, branch, targetManifestPath);
         if (rawManifest === null) {
-          manifestError = "Could not fetch raw manifest.json from GitHub.";
+          manifestError = `Could not fetch raw ${targetManifestPath} from GitHub.`;
         } else {
           try {
             manifest = JSON.parse(rawManifest);
           } catch (parseError) {
-            manifestError = `manifest.json is not valid JSON (${parseError.message}).`;
+            manifestError = `${targetManifestPath} is not valid JSON (${parseError.message}).`;
           }
         }
       }
@@ -242,7 +241,7 @@ function setupPluginChecker() {
         omittedQmlCount,
         omittedScriptCount,
         oversizedFiles,
-      } = selectFilesToScan(treeEntries, manifest);
+      } = selectFilesToScan(treeEntries, manifest, targetManifestPath);
       const [qmlDownloads, textDownloads, catalogIds] = await Promise.all([
         Promise.all(qmlPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) }))),
         Promise.all(textPaths.map(async (path) => ({ path, content: await fetchRawText(parsed.owner, parsed.repo, branch, path) }))),
@@ -258,6 +257,7 @@ function setupPluginChecker() {
       const report = checkRepositoryReadiness({
         treeEntries,
         manifest,
+        manifestPath: targetManifestPath,
         manifestError,
         qmlFiles: qmlContents,
         textFiles: textContents,
@@ -284,7 +284,38 @@ function setupPluginChecker() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const urlParams = new URLSearchParams(location.search);
+  const requestedRepo = urlParams.get("repo");
+  const parsedRequested = requestedRepo ? parseGitHubRepoInput(requestedRepo) : null;
+  const requestedManifestPath = parsedRequested
+    ? normalizeManifestPath(urlParams.get("manifest"))
+    : "manifest.json";
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const parsed = parseGitHubRepoInput(input.value);
+    if (!parsed) {
+      renderError("Enter a public GitHub repository URL such as https://github.com/username/my-plugin.");
+      input.focus();
+      return;
+    }
+    const scopedManifest = parsedRequested && parsed.slug.toLowerCase() === parsedRequested.slug.toLowerCase()
+      ? requestedManifestPath
+      : "manifest.json";
+    await runCheck(parsed, scopedManifest);
   });
+
+  if (parsedRequested) {
+    input.value = parsedRequested.url;
+    const section = document.querySelector("#check-plugin");
+    if (section && (!location.hash || location.hash === "#check-plugin")) {
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+      section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+    runCheck(parsedRequested, requestedManifestPath);
+  }
 }
 
 setupPluginChecker();
