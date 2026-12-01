@@ -372150,8 +372150,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-18",
       "listedAt": "2026-10-18T09:51:13.198Z",
-      "listingValidatedCommit": "45a2a7435fce37109ef607edb0831cc5b6872335",
-      "listingValidatedAt": "2026-10-31T08:11:01.652Z",
+      "listingValidatedCommit": "99d0af2068daa14aa3307ffdcd9d915eb10d9d93",
+      "listingValidatedAt": "2026-12-01T03:58:59.702Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -372160,13 +372160,12 @@
         "pluginIds": [
           "reavann.omamail"
         ],
-        "commit": "45a2a7435fce37109ef607edb0831cc5b6872335",
-        "checkedAt": "2026-10-31T08:11:01.652Z",
+        "commit": "99d0af2068daa14aa3307ffdcd9d915eb10d9d93",
+        "checkedAt": "2026-12-01T03:58:59.702Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "service-management",
           "installer"
         ]
@@ -372376,6 +372375,53 @@
             "reviewedAt": "2026-10-30T20:33:09.253Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "45a2a7435fce37109ef607edb0831cc5b6872335",
+          "validatedAt": "2026-10-31T08:11:01.652Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T03:58:59.702Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "reav4nn/omamail",
+            "pluginIds": [
+              "reavann.omamail"
+            ],
+            "commit": "45a2a7435fce37109ef607edb0831cc5b6872335",
+            "checkedAt": "2026-10-31T08:11:01.652Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "reav4nn/omamail",
+            "pluginIds": [
+              "reavann.omamail"
+            ],
+            "commit": "45a2a7435fce37109ef607edb0831cc5b6872335",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-31T08:11:01.652Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-31T05:41:08.054Z",
+            "requestEventId": 34761012988,
+            "requestedAt": "2026-10-31T08:02:56Z",
+            "reviewedAt": "2026-10-31T08:11:01.652Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -372384,21 +372430,20 @@
         "pluginIds": [
           "reavann.omamail"
         ],
-        "commit": "45a2a7435fce37109ef607edb0831cc5b6872335",
+        "commit": "99d0af2068daa14aa3307ffdcd9d915eb10d9d93",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-31T08:11:01.652Z",
+        "baselineCheckedAt": "2026-12-01T03:58:59.702Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-31T05:41:08.054Z",
-        "requestEventId": 34761012988,
-        "requestedAt": "2026-10-31T08:02:56Z",
-        "reviewedAt": "2026-10-31T08:11:01.652Z",
+        "reviewedBaselineCheckedAt": "2026-11-30T22:58:57.125Z",
+        "requestEventId": 37779327905,
+        "requestedAt": "2026-12-01T03:20:12Z",
+        "reviewedAt": "2026-12-01T03:58:59.702Z",
         "reviewer": "HANCORE-linux"
       }
     },
