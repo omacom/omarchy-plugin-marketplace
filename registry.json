@@ -272146,8 +272146,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:19:18.197Z",
-      "listingValidatedCommit": "5f3e287393e4ebec911d1c1da0f481467ac82c9d",
-      "listingValidatedAt": "2026-10-10T19:41:00.750Z",
+      "listingValidatedCommit": "e0fb7ad49f2246327ef019e56d544f8685d183d7",
+      "listingValidatedAt": "2026-12-01T04:32:46.294Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -272156,12 +272156,14 @@
         "pluginIds": [
           "foamy.github"
         ],
-        "commit": "5f3e287393e4ebec911d1c1da0f481467ac82c9d",
-        "checkedAt": "2026-10-10T19:41:00.750Z",
-        "outcome": "passed",
+        "commit": "e0fb7ad49f2246327ef019e56d544f8685d183d7",
+        "checkedAt": "2026-12-01T04:32:46.294Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
       },
       "plugins": {
         "foamy.github": {
@@ -272213,8 +272215,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "5f3e287393e4ebec911d1c1da0f481467ac82c9d",
+          "validatedAt": "2026-10-10T19:41:00.750Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T04:32:46.294Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-github",
+            "pluginIds": [
+              "foamy.github"
+            ],
+            "commit": "5f3e287393e4ebec911d1c1da0f481467ac82c9d",
+            "checkedAt": "2026-10-10T19:41:00.750Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-github",
+        "pluginIds": [
+          "foamy.github"
+        ],
+        "commit": "e0fb7ad49f2246327ef019e56d544f8685d183d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T04:32:46.294Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-16T09:46:09.855Z",
+        "requestEventId": 37781086250,
+        "requestedAt": "2026-12-01T03:47:10Z",
+        "reviewedAt": "2026-12-01T04:32:46.294Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/foamrider/foamy-weather",
