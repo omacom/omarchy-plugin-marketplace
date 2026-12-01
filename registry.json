@@ -460026,6 +460026,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/VivatVibe/omarchy-speaker-eq",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T04:53:48.616Z",
+      "listingValidatedCommit": "d9c708ccfa967c0d0d7a534327ac9ae323a702ef",
+      "listingValidatedAt": "2026-12-01T04:53:48.616Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vivatvibe/omarchy-speaker-eq",
+        "pluginIds": [
+          "mrnv.speaker-eq"
+        ],
+        "commit": "d9c708ccfa967c0d0d7a534327ac9ae323a702ef",
+        "checkedAt": "2026-12-01T04:53:48.418Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "mrnv.speaker-eq": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
