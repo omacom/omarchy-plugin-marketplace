@@ -283070,22 +283070,25 @@
       "type": "plugin-source",
       "addedAt": "2026-09-28",
       "listedAt": "2026-09-28T17:54:12.549Z",
-      "listingValidatedCommit": "b03369686d276be66a04fe29a93d7204558a5881",
-      "listingValidatedAt": "2026-10-16T01:46:11.508Z",
+      "listingValidatedCommit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+      "listingValidatedAt": "2026-12-01T15:37:47.362Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "crmne/omacal",
+        "repository": "crmne/omarchy-calendar",
         "pluginIds": [
           "crmne.omacal"
         ],
-        "commit": "b03369686d276be66a04fe29a93d7204558a5881",
-        "checkedAt": "2026-10-16T01:46:11.508Z",
-        "outcome": "passed",
+        "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+        "checkedAt": "2026-12-01T15:37:47.362Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
       },
       "plugins": {
         "crmne.omacal": {
@@ -283117,8 +283120,50 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "b03369686d276be66a04fe29a93d7204558a5881",
+          "validatedAt": "2026-10-16T01:46:11.508Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T15:37:47.362Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "crmne/omacal",
+            "pluginIds": [
+              "crmne.omacal"
+            ],
+            "commit": "b03369686d276be66a04fe29a93d7204558a5881",
+            "checkedAt": "2026-10-16T01:46:11.508Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "crmne/omarchy-calendar",
+        "pluginIds": [
+          "crmne.omacal"
+        ],
+        "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:37:47.362Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-18T21:18:46.328Z",
+        "requestEventId": 37844025335,
+        "requestedAt": "2026-12-01T15:13:05Z",
+        "reviewedAt": "2026-12-01T15:37:47.362Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/derekross/omarchy-tasks",
