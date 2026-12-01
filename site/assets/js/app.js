@@ -42,14 +42,14 @@ import {
   storeCatalogView,
   updateEngagementSummary,
   updatePluginHeart
-} from "./shared.js?v=20261201-01";
+} from "./shared.js?v=20261201-02";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261201-01";
+} from "./engagement.js?v=20261201-02";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -78,15 +78,17 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261201-01";
+} from "./search.js?v=20261201-02";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261201-01";
+} from "./taxonomy.js?v=20261201-02";
 
-const pluginsPerPage = 9;
+const pluginsPerPage = 100;
+const loadingSkeletonCount = 9;
+const showAllBatchSize = 100;
 const splitViewRows = 3;
 const hiddenCardTags = new Set([
   "bar",
@@ -185,6 +187,9 @@ const state = {
 };
 
 const grid = document.querySelector("#plugin-grid");
+const heroBrowseLabel = document.querySelector("#hero-browse-label");
+const heroAuthorStat = document.querySelector("#hero-author-stat");
+const heroAuthorSep = document.querySelector("#hero-author-sep");
 const catalogTitle = document.querySelector("#catalog-title");
 const count = document.querySelector("#plugin-count");
 const countLabel = document.querySelector("#plugin-count-label");
@@ -213,6 +218,13 @@ const viewButton = document.querySelector("#catalog-view-button");
 const viewLabel = document.querySelector("#catalog-view-label");
 const viewDock = document.querySelector("#catalog-view-dock");
 const viewDockButton = document.querySelector("#catalog-view-dock-button");
+const viewDockAction = document.querySelector("#catalog-view-dock-action");
+const viewDockFill = document.querySelector("#catalog-view-dock-fill");
+const viewDockPrev = document.querySelector("#catalog-view-dock-prev");
+const viewDockNext = document.querySelector("#catalog-view-dock-next");
+const viewDockSearch = document.querySelector("#catalog-view-dock-search");
+const viewDockTop = document.querySelector("#catalog-view-dock-top");
+const loadSentinel = document.querySelector("#catalog-load-sentinel");
 const viewMode = document.querySelector("#catalog-view-mode");
 const splitRoot = document.querySelector("#catalog-split");
 const splitGrid = document.querySelector("#split-grid");
@@ -236,6 +248,12 @@ let viewScrollFrame = 0;
 let searchCompletions = [];
 let activeSuggestion = -1;
 let searchBlurTimer = 0;
+let catalogInView = false;
+let showAllVisible = [];
+let showAllRendered = 0;
+let showAllQueryKey = "";
+let lastCatalogTotal = 0;
+let lastCatalogPageState = null;
 
 function sourcePlugins() {
   return state.plugins.filter((plugin) => (plugin.sourceType || "community") === state.source);
@@ -774,7 +792,7 @@ function applyAuthoritativeEngagement(pluginId, result, {
     hearted: hasPluginHeart(pluginId),
   });
   if (state.sort === sortMetric || state.sort === "rank") {
-    render();
+    render({ preserveShowAllRange: true, ensurePluginId: focusToken?.pluginId || pluginId });
     if (!restorePluginCardFocus(focusToken) && focusToken) focusCatalogResult();
   } else if (splitView()) {
     refreshSplitRanks();
@@ -1034,14 +1052,16 @@ function cardPreviewBack(plugin) {
 function setupPreviewFlip(root) {
   if (root.dataset.previewFlipReady === "true") return;
   root.dataset.previewFlipReady = "true";
+  let activeFlip = null;
   const sync = (event) => {
-    root.querySelectorAll(".plugin-preview-flip").forEach((flip) => {
-      const rect = flip.getBoundingClientRect();
-      const inside = event?.pointerType === "mouse"
-        && event.clientX >= rect.left && event.clientX <= rect.right
-        && event.clientY >= rect.top && event.clientY <= rect.bottom;
-      flip.classList.toggle("is-flipped", inside);
-    });
+    const nextFlip = event?.pointerType === "mouse"
+      ? event.target?.closest?.(".plugin-preview-flip") || null
+      : null;
+    const validFlip = nextFlip && root.contains(nextFlip) ? nextFlip : null;
+    if (activeFlip === validFlip) return;
+    activeFlip?.classList.remove("is-flipped");
+    activeFlip = validFlip;
+    activeFlip?.classList.add("is-flipped");
   };
   root.addEventListener("pointermove", sync);
   root.addEventListener("pointerleave", () => sync());
@@ -1118,7 +1138,7 @@ const loadingLandedCard = `
 function renderCatalogLoading() {
   catalogSection.setAttribute("aria-busy", "true");
   pagination.hidden = true;
-  grid.innerHTML = loadingPluginCard.repeat(pluginsPerPage);
+  grid.innerHTML = loadingPluginCard.repeat(loadingSkeletonCount);
   sourcesRoot.innerHTML = '<span class="skeleton-line is-chip" aria-hidden="true"></span>'.repeat(2);
   categoriesRoot.innerHTML = '<span class="skeleton-line is-chip" aria-hidden="true"></span>'.repeat(10);
   if (!recentRows) return;
@@ -1205,9 +1225,134 @@ function renderRecentlyAdded() {
   }
 }
 
+function isCatalogSectionInView() {
+  if (!catalogSection) return false;
+  const rect = catalogSection.getBoundingClientRect();
+  return rect.top < window.innerHeight - 40 && rect.bottom > 40;
+}
+
+function visibleCardCountInViewport() {
+  const cards = grid.children;
+  const totalCards = cards.length;
+  if (!totalCards) return 0;
+  const cutoff = window.innerHeight - 72;
+  let low = 0;
+  let high = totalCards - 1;
+  let lastVisible = 0;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    if (cards[mid].getBoundingClientRect().top <= cutoff) {
+      lastVisible = mid + 1;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return Math.max(1, Math.min(totalCards, lastVisible));
+}
+
+function dockContextPrefix() {
+  if (state.category !== "all") return catalogFilterLabel(state.category);
+  if (state.source === "builtin") return "Built-in";
+  if (state.terms.length > 0 || Boolean(state.query.trim())) return "Results";
+  if (verificationFilters.has(state.sort)) return state.sort === "verified" ? "Verified" : "Unverified";
+  return "";
+}
+
+function syncViewDock(totalItems = lastCatalogTotal, pageState = lastCatalogPageState) {
+  if (!viewDock || !pageState) return;
+  const inCatalog = !splitView() && (catalogInView || isCatalogSectionInView());
+  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, { inCatalog });
+  const visible = !splitView() && !controls.dockHidden;
+  viewDock.hidden = !visible;
+  document.body.classList.toggle("catalog-show-all", visible);
+  const sourceLabel = state.source === "builtin" ? "built-in" : "community";
+  const prefix = dockContextPrefix();
+  const withPrefix = (text) => (prefix ? `${prefix} · ${text}` : text);
+  const paginated = !state.showAll && totalItems > pluginsPerPage;
+  if (viewDockPrev) {
+    viewDockPrev.hidden = !paginated;
+    viewDockPrev.disabled = !pageState.hasPrevious;
+    viewDockPrev.setAttribute("aria-label", pageState.hasPrevious
+      ? `Go to plugin page ${pageState.page - 1}`
+      : "No previous plugin page");
+  }
+  if (viewDockNext) {
+    viewDockNext.hidden = !paginated;
+    viewDockNext.disabled = !pageState.hasNext;
+    viewDockNext.setAttribute("aria-label", pageState.hasNext
+      ? `Go to plugin page ${pageState.page + 1}`
+      : "No next plugin page");
+  }
+  if (viewDockButton) {
+    viewDockButton.hidden = !state.showAll && totalItems <= pluginsPerPage;
+  }
+  if (totalItems === 0) {
+    viewDockStatus.textContent = `No ${sourceLabel} plugins found`;
+    if (viewDockAction) {
+      viewDockAction.innerHTML = `${pluginsPerPage} / page <span aria-hidden="true">↑</span>`;
+    }
+    if (viewDockFill) viewDockFill.style.width = "0%";
+    return;
+  }
+  const seenInDom = visibleCardCountInViewport();
+  if (state.showAll) {
+    const current = Math.min(totalItems, seenInDom);
+    viewDockStatus.textContent = withPrefix(`${current} / ${totalItems}`);
+    if (viewDockAction) {
+      viewDockAction.innerHTML = `${pluginsPerPage} / page <span aria-hidden="true">↑</span>`;
+    }
+    const percent = Math.max(1, Math.min(100, (current / totalItems) * 100));
+    if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+    return;
+  }
+  if (totalItems > pluginsPerPage) {
+    const pageCount = Math.max(1, pageState.end - pageState.start);
+    const localSeen = Math.min(pageCount, seenInDom);
+    const current = pageState.start + localSeen;
+    viewDockStatus.textContent = withPrefix(`${current} / ${pageState.end} · ${totalItems}`);
+    if (viewDockAction) {
+      viewDockAction.innerHTML = 'Show all <span aria-hidden="true">↓</span>';
+    }
+    const percent = Math.max(1, Math.min(100, (localSeen / pageCount) * 100));
+    if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+    return;
+  }
+  const current = Math.min(totalItems, seenInDom);
+  viewDockStatus.textContent = withPrefix(`${current} / ${totalItems}`);
+  const percent = Math.max(1, Math.min(100, (current / totalItems) * 100));
+  if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+}
+
+function appendShowAllBatch(count = showAllBatchSize) {
+  if (!state.showAll || showAllRendered >= showAllVisible.length) {
+    if (loadSentinel) loadSentinel.hidden = true;
+    return 0;
+  }
+  const end = Math.min(showAllVisible.length, showAllRendered + count);
+  const batch = showAllVisible.slice(showAllRendered, end);
+  if (!batch.length) {
+    if (loadSentinel) loadSentinel.hidden = true;
+    return 0;
+  }
+  const template = document.createElement("template");
+  template.innerHTML = batch
+    .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+    .join("");
+  bindCardActions(template.content);
+  grid.append(template.content);
+  showAllRendered = end;
+  if (loadSentinel) loadSentinel.hidden = showAllRendered >= showAllVisible.length;
+  syncViewDock(lastCatalogTotal, lastCatalogPageState);
+  return batch.length;
+}
+
 function renderPagination(totalItems, pageState) {
-  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage);
-  document.body.classList.toggle("catalog-show-all", controls.reserveDockSpace);
+  lastCatalogTotal = totalItems;
+  lastCatalogPageState = pageState;
+  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, {
+    inCatalog: !splitView() && (catalogInView || isCatalogSectionInView()),
+  });
   pagination.hidden = controls.paginationHidden || splitView();
   splitPagePrevious.disabled = !pageState.hasPrevious;
   splitPageNext.disabled = !pageState.hasNext;
@@ -1215,13 +1360,10 @@ function renderPagination(totalItems, pageState) {
   splitPageInput.max = String(pageState.totalPages);
   splitPageTotal.textContent = `of ${pageState.totalPages} · ${pageSize()} per page`;
   viewToggle.hidden = controls.browseAllHidden || splitView();
-  viewDock.hidden = controls.dockHidden;
   const sourceLabel = state.source === "builtin" ? "built-in" : "community";
   viewLabel.textContent = `Browse all ${totalItems} ${sourceLabel} plugin${totalItems === 1 ? "" : "s"}`;
-  viewDockStatus.textContent = totalItems === 0
-    ? `No ${sourceLabel} plugins found`
-    : `Showing all ${totalItems} ${sourceLabel} plugin${totalItems === 1 ? "" : "s"}`;
-  viewButton.setAttribute("aria-expanded", "false");
+  viewButton.setAttribute("aria-expanded", String(state.showAll));
+  syncViewDock(totalItems, pageState);
   previousPage.disabled = !pageState.hasPrevious;
   nextPage.disabled = !pageState.hasNext;
   previousPageLabel.textContent = pageState.hasPrevious ? `Page ${pageState.page - 1}` : "First page";
@@ -1451,13 +1593,7 @@ function setCatalogView(view) {
 }
 
 function placeViewDock() {
-  if (!state.showAll) {
-    document.querySelector("#site-footer")?.before(viewDock);
-    return;
-  }
-  const cards = grid.querySelectorAll(".plugin-card");
-  if (cards.length > pluginsPerPage) grid.insertBefore(viewDock, cards[pluginsPerPage]);
-  else grid.after(viewDock);
+  document.querySelector("#site-footer")?.before(viewDock);
 }
 
 function cancelViewScroll() {
@@ -1539,7 +1675,16 @@ function pageSize() {
   return splitView() ? splitViewPageSize(splitGrid.clientWidth, { rows: splitViewRows }) : pluginsPerPage;
 }
 
-function render({ historyMode = "replace", announce = false } = {}) {
+function showAllStateKey() {
+  return JSON.stringify([state.source, state.category, state.sort, state.query, state.terms]);
+}
+
+function render({
+  historyMode = "replace",
+  announce = false,
+  preserveShowAllRange = false,
+  ensurePluginId = "",
+} = {}) {
   cancelViewScroll();
   if (splitView()) state.showAll = false;
   const visible = filteredPlugins();
@@ -1566,8 +1711,38 @@ function render({ historyMode = "replace", announce = false } = {}) {
     : `${state.source === "builtin" ? "built-in plugins" : "plugins"} in ${catalogFilterLabel(state.category)}`;
   if (splitView()) {
     grid.innerHTML = "";
+    showAllVisible = [];
+    showAllRendered = 0;
+    showAllQueryKey = "";
+    if (loadSentinel) loadSentinel.hidden = true;
     renderSplitView(pagePlugins);
+  } else if (state.showAll) {
+    const nextKey = showAllStateKey();
+    const keepRange = (preserveShowAllRange || showAllQueryKey === nextKey) && showAllRendered > 0;
+    let initialCount = keepRange
+      ? Math.min(visible.length, Math.max(showAllBatchSize, showAllRendered))
+      : Math.min(showAllBatchSize, visible.length);
+    if (ensurePluginId) {
+      const ensuredIndex = visible.findIndex((plugin) => plugin.id === ensurePluginId);
+      if (ensuredIndex >= initialCount) {
+        initialCount = Math.min(visible.length, ensuredIndex + 1);
+      }
+    }
+    showAllQueryKey = nextKey;
+    showAllVisible = visible;
+    const initialBatch = visible.slice(0, initialCount);
+    grid.innerHTML = initialBatch
+      .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+      .join("");
+    showAllRendered = initialCount;
+    bindCardActions(grid);
+    setupPreviewFlip(grid);
+    if (loadSentinel) loadSentinel.hidden = showAllRendered >= showAllVisible.length;
   } else {
+    showAllVisible = [];
+    showAllRendered = 0;
+    showAllQueryKey = "";
+    if (loadSentinel) loadSentinel.hidden = true;
     grid.innerHTML = pagePlugins.map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) })).join("");
     bindCardActions(grid);
     setupPreviewFlip(grid);
@@ -1763,104 +1938,170 @@ function runVisibleAnimation(element, draw, framesPerSecond = 60) {
   document.addEventListener("visibilitychange", sync);
 }
 
-function setupHeroRay() {
-  const frame = document.querySelector(".market-hero-ray");
-  const canvas = frame?.querySelector("canvas");
-  const label = frame?.querySelector(".market-hero-ray-label");
-  if (!frame || !canvas || !label) return;
+function renderHeroStats() {
+  const community = state.plugins.filter((plugin) => (plugin.sourceType || "community") === "community");
+  if (!community.length) return;
+  const countText = community.length.toLocaleString("en-US");
+  if (heroBrowseLabel) {
+    heroBrowseLabel.textContent = `Browse ${countText} ${community.length === 1 ? "plugin" : "plugins"}`;
+  }
+  const authorCount = catalogAuthorCount(community);
+  if (heroAuthorStat && heroAuthorSep && authorCount > 0) {
+    heroAuthorStat.innerHTML = `<strong>${escapeHtml(authorCount.toLocaleString("en-US"))}</strong> ${authorCount === 1 ? "author" : "authors"}`;
+    heroAuthorStat.hidden = false;
+    heroAuthorSep.hidden = false;
+  }
+}
 
+function setupHeroHeader() {
+  const hero = document.querySelector(".market-hero");
+  const sync = () => {
+    document.body.classList.toggle("is-scrolled", window.scrollY > 12);
+    document.body.classList.toggle("is-past-hero", Boolean(hero && hero.getBoundingClientRect().bottom <= 48));
+  };
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
+}
+
+function setupHeroGrid() {
+  const hero = document.querySelector(".market-hero");
+  const canvas = hero?.querySelector(".market-hero-bg-canvas");
+  if (!hero || !canvas) return;
   const context = canvas.getContext("2d");
   if (!context) return;
 
-  const base = {
-    AMP: 4, WIND: 35, VS: 7, VO: 13, QA: 2, QF: 3, SP: 35, TH: 9,
-    ORB: 40, YS: 35, PD: 9, PSP: 2, WV: 9, WSP: 2, DOF: 4,
-    RF: 9, DPH: 2, CX: 200, CY: 0, DENS: 235,
-  };
-  const presets = [
-    { name: "ORIGINAL", zoom: 1.08, offsetY: -45, values: {} },
-    { name: "COCOON", zoom: 1.04, offsetY: -105, values: { WIND: 14.5, AMP: 2.6, TH: 14.2, SP: 70, ORB: 22, YS: 52, RF: 4.2, DENS: 150 } },
-    { name: "STORM", zoom: .92, values: { PD: 2.4, PSP: 4.2, WV: 2.8, RF: 19, DPH: -3.4, WIND: 48, DENS: 110 } },
-    { name: "RAY", zoom: 1.18, values: { AMP: 8.69, WIND: 38.26, VS: 16.38, VO: 11.75, QA: 1.65, QF: 3.47, SP: 38.62, TH: 9.63, ORB: 47.63, YS: 7.34, PD: 10.77, PSP: 2.73, WV: 7.21, WSP: 3.79, DOF: 5.98, RF: 3.04, DPH: 3.18, CX: 201, CY: 161 } },
-    { name: "BIRD", zoom: 1.08, values: { AMP: 9.07, WIND: 73.68, VS: 15.45, VO: 25.38, QA: 4.98, QF: 5.32, SP: 44.61, TH: 9.37, ORB: 16.84, YS: 21.85, PD: 12.64, PSP: 3.52, WV: 10.31, WSP: 2, DOF: 3.3, RF: 10.2, DPH: 2.76, CX: 200, CY: -261 } },
-    { name: "WING", zoom: 1.18, values: { AMP: 7.18, WIND: 47.39, VS: 16.24, VO: 28.23, QA: 3.58, QF: 5.84, SP: 38.57, TH: 12.2, ORB: 25.09, YS: 10.8, PD: 15.4, PSP: 3.23, WV: 12.94, WSP: 1.19, DOF: 8.59, RF: 10.94, DPH: .79, CX: 205, CY: -5 } },
-  ].map((preset) => ({ ...preset, values: { ...base, ...preset.values } }));
-
-  const pointCount = 3600;
-  const sourcePointCount = 6000;
-  const sourceIndices = new Float32Array(pointCount);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pitch = 18;
+  const square = 10;
   let width = 0;
   let height = 0;
-  let presetIndex = 3;
-  let animationStartedAt = performance.now();
-  let accent = "#ff5a36";
-  let text = "#d7d7d9";
+  let cells = [];
+  let accentColorValue = "#82fb9c";
+  let sparkColorValue = "#ddf7ff";
+  let isLight = false;
+  let pointerX = -9999;
+  let pointerY = -9999;
+  let pointerActive = false;
+  let lastSparkAt = 0;
+  const startedAt = performance.now();
 
-  for (let index = 0; index < pointCount; index += 1) {
-    sourceIndices[index] = index * (sourcePointCount / pointCount);
-  }
+  const hash2 = (x, y) => {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+    return n - Math.floor(n);
+  };
 
   const updateColors = () => {
     const styles = getComputedStyle(document.documentElement);
-    accent = styles.getPropertyValue("--accent").trim() || accent;
-    text = styles.getPropertyValue("--text").trim() || text;
+    isLight = styles.colorScheme === "light";
+    accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
+    sparkColorValue = styles.getPropertyValue(isLight ? "--text" : "--heading").trim() || sparkColorValue;
   };
 
-  const resize = () => {
-    const bounds = frame.getBoundingClientRect();
+  const rebuild = () => {
+    const bounds = hero.getBoundingClientRect();
+    if (bounds.width < 10 || bounds.height < 10) return;
     const density = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(1, bounds.width);
-    height = Math.max(1, bounds.height);
+    width = Math.ceil(bounds.width);
+    height = Math.ceil(bounds.height);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     context.setTransform(density, 0, 0, density, 0, 0);
+
+    const cols = Math.ceil(width / pitch);
+    const rows = Math.ceil(height / pitch);
+    const nextCells = [];
+    for (let row = 0; row < rows; row += 1) {
+      const ny = (row + 0.5) / Math.max(1, rows);
+      for (let col = 0; col < cols; col += 1) {
+        const nx = (col + 0.5) / Math.max(1, cols);
+        // Keep a wide clean open stage in the center for wordmark, copy, and buttons
+        const cx = (nx - 0.5) / 0.36;
+        const cy = (ny - 0.48) / 0.44;
+        const centerDist = Math.hypot(cx, cy);
+        if (centerDist < 0.96) continue;
+
+        const edgeX = Math.abs(nx - 0.5) * 2;
+        const bottomWeight = Math.pow(ny, 1.8) * 0.78;
+        const topWeight = Math.pow(1 - ny, 2.0) * 0.46;
+        const cornerScore = edgeX * 0.42 + bottomWeight * edgeX + topWeight * edgeX;
+
+        const noise = hash2(col, row);
+        const cluster = (hash2(Math.floor(col / 3), Math.floor(row / 3)) * 0.45 + noise * 0.55);
+        const threshold = 1.12 - cornerScore * 0.68;
+        if (cluster < threshold) continue;
+
+        const baseAlpha = Math.min(0.36, 0.06 + (cluster - threshold) * 0.56 + bottomWeight * edgeX * 0.16);
+        nextCells.push({
+          x: col * pitch + 2,
+          y: row * pitch + 2,
+          baseAlpha,
+          glow: 0,
+          spark: 0,
+          twinkle: noise > 0.45,
+          phase: noise * Math.PI * 2,
+          speed: 0.65 + hash2(col + 19, row + 7) * 0.85,
+        });
+      }
+    }
+    cells = nextCells;
   };
-
-  new ResizeObserver(() => {
-    resize();
-    if (reducedMotion) window.requestAnimationFrame((now) => draw(now));
-  }).observe(frame);
-
-  updateColors();
-  resize();
 
   const draw = (now) => {
     context.clearRect(0, 0, width, height);
-    const preset = presets[presetIndex];
-    const values = preset.values;
-    const time = (now - animationStartedAt) * .00105;
-    const scale = Math.min(width / 400, height / 400) * preset.zoom;
-    const originX = (width - 400 * scale) / 2;
-    const originY = (height - 400 * scale) / 2;
+    const t = (now - startedAt) * 0.001;
+    const themeScale = isLight ? 0.62 : 1;
 
-    for (let index = pointCount; index--;) {
-      const sourceIndex = sourceIndices[index];
-      const y = sourceIndex / values.DENS;
-      const k = (values.AMP + Math.cos(sourceIndex / values.PD - time * values.PSP))
-        * Math.cos(sourceIndex / values.WIND);
-      const e = y / values.VS - values.VO;
-      const distance = Math.hypot(k, e)
-        + Math.sin(e / values.WV + time / values.WSP) - values.DOF;
-      const q = values.QA * Math.sin(k * values.QF)
-        - y / values.SP * k
-          * (values.TH + k
-            * Math.sin(Math.cos(e) * values.RF - distance * values.DPH + time));
-      const angle = distance - time;
-      const sourceX = q + values.ORB * Math.cos(angle) + values.CX;
-      const sourceY = q * Math.sin(angle) + distance * values.YS + values.CY;
-      const x = originX + sourceX * scale;
-      const pointY = originY + (sourceY + (preset.offsetY || 0)) * scale;
-
-      if (x < 0 || x > width || pointY < 0 || pointY > height) continue;
-      context.globalAlpha = index % 13 === 0 ? .48 : .27;
-      context.fillStyle = index % 19 === 0 ? accent : text;
-      const size = index % 29 === 0 ? 1.3 : .8;
-      context.fillRect(x, pointY, size, size);
+    // Trigger calm, steady telemetry flashes across the side pixel fields
+    if (!reducedMotion && cells.length && now - lastSparkAt >= 220) {
+      const burst = 1 + Math.floor(Math.random() * 2);
+      for (let b = 0; b < burst; b += 1) {
+        const pick = cells[Math.floor(Math.random() * cells.length)];
+        if (pick) pick.spark = 0.78 + Math.random() * 0.22;
+      }
+      lastSparkAt = now;
     }
 
+    for (let index = 0; index < cells.length; index += 1) {
+      const cell = cells[index];
+      let alpha = cell.baseAlpha;
+      if (cell.twinkle && !reducedMotion) {
+        const wave = 0.5 + 0.5 * Math.sin(t * cell.speed + cell.phase);
+        alpha *= 0.45 + wave * 1.25;
+      }
+      if (!reducedMotion) {
+        if (pointerActive) {
+          const d = Math.hypot(cell.x + square * 0.5 - pointerX, cell.y + square * 0.5 - pointerY);
+          if (d < 135) {
+            const hit = Math.pow(1 - d / 135, 1.35) * 0.65;
+            if (hit > cell.glow) cell.glow = hit;
+          }
+        }
+        cell.glow *= 0.92;
+        if (cell.glow < 0.004) cell.glow = 0;
+        cell.spark *= 0.92;
+        if (cell.spark < 0.008) cell.spark = 0;
+        alpha += cell.glow + cell.spark * 0.85;
+      }
+      const hot = !reducedMotion && (cell.spark > 0.58 || cell.glow > 0.48);
+      context.fillStyle = hot ? sparkColorValue : accentColorValue;
+      context.globalAlpha = Math.min(0.95, alpha * themeScale);
+      context.fillRect(cell.x, cell.y, square, square);
+    }
     context.globalAlpha = 1;
   };
+
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion) return;
+    const bounds = hero.getBoundingClientRect();
+    pointerX = event.clientX - bounds.left;
+    pointerY = event.clientY - bounds.top;
+    pointerActive = true;
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    pointerActive = false;
+  });
 
   new MutationObserver(() => {
     updateColors();
@@ -1870,36 +2111,539 @@ function setupHeroRay() {
     attributeFilter: ["data-theme"],
   });
 
-  const updatePreset = () => {
-    const preset = presets[presetIndex];
-    label.textContent = `${preset.name} ${String(presetIndex + 1).padStart(2, "0")}/${String(presets.length).padStart(2, "0")}`;
-    frame.setAttribute("aria-label", `Show next parametric animation. Current: ${preset.name.toLowerCase()}`);
+  let resizeTimer = 0;
+  new ResizeObserver(() => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      rebuild();
+      draw(performance.now());
+    }, 80);
+  }).observe(hero);
+
+  updateColors();
+  rebuild();
+  draw(startedAt);
+  if (!reducedMotion) {
+    runVisibleAnimation(hero, draw, 24);
+  }
+}
+
+function setupHeroWordmark() {
+  const frame = document.querySelector(".market-hero-wordmark");
+  const canvas = frame?.querySelector(".market-hero-wordmark-canvas");
+  if (!frame || !canvas) return;
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  // Official OMARCHY brand wordmark pixel matrix (81 cols x 19 rows, from omarchy-wordmark.svg)
+  const wordmark = [
+    "                 ###                                                             ",
+    "  #####      ###########      #######    #######    #######    #   #      #   #  ",
+    " #######    #############    ########   ########   ########   ##   ##    ##   ## ",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ##   ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   #    ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###        ###   ###  ###   ###",
+    "###   ###  ###   ###   ### ########## #########   ###       ########### #########",
+    "###   ###  ###   ###   ### ########## ########    ###      ###########  #########",
+    "###   ###  ###   ###   ###  ###   ###  ###        ###        ###   ###        ###",
+    "###   ###  ###   ###   ###  ###   ### ##########  ###   #    ###   ###   ##   ###",
+    "###   ###  ###   ###   ###  ###   ### ##########  ###   ##   ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    "###   ###  ###   ###   ###  ###   ###  ###   ###  ###   ###  ###   ###  ###   ###",
+    " #######    ##   ###   ##   ###   ##   ###   ###  ########   ###   ##    ####### ",
+    "  #####      #   ###   #    ###   #    ###   ###  #######    ###   #      #####  ",
+    "                                       ###   ##                                  ",
+    "                                       ###   #                                   ",
+  ];
+
+  // Signature omarchy.org wordmark etch effects (random on load & click, or ?etch=<name>)
+  const effects = ["laseretch", "beams", "rain", "decrypt", "scattered", "middleout", "waves", "wipe"];
+  const rows = wordmark.length;
+  const cols = wordmark[0].length;
+  const cells = [];
+  for (let y = 0; y < rows; y += 1) {
+    const line = wordmark[y];
+    for (let x = 0; x < cols; x += 1) {
+      if (line[x] === " ") continue;
+      const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+      const hash2 = Math.abs(Math.sin(x * 39.3468 + y * 11.135) * 24634.6345) % 1;
+      cells.push({
+        x,
+        y,
+        order: cells.length,
+        hash,
+        scatterX: (hash - 0.5) * cols * 1.15,
+        scatterY: (hash2 - 0.5) * rows * 2.2,
+      });
+    }
+  }
+  const totalCells = cells.length;
+  const cellSize = 12;
+  const logicalWidth = cols * cellSize;
+  const logicalHeight = rows * cellSize;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let accentColorValue = "#9ece6a";
+  let sparkColorValue = "#daecc6";
+  let bandPalette = ["#daecc6", "#bbdd97", "#9ece6a", "#678549", "#39482e"];
+  let isLight = false;
+  let pointerCol = -999;
+  let pointerRow = -999;
+  let pointerActive = false;
+  const startedAt = performance.now();
+
+  let lastEffect = "";
+  const pickEffect = (preferred = "") => {
+    if (preferred && effects.includes(preferred)) {
+      lastEffect = preferred;
+      return preferred;
+    }
+    const pool = effects.filter((name) => name !== lastEffect);
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    lastEffect = chosen;
+    return chosen;
+  };
+  const requestedEffect = (() => {
+    try {
+      const value = new URLSearchParams(window.location.search).get("etch") || "";
+      return effects.includes(value) ? value : "";
+    } catch {
+      return "";
+    }
+  })();
+
+  let activeEffect = pickEffect(requestedEffect);
+  let effectStartedAt = reducedMotion ? -99999 : startedAt;
+  const effectDuration = (name) => {
+    if (name === "laseretch") return 2.1;
+    if (name === "rain" || name === "scattered") return 1.85;
+    if (name === "decrypt" || name === "beams") return 1.75;
+    return 1.55;
   };
 
-  frame.addEventListener("click", () => {
-    presetIndex = (presetIndex + 1) % presets.length;
-    animationStartedAt = performance.now();
-    updatePreset();
-    if (!reducedMotion) {
-      canvas.animate?.([{ opacity: .25 }, { opacity: .84 }], { duration: 220, easing: "ease-out" });
-    } else {
-      draw(animationStartedAt);
+  const parseHexColor = (value) => {
+    const clean = value.trim();
+    const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(clean);
+    if (!match) return null;
+    const hex = match[1].length === 3
+      ? match[1].split("").map((ch) => ch + ch).join("")
+      : match[1];
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  };
+
+  const mixRgb = (a, b, ratio) => {
+    const ch = (i) => Math.round(a[i] * (1 - ratio) + b[i] * ratio).toString(16).padStart(2, "0");
+    return `#${ch(0)}${ch(1)}${ch(2)}`;
+  };
+
+  const updateColors = () => {
+    const styles = getComputedStyle(document.documentElement);
+    isLight = styles.colorScheme === "light";
+    accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
+    const fieldBg = styles.getPropertyValue("--hero-bg").trim() || styles.getPropertyValue("--bg").trim() || "#0e0e14";
+    const accentRgb = parseHexColor(accentColorValue) || [158, 206, 106];
+    const bgRgb = parseHexColor(fieldBg) || (isLight ? [232, 232, 232] : [14, 14, 20]);
+    const peakRgb = isLight ? [0, 0, 0] : [255, 255, 255];
+    // Exact omarchy.org 5-band stepped palette: crest, hover, lit, mid, dim
+    bandPalette = [
+      mixRgb(accentRgb, peakRgb, 0.62),
+      mixRgb(accentRgb, peakRgb, 0.30),
+      accentColorValue,
+      mixRgb(accentRgb, bgRgb, 0.38),
+      mixRgb(accentRgb, bgRgb, 0.70),
+    ];
+    sparkColorValue = bandPalette[0];
+  };
+
+  const resize = () => {
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = logicalWidth * density;
+    canvas.height = logicalHeight * density;
+    context.setTransform(density, 0, 0, density, 0, 0);
+  };
+
+  const bandColor = (row) => {
+    if (row <= 4) return bandPalette[0];
+    if (row <= 6) return bandPalette[1];
+    if (row <= 10) return bandPalette[2];
+    if (row <= 13) return bandPalette[3];
+    return bandPalette[4];
+  };
+
+  const drawRestCell = (cell, px, py, boost = 0) => {
+    context.globalAlpha = 1;
+    context.fillStyle = boost > 0.55 ? bandPalette[0] : boost > 0.2 ? bandPalette[1] : bandColor(cell.y);
+    context.fillRect(px, py, cellSize, cellSize);
+  };
+
+  const drawSubpixelLace = (cell, px, py, intensity, t) => {
+    const flicker = Math.floor(t * 9 + cell.hash * 29);
+    for (let sy = 0; sy < 3; sy += 1) {
+      for (let sx = 0; sx < 3; sx += 1) {
+        const bit = ((cell.x * 11 + cell.y * 17 + sx * 5 + sy * 7 + flicker) % 13) / 13;
+        if (intensity > 0.68 && bit < 0.42) continue;
+        if (intensity > 0.36 && bit < 0.18) continue;
+        const isSpark = bit > 0.38;
+        context.fillStyle = isSpark ? sparkColorValue : accentColorValue;
+        context.globalAlpha = isSpark ? 0.86 : 0.7;
+        context.fillRect(px + sx * 4 + 1, py + sy * 4 + 1, 2, 2);
+      }
     }
+  };
+
+  const draw = (now) => {
+    context.clearRect(0, 0, logicalWidth, logicalHeight);
+    const t = (now - startedAt) * 0.001;
+    const elapsed = (now - effectStartedAt) * 0.001;
+    const duration = effectDuration(activeEffect);
+    const p = reducedMotion ? 1 : Math.max(0, Math.min(1, elapsed / duration));
+    const etching = !reducedMotion && p < 1;
+
+    if (etching) {
+      if (activeEffect === "laseretch") {
+        const head = p * totalCells;
+        const headCell = cells[Math.min(totalCells - 1, Math.floor(head))];
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          if (index > head) continue;
+          const dist = head - index;
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          if (dist < 18) {
+            drawRestCell(cell, px, py, 1 - dist / 18);
+          } else {
+            drawRestCell(cell, px, py, 0);
+          }
+        }
+        // Twin laser diagonal beam + sparks at active carve point
+        if (headCell) {
+          const hx = headCell.x * cellSize + cellSize * 0.5;
+          const hy = headCell.y * cellSize + cellSize * 0.5;
+          context.strokeStyle = sparkColorValue;
+          context.lineWidth = 2;
+          context.globalAlpha = 0.82;
+          context.beginPath();
+          context.moveTo(hx - 44, 0);
+          context.lineTo(hx, hy);
+          context.moveTo(hx + 28, 0);
+          context.lineTo(hx, hy);
+          context.stroke();
+          for (let s = 0; s < 10; s += 1) {
+            const ang = (s * 2.1 + t * 22) % (Math.PI * 2);
+            const rad = 6 + ((s * 17 + Math.floor(t * 60)) % 28);
+            context.fillStyle = s % 2 === 0 ? sparkColorValue : accentColorValue;
+            context.globalAlpha = 0.85 * (1 - rad / 36);
+            context.fillRect(hx + Math.cos(ang) * rad, hy + Math.sin(ang) * rad, 3, 3);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "beams") {
+        const beamCol = p * (cols + 10) - 5;
+        const beamRow = p * (rows + 6) - 3;
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          const dx = cell.x - beamCol;
+          const dy = cell.y - beamRow;
+          const revealed = dx <= 0 || dy <= 0;
+          if (!revealed) continue;
+          const near = Math.max(
+            Math.abs(dx) < 3.5 ? 1 - Math.abs(dx) / 3.5 : 0,
+            Math.abs(dy) < 2.2 ? 1 - Math.abs(dy) / 2.2 : 0,
+          );
+          drawRestCell(cell, px, py, near);
+        }
+        context.globalAlpha = 0.22;
+        context.fillStyle = sparkColorValue;
+        if (beamCol >= 0 && beamCol < cols) context.fillRect(beamCol * cellSize, 0, cellSize * 0.5, logicalHeight);
+        if (beamRow >= 0 && beamRow < rows) context.fillRect(0, beamRow * cellSize, logicalWidth, cellSize * 0.4);
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "rain") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const delay = ((cell.x * 13) % 29) / 29 * 0.36 + (1 - cell.y / rows) * 0.16;
+          const local = Math.max(0, Math.min(1, (p - delay) / 0.48));
+          if (local <= 0) continue;
+          const ease = 1 - Math.pow(1 - local, 2.2);
+          const startY = -rows * 0.7 - cell.hash * 8;
+          const cy = startY + (cell.y - startY) * ease;
+          const px = cell.x * cellSize;
+          const py = cy * cellSize;
+          if (local < 0.92) {
+            context.fillStyle = local < 0.35 ? sparkColorValue : accentColorValue;
+            context.globalAlpha = Math.min(0.95, 0.4 + local * 0.6);
+            context.fillRect(px, py, cellSize, cellSize);
+          } else {
+            drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, (1 - local) * 10);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "decrypt") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const lockAt = 0.24 + cell.hash * 0.56 + (cell.x / cols) * 0.18;
+          const px = cell.x * cellSize;
+          const py = cell.y * cellSize;
+          if (p < lockAt) {
+            drawSubpixelLace(cell, px, py, 0.55, t * 2.4);
+          } else {
+            const settle = Math.max(0, 1 - (p - lockAt) / 0.16);
+            drawRestCell(cell, px, py, settle);
+          }
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "scattered") {
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const delay = cell.hash * 0.25;
+          const local = Math.max(0, Math.min(1, (p - delay) / 0.75));
+          const ease = 1 - Math.pow(1 - local, 3);
+          const cx = cell.x + cell.scatterX * (1 - ease);
+          const cy = cell.y + cell.scatterY * (1 - ease);
+          drawRestCell(cell, cx * cellSize, cy * cellSize, (1 - ease) * 0.75);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "middleout") {
+        const mid = cols * 0.5;
+        const reach = p * (mid + 8);
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const d = Math.abs(cell.x - mid);
+          if (d > reach) continue;
+          const edge = Math.max(0, 1 - (reach - d) / 6.5);
+          drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, edge);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      if (activeEffect === "waves") {
+        const waveFront = p * (cols + 18) - 9;
+        for (let index = 0; index < totalCells; index += 1) {
+          const cell = cells[index];
+          const offset = Math.sin(cell.y * 0.55 + p * 8) * 3.5;
+          const d = waveFront - (cell.x + offset);
+          if (d < 0) continue;
+          const crest = d < 8 ? Math.sin((d / 8) * Math.PI) : 0;
+          drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, crest);
+        }
+        context.globalAlpha = 1;
+        return;
+      }
+
+      // Default: crisp diagonal wipe
+      const diagFront = p * (cols + rows + 10) - 5;
+      for (let index = 0; index < totalCells; index += 1) {
+        const cell = cells[index];
+        const pos = cell.x + cell.y * 0.9;
+        if (pos > diagFront) continue;
+        const edge = Math.max(0, 1 - (diagFront - pos) / 5.5);
+        drawRestCell(cell, cell.x * cellSize, cell.y * cellSize, edge);
+      }
+      context.globalAlpha = 1;
+      return;
+    }
+
+    // Settled state: crisp 5-band OMARCHY wordmark + calm traveling dissolve & interactive mouse shimmer
+    const sweepCycle = (t + 2.1) % 11.5;
+    const sweepActive = !reducedMotion && sweepCycle < 4.6;
+    const sweepCol = -9 + (cols + 18) * (sweepCycle / 4.6);
+    const sweepRow = 8.5 + Math.sin(sweepCycle * 1.4) * 3.6;
+
+    for (let index = 0; index < totalCells; index += 1) {
+      const cell = cells[index];
+      const px = cell.x * cellSize;
+      const py = cell.y * cellSize;
+      const organicJitter = Math.sin(cell.x * 0.52 + t * 0.9) * 0.16
+        + Math.cos(cell.y * 0.64 - t * 0.7) * 0.16
+        + (cell.hash - 0.5) * 0.24;
+
+      let dissolve = 0;
+      if (sweepActive) {
+        const d = Math.hypot((cell.x - sweepCol) / 7.2, (cell.y - sweepRow) / 7.4) + organicJitter;
+        if (d < 1.08) dissolve = Math.max(dissolve, 1 - d / 1.08);
+      }
+      if (pointerActive && !reducedMotion) {
+        const d = Math.hypot((cell.x - pointerCol) / 5.8, (cell.y - pointerRow) / 5.8) + organicJitter * 0.6;
+        if (d < 1.15) dissolve = Math.max(dissolve, (1 - d / 1.15) * 1.15);
+      }
+
+      if (dissolve <= 0.18) {
+        drawRestCell(cell, px, py, 0);
+      } else {
+        drawSubpixelLace(cell, px, py, dissolve, t);
+      }
+    }
+    context.globalAlpha = 1;
+  };
+
+  frame.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion) return;
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    pointerCol = ((event.clientX - bounds.left) / bounds.width) * cols;
+    pointerRow = ((event.clientY - bounds.top) / bounds.height) * rows;
+    pointerActive = true;
   });
 
-  updatePreset();
-  if (reducedMotion) {
-    draw(animationStartedAt);
-  } else {
-    runVisibleAnimation(frame, draw, 30);
+  frame.addEventListener("pointerleave", () => {
+    pointerActive = false;
+  });
+
+  frame.addEventListener("click", () => {
+    if (reducedMotion) return;
+    activeEffect = pickEffect();
+    effectStartedAt = performance.now();
+  });
+
+  new MutationObserver(() => {
+    updateColors();
+    if (reducedMotion) window.requestAnimationFrame((now) => draw(now));
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  updateColors();
+  resize();
+  draw(startedAt);
+  if (!reducedMotion) {
+    runVisibleAnimation(frame, draw, 24);
   }
+}
+
+function setupHeroDecrypt() {
+  const heading = document.querySelector(".hero-decrypt-heading");
+  if (!heading) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const nodes = [
+    heading.querySelector(".hero-decrypt-word"),
+    heading.querySelector(".hero-omarchy-text"),
+    heading.querySelector(".hero-plugins-slot"),
+  ].filter(Boolean);
+  if (!nodes.length) return;
+
+  const segments = nodes.map((el) => ({ el, text: el.textContent || "" }));
+  const totalChars = segments.reduce((sum, seg) => sum + seg.text.length, 0);
+  if (!totalChars) return;
+
+  const upperGlyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#+";
+  const lowerGlyphs = "abcdefghjkmnpqrstuvwxyz0123456789/_-:.";
+  const omarchyLink = heading.querySelector(".hero-omarchy-link");
+  const hero = document.querySelector(".market-hero") || heading;
+
+  let heroVisible = true;
+  let linkActive = false;
+  let rafId = 0;
+
+  if (omarchyLink) {
+    omarchyLink.addEventListener("mouseenter", () => { linkActive = true; restore(); });
+    omarchyLink.addEventListener("mouseleave", () => { linkActive = false; });
+    omarchyLink.addEventListener("focusin", () => { linkActive = true; restore(); });
+    omarchyLink.addEventListener("focusout", () => { linkActive = false; });
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      heroVisible = entries.some((entry) => entry.isIntersecting);
+      if (!heroVisible) restore();
+    }, { threshold: 0.1 }).observe(hero);
+  }
+
+  function randomGlyph(ch) {
+    if (ch === " ") return " ";
+    const pool = ch >= "A" && ch <= "Z" ? upperGlyphs : lowerGlyphs;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function restore() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    for (const seg of segments) {
+      if (seg.el.textContent !== seg.text) seg.el.textContent = seg.text;
+    }
+  }
+
+  function play(mode) {
+    if (document.hidden || !heroVisible || linkActive) return;
+    restore();
+    const duration = mode === "full" ? 1750 : 1500;
+    const waveWidth = 4;
+    const stepMs = 58;
+    const startedAt = performance.now();
+    let lastStep = -stepMs;
+
+    function frame(now) {
+      if (document.hidden || !heroVisible || linkActive) {
+        restore();
+        return;
+      }
+      const elapsed = now - startedAt;
+      if (elapsed >= duration) {
+        restore();
+        return;
+      }
+      if (now - lastStep >= stepMs) {
+        lastStep = now;
+        const progress = elapsed / duration;
+        let offset = 0;
+        for (const seg of segments) {
+          let out = "";
+          for (let i = 0; i < seg.text.length; i += 1) {
+            const globalIdx = offset + i;
+            const ch = seg.text[i];
+            if (mode === "full") {
+              const resolved = progress * (totalChars + 2);
+              out += globalIdx < resolved ? ch : randomGlyph(ch);
+            } else {
+              const head = progress * (totalChars + waveWidth);
+              const inWave = globalIdx <= head && globalIdx > head - waveWidth;
+              out += inWave ? randomGlyph(ch) : ch;
+            }
+          }
+          seg.el.textContent = out;
+          offset += seg.text.length;
+        }
+      }
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  play("full");
+  window.setInterval(() => play("sweep"), 15000);
 }
 
 async function init() {
   renderCatalogLoading();
   setupThemeToggle();
   setupCopyButtons();
-  setupHeroRay();
+  setupHeroHeader();
+  setupHeroGrid();
+  setupHeroWordmark();
+  setupHeroDecrypt();
   document.addEventListener("click", () => closeVerificationTooltips());
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeVerificationTooltips();
@@ -1922,6 +2666,7 @@ async function init() {
       throw new Error("Catalog response is invalid");
     }
     state.plugins = catalog.plugins;
+    renderHeroStats();
     clearCatalogLoading();
     state.engagementEnabled = Boolean(engagementApiBaseUrl());
     restoreUrl();
@@ -2172,23 +2917,86 @@ async function init() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   });
-  viewButton.addEventListener("click", () => {
+  const enableShowAll = () => {
     const previousScrollTop = window.scrollY;
+    const wasFirstPage = !state.showAll && state.page === 1;
     state.showAll = true;
     state.page = 1;
     render({ historyMode: "push", announce: true });
+    if (wasFirstPage && showAllRendered < showAllVisible.length) {
+      appendShowAllBatch(showAllBatchSize);
+    }
     const resultLinks = grid.querySelectorAll(".plugin-card-link");
     resultLinks[pluginsPerPage]?.focus({ preventScroll: true });
     restoreViewScroll(previousScrollTop);
+  };
+  viewButton.addEventListener("click", enableShowAll);
+  viewDockPrev?.addEventListener("click", () => {
+    if (!viewDockPrev.disabled) changePage(-1);
+  });
+  viewDockNext?.addEventListener("click", () => {
+    if (!viewDockNext.disabled) changePage(1);
   });
   viewDockButton.addEventListener("click", () => {
-    state.showAll = false;
-    state.page = 1;
-    render({ historyMode: "push", announce: true });
-    focusCatalogResult();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    if (state.showAll) {
+      state.showAll = false;
+      state.page = 1;
+      render({ historyMode: "push", announce: true });
+      focusCatalogResult();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    if (lastCatalogTotal > pluginsPerPage) {
+      enableShowAll();
+    }
   });
+  viewDockSearch?.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    window.setTimeout(() => search.focus({ preventScroll: true }), 0);
+  });
+  viewDockTop?.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    const catalogObserver = new IntersectionObserver(
+      (entries) => {
+        catalogInView = Boolean(entries[0]?.isIntersecting);
+        syncViewDock();
+      },
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" },
+    );
+    if (catalogSection) catalogObserver.observe(catalogSection);
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && state.showAll && showAllRendered < showAllVisible.length) {
+          appendShowAllBatch(showAllBatchSize);
+        }
+      },
+      { rootMargin: "1400px 0px" },
+    );
+    if (loadSentinel) loadObserver.observe(loadSentinel);
+  } else {
+    catalogInView = true;
+  }
+  let catalogScrollFrame = 0;
+  const scheduleCatalogScrollSync = () => {
+    if (catalogScrollFrame) return;
+    catalogScrollFrame = window.requestAnimationFrame(() => {
+      catalogScrollFrame = 0;
+      if (state.showAll && loadSentinel && !loadSentinel.hidden && showAllRendered < showAllVisible.length) {
+        if (loadSentinel.getBoundingClientRect().top <= window.innerHeight + 1200) {
+          appendShowAllBatch(showAllBatchSize);
+        }
+      }
+      syncViewDock();
+    });
+  };
+  window.addEventListener("scroll", scheduleCatalogScrollSync, { passive: true });
+  window.addEventListener("resize", scheduleCatalogScrollSync, { passive: true });
   window.addEventListener("popstate", () => {
     const active = document.activeElement;
     const controlFocus = catalogControlFocusToken(active);

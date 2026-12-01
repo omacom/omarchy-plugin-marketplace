@@ -51,6 +51,7 @@ export const catalogRefreshRestBudgetReserve = 500;
 export const catalogSourceValidationVersion = 1;
 const accents = ["lime", "amber", "coral", "cyan", "violet", "rose"];
 const supportedKinds = new Set(["bar", "bar-widget", "menu", "overlay", "panel", "service"]);
+const supportedBarSections = ["left", "centerBegin", "center", "centerEnd", "tray", "right"];
 const supportedPreviewFormats = new Set(["png", "jpeg", "webp", "avif", "heif"]);
 const builtInTaxonomyTags = Object.freeze({
   "omarchy.agents": ["ai"],
@@ -833,12 +834,12 @@ export function validateManifest(manifest, manifestPath, { community = false } =
     && Object.hasOwn(manifest.barWidget, "defaultSection")
     && (
       typeof manifest.barWidget.defaultSection !== "string"
-      || !["left", "center", "right"].includes(manifest.barWidget.defaultSection)
+      || !supportedBarSections.includes(manifest.barWidget.defaultSection)
     )
   ) {
     checkError(
       "manifest-invalid",
-      `${manifestPath}: "barWidget.defaultSection" must be left, center, or right`,
+      `${manifestPath}: "barWidget.defaultSection" must be left, centerBegin, center, centerEnd, tray, or right`,
     );
   }
   for (const kind of manifest.kinds) {

@@ -77,7 +77,7 @@ Preserve the visual language:
 
 Keep interface copy short and functional. Match nearby capitalization and terminology. Do not translate the English interface unless the maintainer requests it.
 
-The Ko-fi support action uses `https://ko-fi.com/hancore`. Keep it directly before **Browse plugins** in the desktop header. It uses the same dimensions and typography as the other navigation links, an orange status dot, and the established orange hover treatment. Keep **Browse plugins** visually primary; utility links may use the muted text color. Support is a desktop-header action; do not add it to the mobile bottom navigation unless the maintainer requests it.
+The desktop marketplace header (`44 px`) uses `Browse plugins`, `Explore`, `Check plugin` (linking directly to `publish.html#check-plugin`), `Build & Publish →`, and the theme picker. Keep `Build & Publish →` borderless while inside the homepage hero and bordered once scrolled past the hero (and on `explore.html`). All navigation links and the theme toggle use the active theme accent fill (`var(--accent)`) with `var(--accent-contrast)` ink on hover. The Ko-fi support link has been removed from the header by maintainer decision. The default site theme is `hackerman`, and the `OMARCHY` wordmark and favicon follow the active theme colors live across all 26 themes.
 
 External links that open a new tab must use `target="_blank"` and `rel="noreferrer"`. Add an accessible name when the visible label does not fully describe the destination.
 

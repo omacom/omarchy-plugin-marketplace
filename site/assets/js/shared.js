@@ -5,8 +5,8 @@ import {
   siteThemes,
   themeById,
   themePreviewPath,
-} from "./themes.js?v=20260920-05";
-import { repositoryPublisher } from "./search.js?v=20261201-01";
+} from "./themes.js?v=20261201-02";
+import { repositoryPublisher } from "./search.js?v=20261201-02";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -656,14 +656,15 @@ export function paginationState(totalItems, requestedPage = 1, pageSize = 9) {
   };
 }
 
-export function catalogViewControls(totalItems, showAll, pageSize = 9) {
+export function catalogViewControls(totalItems, showAll, pageSize = 100, { inCatalog = true } = {}) {
   const total = Math.max(0, Math.trunc(Number(totalItems)) || 0);
   const size = Math.max(1, Math.trunc(Number(pageSize)) || 1);
+  const dockVisible = Boolean(showAll) || (Boolean(inCatalog) && total > 0);
   return {
     paginationHidden: Boolean(showAll) || total <= size,
     browseAllHidden: Boolean(showAll) || total <= size,
-    dockHidden: !showAll,
-    reserveDockSpace: Boolean(showAll),
+    dockHidden: !dockVisible,
+    reserveDockSpace: dockVisible,
   };
 }
 
@@ -803,7 +804,7 @@ export function escapeHtml(value = "") {
 export function setupThemeToggle() {
   const toggle = document.querySelector(".theme-toggle");
   if (!toggle) return;
-  const header = toggle.closest(".market-header") || document.body;
+  const header = toggle.closest(".market-header, .doc-topbar") || document.body;
   const label = toggle.querySelector(".theme-toggle-label");
   const compact = () => window.matchMedia("(max-width: 760px)").matches;
 
@@ -822,7 +823,8 @@ export function setupThemeToggle() {
       </button>`).join("")}
     </div>
     <p class="theme-picker-label" role="status" aria-live="polite" aria-atomic="true"><b></b><span class="theme-picker-help">←→ browse · enter apply · esc cancel</span></p>`;
-  header.after(picker);
+  if (header === document.body) document.body.append(picker);
+  else header.after(picker);
   const strip = picker.querySelector(".theme-picker-strip");
   const options = [...picker.querySelectorAll("[data-theme-value]")];
   const status = picker.querySelector(".theme-picker-label b");
@@ -846,7 +848,8 @@ export function setupThemeToggle() {
     picker.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; });
   };
   const layout = () => {
-    picker.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;
+    const top = header === document.body ? 0 : Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    picker.style.top = `${top}px`;
     if (compact()) {
       strip.style.removeProperty("height");
       options.forEach((option) => {
