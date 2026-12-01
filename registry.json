@@ -459309,6 +459309,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/takatakatakatak/omarchy-hyperx-alpha2-dock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:09:47.466Z",
+      "listingValidatedCommit": "e1b0f1725faccc427781179bb31e9c73a3580ca4",
+      "listingValidatedAt": "2026-12-01T15:09:47.466Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "takatakatakatak/omarchy-hyperx-alpha2-dock",
+        "pluginIds": [
+          "io.github.takatakatakatak.hyperx-dock"
+        ],
+        "commit": "e1b0f1725faccc427781179bb31e9c73a3580ca4",
+        "checkedAt": "2026-12-01T15:09:47.259Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "takatakatakatak/omarchy-hyperx-alpha2-dock",
+        "pluginIds": [
+          "io.github.takatakatakatak.hyperx-dock"
+        ],
+        "commit": "e1b0f1725faccc427781179bb31e9c73a3580ca4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T15:09:47.259Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T11:29:02.331Z",
+        "requestEventId": 37843057193,
+        "requestedAt": "2026-12-01T15:04:47Z",
+        "reviewedAt": "2026-12-01T15:09:47.259Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.takatakatakatak.hyperx-dock": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
