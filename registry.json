@@ -270441,8 +270441,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T14:08:06.002Z",
-      "listingValidatedCommit": "4b453a2ae31b265453695dfea393a9abbaa1be91",
-      "listingValidatedAt": "2026-10-12T11:02:42.837Z",
+      "listingValidatedCommit": "161993acee15b8b8a044c5b271702e4d16da9c34",
+      "listingValidatedAt": "2026-12-01T06:04:34.515Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -270451,12 +270451,14 @@
         "pluginIds": [
           "foamy.vitals"
         ],
-        "commit": "4b453a2ae31b265453695dfea393a9abbaa1be91",
-        "checkedAt": "2026-10-12T11:02:42.837Z",
-        "outcome": "passed",
+        "commit": "161993acee15b8b8a044c5b271702e4d16da9c34",
+        "checkedAt": "2026-12-01T06:04:34.515Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
       },
       "plugins": {
         "foamy.vitals": {
@@ -270509,8 +270511,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "4b453a2ae31b265453695dfea393a9abbaa1be91",
+          "validatedAt": "2026-10-12T11:02:42.837Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T06:04:34.515Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-vitals",
+            "pluginIds": [
+              "foamy.vitals"
+            ],
+            "commit": "4b453a2ae31b265453695dfea393a9abbaa1be91",
+            "checkedAt": "2026-10-12T11:02:42.837Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-vitals",
+        "pluginIds": [
+          "foamy.vitals"
+        ],
+        "commit": "161993acee15b8b8a044c5b271702e4d16da9c34",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T06:04:34.515Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-16T09:12:36.521Z",
+        "requestEventId": 37789128565,
+        "requestedAt": "2026-12-01T05:47:20Z",
+        "reviewedAt": "2026-12-01T06:04:34.515Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/foamrider/foamy-teams",
