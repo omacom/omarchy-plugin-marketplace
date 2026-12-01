@@ -461233,6 +461233,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/antomanc/omarchy-audio-presets",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T07:50:03.332Z",
+      "listingValidatedCommit": "60d260781df2062ebfeb29f565bdd5616dfce76d",
+      "listingValidatedAt": "2026-12-01T07:50:03.332Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "antomanc/omarchy-audio-presets",
+        "pluginIds": [
+          "antomanc.audio-presets"
+        ],
+        "commit": "60d260781df2062ebfeb29f565bdd5616dfce76d",
+        "checkedAt": "2026-12-01T07:50:03.121Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "antomanc.audio-presets": {
+          "category": "Hardware",
+          "tags": [
+            "media",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
