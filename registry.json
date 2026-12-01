@@ -458874,6 +458874,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/mzaki9/omarchy-ryzenadj",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T14:40:07.550Z",
+      "listingValidatedCommit": "bdbab352a62cc13477f32ae0aa45d142c3a31d74",
+      "listingValidatedAt": "2026-12-01T14:40:07.550Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mzaki9/omarchy-ryzenadj",
+        "pluginIds": [
+          "io.github.mzaki9.oma-ryzenadj"
+        ],
+        "commit": "bdbab352a62cc13477f32ae0aa45d142c3a31d74",
+        "checkedAt": "2026-12-01T14:40:07.338Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "sudoers-modification",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mzaki9/omarchy-ryzenadj",
+        "pluginIds": [
+          "io.github.mzaki9.oma-ryzenadj"
+        ],
+        "commit": "bdbab352a62cc13477f32ae0aa45d142c3a31d74",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T14:40:07.338Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "sudoers-modification",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T04:12:35.377Z",
+        "requestEventId": 37840106656,
+        "requestedAt": "2026-12-01T14:39:24Z",
+        "reviewedAt": "2026-12-01T14:40:07.338Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.mzaki9.oma-ryzenadj": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "power-management",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
