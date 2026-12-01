@@ -459070,6 +459070,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Maximilian-Maag/omarchy-subsystem-for-windows",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T14:53:43.268Z",
+      "listingValidatedCommit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+      "listingValidatedAt": "2026-12-01T14:53:43.268Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "maximilian-maag/omarchy-subsystem-for-windows",
+        "pluginIds": [
+          "maximilian-maag.subsystem-for-windows"
+        ],
+        "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+        "checkedAt": "2026-12-01T14:53:43.052Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maximilian-maag/omarchy-subsystem-for-windows",
+        "pluginIds": [
+          "maximilian-maag.subsystem-for-windows"
+        ],
+        "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T14:53:43.052Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T06:41:08.386Z",
+        "requestEventId": 37841686256,
+        "requestedAt": "2026-12-01T14:53:07Z",
+        "reviewedAt": "2026-12-01T14:53:43.052Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "maximilian-maag.subsystem-for-windows": {
+          "category": "System",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
