@@ -48,7 +48,7 @@ export const catalogRefreshGraphqlPointsPerBatchReserve = 10;
 const catalogRefreshGraphqlAttempts = 3;
 const catalogRefreshRestBudgetAttempts = 3;
 export const catalogRefreshRestBudgetReserve = 500;
-export const catalogSourceValidationVersion = 1;
+export const catalogSourceValidationVersion = 2;
 const accents = ["lime", "amber", "coral", "cyan", "violet", "rose"];
 const supportedKinds = new Set(["bar", "bar-widget", "menu", "overlay", "panel", "service"]);
 const supportedBarSections = ["left", "centerBegin", "center", "centerEnd", "tray", "right"];
@@ -1400,6 +1400,8 @@ function accentFor(id) {
   return accents[hash % accents.length];
 }
 
+// Advance catalogSourceValidationVersion when changing derived kind/category
+// rules so unchanged sources revalidate instead of reusing stale labels.
 function kindFor(kinds = []) {
   if (kinds.includes("bar")) return "Bar";
   if (kinds.includes("bar-widget")) return "Bar widget";
