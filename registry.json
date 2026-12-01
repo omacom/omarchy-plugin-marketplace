@@ -458416,6 +458416,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/megga-ernesto/omadock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T13:05:53.632Z",
+      "listingValidatedCommit": "f990a91333bd2f3580fc976fef2229133b903e77",
+      "listingValidatedAt": "2026-12-01T13:05:53.632Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "megga-ernesto/omadock",
+        "pluginIds": [
+          "elmegga.omadock"
+        ],
+        "commit": "f990a91333bd2f3580fc976fef2229133b903e77",
+        "checkedAt": "2026-12-01T13:05:53.435Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "elmegga.omadock": {
+          "category": "Desktop",
+          "tags": [
+            "launcher",
+            "workspaces",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
