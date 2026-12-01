@@ -1401,17 +1401,18 @@ function accentFor(id) {
 }
 
 function kindFor(kinds = []) {
+  if (kinds.includes("bar")) return "Bar";
   if (kinds.includes("bar-widget")) return "Bar widget";
   if (kinds.includes("overlay")) return "Overlay";
   if (kinds.includes("panel")) return "Panel";
-  if (kinds.includes("bar")) return "Bar";
   if (kinds.includes("service")) return "Service";
   return "Plugin";
 }
 
 function categoryFor(kinds = []) {
+  if (kinds.includes("bar")) return "Desktop";
   if (kinds.includes("bar-widget")) return "Widgets";
-  if (kinds.includes("overlay") || kinds.includes("panel") || kinds.includes("bar")) return "Desktop";
+  if (kinds.includes("overlay") || kinds.includes("panel")) return "Desktop";
   if (kinds.includes("service")) return "System";
   return "Other";
 }
