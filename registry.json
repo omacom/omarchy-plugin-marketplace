@@ -461197,6 +461197,42 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/fsdias/omarchy-simplex-todo",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T07:43:16.008Z",
+      "listingValidatedCommit": "2c5fbde450cb74b26be5aea6a30764bfae11ed8e",
+      "listingValidatedAt": "2026-12-01T07:43:16.008Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fsdias/omarchy-simplex-todo",
+        "pluginIds": [
+          "io.github.fsdias.simplex-todo"
+        ],
+        "commit": "2c5fbde450cb74b26be5aea6a30764bfae11ed8e",
+        "checkedAt": "2026-12-01T07:43:15.797Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.fsdias.simplex-todo": {
+          "category": "Productivity",
+          "tags": [
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
