@@ -1490,20 +1490,22 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261201-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-01");
+  assert.equal(keys[0], "20261201-02");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-02");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-02");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261201-01");
-  assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20260920-05"/);
+  assert.equal(styleKeys[0], "20261201-02");
+  assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
+  assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/favicon\.svg\?v=([^"']+)/)?.[1]);
   assert.ok(faviconKeys.every(Boolean));
   assert.equal(new Set(faviconKeys).size, 1);
+  assert.equal(faviconKeys[0], "20261201-02");
   assert.match(files.index, /<title>Browse Plugins \| Omarchy Plugins<\/title>/);
   for (const page of [files.index, files.plugin, files.publish, files.develop, files.explore]) {
     assert.doesNotMatch(page, /omarchy-brand-(?:action|logo)/);
@@ -2162,7 +2164,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(styles, /\.author-bar|\.author-select-wrap/);
   assert.match(styles, /\.market-search input::-webkit-search-cancel-button/);
   assert.match(styles, /@media \(min-width: 761px\) and \(max-width: 1059px\) \{[\s\S]*\.market-nav-detail \{ display: none; \}[\s\S]*\.market-nav a \{ padding-right: 6px; padding-left: 6px; \}/);
-  assert.match(styles, /@media \(min-width: 761px\) and \(max-width: 879px\) \{[\s\S]*\.market-brand span \{ display: none; \}/);
+  assert.match(styles, /@media \(min-width: 761px\) and \(max-width: 879px\) \{[\s\S]*\.market-brand span:not\(\.omarchy-wordmark\) \{ display: none; \}/);
   assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.market-nav a \{ display: none; \}/);
   assert.doesNotMatch(styles, /\.marketplace-page \{ min-width: 320px; \}/);
   assert.match(styles, /env\(safe-area-inset-bottom\)/);

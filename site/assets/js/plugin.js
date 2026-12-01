@@ -21,7 +21,7 @@ import {
   showToast,
   updateEngagementSummary,
   updatePluginHeart
-} from "./shared.js?v=20261201-01";
+} from "./shared.js?v=20261201-02";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -29,8 +29,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261201-01";
-import { repositoryPublisher } from "./search.js?v=20261201-01";
+} from "./engagement.js?v=20261201-02";
+import { repositoryPublisher } from "./search.js?v=20261201-02";
 
 function safeGitHubWebUrl(value) {
   try {

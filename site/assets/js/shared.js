@@ -5,8 +5,8 @@ import {
   siteThemes,
   themeById,
   themePreviewPath,
-} from "./themes.js?v=20260920-05";
-import { repositoryPublisher } from "./search.js?v=20261201-01";
+} from "./themes.js?v=20261201-02";
+import { repositoryPublisher } from "./search.js?v=20261201-02";
 
 const accentColors = {
   lime: "#b7ef51",

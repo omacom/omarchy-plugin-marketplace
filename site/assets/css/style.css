@@ -1344,15 +1344,22 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
   position: relative; max-width: 100%; margin-top: 28px; padding: 12px 26px;
   border: 1px solid color-mix(in srgb, var(--line-strong) 68%, transparent);
   background-color: color-mix(in srgb, var(--hero-bg, var(--bg)) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--hero-bg, var(--bg)),
+    inset 0 0 0 4px color-mix(in srgb, var(--line) 55%, transparent);
+}
+.hero-nfo-frame::before {
+  --corner-tick: color-mix(in srgb, var(--accent) 72%, var(--line-strong));
+  position: absolute; inset: -1px; content: ""; pointer-events: none;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong))),
-    linear-gradient(color-mix(in srgb, var(--accent) 72%, var(--line-strong)), color-mix(in srgb, var(--accent) 72%, var(--line-strong)));
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick)),
+    linear-gradient(var(--corner-tick), var(--corner-tick));
   background-repeat: no-repeat;
   background-position:
     top left, top left,
@@ -1360,13 +1367,10 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
     bottom left, bottom left,
     bottom right, bottom right;
   background-size:
-    7px 1.5px, 1.5px 7px,
-    7px 1.5px, 1.5px 7px,
-    7px 1.5px, 1.5px 7px,
-    7px 1.5px, 1.5px 7px;
-  box-shadow:
-    inset 0 0 0 3px var(--hero-bg, var(--bg)),
-    inset 0 0 0 4px color-mix(in srgb, var(--line) 55%, transparent);
+    8px 1px, 1px 8px,
+    8px 1px, 1px 8px,
+    8px 1px, 1px 8px,
+    8px 1px, 1px 8px;
 }
 .market-hero h1 {
   max-width: 780px; margin: 0; color: var(--heading);
@@ -2152,7 +2156,7 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   .market-nav a { padding-right: 6px; padding-left: 6px; }
 }
 @media (min-width: 761px) and (max-width: 879px) {
-  .market-brand span { display: none; }
+  .market-brand span:not(.omarchy-wordmark) { display: none; }
 }
 @media (max-width: 760px) {
   :root { --topbar: 56px; }
@@ -2214,7 +2218,7 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   .catalog-view-dock-icon { width: 38px; }
   .catalog-show-all .toast { bottom: calc(148px + env(safe-area-inset-bottom)); }
   .market-header-inner { width: calc(100% - 28px); }
-  .market-brand span { font-size: 11px; }
+  .market-brand span:not(.omarchy-wordmark) { font-size: 11px; }
   .market-nav a { display: none; }
   .recent-section, .market-catalog, .market-contribute, .market-hero-inner {
     width: calc(100% - 36px);
