@@ -458589,6 +458589,61 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/gav888/Italyweather",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T13:33:47.636Z",
+      "listingValidatedCommit": "7413a3982a1b6b5197fefe6a2eb2fa08b7364224",
+      "listingValidatedAt": "2026-12-01T13:33:47.636Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gav888/italyweather",
+        "pluginIds": [
+          "italyweather.forecast"
+        ],
+        "commit": "7413a3982a1b6b5197fefe6a2eb2fa08b7364224",
+        "checkedAt": "2026-12-01T13:33:47.459Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gav888/italyweather",
+        "pluginIds": [
+          "italyweather.forecast"
+        ],
+        "commit": "7413a3982a1b6b5197fefe6a2eb2fa08b7364224",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T13:33:47.459Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T05:05:45.369Z",
+        "requestEventId": 37832507123,
+        "requestedAt": "2026-12-01T13:33:04Z",
+        "reviewedAt": "2026-12-01T13:33:47.459Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "italyweather.forecast": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
