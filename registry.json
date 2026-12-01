@@ -458321,6 +458321,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/donnes/tinycast-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T01:29:13.557Z",
+      "listingValidatedCommit": "1df801341c86907618d28f67a932987d6bd6796c",
+      "listingValidatedAt": "2026-12-01T01:29:13.557Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "donnes/tinycast-omarchy",
+        "pluginIds": [
+          "donnes.tinycast"
+        ],
+        "commit": "1df801341c86907618d28f67a932987d6bd6796c",
+        "checkedAt": "2026-12-01T01:29:13.352Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "donnes/tinycast-omarchy",
+        "pluginIds": [
+          "donnes.tinycast"
+        ],
+        "commit": "1df801341c86907618d28f67a932987d6bd6796c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T01:29:13.352Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T00:43:20.763Z",
+        "requestEventId": 37771152907,
+        "requestedAt": "2026-12-01T01:23:19Z",
+        "reviewedAt": "2026-12-01T01:29:13.352Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "donnes.tinycast": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "ai",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
