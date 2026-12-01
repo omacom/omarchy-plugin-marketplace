@@ -1490,15 +1490,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261201-02");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-02");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-02");
+  assert.equal(keys[0], "20261201-03");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261201-03");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261201-03");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261201-02");
+  assert.equal(styleKeys[0], "20261201-03");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1856,7 +1856,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(files.style, /\.landed-row::/);
   assert.doesNotMatch(files.style, /is-install-rate|card-install-meter/);
   assert.match(files.app, /event\?\.pointerType === "mouse"/);
-  assert.match(files.app, /grid\.innerHTML = pagePlugins\.map\(\(plugin\) => pluginCard\(plugin, \{ showNew: true, previewBack: cardPreviewBack\(plugin\) \}\)\)\.join\(""\);\s*bindCardActions\(grid\);\s*setupPreviewFlip\(grid\);/);
+  assert.match(files.app, /function renderCardGridChunked\(plugins\)[\s\S]*bindCardActions\(grid\);\s*setupPreviewFlip\(grid\);[\s\S]*renderCardGridChunked\(pagePlugins\);/);
   assert.match(files.app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true \}\);/);
   assert.match(files.style, /\.button\.publish-primary:hover \{\s*border-color: color-mix\(in srgb, var\(--accent\) 82%, var\(--text\)\);/);
   assert.doesNotMatch(files.style, /#ff795b/);
@@ -1881,7 +1881,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /function setupHeroDecrypt\(\)/);
   assert.match(files.app, /render\(\{ preserveShowAllRange: true, ensurePluginId: focusToken\?\.pluginId \|\| pluginId \}\)/);
   assert.match(files.app, /!catalog \|\| !Array\.isArray\(catalog\.plugins\)/);
-  assert.match(files.app, /runVisibleAnimation\(frame, draw, 24\)/);
+  assert.match(files.app, /runVisibleAnimation\(frame, draw, 60\)/);
   assert.match(files.app, /const pluginsPerPage = 100/);
   assert.match(files.app, /\["updated", "Recently updated"\]/);
   assert.doesNotMatch(files.index, /Recent activity/);
@@ -1904,7 +1904,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /if \(filter === "Kids"\) return matchesKidsTaxonomy\(plugin\)/);
   assert.match(files.app, /for \(const \[value, matches\] of taxonomyCatalogFilters\) \{\s*if \(filter === value\) return matches\(plugin\);/);
   assert.match(files.app, /const categoryTotals = catalogCategoryTotals\(plugins\)[\s\S]*\.filter\(\(\[value\]\) => !taxonomyCatalogFilterNames\.has\(value\)\)/);
-  assert.match(files.app, /const taxonomyFilters = taxonomyCatalogFilters[\s\S]*total: plugins\.filter\(matches\)\.length[\s\S]*\.\.\.tagFilters,\s*\.\.\.taxonomyFilters,/);
+  assert.match(files.app, /const taxonomyFilters = taxonomyCatalogFilters[\s\S]*total: taxonomyCounts\[index\][\s\S]*\.\.\.tagFilters,\s*\.\.\.taxonomyFilters,/);
   assert.match(files.taxonomyJs, /export function matchesVpnTaxonomy\(plugin\)/);
   assert.match(files.taxonomyJs, /export function matchesBarTaxonomy\(plugin\)/);
   assert.match(files.taxonomyJs, /tags\.includes\("vpn"\)/);

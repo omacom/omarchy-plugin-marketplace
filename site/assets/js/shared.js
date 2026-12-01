@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20261201-02";
-import { repositoryPublisher } from "./search.js?v=20261201-02";
+import { repositoryPublisher } from "./search.js?v=20261201-03";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -110,12 +110,24 @@ export function formatEngagementCount(value = 0) {
   return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, "")}m`;
 }
 
+const textCollator = new Intl.Collator();
+const parsedTimestampCache = new Map();
+
+function cachedTimestamp(value) {
+  if (!value) return Number.NaN;
+  const cached = parsedTimestampCache.get(value);
+  if (cached !== undefined) return cached;
+  const parsed = Date.parse(value);
+  if (parsedTimestampCache.size < 20000) parsedTimestampCache.set(value, parsed);
+  return parsed;
+}
+
 export function comparePluginEngagement(first, second, stats = {}, metric = "views") {
   const key = ["views", "copies", "hearts"].includes(metric) ? metric : "views";
   const value = (plugin) => engagementCount(stats?.[plugin?.id]?.[key]);
   return value(second) - value(first)
-    || String(first?.name || "").localeCompare(String(second?.name || ""))
-    || String(first?.id || "").localeCompare(String(second?.id || ""));
+    || textCollator.compare(String(first?.name || ""), String(second?.name || ""))
+    || textCollator.compare(String(first?.id || ""), String(second?.id || ""));
 }
 
 export const installRateMinimumViews = 20;
@@ -141,8 +153,8 @@ export function installRateScore(plugin, stats = {}) {
 export function comparePluginInstallRate(first, second, stats = {}) {
   return installRateScore(second, stats?.[second?.id]) - installRateScore(first, stats?.[first?.id])
     || engagementCount(stats?.[second?.id]?.views) - engagementCount(stats?.[first?.id]?.views)
-    || String(first?.name || "").localeCompare(String(second?.name || ""))
-    || String(first?.id || "").localeCompare(String(second?.id || ""));
+    || textCollator.compare(String(first?.name || ""), String(second?.name || ""))
+    || textCollator.compare(String(first?.id || ""), String(second?.id || ""));
 }
 
 // Median install rate (copies per detail view, capped at 1) of all rated community plugins, as a fraction; null when none is rated.
@@ -355,8 +367,8 @@ export function updateEngagementSummary(root, pluginId, stats = {}) {
 }
 
 export function listingTime(plugin) {
-  if (plugin?.listedAt) return Date.parse(plugin.listedAt);
-  if (plugin?.addedAt) return Date.parse(`${plugin.addedAt}T00:00:00Z`);
+  if (plugin?.listedAt) return cachedTimestamp(plugin.listedAt);
+  if (plugin?.addedAt) return cachedTimestamp(`${plugin.addedAt}T00:00:00Z`);
   return Number.NaN;
 }
 
@@ -394,19 +406,19 @@ export function recentListings(plugins, now = Date.now(), windowHours = 24) {
       const age = now - listingTime(plugin);
       return age >= 0 && age < windowHours * hourMs;
     })
-    .sort((a, b) => listingTime(b) - listingTime(a) || String(a.name).localeCompare(String(b.name)));
+    .sort((a, b) => listingTime(b) - listingTime(a) || textCollator.compare(String(a.name || ""), String(b.name || "")));
 }
 
 export function versionUpdateTime(plugin) {
-  const detectedAt = Date.parse(plugin?.versionUpdatedAt);
-  const pushedAt = Date.parse(plugin?.repositoryUpdatedAt);
+  const detectedAt = cachedTimestamp(plugin?.versionUpdatedAt);
+  const pushedAt = cachedTimestamp(plugin?.repositoryUpdatedAt);
   return Number.isFinite(pushedAt) ? Math.min(detectedAt, pushedAt) : detectedAt;
 }
 
 export function compareRecentlyUpdated(a, b) {
   return (versionUpdateTime(b) || 0) - (versionUpdateTime(a) || 0)
-    || (Date.parse(b.repositoryUpdatedAt) || 0) - (Date.parse(a.repositoryUpdatedAt) || 0)
-    || a.name.localeCompare(b.name);
+    || (cachedTimestamp(b?.repositoryUpdatedAt) || 0) - (cachedTimestamp(a?.repositoryUpdatedAt) || 0)
+    || textCollator.compare(String(a?.name || ""), String(b?.name || ""));
 }
 
 export function recentUpdates(plugins, now) {
@@ -588,33 +600,57 @@ export const engagementRankMetrics = Object.freeze(["hearts", "copies", "views",
 
 export function engagementRanks(plugins, stats = {}) {
   const starsById = new Map(plugins.map((plugin) => [plugin.id, Number(plugin.stars) || 0]));
-  const count = (id, metric) => (metric === "stars" ? starsById.get(id) || 0 : Number(stats[id]?.[metric]) || 0);
   const ids = plugins.map((plugin) => plugin.id);
-  const ranked = ids.filter((id) => engagementRankMetrics.some((metric) => count(id, metric) > 0));
+  const metricValues = {
+    hearts: new Map(),
+    copies: new Map(),
+    views: new Map(),
+    stars: starsById,
+  };
+  const ranked = [];
+  for (const id of ids) {
+    const entry = stats[id];
+    const hearts = Number(entry?.hearts) || 0;
+    const copies = Number(entry?.copies) || 0;
+    const views = Number(entry?.views) || 0;
+    const stars = starsById.get(id) || 0;
+    metricValues.hearts.set(id, hearts);
+    metricValues.copies.set(id, copies);
+    metricValues.views.set(id, views);
+    if (hearts > 0 || copies > 0 || views > 0 || stars > 0) ranked.push(id);
+  }
   const ranks = new Map(ids.map((id) => [id, {
     total: ranked.length, hearts: null, copies: null, views: null, stars: null, overall: null,
   }]));
+  const compareIds = (a, b) => textCollator.compare(a, b);
   engagementRankMetrics.forEach((metric) => {
-    const ordered = [...ranked].sort((a, b) => count(b, metric) - count(a, metric) || a.localeCompare(b));
+    const values = metricValues[metric];
+    const ordered = [...ranked].sort((a, b) => (values.get(b) || 0) - (values.get(a) || 0) || compareIds(a, b));
     let rank = 0;
     let previous = null;
-    ordered.forEach((id, index) => {
-      const value = count(id, metric);
+    for (let index = 0; index < ordered.length; index += 1) {
+      const id = ordered[index];
+      const value = values.get(id) || 0;
       if (value !== previous) rank = index + 1;
       previous = value;
       ranks.get(id)[metric] = rank;
-    });
+    }
   });
-  const score = (id) => engagementRankMetrics.reduce((sum, metric) => sum + ranks.get(id)[metric], 0);
-  const overall = [...ranked].sort((a, b) => score(a) - score(b) || a.localeCompare(b));
+  const scoreById = new Map();
+  for (const id of ranked) {
+    const r = ranks.get(id);
+    scoreById.set(id, r.hearts + r.copies + r.views + r.stars);
+  }
+  const overall = [...ranked].sort((a, b) => scoreById.get(a) - scoreById.get(b) || compareIds(a, b));
   let rank = 0;
   let previous = null;
-  overall.forEach((id, index) => {
-    const value = score(id);
+  for (let index = 0; index < overall.length; index += 1) {
+    const id = overall[index];
+    const value = scoreById.get(id);
     if (value !== previous) rank = index + 1;
     previous = value;
     ranks.get(id).overall = rank;
-  });
+  }
   return ranks;
 }
 
