@@ -457936,6 +457936,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/TAIPANBOX/onceroot-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T00:35:23.413Z",
+      "listingValidatedCommit": "949c9a111ae335103ce276ffa480da97113ec920",
+      "listingValidatedAt": "2026-12-01T00:35:23.413Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "taipanbox/onceroot-omarchy",
+        "pluginIds": [
+          "taipanbox.onceroot"
+        ],
+        "commit": "949c9a111ae335103ce276ffa480da97113ec920",
+        "checkedAt": "2026-12-01T00:35:23.233Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "taipanbox/onceroot-omarchy",
+        "pluginIds": [
+          "taipanbox.onceroot"
+        ],
+        "commit": "949c9a111ae335103ce276ffa480da97113ec920",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T00:35:23.233Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-19T11:37:01.896Z",
+        "requestEventId": 37767436027,
+        "requestedAt": "2026-12-01T00:30:33Z",
+        "reviewedAt": "2026-12-01T00:35:23.233Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "taipanbox.onceroot": {
+          "category": "System",
+          "tags": [
+            "security",
+            "ai",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
