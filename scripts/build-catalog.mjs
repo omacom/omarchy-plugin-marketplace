@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   copyFile,
+  link,
   mkdir,
   mkdtemp,
   readFile,
@@ -41,6 +42,7 @@ const fileLimit = 1024 * 1024;
 const graphqlResponseByteLimit = 2 * 1024 * 1024;
 const requestTimeout = 15_000;
 export const catalogRefreshGraphqlBatchSize = 50;
+export const catalogRefreshGraphqlMaxConcurrency = 4;
 export const catalogRefreshGraphqlBudgetReserve = 50;
 export const catalogRefreshGraphqlPointsPerBatchReserve = 10;
 const catalogRefreshGraphqlAttempts = 3;
@@ -565,12 +567,16 @@ export async function resolveFullRefreshIdentities(sources, options = {}) {
   }
   const batchSize = options.batchSize || catalogRefreshGraphqlBatchSize;
   const budgetReserve = options.budgetReserve ?? catalogRefreshGraphqlBudgetReserve;
+  const concurrency = options.concurrency ?? 1;
   if (
     !Number.isSafeInteger(batchSize)
     || batchSize < 1
     || batchSize > catalogRefreshGraphqlBatchSize
     || !Number.isSafeInteger(budgetReserve)
     || budgetReserve < 0
+    || !Number.isSafeInteger(concurrency)
+    || concurrency < 1
+    || concurrency > catalogRefreshGraphqlMaxConcurrency
   ) {
     throw new CatalogBuildError("github-graphql-invalid", "Catalog refresh GraphQL limits are invalid");
   }
@@ -583,7 +589,11 @@ export async function resolveFullRefreshIdentities(sources, options = {}) {
   }
   if (!sources.length) return new Map();
 
-  const batchCount = Math.ceil(sources.length / batchSize);
+  const batches = [];
+  for (let offset = 0; offset < sources.length; offset += batchSize) {
+    batches.push(sources.slice(offset, offset + batchSize));
+  }
+  const batchCount = batches.length;
   const preflight = await githubGraphql(
     "query CatalogRefreshBudget{rateLimit{cost limit remaining resetAt}}",
   );
@@ -595,52 +605,61 @@ export async function resolveFullRefreshIdentities(sources, options = {}) {
   );
 
   const identities = new Map();
-  for (let offset = 0; offset < sources.length; offset += batchSize) {
-    const batch = sources.slice(offset, offset + batchSize);
-    const request = catalogRefreshIdentityQuery(batch);
-    const result = await githubGraphql(request.query, request.variables);
-    if (!result.data || typeof result.data !== "object" || Array.isArray(result.data)) {
-      throw new CatalogBuildError(
-        "github-graphql-invalid",
-        "GitHub GraphQL returned no catalog identity data",
-      );
-    }
-    const failedAliases = graphqlBatchSourceErrors(result, request.entries);
-    for (const entry of request.entries) {
-      if (!Object.hasOwn(result.data, entry.alias)) {
+  let observedMaxBatchCost = catalogRefreshGraphqlPointsPerBatchReserve;
+  for (let batchIndex = 0; batchIndex < batchCount; batchIndex += concurrency) {
+    const wave = batches.slice(batchIndex, batchIndex + concurrency);
+    const waveRequests = wave.map((batch) => catalogRefreshIdentityQuery(batch));
+    const waveResults = await Promise.all(
+      waveRequests.map((request) => githubGraphql(request.query, request.variables)),
+    );
+    let lowestRateLimit = null;
+    for (let waveOffset = 0; waveOffset < waveRequests.length; waveOffset += 1) {
+      const request = waveRequests[waveOffset];
+      const result = waveResults[waveOffset];
+      if (!result.data || typeof result.data !== "object" || Array.isArray(result.data)) {
         throw new CatalogBuildError(
           "github-graphql-invalid",
-          "GitHub GraphQL omitted a catalog source identity",
+          "GitHub GraphQL returned no catalog identity data",
         );
       }
-      if (failedAliases.has(entry.alias)) {
-        identities.set(entry.key, Object.freeze({
-          error: new CatalogCheckError(
-            "repository-unreachable",
-            `${entry.repository.slug}: repository identity is unavailable`,
-          ),
-        }));
-        continue;
+      const failedAliases = graphqlBatchSourceErrors(result, request.entries);
+      for (const entry of request.entries) {
+        if (!Object.hasOwn(result.data, entry.alias)) {
+          throw new CatalogBuildError(
+            "github-graphql-invalid",
+            "GitHub GraphQL omitted a catalog source identity",
+          );
+        }
+        if (failedAliases.has(entry.alias)) {
+          identities.set(entry.key, Object.freeze({
+            error: new CatalogCheckError(
+              "repository-unreachable",
+              `${entry.repository.slug}: repository identity is unavailable`,
+            ),
+          }));
+          continue;
+        }
+        try {
+          identities.set(entry.key, Object.freeze({
+            context: graphqlSourceIdentity(entry, result.data[entry.alias], {
+              isolateRenamedRepositories: options.isolateRenamedRepositories === true,
+            }),
+          }));
+        } catch (error) {
+          if (!(error instanceof CatalogCheckError)) throw error;
+          identities.set(entry.key, Object.freeze({ error }));
+        }
       }
-      try {
-        identities.set(entry.key, Object.freeze({
-          context: graphqlSourceIdentity(entry, result.data[entry.alias], {
-            isolateRenamedRepositories: options.isolateRenamedRepositories === true,
-          }),
-        }));
-      } catch (error) {
-        if (!(error instanceof CatalogCheckError)) throw error;
-        identities.set(entry.key, Object.freeze({ error }));
+      observedMaxBatchCost = Math.max(observedMaxBatchCost, result.rateLimit.cost);
+      if (!lowestRateLimit || result.rateLimit.remaining < lowestRateLimit.remaining) {
+        lowestRateLimit = result.rateLimit;
       }
     }
-    const completedBatches = Math.floor(offset / batchSize) + 1;
+    const completedBatches = batchIndex + wave.length;
     const remainingBatches = batchCount - completedBatches;
     assertGraphqlBudget(
-      result.rateLimit,
-      remainingBatches * Math.max(
-        catalogRefreshGraphqlPointsPerBatchReserve,
-        result.rateLimit.cost,
-      ) + budgetReserve,
+      lowestRateLimit,
+      remainingBatches * observedMaxBatchCost + budgetReserve,
       "remaining catalog refresh identity batches",
     );
   }
@@ -1162,7 +1181,13 @@ async function loadSnapshotPreview(source, context) {
 async function stageSnapshotPreview(snapshot, stageDirectory) {
   if (!snapshot) return;
   for (const output of snapshot.outputs) {
-    await writeFile(resolve(stageDirectory, output.fileName), output.buffer);
+    const target = resolve(stageDirectory, output.fileName);
+    try {
+      await unlink(target);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    await writeFile(target, output.buffer);
   }
 }
 
@@ -1200,8 +1225,32 @@ function sourceCatalogPluginIds(source) {
   return Object.keys(source?.plugins || {}).sort();
 }
 
+function indexPreviousCommunityPluginsBySlug(previousPlugins) {
+  const bySlug = new Map();
+  for (const plugin of previousPlugins || []) {
+    if (plugin?.builtIn || plugin?.placeholder || (plugin.sourceType || "community") !== "community") {
+      continue;
+    }
+    try {
+      const key = parseGitHubRepository(plugin.repo).slug.toLowerCase();
+      let list = bySlug.get(key);
+      if (!list) {
+        list = [];
+        bySlug.set(key, list);
+      }
+      list.push(plugin);
+    } catch {
+      // Ignore malformed legacy entries, matching the filter fallback.
+    }
+  }
+  return bySlug;
+}
+
 function previousCatalogSourcePlugins(source, previousPlugins) {
   const repositoryKey = parseGitHubRepository(source.repo).slug.toLowerCase();
+  if (previousPlugins instanceof Map) {
+    return previousPlugins.get(repositoryKey) || [];
+  }
   return (previousPlugins || []).filter((plugin) => {
     if (plugin?.builtIn || plugin?.placeholder || (plugin.sourceType || "community") !== "community") {
       return false;
@@ -1576,7 +1625,9 @@ export async function discoveredPlugins(source, context, preview) {
 }
 
 export function failedSourcePlugins(source, previousPlugins, context, checkedAt, error) {
-  const previous = previousPlugins.filter((plugin) => plugin.repo === source.repo);
+  const previous = previousPlugins instanceof Map
+    ? (previousPlugins.get(source.repo) || [])
+    : previousPlugins.filter((plugin) => plugin.repo === source.repo);
   if (!previous.length) throw error;
   const code = catalogErrorCode(error);
   const unreachable = code === "repository-unreachable";
@@ -1788,14 +1839,41 @@ export async function inspectListedPluginSource(source) {
 
 async function seedPreviewStage(stageDirectory, sourceDirectory = previewDirectory) {
   await mkdir(stageDirectory, { recursive: true });
+  let entries;
   try {
-    for (const entry of await readdir(sourceDirectory, { withFileTypes: true })) {
-      if (entry.isFile()) {
-        await copyFile(resolve(sourceDirectory, entry.name), resolve(stageDirectory, entry.name));
-      }
-    }
+    entries = (await readdir(sourceDirectory, { withFileTypes: true }))
+      .filter((entry) => entry.isFile());
   } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+    if (error.code === "ENOENT") return;
+    throw error;
+  }
+  const chunkSize = 32;
+  let useCopyFallback = false;
+  for (let offset = 0; offset < entries.length; offset += chunkSize) {
+    const chunk = entries.slice(offset, offset + chunkSize);
+    await Promise.all(chunk.map(async (entry) => {
+      const sourcePath = resolve(sourceDirectory, entry.name);
+      const targetPath = resolve(stageDirectory, entry.name);
+      if (useCopyFallback) {
+        await copyFile(sourcePath, targetPath);
+        return;
+      }
+      try {
+        await link(sourcePath, targetPath);
+      } catch (error) {
+        if (
+          error.code === "EXDEV"
+          || error.code === "EPERM"
+          || error.code === "ENOTSUP"
+          || error.code === "EMLINK"
+        ) {
+          useCopyFallback = true;
+          await copyFile(sourcePath, targetPath);
+          return;
+        }
+        throw error;
+      }
+    }));
   }
 }
 
@@ -2086,6 +2164,29 @@ async function buildCatalogInternal(options = {}) {
   const migrationPreviousState = assertRepositoryMigrationPreviousState(sourcePlan, previous);
   const previousPlugins = previous.plugins || [];
   const previousById = new Map(previousPlugins.map((plugin) => [plugin.id, plugin]));
+  const previousByRepoUrl = new Map();
+  const previousCommunityByRepoUrl = new Map();
+  for (const plugin of previousPlugins) {
+    let repoBucket = previousByRepoUrl.get(plugin.repo);
+    if (!repoBucket) {
+      repoBucket = [];
+      previousByRepoUrl.set(plugin.repo, repoBucket);
+    }
+    repoBucket.push(plugin);
+    if (!plugin.builtIn && !plugin.placeholder) {
+      let communityBucket = previousCommunityByRepoUrl.get(plugin.repo);
+      if (!communityBucket) {
+        communityBucket = [];
+        previousCommunityByRepoUrl.set(plugin.repo, communityBucket);
+      }
+      communityBucket.push(plugin);
+    }
+  }
+  const previousCommunityBySlug = indexPreviousCommunityPluginsBySlug(previousPlugins);
+  const rawGraphqlConcurrency = options.graphqlConcurrency ?? process.env.MARKETPLACE_GRAPHQL_CONCURRENCY;
+  const graphqlConcurrency = rawGraphqlConcurrency === undefined || rawGraphqlConcurrency === ""
+    ? undefined
+    : Number(rawGraphqlConcurrency);
   const plugins = [];
   const migrationWarnings = new Set(sourcePlan.migrations.map((migration) => (
     `${repositoryUrlFromSlug(migration.fromRepository)}: repository-unreachable`
@@ -2107,6 +2208,7 @@ async function buildCatalogInternal(options = {}) {
     fullRefreshIdentities = await resolveFullRefreshIdentities(identitySources, {
       isolateRenamedRepositories: true,
       ...(options.graphqlBatchSize ? { batchSize: options.graphqlBatchSize } : {}),
+      ...(graphqlConcurrency !== undefined ? { concurrency: graphqlConcurrency } : {}),
       ...(options.graphqlBudgetReserve !== undefined
         ? { budgetReserve: options.graphqlBudgetReserve }
         : {}),
@@ -2123,7 +2225,7 @@ async function buildCatalogInternal(options = {}) {
         );
       }
       if (!identity.context) continue;
-      const previousState = fullRefreshPreviousState(source, identity.context, previousPlugins);
+      const previousState = fullRefreshPreviousState(source, identity.context, previousCommunityBySlug);
       if (previousState === "outdated") policyRevalidationSources.push(source);
       else if (previousState !== "current") requiredCommunityTrees += 1;
     }
@@ -2144,7 +2246,7 @@ async function buildCatalogInternal(options = {}) {
       options.restBudgetReserve === undefined ? {} : { reserve: options.restBudgetReserve },
     );
     deferredPolicyRevalidations = new Set(policyRevalidationSources
-      .map((source) => ({ source, validatedAt: oldestFullRefreshValidation(source, previousPlugins) }))
+      .map((source) => ({ source, validatedAt: oldestFullRefreshValidation(source, previousCommunityBySlug) }))
       .sort((left, right) => (
         left.validatedAt - right.validatedAt || left.source.repo.localeCompare(right.source.repo)
       ))
@@ -2153,6 +2255,7 @@ async function buildCatalogInternal(options = {}) {
   } else if (sourcePlan.migration) {
     migrationIdentities = await resolveFullRefreshIdentities(sourcePlan.refreshSources, {
       ...(options.graphqlBatchSize ? { batchSize: options.graphqlBatchSize } : {}),
+      ...(graphqlConcurrency !== undefined ? { concurrency: graphqlConcurrency } : {}),
       ...(options.graphqlBudgetReserve !== undefined
         ? { budgetReserve: options.graphqlBudgetReserve }
         : {}),
@@ -2187,11 +2290,7 @@ async function buildCatalogInternal(options = {}) {
         && !sourcePlan.migration
         && refreshSourceRepositories.has(source.repo);
       if (sourcePlan.incremental && !pinThisSource && !migrateThisSource) {
-        const preserved = previousPlugins.filter((plugin) => (
-          !plugin.builtIn
-          && !plugin.placeholder
-          && plugin.repo === source.repo
-        ));
+        const preserved = previousCommunityByRepoUrl.get(source.repo) || [];
         if (!preserved.length) {
           throw new Error(`${source.repo}: incremental build has no previous catalog state`);
         }
@@ -2222,7 +2321,7 @@ async function buildCatalogInternal(options = {}) {
           const reused = reusableFullRefreshPlugins(
             source,
             identity.context,
-            previousPlugins,
+            previousCommunityBySlug,
             checkedAt,
           );
           if (reused) {
@@ -2233,7 +2332,7 @@ async function buildCatalogInternal(options = {}) {
             const deferred = deferredFullRefreshPlugins(
               source,
               identity.context,
-              previousPlugins,
+              previousCommunityBySlug,
               checkedAt,
             );
             if (deferred) {
@@ -2290,7 +2389,7 @@ async function buildCatalogInternal(options = {}) {
         assertRecoverableCatalogError(error);
         let preserved;
         try {
-          preserved = failedSourcePlugins(source, previousPlugins, context, checkedAt, error);
+          preserved = failedSourcePlugins(source, previousByRepoUrl, context, checkedAt, error);
         } catch (recoveryError) {
           console.error(catalogRefreshFailureMessage(source.repo, recoveryError, { fatal: true }));
           throw recoveryError;
