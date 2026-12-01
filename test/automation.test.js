@@ -805,27 +805,51 @@ test("chip URL state preserves ordered typed terms and the live draft", () => {
 });
 
 test("catalog all-view controls and URL state cover result boundaries", () => {
-  for (const total of [0, 1, 9]) {
-    assert.deepEqual(catalogViewControls(total, false, 9), {
+  assert.deepEqual(catalogViewControls(0, false, 100), {
+    paginationHidden: true,
+    browseAllHidden: true,
+    dockHidden: true,
+    reserveDockSpace: false,
+  });
+  assert.deepEqual(catalogViewControls(0, true, 100), {
+    paginationHidden: true,
+    browseAllHidden: true,
+    dockHidden: false,
+    reserveDockSpace: true,
+  });
+  for (const total of [1, 100]) {
+    assert.deepEqual(catalogViewControls(total, false, 100, { inCatalog: false }), {
       paginationHidden: true,
       browseAllHidden: true,
       dockHidden: true,
       reserveDockSpace: false,
     });
-    assert.deepEqual(catalogViewControls(total, true, 9), {
+    assert.deepEqual(catalogViewControls(total, false, 100, { inCatalog: true }), {
+      paginationHidden: true,
+      browseAllHidden: true,
+      dockHidden: false,
+      reserveDockSpace: true,
+    });
+    assert.deepEqual(catalogViewControls(total, true, 100, { inCatalog: false }), {
       paginationHidden: true,
       browseAllHidden: true,
       dockHidden: false,
       reserveDockSpace: true,
     });
   }
-  assert.deepEqual(catalogViewControls(10, false, 9), {
+  assert.deepEqual(catalogViewControls(101, false, 100, { inCatalog: false }), {
     paginationHidden: false,
     browseAllHidden: false,
     dockHidden: true,
     reserveDockSpace: false,
   });
-  assert.deepEqual(catalogViewControls(10, true, 9), {
+  assert.deepEqual(catalogViewControls(101, false, 100, { inCatalog: true }), {
+    paginationHidden: false,
+    browseAllHidden: false,
+    dockHidden: false,
+    reserveDockSpace: true,
+  });
+  assert.deepEqual(catalogViewControls(101, true, 100, { inCatalog: false }), {
     paginationHidden: true,
     browseAllHidden: true,
     dockHidden: false,
@@ -1485,8 +1509,9 @@ test("entry modules and their shared dependency use one cache key", async () => 
   }
   assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
   assert.equal((files.index.match(/href="develop\.html"/g) || []).length, 2);
-  assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 2);
-  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*href="develop\.html">Develop a plugin[\s\S]*Publish a plugin/);
+  assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 3);
+  assert.doesNotMatch(files.index, /id="hero-status-pill"/);
+  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Publish a plugin[\s\S]*class="market-hero-sublink"[\s\S]*href="explore\.html">Explore the map[\s\S]*href="develop\.html">Develop a plugin/);
   assert.match(files.index, /class="mobile-bottom"[\s\S]*>Home<[\s\S]*>Browse<[\s\S]*href="explore\.html"[\s\S]*>Explore<[\s\S]*>Publish</);
   for (const page of [files.plugin, files.develop, files.publish]) assert.match(page, /class="sidebar-link" href="explore\.html">Explore plugins<\/a>/);
   assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*href="develop\.html" aria-label="Develop a plugin">Develop[\s\S]*aria-label="Contribute a plugin">Contribute[\s\S]*href="publish\.html" aria-label="Publish a plugin">Publish/);
@@ -1499,7 +1524,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.style, /\.page-input \{\s*width: 28px;/);
   assert.match(files.index, /<\/nav>\s*<div id="catalog-view-toggle" class="catalog-view-toggle" hidden>\s*<button id="catalog-view-button" class="catalog-view-button" type="button" aria-controls="plugin-grid" aria-expanded="false">[\s\S]*id="catalog-view-label">Browse all plugins<[\s\S]*<span id="catalog-result-status" class="sr-only" role="status" aria-live="polite"><\/span>/);
   assert.doesNotMatch(files.index, /id="plugin-grid"[^>]*aria-live|id="page-announcement"|id="catalog-view-announcement"/);
-  assert.match(files.index, /<div id="catalog-view-dock" class="catalog-view-dock" hidden>\s*<button id="catalog-view-dock-button" type="button">\s*<span id="catalog-view-dock-status">Showing all plugins<\/span>\s*<span class="catalog-view-dock-action">Show 9 per page/);
+  assert.match(files.index, /<div id="catalog-view-dock" class="catalog-view-dock" role="region" aria-label="Catalog navigation" hidden>\s*<div class="catalog-view-dock-bar">\s*<span class="catalog-view-dock-progress" aria-hidden="true"><span id="catalog-view-dock-fill" class="catalog-view-dock-fill"><\/span><\/span>\s*<span id="catalog-view-dock-status" class="catalog-view-dock-status">[\s\S]*id="catalog-view-dock-prev"[\s\S]*id="catalog-view-dock-next"[\s\S]*id="catalog-view-dock-button"[\s\S]*id="catalog-view-dock-search"[\s\S]*id="catalog-view-dock-top"/);
   assert.match(files.index, /class="footer-status-link footer-maintainer"[\s\S]*<div class="footer-resource-links">[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/blob\/main\/LICENSE"[\s\S]*MIT LICENSE[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace"[\s\S]*GITHUB/);
   assert.match(files.readme, /## License\s+\[MIT License\]\(LICENSE\) · \[Marketplace and third-party rights notice\]\(NOTICE\.md\)\s*$/);
   assert.match(files.notice, /The \[MIT License\]\(LICENSE\) applies only to original source code and associated documentation authored for this marketplace/);
@@ -1796,7 +1821,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /const animated = items\.length > 6 && !window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches;/);
   assert.match(files.index, /<section class="market-catalog" id="catalog"[^>]*aria-busy="true">[\s\S]*<span id="plugin-count">—<\/span>[\s\S]*<nav id="catalog-pagination"[^>]*hidden>/);
   assert.match(files.app, /async function init\(\) \{\s*renderCatalogLoading\(\);[\s\S]*await loadCatalog\(\);[\s\S]*clearCatalogLoading\(\);[\s\S]*catch \(error\) \{\s*console\.error\(error\);\s*clearCatalogLoading\(\{ failed: true \}\);/);
-  assert.match(files.app, /function renderCatalogLoading\(\) \{[\s\S]*pagination\.hidden = true;\s*grid\.innerHTML = loadingPluginCard\.repeat\(pluginsPerPage\);/);
+  assert.match(files.app, /function renderCatalogLoading\(\) \{[\s\S]*pagination\.hidden = true;\s*grid\.innerHTML = loadingPluginCard\.repeat\(loadingSkeletonCount\);/);
   assert.match(files.app, /const loadingPluginCard = `\s*<article class="plugin-card is-loading" aria-hidden="true">/);
   assert.match(files.style, /@media \(prefers-reduced-motion: reduce\) \{\s*\.skeleton, \.skeleton-line \{ animation: none;/);
   assert.match(files.style, /@keyframes landed-drift \{ from \{ transform: translateX\(-50%\); \} to \{ transform: translateX\(0\); \} \}/);
@@ -1844,13 +1869,12 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.pluginJs, /Compatibility[\s\S]*Last checked[\s\S]*check\.commitLabel[\s\S]*snapshotVerified \? "Verified snapshot" : "Listing snapshot"[\s\S]*Branch[\s\S]*Upstream changes/);
   assert.match(files.pluginJs, /\/compare\/\$\{comparedCommits\.listingCommit\}\.\.\.\$\{comparedCommits\.upstreamCommit\}/);
   assert.doesNotMatch(files.pluginJs, /Listing provenance/);
-  assert.match(files.index, /class="market-hero-ray"[\s\S]*<canvas width="400" height="300" aria-hidden="true"><\/canvas>/);
-  assert.match(files.app, /function setupHeroRay\(\)/);
+  assert.match(files.index, /class="market-hero-wordmark"[\s\S]*<canvas class="market-hero-wordmark-canvas" width="852" height="216"><\/canvas>[\s\S]*<h1>Discover Omarchy Plugins<\/h1>/);
+  assert.match(files.app, /function setupHeroGrid\(\)/);
+  assert.match(files.app, /function setupHeroWordmark\(\)/);
   assert.match(files.app, /!catalog \|\| !Array\.isArray\(catalog\.plugins\)/);
-  assert.match(files.app, /sourcePointCount = 6000/);
-  assert.match(files.app, /"ORIGINAL"[\s\S]*"COCOON"[\s\S]*"STORM"[\s\S]*"RAY"[\s\S]*"BIRD"[\s\S]*"WING"/);
-  assert.match(files.app, /runVisibleAnimation\(frame, draw, 30\)/);
-  assert.match(files.app, /const pluginsPerPage = 9/);
+  assert.match(files.app, /runVisibleAnimation\(frame, draw, 24\)/);
+  assert.match(files.app, /const pluginsPerPage = 100/);
   assert.match(files.app, /\["updated", "Recently updated"\]/);
   assert.doesNotMatch(files.index, /Recent activity/);
   assert.match(files.app, /updated: compareRecentlyUpdated,/);
@@ -1935,21 +1959,22 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /function commitSearchDraft\(completion\) \{[\s\S]*render\(\);[\s\S]*searchSuggestionStatus\.textContent = searchResultMessage/);
   assert.match(files.app, /function clearSearchTerms\(\{ focus = true \} = \{\}\) \{[\s\S]*render\(\);[\s\S]*searchSuggestionStatus\.textContent = searchResultMessage/);
   assert.match(files.app, /const pagePlugins = state\.showAll\s*\? visible\s*: visible\.slice\(pageState\.start, pageState\.end\)/);
-  assert.match(files.app, /const controls = catalogViewControls\(totalItems, state\.showAll, pluginsPerPage\)/);
-  assert.match(files.app, /document\.body\.classList\.toggle\("catalog-show-all", controls\.reserveDockSpace\)/);
+  assert.match(files.app, /const controls = catalogViewControls\(totalItems, state\.showAll, pluginsPerPage, \{/);
+  assert.match(files.app, /document\.body\.classList\.toggle\("catalog-show-all", visible\)/);
   assert.match(files.app, /pagination\.hidden = controls\.paginationHidden/);
   assert.match(files.app, /viewToggle\.hidden = controls\.browseAllHidden/);
-  assert.match(files.app, /viewDock\.hidden = controls\.dockHidden/);
+  assert.match(files.app, /viewDock\.hidden = !visible/);
   assert.match(files.app, /viewLabel\.textContent = `Browse all \$\{totalItems\} \$\{sourceLabel\} plugin/);
-  assert.match(files.app, /viewDockStatus\.textContent = totalItems === 0[\s\S]*`No \$\{sourceLabel\} plugins found`[\s\S]*`Showing all \$\{totalItems\}/);
-  assert.match(files.app, /function placeViewDock\(\) \{[\s\S]*document\.querySelector\("#site-footer"\)\?\.before\(viewDock\)[\s\S]*grid\.insertBefore\(viewDock, cards\[pluginsPerPage\]\)/);
+  assert.match(files.app, /viewDockStatus\.textContent = `No \$\{sourceLabel\} plugins found`[\s\S]*withPrefix\(`\$\{current\} \/ \$\{totalItems\}`\)[\s\S]*withPrefix\(`\$\{current\} \/ \$\{pageState\.end\} · \$\{totalItems\}`\)/);
+  assert.match(files.app, /function appendShowAllBatch\(count = showAllBatchSize\)/);
+  assert.match(files.app, /function placeViewDock\(\) \{[\s\S]*document\.querySelector\("#site-footer"\)\?\.before\(viewDock\)/);
   assert.match(files.app, /appendCatalogViewState\(params, \{ showAll: state\.showAll, page: state\.page \}\)/);
   assert.match(files.app, /const viewState = readCatalogViewState\(params\);[\s\S]*state\.showAll = viewState\.showAll;[\s\S]*state\.page = viewState\.page/);
   assert.match(files.app, /function restoreViewScroll\(scrollTop\) \{[\s\S]*cancelViewScroll\(\);[\s\S]*if \(state\.showAll\) window\.scrollTo/);
   assert.match(files.app, /function focusCatalogResult\(\) \{[\s\S]*resultLinks\[pluginsPerPage\] \|\| resultLinks\[0\] \|\| viewDockButton[\s\S]*resultLinks\[0\] \|\| document\.querySelector\("#empty-reset"\)/);
   assert.match(files.app, /function catalogControlFocusToken\(active\) \{[\s\S]*active === searchClear[\s\S]*type: "search-clear"[\s\S]*type: "source"[\s\S]*type: "category"[\s\S]*type: "term"[\s\S]*searchTermKey/);
   assert.match(files.app, /function restoreCatalogControlFocus\(token\) \{[\s\S]*searchClear\.hidden \? search : searchClear[\s\S]*button\.dataset\.source === state\.source[\s\S]*button\.dataset\.category === state\.category[\s\S]*=== token\.key\)[\s\S]*\|\| search/);
-  assert.match(files.app, /viewButton\.addEventListener\("click", \(\) => \{[\s\S]*state\.showAll = true;[\s\S]*resultLinks\[pluginsPerPage\]\?\.focus\(\{ preventScroll: true \}\);[\s\S]*restoreViewScroll\(previousScrollTop\)/);
+  assert.match(files.app, /const enableShowAll = \(\) => \{[\s\S]*state\.showAll = true;[\s\S]*appendShowAllBatch\(showAllBatchSize\)[\s\S]*restoreViewScroll\(previousScrollTop\)/);
   assert.match(files.app, /viewDockButton\.addEventListener\("click", \(\) => \{[\s\S]*state\.showAll = false;[\s\S]*focusCatalogResult\(\);[\s\S]*grid\.scrollIntoView/);
   assert.match(files.app, /history\[historyMode === "push" \? "pushState" : "replaceState"\]/);
   assert.match(files.app, /sort\.addEventListener\("change", \(\) => \{[\s\S]*state\.sort = sort\.value;[\s\S]*state\.page = 1;[\s\S]*render\(\{ announce: true \}\)/);
@@ -2122,11 +2147,11 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(styles, /\.catalog-view-button \{[^}]*color: var\(--accent\);/);
   assert.match(styles, /\.catalog-view-button:hover, \.catalog-view-button:focus-visible \{ color: color-mix\(in srgb, var\(--accent\) 82%, var\(--text\)\); \}/);
   assert.match(styles, /\.catalog-view-dock \{[\s\S]*position: fixed; z-index: 55;[\s\S]*bottom: calc\(20px \+ env\(safe-area-inset-bottom\)\)/);
-  assert.match(styles, /\.catalog-view-dock button \{[\s\S]*min-height: 48px;[\s\S]*background: var\(--panel-2\);[\s\S]*text-transform: uppercase/);
+  assert.match(styles, /\.catalog-view-dock-bar \{[\s\S]*min-height: 48px;[\s\S]*background: var\(--panel-2\);[\s\S]*text-transform: uppercase/);
   assert.match(styles, /\.catalog-show-all \.toast \{ bottom: calc\(88px \+ env\(safe-area-inset-bottom\)\); \}/);
   assert.match(styles, /\.catalog-show-all \.market-footer \{ padding-bottom: calc\(86px \+ env\(safe-area-inset-bottom\)\); \}/);
   assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.recent-grid, \.market-plugin-grid \{ grid-template-columns: minmax\(0, 1fr\); \}/);
-  assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.catalog-view-dock \{[\s\S]*bottom: calc\(80px \+ env\(safe-area-inset-bottom\)\);[\s\S]*\.catalog-view-dock button \{ min-height: 52px;[\s\S]*\.catalog-show-all \.toast \{ bottom: calc\(148px \+ env\(safe-area-inset-bottom\)\); \}[\s\S]*\.catalog-show-all \.market-footer \{ padding-bottom: calc\(148px \+ env\(safe-area-inset-bottom\)\); \}/);
+  assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.catalog-view-dock \{[\s\S]*bottom: calc\(80px \+ env\(safe-area-inset-bottom\)\);[\s\S]*\.catalog-view-dock-bar \{ min-height: 52px;[\s\S]*\.catalog-show-all \.toast \{ bottom: calc\(148px \+ env\(safe-area-inset-bottom\)\); \}[\s\S]*\.catalog-show-all \.market-footer \{ padding-bottom: calc\(148px \+ env\(safe-area-inset-bottom\)\); \}/);
   assert.match(styles, /\.footer-resource-links \{ display: flex; justify-self: end; align-items: center; gap: 18px; \}/);
   assert.doesNotMatch(styles, /\.footer-license/);
   assert.doesNotMatch(styles, /\.author-bar|\.author-select-wrap/);

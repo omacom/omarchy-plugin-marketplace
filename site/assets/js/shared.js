@@ -656,14 +656,15 @@ export function paginationState(totalItems, requestedPage = 1, pageSize = 9) {
   };
 }
 
-export function catalogViewControls(totalItems, showAll, pageSize = 9) {
+export function catalogViewControls(totalItems, showAll, pageSize = 100, { inCatalog = true } = {}) {
   const total = Math.max(0, Math.trunc(Number(totalItems)) || 0);
   const size = Math.max(1, Math.trunc(Number(pageSize)) || 1);
+  const dockVisible = Boolean(showAll) || (Boolean(inCatalog) && total > 0);
   return {
     paginationHidden: Boolean(showAll) || total <= size,
     browseAllHidden: Boolean(showAll) || total <= size,
-    dockHidden: !showAll,
-    reserveDockSpace: Boolean(showAll),
+    dockHidden: !dockVisible,
+    reserveDockSpace: dockVisible,
   };
 }
 

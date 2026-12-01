@@ -86,7 +86,9 @@ import {
   matchesVpnTaxonomy,
 } from "./taxonomy.js?v=20261201-01";
 
-const pluginsPerPage = 9;
+const pluginsPerPage = 100;
+const loadingSkeletonCount = 9;
+const showAllBatchSize = 100;
 const splitViewRows = 3;
 const hiddenCardTags = new Set([
   "bar",
@@ -185,6 +187,9 @@ const state = {
 };
 
 const grid = document.querySelector("#plugin-grid");
+const heroBrowseLabel = document.querySelector("#hero-browse-label");
+const heroAuthorStat = document.querySelector("#hero-author-stat");
+const heroAuthorSep = document.querySelector("#hero-author-sep");
 const catalogTitle = document.querySelector("#catalog-title");
 const count = document.querySelector("#plugin-count");
 const countLabel = document.querySelector("#plugin-count-label");
@@ -213,6 +218,13 @@ const viewButton = document.querySelector("#catalog-view-button");
 const viewLabel = document.querySelector("#catalog-view-label");
 const viewDock = document.querySelector("#catalog-view-dock");
 const viewDockButton = document.querySelector("#catalog-view-dock-button");
+const viewDockAction = document.querySelector("#catalog-view-dock-action");
+const viewDockFill = document.querySelector("#catalog-view-dock-fill");
+const viewDockPrev = document.querySelector("#catalog-view-dock-prev");
+const viewDockNext = document.querySelector("#catalog-view-dock-next");
+const viewDockSearch = document.querySelector("#catalog-view-dock-search");
+const viewDockTop = document.querySelector("#catalog-view-dock-top");
+const loadSentinel = document.querySelector("#catalog-load-sentinel");
 const viewMode = document.querySelector("#catalog-view-mode");
 const splitRoot = document.querySelector("#catalog-split");
 const splitGrid = document.querySelector("#split-grid");
@@ -236,6 +248,11 @@ let viewScrollFrame = 0;
 let searchCompletions = [];
 let activeSuggestion = -1;
 let searchBlurTimer = 0;
+let catalogInView = false;
+let showAllVisible = [];
+let showAllRendered = 0;
+let lastCatalogTotal = 0;
+let lastCatalogPageState = null;
 
 function sourcePlugins() {
   return state.plugins.filter((plugin) => (plugin.sourceType || "community") === state.source);
@@ -1034,14 +1051,16 @@ function cardPreviewBack(plugin) {
 function setupPreviewFlip(root) {
   if (root.dataset.previewFlipReady === "true") return;
   root.dataset.previewFlipReady = "true";
+  let activeFlip = null;
   const sync = (event) => {
-    root.querySelectorAll(".plugin-preview-flip").forEach((flip) => {
-      const rect = flip.getBoundingClientRect();
-      const inside = event?.pointerType === "mouse"
-        && event.clientX >= rect.left && event.clientX <= rect.right
-        && event.clientY >= rect.top && event.clientY <= rect.bottom;
-      flip.classList.toggle("is-flipped", inside);
-    });
+    const nextFlip = event?.pointerType === "mouse"
+      ? event.target?.closest?.(".plugin-preview-flip") || null
+      : null;
+    const validFlip = nextFlip && root.contains(nextFlip) ? nextFlip : null;
+    if (activeFlip === validFlip) return;
+    activeFlip?.classList.remove("is-flipped");
+    activeFlip = validFlip;
+    activeFlip?.classList.add("is-flipped");
   };
   root.addEventListener("pointermove", sync);
   root.addEventListener("pointerleave", () => sync());
@@ -1118,7 +1137,7 @@ const loadingLandedCard = `
 function renderCatalogLoading() {
   catalogSection.setAttribute("aria-busy", "true");
   pagination.hidden = true;
-  grid.innerHTML = loadingPluginCard.repeat(pluginsPerPage);
+  grid.innerHTML = loadingPluginCard.repeat(loadingSkeletonCount);
   sourcesRoot.innerHTML = '<span class="skeleton-line is-chip" aria-hidden="true"></span>'.repeat(2);
   categoriesRoot.innerHTML = '<span class="skeleton-line is-chip" aria-hidden="true"></span>'.repeat(10);
   if (!recentRows) return;
@@ -1205,9 +1224,134 @@ function renderRecentlyAdded() {
   }
 }
 
+function isCatalogSectionInView() {
+  if (!catalogSection) return false;
+  const rect = catalogSection.getBoundingClientRect();
+  return rect.top < window.innerHeight - 40 && rect.bottom > 40;
+}
+
+function visibleCardCountInViewport() {
+  const cards = grid.children;
+  const totalCards = cards.length;
+  if (!totalCards) return 0;
+  const cutoff = window.innerHeight - 72;
+  let low = 0;
+  let high = totalCards - 1;
+  let lastVisible = 0;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    if (cards[mid].getBoundingClientRect().top <= cutoff) {
+      lastVisible = mid + 1;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return Math.max(1, Math.min(totalCards, lastVisible));
+}
+
+function dockContextPrefix() {
+  if (state.category !== "all") return catalogFilterLabel(state.category);
+  if (state.source === "builtin") return "Built-in";
+  if (state.terms.length > 0 || Boolean(state.query.trim())) return "Results";
+  if (verificationFilters.has(state.sort)) return state.sort === "verified" ? "Verified" : "Unverified";
+  return "";
+}
+
+function syncViewDock(totalItems = lastCatalogTotal, pageState = lastCatalogPageState) {
+  if (!viewDock || !pageState) return;
+  const inCatalog = !splitView() && (catalogInView || isCatalogSectionInView());
+  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, { inCatalog });
+  const visible = !splitView() && !controls.dockHidden;
+  viewDock.hidden = !visible;
+  document.body.classList.toggle("catalog-show-all", visible);
+  const sourceLabel = state.source === "builtin" ? "built-in" : "community";
+  const prefix = dockContextPrefix();
+  const withPrefix = (text) => (prefix ? `${prefix} · ${text}` : text);
+  const paginated = !state.showAll && totalItems > pluginsPerPage;
+  if (viewDockPrev) {
+    viewDockPrev.hidden = !paginated;
+    viewDockPrev.disabled = !pageState.hasPrevious;
+    viewDockPrev.setAttribute("aria-label", pageState.hasPrevious
+      ? `Go to plugin page ${pageState.page - 1}`
+      : "No previous plugin page");
+  }
+  if (viewDockNext) {
+    viewDockNext.hidden = !paginated;
+    viewDockNext.disabled = !pageState.hasNext;
+    viewDockNext.setAttribute("aria-label", pageState.hasNext
+      ? `Go to plugin page ${pageState.page + 1}`
+      : "No next plugin page");
+  }
+  if (viewDockButton) {
+    viewDockButton.hidden = !state.showAll && totalItems <= pluginsPerPage;
+  }
+  if (totalItems === 0) {
+    viewDockStatus.textContent = `No ${sourceLabel} plugins found`;
+    if (viewDockAction) {
+      viewDockAction.innerHTML = `${pluginsPerPage} / page <span aria-hidden="true">↑</span>`;
+    }
+    if (viewDockFill) viewDockFill.style.width = "0%";
+    return;
+  }
+  const seenInDom = visibleCardCountInViewport();
+  if (state.showAll) {
+    const current = Math.min(totalItems, seenInDom);
+    viewDockStatus.textContent = withPrefix(`${current} / ${totalItems}`);
+    if (viewDockAction) {
+      viewDockAction.innerHTML = `${pluginsPerPage} / page <span aria-hidden="true">↑</span>`;
+    }
+    const percent = Math.max(1, Math.min(100, (current / totalItems) * 100));
+    if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+    return;
+  }
+  if (totalItems > pluginsPerPage) {
+    const pageCount = Math.max(1, pageState.end - pageState.start);
+    const localSeen = Math.min(pageCount, seenInDom);
+    const current = pageState.start + localSeen;
+    viewDockStatus.textContent = withPrefix(`${current} / ${pageState.end} · ${totalItems}`);
+    if (viewDockAction) {
+      viewDockAction.innerHTML = 'Show all <span aria-hidden="true">↓</span>';
+    }
+    const percent = Math.max(1, Math.min(100, (localSeen / pageCount) * 100));
+    if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+    return;
+  }
+  const current = Math.min(totalItems, seenInDom);
+  viewDockStatus.textContent = withPrefix(`${current} / ${totalItems}`);
+  const percent = Math.max(1, Math.min(100, (current / totalItems) * 100));
+  if (viewDockFill) viewDockFill.style.width = `${percent.toFixed(1)}%`;
+}
+
+function appendShowAllBatch(count = showAllBatchSize) {
+  if (!state.showAll || showAllRendered >= showAllVisible.length) {
+    if (loadSentinel) loadSentinel.hidden = true;
+    return 0;
+  }
+  const end = Math.min(showAllVisible.length, showAllRendered + count);
+  const batch = showAllVisible.slice(showAllRendered, end);
+  if (!batch.length) {
+    if (loadSentinel) loadSentinel.hidden = true;
+    return 0;
+  }
+  const template = document.createElement("template");
+  template.innerHTML = batch
+    .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+    .join("");
+  bindCardActions(template.content);
+  grid.append(template.content);
+  showAllRendered = end;
+  if (loadSentinel) loadSentinel.hidden = showAllRendered >= showAllVisible.length;
+  syncViewDock(lastCatalogTotal, lastCatalogPageState);
+  return batch.length;
+}
+
 function renderPagination(totalItems, pageState) {
-  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage);
-  document.body.classList.toggle("catalog-show-all", controls.reserveDockSpace);
+  lastCatalogTotal = totalItems;
+  lastCatalogPageState = pageState;
+  const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, {
+    inCatalog: !splitView() && (catalogInView || isCatalogSectionInView()),
+  });
   pagination.hidden = controls.paginationHidden || splitView();
   splitPagePrevious.disabled = !pageState.hasPrevious;
   splitPageNext.disabled = !pageState.hasNext;
@@ -1215,13 +1359,10 @@ function renderPagination(totalItems, pageState) {
   splitPageInput.max = String(pageState.totalPages);
   splitPageTotal.textContent = `of ${pageState.totalPages} · ${pageSize()} per page`;
   viewToggle.hidden = controls.browseAllHidden || splitView();
-  viewDock.hidden = controls.dockHidden;
   const sourceLabel = state.source === "builtin" ? "built-in" : "community";
   viewLabel.textContent = `Browse all ${totalItems} ${sourceLabel} plugin${totalItems === 1 ? "" : "s"}`;
-  viewDockStatus.textContent = totalItems === 0
-    ? `No ${sourceLabel} plugins found`
-    : `Showing all ${totalItems} ${sourceLabel} plugin${totalItems === 1 ? "" : "s"}`;
-  viewButton.setAttribute("aria-expanded", "false");
+  viewButton.setAttribute("aria-expanded", String(state.showAll));
+  syncViewDock(totalItems, pageState);
   previousPage.disabled = !pageState.hasPrevious;
   nextPage.disabled = !pageState.hasNext;
   previousPageLabel.textContent = pageState.hasPrevious ? `Page ${pageState.page - 1}` : "First page";
@@ -1451,13 +1592,7 @@ function setCatalogView(view) {
 }
 
 function placeViewDock() {
-  if (!state.showAll) {
-    document.querySelector("#site-footer")?.before(viewDock);
-    return;
-  }
-  const cards = grid.querySelectorAll(".plugin-card");
-  if (cards.length > pluginsPerPage) grid.insertBefore(viewDock, cards[pluginsPerPage]);
-  else grid.after(viewDock);
+  document.querySelector("#site-footer")?.before(viewDock);
 }
 
 function cancelViewScroll() {
@@ -1566,8 +1701,25 @@ function render({ historyMode = "replace", announce = false } = {}) {
     : `${state.source === "builtin" ? "built-in plugins" : "plugins"} in ${catalogFilterLabel(state.category)}`;
   if (splitView()) {
     grid.innerHTML = "";
+    showAllVisible = [];
+    showAllRendered = 0;
+    if (loadSentinel) loadSentinel.hidden = true;
     renderSplitView(pagePlugins);
+  } else if (state.showAll) {
+    showAllVisible = visible;
+    const initialCount = Math.min(showAllBatchSize, visible.length);
+    const initialBatch = visible.slice(0, initialCount);
+    grid.innerHTML = initialBatch
+      .map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+      .join("");
+    showAllRendered = initialCount;
+    bindCardActions(grid);
+    setupPreviewFlip(grid);
+    if (loadSentinel) loadSentinel.hidden = showAllRendered >= showAllVisible.length;
   } else {
+    showAllVisible = [];
+    showAllRendered = 0;
+    if (loadSentinel) loadSentinel.hidden = true;
     grid.innerHTML = pagePlugins.map((plugin) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) })).join("");
     bindCardActions(grid);
     setupPreviewFlip(grid);
@@ -1763,104 +1915,135 @@ function runVisibleAnimation(element, draw, framesPerSecond = 60) {
   document.addEventListener("visibilitychange", sync);
 }
 
-function setupHeroRay() {
-  const frame = document.querySelector(".market-hero-ray");
-  const canvas = frame?.querySelector("canvas");
-  const label = frame?.querySelector(".market-hero-ray-label");
-  if (!frame || !canvas || !label) return;
+function renderHeroStats() {
+  const community = state.plugins.filter((plugin) => (plugin.sourceType || "community") === "community");
+  if (!community.length) return;
+  if (heroBrowseLabel) {
+    const countText = community.length.toLocaleString("en-US");
+    heroBrowseLabel.textContent = `Browse ${countText} ${community.length === 1 ? "plugin" : "plugins"}`;
+  }
+  const authorCount = catalogAuthorCount(community);
+  if (heroAuthorStat && heroAuthorSep && authorCount > 0) {
+    heroAuthorStat.innerHTML = `<strong>${escapeHtml(authorCount.toLocaleString("en-US"))}</strong> ${authorCount === 1 ? "author" : "authors"}`;
+    heroAuthorStat.hidden = false;
+    heroAuthorSep.hidden = false;
+  }
+}
 
+function setupHeroGrid() {
+  const hero = document.querySelector(".market-hero");
+  const canvas = hero?.querySelector(".market-hero-bg-canvas");
+  if (!hero || !canvas) return;
   const context = canvas.getContext("2d");
   if (!context) return;
 
-  const base = {
-    AMP: 4, WIND: 35, VS: 7, VO: 13, QA: 2, QF: 3, SP: 35, TH: 9,
-    ORB: 40, YS: 35, PD: 9, PSP: 2, WV: 9, WSP: 2, DOF: 4,
-    RF: 9, DPH: 2, CX: 200, CY: 0, DENS: 235,
-  };
-  const presets = [
-    { name: "ORIGINAL", zoom: 1.08, offsetY: -45, values: {} },
-    { name: "COCOON", zoom: 1.04, offsetY: -105, values: { WIND: 14.5, AMP: 2.6, TH: 14.2, SP: 70, ORB: 22, YS: 52, RF: 4.2, DENS: 150 } },
-    { name: "STORM", zoom: .92, values: { PD: 2.4, PSP: 4.2, WV: 2.8, RF: 19, DPH: -3.4, WIND: 48, DENS: 110 } },
-    { name: "RAY", zoom: 1.18, values: { AMP: 8.69, WIND: 38.26, VS: 16.38, VO: 11.75, QA: 1.65, QF: 3.47, SP: 38.62, TH: 9.63, ORB: 47.63, YS: 7.34, PD: 10.77, PSP: 2.73, WV: 7.21, WSP: 3.79, DOF: 5.98, RF: 3.04, DPH: 3.18, CX: 201, CY: 161 } },
-    { name: "BIRD", zoom: 1.08, values: { AMP: 9.07, WIND: 73.68, VS: 15.45, VO: 25.38, QA: 4.98, QF: 5.32, SP: 44.61, TH: 9.37, ORB: 16.84, YS: 21.85, PD: 12.64, PSP: 3.52, WV: 10.31, WSP: 2, DOF: 3.3, RF: 10.2, DPH: 2.76, CX: 200, CY: -261 } },
-    { name: "WING", zoom: 1.18, values: { AMP: 7.18, WIND: 47.39, VS: 16.24, VO: 28.23, QA: 3.58, QF: 5.84, SP: 38.57, TH: 12.2, ORB: 25.09, YS: 10.8, PD: 15.4, PSP: 3.23, WV: 12.94, WSP: 1.19, DOF: 8.59, RF: 10.94, DPH: .79, CX: 205, CY: -5 } },
-  ].map((preset) => ({ ...preset, values: { ...base, ...preset.values } }));
-
-  const pointCount = 3600;
-  const sourcePointCount = 6000;
-  const sourceIndices = new Float32Array(pointCount);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pitch = 18;
+  const square = 10;
   let width = 0;
   let height = 0;
-  let presetIndex = 3;
-  let animationStartedAt = performance.now();
-  let accent = "#ff5a36";
-  let text = "#d7d7d9";
+  let cells = [];
+  let accentColorValue = "#ff5a36";
+  let isLight = false;
+  let pointerX = -9999;
+  let pointerY = -9999;
+  let pointerActive = false;
+  const startedAt = performance.now();
 
-  for (let index = 0; index < pointCount; index += 1) {
-    sourceIndices[index] = index * (sourcePointCount / pointCount);
-  }
+  const hash2 = (x, y) => {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+    return n - Math.floor(n);
+  };
 
   const updateColors = () => {
     const styles = getComputedStyle(document.documentElement);
-    accent = styles.getPropertyValue("--accent").trim() || accent;
-    text = styles.getPropertyValue("--text").trim() || text;
+    isLight = document.documentElement.getAttribute("data-theme") === "light";
+    accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
   };
 
-  const resize = () => {
-    const bounds = frame.getBoundingClientRect();
+  const rebuild = () => {
+    const bounds = hero.getBoundingClientRect();
+    if (bounds.width < 10 || bounds.height < 10) return;
     const density = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(1, bounds.width);
-    height = Math.max(1, bounds.height);
+    width = Math.ceil(bounds.width);
+    height = Math.ceil(bounds.height);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     context.setTransform(density, 0, 0, density, 0, 0);
+
+    const cols = Math.ceil(width / pitch);
+    const rows = Math.ceil(height / pitch);
+    const nextCells = [];
+    for (let row = 0; row < rows; row += 1) {
+      const ny = (row + 0.5) / Math.max(1, rows);
+      for (let col = 0; col < cols; col += 1) {
+        const nx = (col + 0.5) / Math.max(1, cols);
+        // Keep a wide clean open stage in the center for wordmark, copy, and buttons
+        const cx = (nx - 0.5) / 0.36;
+        const cy = (ny - 0.44) / 0.44;
+        const centerDist = Math.hypot(cx, cy);
+        if (centerDist < 0.96) continue;
+
+        const edgeX = Math.abs(nx - 0.5) * 2;
+        const bottomWeight = Math.pow(ny, 1.8) * 0.78;
+        const topWeight = Math.pow(1 - ny, 2.2) * 0.42;
+        const cornerScore = edgeX * 0.42 + bottomWeight * edgeX + topWeight * edgeX;
+
+        const noise = hash2(col, row);
+        const cluster = (hash2(Math.floor(col / 3), Math.floor(row / 3)) * 0.45 + noise * 0.55);
+        const threshold = 1.12 - cornerScore * 0.68;
+        if (cluster < threshold) continue;
+
+        const baseAlpha = Math.min(0.32, 0.04 + (cluster - threshold) * 0.52 + bottomWeight * edgeX * 0.14);
+        nextCells.push({
+          x: col * pitch + 2,
+          y: row * pitch + 2,
+          baseAlpha,
+          twinkle: noise > 0.58,
+          phase: noise * Math.PI * 2,
+          speed: 0.45 + hash2(col + 19, row + 7) * 0.75,
+        });
+      }
+    }
+    cells = nextCells;
   };
-
-  new ResizeObserver(() => {
-    resize();
-    if (reducedMotion) window.requestAnimationFrame((now) => draw(now));
-  }).observe(frame);
-
-  updateColors();
-  resize();
 
   const draw = (now) => {
     context.clearRect(0, 0, width, height);
-    const preset = presets[presetIndex];
-    const values = preset.values;
-    const time = (now - animationStartedAt) * .00105;
-    const scale = Math.min(width / 400, height / 400) * preset.zoom;
-    const originX = (width - 400 * scale) / 2;
-    const originY = (height - 400 * scale) / 2;
+    const t = (now - startedAt) * 0.001;
+    const themeScale = isLight ? 0.55 : 1;
+    context.fillStyle = accentColorValue;
 
-    for (let index = pointCount; index--;) {
-      const sourceIndex = sourceIndices[index];
-      const y = sourceIndex / values.DENS;
-      const k = (values.AMP + Math.cos(sourceIndex / values.PD - time * values.PSP))
-        * Math.cos(sourceIndex / values.WIND);
-      const e = y / values.VS - values.VO;
-      const distance = Math.hypot(k, e)
-        + Math.sin(e / values.WV + time / values.WSP) - values.DOF;
-      const q = values.QA * Math.sin(k * values.QF)
-        - y / values.SP * k
-          * (values.TH + k
-            * Math.sin(Math.cos(e) * values.RF - distance * values.DPH + time));
-      const angle = distance - time;
-      const sourceX = q + values.ORB * Math.cos(angle) + values.CX;
-      const sourceY = q * Math.sin(angle) + distance * values.YS + values.CY;
-      const x = originX + sourceX * scale;
-      const pointY = originY + (sourceY + (preset.offsetY || 0)) * scale;
-
-      if (x < 0 || x > width || pointY < 0 || pointY > height) continue;
-      context.globalAlpha = index % 13 === 0 ? .48 : .27;
-      context.fillStyle = index % 19 === 0 ? accent : text;
-      const size = index % 29 === 0 ? 1.3 : .8;
-      context.fillRect(x, pointY, size, size);
+    for (let index = 0; index < cells.length; index += 1) {
+      const cell = cells[index];
+      let alpha = cell.baseAlpha;
+      if (cell.twinkle && !reducedMotion) {
+        const wave = 0.5 + 0.5 * Math.sin(t * cell.speed + cell.phase);
+        alpha *= 0.45 + wave * 1.15;
+      }
+      if (pointerActive && !reducedMotion) {
+        const d = Math.hypot(cell.x + square * 0.5 - pointerX, cell.y + square * 0.5 - pointerY);
+        if (d < 110) {
+          alpha += (1 - d / 110) * 0.24;
+        }
+      }
+      context.globalAlpha = Math.min(0.62, alpha * themeScale);
+      context.fillRect(cell.x, cell.y, square, square);
     }
-
     context.globalAlpha = 1;
   };
+
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion) return;
+    const bounds = hero.getBoundingClientRect();
+    pointerX = event.clientX - bounds.left;
+    pointerY = event.clientY - bounds.top;
+    pointerActive = true;
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    pointerActive = false;
+  });
 
   new MutationObserver(() => {
     updateColors();
@@ -1870,28 +2053,333 @@ function setupHeroRay() {
     attributeFilter: ["data-theme"],
   });
 
-  const updatePreset = () => {
-    const preset = presets[presetIndex];
-    label.textContent = `${preset.name} ${String(presetIndex + 1).padStart(2, "0")}/${String(presets.length).padStart(2, "0")}`;
-    frame.setAttribute("aria-label", `Show next parametric animation. Current: ${preset.name.toLowerCase()}`);
+  let resizeTimer = 0;
+  new ResizeObserver(() => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      rebuild();
+      draw(performance.now());
+    }, 80);
+  }).observe(hero);
+
+  updateColors();
+  rebuild();
+  draw(startedAt);
+  if (!reducedMotion) {
+    runVisibleAnimation(hero, draw, 12);
+  }
+}
+
+function setupHeroWordmark() {
+  const frame = document.querySelector(".market-hero-wordmark");
+  const canvas = frame?.querySelector(".market-hero-wordmark-canvas");
+  if (!frame || !canvas) return;
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const letters = [
+    [
+      ".######..",
+      "########.",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "########.",
+      "#######..",
+      "###......",
+      "###......",
+      "###......",
+      "###......",
+      "###......",
+      "###......",
+      "###......",
+      "###......",
+    ],
+    [
+      ".##.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "###.....",
+      "########",
+      ".#######",
+      "........",
+    ],
+    [
+      ".##...##.",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      ".#######.",
+      "..#####..",
+      ".........",
+    ],
+    [
+      "..#####..",
+      ".#######.",
+      "###...###",
+      "###...###",
+      "###...##.",
+      "###......",
+      "###......",
+      "###..####",
+      "###.#####",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      ".#######.",
+      "..#####..",
+      ".........",
+    ],
+    [
+      "#####",
+      "#####",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      ".###.",
+      "#####",
+      "#####",
+      ".....",
+    ],
+    [
+      ".##....##.",
+      "####...###",
+      "####...###",
+      "#####..###",
+      "#####..###",
+      "###.##.###",
+      "###.##.###",
+      "###.##.###",
+      "###..#####",
+      "###..#####",
+      "###...####",
+      "###...####",
+      "###....###",
+      "###....###",
+      "###....###",
+      ".##....##.",
+      "..........",
+    ],
+    [
+      "..#####..",
+      ".#######.",
+      "###...###",
+      "###...###",
+      "###...##.",
+      "###......",
+      ".######..",
+      "..######.",
+      "......###",
+      "......###",
+      ".##...###",
+      "###...###",
+      "###...###",
+      "###...###",
+      ".#######.",
+      "..#####..",
+      ".........",
+    ],
+  ];
+
+  const cells = [];
+  let cursorX = 0;
+  for (const glyph of letters) {
+    const glyphWidth = glyph[0].length;
+    for (let row = 0; row < glyph.length; row += 1) {
+      const line = glyph[row];
+      for (let col = 0; col < glyphWidth; col += 1) {
+        if (line[col] !== "#") continue;
+        const x = cursorX + col;
+        const y = row + 1;
+        const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+        cells.push({ x, y, hash });
+      }
+    }
+    cursorX += glyphWidth + 2;
+  }
+
+  const cols = cursorX - 2;
+  const rows = 18;
+  const cellSize = 12;
+  const logicalWidth = cols * cellSize;
+  const logicalHeight = rows * cellSize;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let accentColorValue = "#ff5a36";
+  let sparkColorValue = "#ffffff";
+  let isLight = false;
+  let pointerCol = -999;
+  let pointerRow = -999;
+  let pointerActive = false;
+  let pulseOrigin = -999;
+  let pulseStartedAt = 0;
+  const startedAt = performance.now();
+
+  const updateColors = () => {
+    const styles = getComputedStyle(document.documentElement);
+    isLight = document.documentElement.getAttribute("data-theme") === "light";
+    accentColorValue = styles.getPropertyValue("--accent").trim() || accentColorValue;
+    sparkColorValue = styles.getPropertyValue(isLight ? "--text" : "--heading").trim() || sparkColorValue;
   };
 
-  frame.addEventListener("click", () => {
-    presetIndex = (presetIndex + 1) % presets.length;
-    animationStartedAt = performance.now();
-    updatePreset();
-    if (!reducedMotion) {
-      canvas.animate?.([{ opacity: .25 }, { opacity: .84 }], { duration: 220, easing: "ease-out" });
-    } else {
-      draw(animationStartedAt);
+  const resize = () => {
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = logicalWidth * density;
+    canvas.height = logicalHeight * density;
+    context.setTransform(density, 0, 0, density, 0, 0);
+  };
+
+  const draw = (now) => {
+    context.clearRect(0, 0, logicalWidth, logicalHeight);
+    const t = (now - startedAt) * 0.001;
+    // Calm omarchy.org-style traveling dissolve window with organic contour
+    const sweepCycle = (t + 1.8) % 10.5;
+    const sweepActive = !reducedMotion && sweepCycle < 5.6;
+    const sweepCol = -9 + (cols + 18) * (sweepCycle / 5.6);
+    const sweepRow = 7.5 + Math.sin(sweepCycle * 1.45) * 3.8;
+
+    const pulseElapsed = (now - pulseStartedAt) * 0.001;
+    const pulseActive = !reducedMotion && pulseStartedAt > 0 && pulseElapsed < 1.3;
+    const pulseRadius = pulseElapsed * 44;
+    const bandAlpha = (row) => {
+      if (isLight) {
+        if (row <= 5) return 0.96;
+        if (row <= 7) return 0.86;
+        if (row <= 11) return 0.76;
+        if (row <= 14) return 0.64;
+        return 0.52;
+      }
+      if (row <= 5) return 0.92;
+      if (row <= 7) return 0.80;
+      if (row <= 11) return 0.67;
+      if (row <= 14) return 0.54;
+      return 0.42;
+    };
+
+    for (let index = 0; index < cells.length; index += 1) {
+      const cell = cells[index];
+      const px = cell.x * cellSize;
+      const py = cell.y * cellSize;
+      const organicJitter = Math.sin(cell.x * 0.52 + t * 0.9) * 0.16
+        + Math.cos(cell.y * 0.64 - t * 0.7) * 0.16
+        + (cell.hash - 0.5) * 0.24;
+
+      let dissolve = 0;
+      if (sweepActive) {
+        const dx = (cell.x - sweepCol) / 7.4;
+        const dy = (cell.y - sweepRow) / 7.6;
+        const d = Math.hypot(dx, dy) + organicJitter;
+        if (d < 1.12) {
+          dissolve = Math.max(dissolve, 1 - d / 1.12);
+        }
+      }
+      if (pointerActive && !reducedMotion) {
+        const d = Math.hypot((cell.x - pointerCol) / 5.8, (cell.y - pointerRow) / 5.8) + organicJitter * 0.6;
+        if (d < 1.15) {
+          dissolve = Math.max(dissolve, (1 - d / 1.15) * 1.15);
+        }
+      }
+      if (pulseActive) {
+        const band = Math.abs(Math.abs(cell.x - pulseOrigin) - pulseRadius);
+        if (band < 4.8) {
+          dissolve = Math.max(dissolve, (1 - band / 4.8) * (1 - pulseElapsed / 1.3));
+        }
+      }
+
+      if (dissolve <= 0.18) {
+        context.globalAlpha = bandAlpha(cell.y);
+        context.fillStyle = accentColorValue;
+        context.fillRect(px, py, cellSize, cellSize);
+        if (!isLight && cell.y <= 5) {
+          context.globalAlpha = 0.09;
+          context.fillStyle = sparkColorValue;
+          context.fillRect(px, py, cellSize, cellSize);
+        }
+        continue;
+      }
+
+      // Delicate 3x3 sub-pixel lace grid inside the dissolved zone
+      const flicker = Math.floor(t * 6 + cell.hash * 23);
+      for (let sy = 0; sy < 3; sy += 1) {
+        for (let sx = 0; sx < 3; sx += 1) {
+          const bit = ((cell.x * 11 + cell.y * 17 + sx * 5 + sy * 7 + flicker) % 13) / 13;
+          if (dissolve > 0.68 && bit < 0.42) continue;
+          if (dissolve > 0.38 && bit < 0.18) continue;
+          const isSpark = bit > 0.36;
+          context.fillStyle = isSpark ? sparkColorValue : accentColorValue;
+          context.globalAlpha = isSpark ? 0.82 : 0.68;
+          context.fillRect(px + sx * 4 + 1, py + sy * 4 + 1, 2, 2);
+        }
+      }
     }
+    context.globalAlpha = 1;
+  };
+
+  frame.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion) return;
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    pointerCol = ((event.clientX - bounds.left) / bounds.width) * cols;
+    pointerRow = ((event.clientY - bounds.top) / bounds.height) * rows;
+    pointerActive = true;
   });
 
-  updatePreset();
-  if (reducedMotion) {
-    draw(animationStartedAt);
-  } else {
-    runVisibleAnimation(frame, draw, 30);
+  frame.addEventListener("pointerleave", () => {
+    pointerActive = false;
+  });
+
+  frame.addEventListener("click", (event) => {
+    if (reducedMotion) return;
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width) return;
+    pulseOrigin = ((event.clientX - bounds.left) / bounds.width) * cols;
+    pulseStartedAt = performance.now();
+  });
+
+  new MutationObserver(() => {
+    updateColors();
+    if (reducedMotion) window.requestAnimationFrame((now) => draw(now));
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  updateColors();
+  resize();
+  draw(startedAt);
+  if (!reducedMotion) {
+    runVisibleAnimation(frame, draw, 24);
   }
 }
 
@@ -1899,7 +2387,8 @@ async function init() {
   renderCatalogLoading();
   setupThemeToggle();
   setupCopyButtons();
-  setupHeroRay();
+  setupHeroGrid();
+  setupHeroWordmark();
   document.addEventListener("click", () => closeVerificationTooltips());
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeVerificationTooltips();
@@ -1922,6 +2411,7 @@ async function init() {
       throw new Error("Catalog response is invalid");
     }
     state.plugins = catalog.plugins;
+    renderHeroStats();
     clearCatalogLoading();
     state.engagementEnabled = Boolean(engagementApiBaseUrl());
     restoreUrl();
@@ -2172,23 +2662,86 @@ async function init() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   });
-  viewButton.addEventListener("click", () => {
+  const enableShowAll = () => {
     const previousScrollTop = window.scrollY;
+    const wasFirstPage = !state.showAll && state.page === 1;
     state.showAll = true;
     state.page = 1;
     render({ historyMode: "push", announce: true });
+    if (wasFirstPage && showAllRendered < showAllVisible.length) {
+      appendShowAllBatch(showAllBatchSize);
+    }
     const resultLinks = grid.querySelectorAll(".plugin-card-link");
     resultLinks[pluginsPerPage]?.focus({ preventScroll: true });
     restoreViewScroll(previousScrollTop);
+  };
+  viewButton.addEventListener("click", enableShowAll);
+  viewDockPrev?.addEventListener("click", () => {
+    if (!viewDockPrev.disabled) changePage(-1);
+  });
+  viewDockNext?.addEventListener("click", () => {
+    if (!viewDockNext.disabled) changePage(1);
   });
   viewDockButton.addEventListener("click", () => {
-    state.showAll = false;
-    state.page = 1;
-    render({ historyMode: "push", announce: true });
-    focusCatalogResult();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    if (state.showAll) {
+      state.showAll = false;
+      state.page = 1;
+      render({ historyMode: "push", announce: true });
+      focusCatalogResult();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      grid.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    if (lastCatalogTotal > pluginsPerPage) {
+      enableShowAll();
+    }
   });
+  viewDockSearch?.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    window.setTimeout(() => search.focus({ preventScroll: true }), 0);
+  });
+  viewDockTop?.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    const catalogObserver = new IntersectionObserver(
+      (entries) => {
+        catalogInView = Boolean(entries[0]?.isIntersecting);
+        syncViewDock();
+      },
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" },
+    );
+    if (catalogSection) catalogObserver.observe(catalogSection);
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && state.showAll && showAllRendered < showAllVisible.length) {
+          appendShowAllBatch(showAllBatchSize);
+        }
+      },
+      { rootMargin: "1400px 0px" },
+    );
+    if (loadSentinel) loadObserver.observe(loadSentinel);
+  } else {
+    catalogInView = true;
+  }
+  let catalogScrollFrame = 0;
+  const scheduleCatalogScrollSync = () => {
+    if (catalogScrollFrame) return;
+    catalogScrollFrame = window.requestAnimationFrame(() => {
+      catalogScrollFrame = 0;
+      if (state.showAll && loadSentinel && !loadSentinel.hidden && showAllRendered < showAllVisible.length) {
+        if (loadSentinel.getBoundingClientRect().top <= window.innerHeight + 1200) {
+          appendShowAllBatch(showAllBatchSize);
+        }
+      }
+      syncViewDock();
+    });
+  };
+  window.addEventListener("scroll", scheduleCatalogScrollSync, { passive: true });
+  window.addEventListener("resize", scheduleCatalogScrollSync, { passive: true });
   window.addEventListener("popstate", () => {
     const active = document.activeElement;
     const controlFocus = catalogControlFocusToken(active);
