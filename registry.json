@@ -461271,6 +461271,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/herremig/omarchy-install-doctor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T07:55:30.979Z",
+      "listingValidatedCommit": "e3ebbc9e7ef77c82f3e39d290879eb586ab172a9",
+      "listingValidatedAt": "2026-12-01T07:55:30.979Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "herremig/omarchy-install-doctor",
+        "pluginIds": [
+          "herremig.install-doctor"
+        ],
+        "commit": "e3ebbc9e7ef77c82f3e39d290879eb586ab172a9",
+        "checkedAt": "2026-12-01T07:55:30.761Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "herremig/omarchy-install-doctor",
+        "pluginIds": [
+          "herremig.install-doctor"
+        ],
+        "commit": "e3ebbc9e7ef77c82f3e39d290879eb586ab172a9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T07:55:30.761Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-28T10:42:16.599Z",
+        "requestEventId": 37798693161,
+        "requestedAt": "2026-12-01T07:51:31Z",
+        "reviewedAt": "2026-12-01T07:55:30.761Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "herremig.install-doctor": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
