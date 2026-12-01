@@ -459743,6 +459743,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/shaneanders/omarchy-fronius",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T15:31:57.033Z",
+      "listingValidatedCommit": "cb8b0cab409e1b23518b7f3aa2a7cf70c219f2a3",
+      "listingValidatedAt": "2026-12-01T15:31:57.033Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "shaneanders/omarchy-fronius",
+        "pluginIds": [
+          "io.github.shaneanders.fronius"
+        ],
+        "commit": "cb8b0cab409e1b23518b7f3aa2a7cf70c219f2a3",
+        "checkedAt": "2026-12-01T15:31:56.821Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.shaneanders.fronius": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
