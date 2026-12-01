@@ -272553,8 +272553,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:36:36.138Z",
-      "listingValidatedCommit": "db903fb424fb9830643cad2a356e066bf66bddd1",
-      "listingValidatedAt": "2026-10-13T01:38:09.605Z",
+      "listingValidatedCommit": "588f6af428f6a69dc2d2971b48a2456e3619bb08",
+      "listingValidatedAt": "2026-12-01T04:42:58.009Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -272563,12 +272563,14 @@
         "pluginIds": [
           "foamy.notification-center"
         ],
-        "commit": "db903fb424fb9830643cad2a356e066bf66bddd1",
-        "checkedAt": "2026-10-13T01:38:09.605Z",
-        "outcome": "passed",
+        "commit": "588f6af428f6a69dc2d2971b48a2456e3619bb08",
+        "checkedAt": "2026-12-01T04:42:58.009Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
       },
       "plugins": {
         "foamy.notification-center": {
@@ -272700,8 +272702,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "db903fb424fb9830643cad2a356e066bf66bddd1",
+          "validatedAt": "2026-10-13T01:38:09.605Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T04:42:58.009Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-notification-center",
+            "pluginIds": [
+              "foamy.notification-center"
+            ],
+            "commit": "db903fb424fb9830643cad2a356e066bf66bddd1",
+            "checkedAt": "2026-10-13T01:38:09.605Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-notification-center",
+        "pluginIds": [
+          "foamy.notification-center"
+        ],
+        "commit": "588f6af428f6a69dc2d2971b48a2456e3619bb08",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T04:42:58.009Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-16T09:46:12.556Z",
+        "requestEventId": 37781557767,
+        "requestedAt": "2026-12-01T03:54:28Z",
+        "reviewedAt": "2026-12-01T04:42:58.009Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/foamrider/foamy-syncthing",
