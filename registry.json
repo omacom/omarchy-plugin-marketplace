@@ -458817,6 +458817,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sysrex/omarchy-ilsole24",
+      "type": "plugin-source",
+      "addedAt": "2026-12-01",
+      "listedAt": "2026-12-01T02:22:38.315Z",
+      "listingValidatedCommit": "516b48f0bd7a6d0d4d24d4089fc210452407ed63",
+      "listingValidatedAt": "2026-12-01T02:22:38.315Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sysrex/omarchy-ilsole24",
+        "pluginIds": [
+          "io.github.sysrex.sole-reader"
+        ],
+        "commit": "516b48f0bd7a6d0d4d24d4089fc210452407ed63",
+        "checkedAt": "2026-12-01T02:22:38.144Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sysrex/omarchy-ilsole24",
+        "pluginIds": [
+          "io.github.sysrex.sole-reader"
+        ],
+        "commit": "516b48f0bd7a6d0d4d24d4089fc210452407ed63",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T02:22:38.144Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T16:06:08.621Z",
+        "requestEventId": 37774768639,
+        "requestedAt": "2026-12-01T02:14:43Z",
+        "reviewedAt": "2026-12-01T02:22:38.144Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.sysrex.sole-reader": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
