@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20260920-05";
-import { repositoryPublisher } from "./search.js?v=20261123-01";
+import { repositoryPublisher } from "./search.js?v=20261201-01";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -62,6 +62,7 @@ export function legibleColor(color, surface, minimum = 3) {
 
 const taxonomyTagNames = Object.freeze({
   ai: "AI",
+  finance: "Finance",
   games: "Games",
   launcher: "Launcher",
   media: "Media",
