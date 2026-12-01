@@ -272116,8 +272116,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:15:17.959Z",
-      "listingValidatedCommit": "b8c512d7313d499dc2d8a2129ac6549972914a96",
-      "listingValidatedAt": "2026-10-09T11:13:54.892Z",
+      "listingValidatedCommit": "cbebcb91a0ca5497092ca7be8c02e6573ca19483",
+      "listingValidatedAt": "2026-12-01T05:00:47.744Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -272126,12 +272126,15 @@
         "pluginIds": [
           "foamy.lock"
         ],
-        "commit": "b8c512d7313d499dc2d8a2129ac6549972914a96",
-        "checkedAt": "2026-10-09T11:13:54.892Z",
-        "outcome": "passed",
+        "commit": "cbebcb91a0ca5497092ca7be8c02e6573ca19483",
+        "checkedAt": "2026-12-01T05:00:47.744Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege"
+        ]
       },
       "plugins": {
         "foamy.lock": {
@@ -272183,8 +272186,50 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "b8c512d7313d499dc2d8a2129ac6549972914a96",
+          "validatedAt": "2026-10-09T11:13:54.892Z",
+          "branch": "main",
+          "supersededAt": "2026-12-01T05:00:47.744Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-lock",
+            "pluginIds": [
+              "foamy.lock"
+            ],
+            "commit": "b8c512d7313d499dc2d8a2129ac6549972914a96",
+            "checkedAt": "2026-10-09T11:13:54.892Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-lock",
+        "pluginIds": [
+          "foamy.lock"
+        ],
+        "commit": "cbebcb91a0ca5497092ca7be8c02e6573ca19483",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-01T05:00:47.744Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T03:36:05.648Z",
+        "requestEventId": 37782440955,
+        "requestedAt": "2026-12-01T04:07:50Z",
+        "reviewedAt": "2026-12-01T05:00:47.744Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/foamrider/foamy-github",
