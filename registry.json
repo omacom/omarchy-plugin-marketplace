@@ -425194,8 +425194,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-13",
       "listedAt": "2026-11-13T15:50:46.278Z",
-      "listingValidatedCommit": "42ecb0d7eacde60cf66d7719700670264b268470",
-      "listingValidatedAt": "2026-11-13T15:50:46.278Z",
+      "listingValidatedCommit": "f8670055aa98fb5a4c17657d2f110c60e984dc10",
+      "listingValidatedAt": "2026-12-02T08:11:43.439Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -425204,8 +425204,8 @@
         "pluginIds": [
           "corico.minipantalla"
         ],
-        "commit": "42ecb0d7eacde60cf66d7719700670264b268470",
-        "checkedAt": "2026-11-13T15:50:46.060Z",
+        "commit": "f8670055aa98fb5a4c17657d2f110c60e984dc10",
+        "checkedAt": "2026-12-02T08:11:43.438Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -425214,29 +425214,6 @@
           "service-management",
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "coricogit/omarchy-mini-screen",
-        "pluginIds": [
-          "corico.minipantalla"
-        ],
-        "commit": "42ecb0d7eacde60cf66d7719700670264b268470",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-13T15:50:46.060Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-13T15:34:10.337Z",
-        "requestEventId": 36045959458,
-        "requestedAt": "2026-11-13T15:45:27Z",
-        "reviewedAt": "2026-11-13T15:50:46.060Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "corico.minipantalla": {
@@ -425251,7 +425228,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "coricogit/omarchy-mini-screen",
+        "pluginIds": [
+          "corico.minipantalla"
+        ],
+        "commit": "f8670055aa98fb5a4c17657d2f110c60e984dc10",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T08:11:43.438Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T08:07:58.957Z",
+        "requestEventId": 37931640691,
+        "requestedAt": "2026-12-02T08:09:38Z",
+        "reviewedAt": "2026-12-02T08:11:43.439Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "42ecb0d7eacde60cf66d7719700670264b268470",
+          "validatedAt": "2026-11-13T15:50:46.278Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T08:11:43.439Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "coricogit/omarchy-mini-screen",
+            "pluginIds": [
+              "corico.minipantalla"
+            ],
+            "commit": "42ecb0d7eacde60cf66d7719700670264b268470",
+            "checkedAt": "2026-11-13T15:50:46.060Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "coricogit/omarchy-mini-screen",
+            "pluginIds": [
+              "corico.minipantalla"
+            ],
+            "commit": "42ecb0d7eacde60cf66d7719700670264b268470",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-13T15:50:46.060Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-13T15:34:10.337Z",
+            "requestEventId": 36045959458,
+            "requestedAt": "2026-11-13T15:45:27Z",
+            "reviewedAt": "2026-11-13T15:50:46.060Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/chillerno1/omarchy-cliproxy-usage",
