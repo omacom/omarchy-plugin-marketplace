@@ -453,6 +453,14 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
   return checks;
 }
 
+export const nonRuntimeCompatDirPattern = /(?:^|\/)(?:\.github|test|tests|fixtures|node_modules|demo|demos|example|examples|docs|doc|mock|mocks|harness)\//i;
+
+export function isExcludedCompatQmlPath(relativePath, entryPointPaths = null) {
+  const normalized = String(relativePath || "").replace(/^\.\//, "");
+  if (entryPointPaths && entryPointPaths.has(normalized)) return false;
+  return nonRuntimeCompatDirPattern.test(normalized);
+}
+
 export function normalizeManifestPath(value) {
   const raw = String(value || "").trim().replace(/^\.\//, "");
   if (!raw || raw === "manifest.json") return "manifest.json";

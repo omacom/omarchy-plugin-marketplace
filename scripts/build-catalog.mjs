@@ -26,7 +26,11 @@ import {
   sourceRepositoryPluginIds,
   validateRegistryRepositoryMigrations,
 } from "./repository-identity.mjs";
-import { checkQmlCompatibility } from "../site/assets/js/compat-check.js";
+import {
+  checkQmlCompatibility,
+  isExcludedCompatQmlPath,
+  nonRuntimeCompatDirPattern,
+} from "../site/assets/js/compat-check.js";
 
 export { parseGitHubRepository } from "./github-repository.mjs";
 
@@ -1543,7 +1547,6 @@ function suitePlugin(source, context, preview) {
 
 const omarchyCompatMaxQmlFiles = 120;
 const omarchyCompatMaxBytes = 256 * 1024;
-const omarchyCompatExcludedPath = /(?:^|\/)(?:\.github|test|tests|fixtures|node_modules)\//i;
 
 export async function inspectPluginOmarchyCompat(context, manifest, manifestPath, {
   treeIncomplete = false,
@@ -1556,18 +1559,35 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
       .map((value) => value.replace(/^\.\//, "")),
   );
   const candidates = [];
+  const seenRelativePaths = new Set();
   let oversizedCount = 0;
 
   for (const entry of context?.tree || []) {
     if (!isBlob(entry) || typeof entry.path !== "string") continue;
     if (dirPrefix && !entry.path.startsWith(dirPrefix)) continue;
     const relativePath = dirPrefix ? entry.path.slice(dirPrefix.length) : entry.path;
-    if (!/\.qml$/i.test(relativePath) || omarchyCompatExcludedPath.test(relativePath)) continue;
+    if (!/\.qml$/i.test(relativePath) || isExcludedCompatQmlPath(relativePath, entryPointPaths)) continue;
+    seenRelativePaths.add(relativePath);
     if (entry.size && entry.size > omarchyCompatMaxBytes) {
       oversizedCount += 1;
       continue;
     }
     candidates.push({ fullPath: entry.path, relativePath });
+  }
+
+  for (const entryPoint of entryPointPaths) {
+    if (
+      !/\.qml$/i.test(entryPoint)
+      || entryPoint.startsWith("/")
+      || entryPoint.includes("..")
+      || /[\\:\r\n\0]/.test(entryPoint)
+      || seenRelativePaths.has(entryPoint)
+    ) continue;
+    seenRelativePaths.add(entryPoint);
+    candidates.push({
+      fullPath: `${dirPrefix}${entryPoint}`,
+      relativePath: entryPoint,
+    });
   }
 
   if (!candidates.length) return null;
@@ -2600,7 +2620,7 @@ function flattenGraphqlTree(treeNode, prefix = "") {
         size: Number(child.object?.byteSize) || 0,
       });
     } else if (child.type === "tree") {
-      if (omarchyCompatExcludedPath.test(`${path}/`)) continue;
+      if (nonRuntimeCompatDirPattern.test(`${path}/`)) continue;
       if (Array.isArray(child.object?.entries)) {
         const nested = flattenGraphqlTree(child.object, path);
         entries.push(...nested.entries);

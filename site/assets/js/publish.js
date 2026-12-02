@@ -6,13 +6,14 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261202-01";
+} from "./shared.js?v=20261202-02";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
+  isExcludedCompatQmlPath,
   normalizeManifestPath,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261202-01";
+} from "./compat-check.js?v=20261202-02";
 
 setupThemeToggle();
 setupCopyButtons();
@@ -61,7 +62,17 @@ function selectFilesToScan(treeEntries, manifest, manifestPath = "manifest.json"
     : "";
   const allBlobs = treeEntries.filter((entry) => entry && entry.type === "blob" && entry.path);
   const inPluginScope = (path) => !dirPrefix || path.startsWith(dirPrefix);
-  const isCandidateQml = (path) => inPluginScope(path) && /\.qml$/i.test(path) && !/(?:^|\/)(?:\.github|test|tests|fixtures|node_modules)\//i.test(path);
+  const relativeEntryPointPaths = new Set(
+    Object.values(manifest?.entryPoints || {})
+      .filter((value) => typeof value === "string")
+      .map((value) => value.replace(/^\.\//, "")),
+  );
+  const entryPointPaths = new Set([...relativeEntryPointPaths].map((value) => `${dirPrefix}${value}`));
+  const isCandidateQml = (path) => {
+    if (!inPluginScope(path) || !/\.qml$/i.test(path)) return false;
+    const relativePath = dirPrefix ? path.slice(dirPrefix.length) : path;
+    return !isExcludedCompatQmlPath(relativePath, relativeEntryPointPaths);
+  };
   const isCandidateScript = (path) => inPluginScope(path) && /(?:^|\/)(?:install|setup|uninstall|build)[^/]*\.sh$|\.sh$/i.test(path) && !/(?:^|\/)(?:test|tests|fixtures)\//i.test(path);
   const isRootReadme = (path) => /^readme(?:\.[a-z0-9]+)?$/i.test(path);
 
@@ -70,11 +81,6 @@ function selectFilesToScan(treeEntries, manifest, manifestPath = "manifest.json"
     .map((entry) => entry.path);
 
   const blobs = allBlobs.filter((entry) => !entry.size || entry.size <= maxFetchedBytes);
-  const entryPointPaths = new Set(
-    Object.values(manifest?.entryPoints || {})
-      .filter((value) => typeof value === "string")
-      .map((value) => `${dirPrefix}${value.replace(/^\.\//, "")}`),
-  );
 
   const allQmlCandidates = blobs
     .filter((entry) => isCandidateQml(entry.path))
