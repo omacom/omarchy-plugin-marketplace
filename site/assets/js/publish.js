@@ -6,13 +6,13 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261201-04";
+} from "./shared.js?v=20261202-01";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
   normalizeManifestPath,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261201-04";
+} from "./compat-check.js?v=20261202-01";
 
 setupThemeToggle();
 setupCopyButtons();

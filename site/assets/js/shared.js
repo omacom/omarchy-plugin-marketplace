@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20261201-02";
-import { repositoryPublisher } from "./search.js?v=20261201-04";
+import { repositoryPublisher } from "./search.js?v=20261202-01";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -1186,4 +1186,25 @@ export function starIcon() {
 
 export function clockIcon() {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>';
+}
+
+export function xMarkIcon(className = "x-share-icon") {
+  return `<svg class="${escapeHtml(className)}" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+}
+
+export function pluginShareIntentUrl(plugin) {
+  const id = String(plugin?.id || "").trim();
+  const url = id
+    ? `https://plugins.omarchy.org/plugin.html?id=${encodeURIComponent(id)}`
+    : "https://plugins.omarchy.org/";
+  const name = String(plugin?.name || id || "this Omarchy plugin").trim();
+  const rawAuthor = String(plugin?.author || "").replace(/^@+/, "").trim();
+  const by = rawAuthor && !plugin?.builtIn ? ` by ${rawAuthor}` : "";
+  const summary = String(plugin?.description || "").replace(/\s+/g, " ").trim();
+  const shortSummary = summary.length > 110 ? `${summary.slice(0, 107).trimEnd()}…` : summary;
+  const text = shortSummary
+    ? `${name}${by} — ${shortSummary} #Omarchy`
+    : `Check out ${name}${by} on Omarchy Plugins #Omarchy`;
+  const params = new URLSearchParams({ text, url });
+  return `https://x.com/intent/post?${params.toString()}`;
 }

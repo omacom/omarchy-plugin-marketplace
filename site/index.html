@@ -19,7 +19,7 @@
     <meta name="twitter:image:alt" content="discover omarchy plugins">
     <title>Browse Plugins | Omarchy Plugins</title>
     <link rel="icon" href="favicon.svg?v=20261201-02" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201-04">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261202-01">
     <script>(function(){var t=null;try{t=localStorage.getItem("omarchy-theme")}catch(e){}document.documentElement.dataset.theme=/^[a-z0-9-]{1,32}$/.test(t||"")?t:"hackerman";})();</script>
   </head>
   <body class="marketplace-page home-page">
@@ -63,6 +63,8 @@
             <p class="market-hero-sublink">
               <span id="hero-author-stat" class="market-hero-stat"><strong>—</strong> authors</span>
               <span id="hero-author-sep" aria-hidden="true">·</span>
+              <a id="hero-discover-link" href="?view=discover#catalog">Discover plugins <span aria-hidden="true">→</span></a>
+              <span aria-hidden="true">·</span>
               <a href="publish.html#check-plugin">Check a plugin (4.5 / 4.6+) <span aria-hidden="true">→</span></a>
             </p>
           </div>
@@ -112,6 +114,7 @@
             <div id="catalog-view-mode" class="catalog-view-mode" role="group" aria-label="Catalog layout">
               <button type="button" data-view="cards" aria-pressed="true">Cards</button>
               <button type="button" data-view="split" aria-pressed="false">Split view</button>
+              <button type="button" data-view="discover" aria-pressed="false" aria-label="Discover (Beta)">Discover<span class="view-mode-badge" aria-hidden="true">Beta</span></button>
             </div>
             <p><span id="plugin-count">—</span> <span id="plugin-count-label">community plugins</span><span id="plugin-authors" hidden> · <span id="plugin-author-count"></span> authors</span></p>
           </div>
@@ -189,6 +192,58 @@
             </section>
           </aside>
         </div>
+        <div id="catalog-discover" class="catalog-discover" hidden>
+          <div class="discover-ask">
+            <div class="discover-ask-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <label class="sr-only" for="discover-ask-input">Describe the plugin you are looking for</label>
+              <input id="discover-ask-input" type="search" placeholder='Describe what you want… e.g. "minimize windows in bar" or "github repos, actions & agents"' maxlength="240" autocomplete="off" spellcheck="false">
+              <button id="discover-ask-clear" class="discover-ask-clear" type="button" aria-label="Clear description" hidden>×</button>
+            </div>
+            <div id="discover-ask-examples" class="discover-ask-examples" aria-label="Suggested searches"></div>
+          </div>
+          <div class="discover-toolbar">
+            <div id="discover-topics" class="discover-topics" role="group" aria-label="Discover topics"></div>
+            <div class="discover-toolbar-right">
+              <button id="discover-compat" class="discover-compat active" type="button" aria-pressed="true">
+                <span class="compat-check" aria-hidden="true"></span><span>Compatible</span>
+              </button>
+              <button id="discover-saved-tab" class="discover-saved-btn" type="button" aria-pressed="false">
+                <span>Saved</span><span id="discover-saved-count">0</span>
+              </button>
+              <button id="discover-saved-clear" class="discover-saved-clear" type="button" aria-label="Clear all saved plugins" hidden>Clear</button>
+              <button id="discover-shuffle" class="discover-shuffle-btn" type="button" aria-label="Shuffle plugins">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.5h2v2M13.5 2.5 9.8 6.2M2.5 11.5h2.3l5-5h3.7M11.5 13.5h2v-2M13.5 13.5 9.8 9.8M2.5 4.5h2.3l2.2 2.2"/></svg>
+                <span>Shuffle</span>
+              </button>
+            </div>
+          </div>
+          <div class="discover-stage-shell">
+            <button id="discover-prev" class="discover-edge-btn discover-edge-prev" type="button" aria-label="Previous plugin">‹</button>
+            <div id="discover-stage" class="discover-stage"></div>
+            <button id="discover-next" class="discover-edge-btn discover-edge-next" type="button" aria-label="Next plugin">›</button>
+          </div>
+          <div class="discover-upnext">
+            <div class="discover-upnext-head">
+              <span class="discover-upnext-label">Up next</span>
+              <span class="discover-upnext-meta">
+                <span class="discover-keys" aria-hidden="true">← / → browse · R shuffle · S save</span>
+                <span id="discover-counter" class="discover-counter"></span>
+              </span>
+            </div>
+            <div id="discover-strip" class="discover-strip"></div>
+          </div>
+        </div>
+        <div id="intent-fallback" class="intent-fallback" hidden>
+          <div class="intent-fallback-head">
+            <div>
+              <span class="intent-fallback-kicker">Smart match</span>
+              <p id="intent-fallback-summary"></p>
+            </div>
+            <button id="intent-open-discover" class="button market-secondary" type="button">Compare in Discover →</button>
+          </div>
+          <div id="intent-fallback-grid" class="plugin-grid market-plugin-grid"></div>
+        </div>
         <div id="empty-state" class="empty-state" hidden>
           <h3>No plugins found</h3>
           <p>Try another search or clear the active filters.</p>
@@ -259,7 +314,8 @@
       <a href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="m8 7 8-1M7 9l4 7m6-8-4 8"/></svg>Explore</a>
       <a href="publish.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Publish</a>
     </nav>
+    <dialog class="preview-lightbox" id="discover-lightbox" aria-label="Plugin preview"></dialog>
     <div class="toast" id="toast" role="status" aria-live="polite">Command copied</div>
-    <script type="module" src="assets/js/app.js?v=20261201-04"></script>
+    <script type="module" src="assets/js/app.js?v=20261202-01"></script>
   </body>
 </html>
