@@ -439249,8 +439249,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T17:40:02.199Z",
-      "listingValidatedCommit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
-      "listingValidatedAt": "2026-11-20T17:40:02.199Z",
+      "listingValidatedCommit": "f178f25d3b7e8d75eedf5bb2564d95edded58f64",
+      "listingValidatedAt": "2026-12-02T07:30:35.725Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -439259,35 +439259,14 @@
         "pluginIds": [
           "sliday.vizamp"
         ],
-        "commit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
-        "checkedAt": "2026-11-20T17:40:01.999Z",
+        "commit": "f178f25d3b7e8d75eedf5bb2564d95edded58f64",
+        "checkedAt": "2026-12-02T07:30:35.725Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sliday/vizamp",
-        "pluginIds": [
-          "sliday.vizamp"
-        ],
-        "commit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-20T17:40:01.999Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-20T17:34:39.815Z",
-        "requestEventId": 36796063921,
-        "requestedAt": "2026-11-20T17:39:26Z",
-        "reviewedAt": "2026-11-20T17:40:01.999Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sliday.vizamp": {
@@ -439303,7 +439282,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sliday/vizamp",
+        "pluginIds": [
+          "sliday.vizamp"
+        ],
+        "commit": "f178f25d3b7e8d75eedf5bb2564d95edded58f64",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T07:30:35.725Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-20T19:41:55.903Z",
+        "requestEventId": 37928281753,
+        "requestedAt": "2026-12-02T07:29:53Z",
+        "reviewedAt": "2026-12-02T07:30:35.725Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
+          "validatedAt": "2026-11-20T17:40:02.199Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T07:30:35.725Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sliday/vizamp",
+            "pluginIds": [
+              "sliday.vizamp"
+            ],
+            "commit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
+            "checkedAt": "2026-11-20T17:40:01.999Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sliday/vizamp",
+            "pluginIds": [
+              "sliday.vizamp"
+            ],
+            "commit": "0c19cc8eb0dcdfe33fc97af3602129cec833bfa1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-20T17:40:01.999Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-20T17:34:39.815Z",
+            "requestEventId": 36796063921,
+            "requestedAt": "2026-11-20T17:39:26Z",
+            "reviewedAt": "2026-11-20T17:40:01.999Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sorydi3/kindle-send",
