@@ -430585,8 +430585,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-15",
       "listedAt": "2026-11-15T21:13:39.996Z",
-      "listingValidatedCommit": "0393dfe610058b26741eb42764e4bb96ce190724",
-      "listingValidatedAt": "2026-11-15T21:13:39.996Z",
+      "listingValidatedCommit": "562ac7dbe0a3894d960a2487ac723b6c96ffd6e6",
+      "listingValidatedAt": "2026-12-02T06:53:00.106Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -430595,8 +430595,8 @@
         "pluginIds": [
           "yapm"
         ],
-        "commit": "0393dfe610058b26741eb42764e4bb96ce190724",
-        "checkedAt": "2026-11-15T21:13:39.789Z",
+        "commit": "562ac7dbe0a3894d960a2487ac723b6c96ffd6e6",
+        "checkedAt": "2026-12-02T06:53:00.106Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -430604,28 +430604,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "z1z0r/yapm",
-        "pluginIds": [
-          "yapm"
-        ],
-        "commit": "0393dfe610058b26741eb42764e4bb96ce190724",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-15T21:13:39.789Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-15T21:06:32.387Z",
-        "requestEventId": 36214924682,
-        "requestedAt": "2026-11-15T21:13:09Z",
-        "reviewedAt": "2026-11-15T21:13:39.789Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "yapm": {
@@ -430637,7 +430615,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "z1z0r/yapm",
+        "pluginIds": [
+          "yapm"
+        ],
+        "commit": "562ac7dbe0a3894d960a2487ac723b6c96ffd6e6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T06:53:00.106Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T06:47:28.217Z",
+        "requestEventId": 37925321387,
+        "requestedAt": "2026-12-02T06:52:08Z",
+        "reviewedAt": "2026-12-02T06:53:00.106Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0393dfe610058b26741eb42764e4bb96ce190724",
+          "validatedAt": "2026-11-15T21:13:39.996Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T06:53:00.106Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "z1z0r/yapm",
+            "pluginIds": [
+              "yapm"
+            ],
+            "commit": "0393dfe610058b26741eb42764e4bb96ce190724",
+            "checkedAt": "2026-11-15T21:13:39.789Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "z1z0r/yapm",
+            "pluginIds": [
+              "yapm"
+            ],
+            "commit": "0393dfe610058b26741eb42764e4bb96ce190724",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-15T21:13:39.789Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-15T21:06:32.387Z",
+            "requestEventId": 36214924682,
+            "requestedAt": "2026-11-15T21:13:09Z",
+            "reviewedAt": "2026-11-15T21:13:39.789Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/imranZERO/omarchy-wspaces",
