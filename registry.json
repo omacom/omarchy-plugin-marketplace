@@ -413661,8 +413661,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-06",
       "listedAt": "2026-11-06T00:56:04.260Z",
-      "listingValidatedCommit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
-      "listingValidatedAt": "2026-11-06T00:56:04.260Z",
+      "listingValidatedCommit": "8a897d98398c2b33c9063d6da2c1019982f10623",
+      "listingValidatedAt": "2026-12-02T04:50:09.576Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -413671,35 +413671,14 @@
         "pluginIds": [
           "ubruckhaus.maprisma-launcher"
         ],
-        "commit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
-        "checkedAt": "2026-11-06T00:56:04.078Z",
+        "commit": "8a897d98398c2b33c9063d6da2c1019982f10623",
+        "checkedAt": "2026-12-02T04:50:09.576Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "maprisma/omarchy-maprisma-launcher",
-        "pluginIds": [
-          "ubruckhaus.maprisma-launcher"
-        ],
-        "commit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-06T00:56:04.078Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-06T00:09:23.637Z",
-        "requestEventId": 35302661236,
-        "requestedAt": "2026-11-06T00:55:29Z",
-        "reviewedAt": "2026-11-06T00:56:04.079Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "ubruckhaus.maprisma-launcher": {
@@ -413715,7 +413694,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maprisma/omarchy-maprisma-launcher",
+        "pluginIds": [
+          "ubruckhaus.maprisma-launcher"
+        ],
+        "commit": "8a897d98398c2b33c9063d6da2c1019982f10623",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T04:50:09.576Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-14T19:16:49.147Z",
+        "requestEventId": 37916729335,
+        "requestedAt": "2026-12-02T04:49:16Z",
+        "reviewedAt": "2026-12-02T04:50:09.576Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
+          "validatedAt": "2026-11-06T00:56:04.260Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T04:50:09.576Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "maprisma/omarchy-maprisma-launcher",
+            "pluginIds": [
+              "ubruckhaus.maprisma-launcher"
+            ],
+            "commit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
+            "checkedAt": "2026-11-06T00:56:04.078Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "maprisma/omarchy-maprisma-launcher",
+            "pluginIds": [
+              "ubruckhaus.maprisma-launcher"
+            ],
+            "commit": "849cc7e0a8b072b11863b930f4080a3cb980fe35",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-06T00:56:04.078Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-06T00:09:23.637Z",
+            "requestEventId": 35302661236,
+            "requestedAt": "2026-11-06T00:55:29Z",
+            "reviewedAt": "2026-11-06T00:56:04.079Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/KamradSmeshnyavy/omarchy-dotmatrix-agents",
