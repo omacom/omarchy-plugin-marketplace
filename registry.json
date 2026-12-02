@@ -435649,8 +435649,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T11:38:07.364Z",
-      "listingValidatedCommit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
-      "listingValidatedAt": "2026-11-19T11:38:07.364Z",
+      "listingValidatedCommit": "ee8d0c767378c719b68e429833913149d070ca2a",
+      "listingValidatedAt": "2026-12-02T07:11:17.768Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -435659,8 +435659,8 @@
         "pluginIds": [
           "io.github.grenyx42.modelmanager"
         ],
-        "commit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
-        "checkedAt": "2026-11-19T11:38:07.158Z",
+        "commit": "ee8d0c767378c719b68e429833913149d070ca2a",
+        "checkedAt": "2026-12-02T07:11:17.768Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -435669,29 +435669,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "grenyx42/modelmanager",
-        "pluginIds": [
-          "io.github.grenyx42.modelmanager"
-        ],
-        "commit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-19T11:38:07.158Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-18T22:40:16.613Z",
-        "requestEventId": 36642252008,
-        "requestedAt": "2026-11-19T11:20:43Z",
-        "reviewedAt": "2026-11-19T11:38:07.158Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.grenyx42.modelmanager": {
@@ -435707,7 +435684,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "grenyx42/modelmanager",
+        "pluginIds": [
+          "io.github.grenyx42.modelmanager"
+        ],
+        "commit": "ee8d0c767378c719b68e429833913149d070ca2a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T07:11:17.768Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-26T01:53:17.330Z",
+        "requestEventId": 37926745644,
+        "requestedAt": "2026-12-02T07:10:23Z",
+        "reviewedAt": "2026-12-02T07:11:17.768Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
+          "validatedAt": "2026-11-19T11:38:07.364Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T07:11:17.768Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "grenyx42/modelmanager",
+            "pluginIds": [
+              "io.github.grenyx42.modelmanager"
+            ],
+            "commit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
+            "checkedAt": "2026-11-19T11:38:07.158Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "grenyx42/modelmanager",
+            "pluginIds": [
+              "io.github.grenyx42.modelmanager"
+            ],
+            "commit": "51f21a3d4c2b24b3408b388774daa16099194a8b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-19T11:38:07.158Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-18T22:40:16.613Z",
+            "requestEventId": 36642252008,
+            "requestedAt": "2026-11-19T11:20:43Z",
+            "reviewedAt": "2026-11-19T11:38:07.158Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/iammhador/omarchy-claude-pulse",
