@@ -246807,8 +246807,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T17:42:37.107Z",
-      "listingValidatedCommit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
-      "listingValidatedAt": "2026-10-12T23:06:56.850Z",
+      "listingValidatedCommit": "14bf41c43fc20c3e5e91e0bd1311f3b542f8ff71",
+      "listingValidatedAt": "2026-12-02T06:46:08.863Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -246817,12 +246817,14 @@
         "pluginIds": [
           "io.github.manateelazycat.fcitx-status"
         ],
-        "commit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
-        "checkedAt": "2026-10-12T23:06:56.850Z",
+        "commit": "14bf41c43fc20c3e5e91e0bd1311f3b542f8ff71",
+        "checkedAt": "2026-12-02T06:46:08.863Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "privilege",
+          "package-manager",
           "service-management"
         ]
       },
@@ -246923,6 +246925,49 @@
             "reviewedAt": "2026-10-04T11:53:58.885Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
+          "validatedAt": "2026-10-12T23:06:56.850Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T06:46:08.863Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "manateelazycat/omarchy-fctix-status",
+            "pluginIds": [
+              "io.github.manateelazycat.fcitx-status"
+            ],
+            "commit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
+            "checkedAt": "2026-10-12T23:06:56.850Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "manateelazycat/omarchy-fctix-status",
+            "pluginIds": [
+              "io.github.manateelazycat.fcitx-status"
+            ],
+            "commit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-12T23:06:56.850Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-12T18:36:21.693Z",
+            "requestEventId": 33087039176,
+            "requestedAt": "2026-10-12T23:05:01Z",
+            "reviewedAt": "2026-10-12T23:06:56.850Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -246931,19 +246976,21 @@
         "pluginIds": [
           "io.github.manateelazycat.fcitx-status"
         ],
-        "commit": "bf2ace93fe6be23afd7aa7e20926028dce2dd219",
+        "commit": "14bf41c43fc20c3e5e91e0bd1311f3b542f8ff71",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-12T23:06:56.850Z",
+        "baselineCheckedAt": "2026-12-02T06:46:08.863Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
+          "privilege",
+          "package-manager",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-12T18:36:21.693Z",
-        "requestEventId": 33087039176,
-        "requestedAt": "2026-10-12T23:05:01Z",
-        "reviewedAt": "2026-10-12T23:06:56.850Z",
+        "reviewedBaselineCheckedAt": "2026-11-21T16:30:59.618Z",
+        "requestEventId": 37924827579,
+        "requestedAt": "2026-12-02T06:45:37Z",
+        "reviewedAt": "2026-12-02T06:46:08.863Z",
         "reviewer": "HANCORE-linux"
       }
     },
