@@ -203043,8 +203043,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T01:18:03.627Z",
-      "listingValidatedCommit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
-      "listingValidatedAt": "2026-10-01T03:38:04.587Z",
+      "listingValidatedCommit": "2bca012bc5e6286715e0b850ec4c817c07a6f667",
+      "listingValidatedAt": "2026-12-02T00:57:39.052Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -203053,8 +203053,8 @@
         "pluginIds": [
           "io.github.kevincardwell.omasonyxm3"
         ],
-        "commit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
-        "checkedAt": "2026-10-01T03:38:04.587Z",
+        "commit": "2bca012bc5e6286715e0b850ec4c817c07a6f667",
+        "checkedAt": "2026-12-02T00:57:39.052Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -203076,31 +203076,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kevincardwell/omarchy-sony-xm3",
-        "pluginIds": [
-          "io.github.kevincardwell.omasonyxm3"
-        ],
-        "commit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T03:38:04.587Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-23T06:06:38.254Z",
-        "requestEventId": 32219649955,
-        "requestedAt": "2026-10-01T03:37:36Z",
-        "reviewedAt": "2026-10-01T03:38:04.587Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -203153,8 +203128,84 @@
             "reviewedAt": "2026-09-16T01:18:03.540Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
+          "validatedAt": "2026-10-01T03:38:04.587Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T00:57:39.052Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kevincardwell/omarchy-sony-xm3",
+            "pluginIds": [
+              "io.github.kevincardwell.omasonyxm3"
+            ],
+            "commit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
+            "checkedAt": "2026-10-01T03:38:04.587Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kevincardwell/omarchy-sony-xm3",
+            "pluginIds": [
+              "io.github.kevincardwell.omasonyxm3"
+            ],
+            "commit": "08361f3306d25e3d38d15dfc9357e2739a4f1890",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-01T03:38:04.587Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-23T06:06:38.254Z",
+            "requestEventId": 32219649955,
+            "requestedAt": "2026-10-01T03:37:36Z",
+            "reviewedAt": "2026-10-01T03:38:04.587Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kevincardwell/omarchy-sony-xm3",
+        "pluginIds": [
+          "io.github.kevincardwell.omasonyxm3"
+        ],
+        "commit": "2bca012bc5e6286715e0b850ec4c817c07a6f667",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T00:57:39.052Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-10-27T19:40:20.944Z",
+        "requestEventId": 37901047624,
+        "requestedAt": "2026-12-02T00:57:06Z",
+        "reviewedAt": "2026-12-02T00:57:39.052Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/marcho78/omarchy-lockbox",
