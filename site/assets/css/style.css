@@ -2575,6 +2575,8 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
   color: var(--text); font-family: var(--sans); font-size: 14.5px;
 }
+.discover-ask-input-wrap input::-webkit-search-cancel-button,
+.discover-ask-input-wrap input::-webkit-search-decoration { display: none; appearance: none; }
 .discover-ask-input-wrap input::placeholder { color: var(--faint); }
 .discover-ask-clear {
   border: 0; background: transparent; color: var(--muted); font-family: var(--mono);
