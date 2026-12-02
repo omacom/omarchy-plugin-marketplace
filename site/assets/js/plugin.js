@@ -15,6 +15,7 @@ import {
   loadCatalog,
   pluginHeartButton,
   pluginOmarchyCompatState,
+  pluginShareIntentUrl,
   pluginVerificationDetailState,
   pluginVersionLabel,
   setupControlTooltips,
@@ -22,8 +23,9 @@ import {
   setupThemeToggle,
   showToast,
   updateEngagementSummary,
-  updatePluginHeart
-} from "./shared.js?v=20261201-04";
+  updatePluginHeart,
+  xMarkIcon
+} from "./shared.js?v=20261202-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -31,8 +33,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261201-04";
-import { repositoryPublisher } from "./search.js?v=20261201-04";
+} from "./engagement.js?v=20261202-01";
+import { repositoryPublisher } from "./search.js?v=20261202-01";
 
 function safeGitHubWebUrl(value) {
   try {
@@ -162,7 +164,11 @@ export function detailTemplate(plugin, engagement, {
 } = {}) {
   const securityReportUrl = "https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new";
   const verificationRequestUrl = "https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml";
-  const tags = (plugin.tags || []).map((tag) => `<span class="tag">${escapeHtml(displayTaxonomyTag(tag))}</span>`).join("");
+  const tags = (plugin.tags || []).map((tag) => {
+    const label = displayTaxonomyTag(tag);
+    const params = new URLSearchParams({ tag });
+    return `<a class="tag tag-link" href="index.html?${escapeHtml(params.toString())}#catalog" aria-label="${escapeHtml(`Browse plugins tagged ${label}`)}">${escapeHtml(label)}</a>`;
+  }).join("");
   const preview = plugin.previewImage
     ? `<button class="detail-preview" type="button" data-preview-open data-full-src="${escapeHtml(plugin.previewImage)}" aria-label="${escapeHtml(`Open ${plugin.name} preview`)}"><img src="${escapeHtml(plugin.previewImage)}" alt="${escapeHtml(plugin.name)} desktop preview" width="${Number(plugin.previewWidth) || 1600}" height="${Number(plugin.previewHeight) || 900}"></button>`
     : "";
@@ -315,16 +321,22 @@ export function detailTemplate(plugin, engagement, {
     ? `<span class="manifest-version"><span>${escapeHtml(versionLabel)}</span></span>`
     : "";
   const verificationBadge = detailVerificationBadge(plugin);
+  const categoryHref = plugin.category
+    ? `index.html?${new URLSearchParams({ category: plugin.category }).toString()}#catalog`
+    : "index.html#catalog";
 
   return `
     <article class="plugin-detail-article" style="--card-accent:${accentColor(plugin.accent)}">
-      <header class="page-header" id="overview"><div class="page-eyebrow">${escapeHtml(plugin.category)}</div>
+      <header class="page-header" id="overview"><a class="page-eyebrow page-eyebrow-link" href="${escapeHtml(categoryHref)}">${escapeHtml(plugin.category)}</a>
         <div class="detail-title"><span class="detail-icon">${escapeHtml(plugin.initials)}</span><h1>${escapeHtml(plugin.name)}</h1></div>
         <div class="page-meta"><span>${escapeHtml(plugin.id)}</span>${manifestVersion}<span>by ${authorLink(plugin)}</span><span class="detail-status-meta"><span class="status ${statusTone(plugin)}"><i class="status-dot" aria-hidden="true"></i>${escapeHtml(pluginStatus)}</span>${verificationBadge}</span></div>
-        ${engagementEnabled ? `<div class="detail-engagement-cluster">
-          ${engagementSummary(plugin, engagement, { detail: true, pending: pendingEngagement })}
-          ${pluginHeartButton(plugin, engagement, { detail: true, hearted, pending: pendingEngagement })}
-        </div>` : ""}
+        <div class="detail-header-actions">
+          ${engagementEnabled ? `<div class="detail-engagement-cluster">
+            ${engagementSummary(plugin, engagement, { detail: true, pending: pendingEngagement })}
+            ${pluginHeartButton(plugin, engagement, { detail: true, hearted, pending: pendingEngagement })}
+          </div>` : ""}
+          <a class="detail-share-x" href="${escapeHtml(pluginShareIntentUrl(plugin))}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Share ${plugin.name} on X`)}">${xMarkIcon("x-share-icon")}<span>Share on X</span></a>
+        </div>
       </header>
       <p class="detail-description">${escapeHtml(plugin.description)}</p>${preview}<div class="plugin-tags">${tags}</div>
       <section class="detail-section${isThirdPartyListing ? " detail-section-before-verification" : ""}" id="install"><h2>${plugin.builtIn ? escapeHtml(plugin.officialCommandLabel) : availabilityHeading}</h2>${install}</section>

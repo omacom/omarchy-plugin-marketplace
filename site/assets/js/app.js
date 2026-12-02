@@ -27,6 +27,7 @@ import {
   paginationState,
   pluginHeartButton,
   pluginOmarchyCompatState,
+  pluginShareIntentUrl,
   pluginVersionLabel,
   pluginVerificationState,
   readCatalogView,
@@ -44,15 +45,16 @@ import {
   versionUpdateTime,
   storeCatalogView,
   updateEngagementSummary,
-  updatePluginHeart
-} from "./shared.js?v=20261201-04";
+  updatePluginHeart,
+  xMarkIcon
+} from "./shared.js?v=20261202-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261201-04";
+} from "./engagement.js?v=20261202-01";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -81,13 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261201-04";
+} from "./search.js?v=20261202-01";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261201-04";
+} from "./taxonomy.js?v=20261202-01";
+import {
+  buildIntentIndex,
+  isNaturalLanguageQuery,
+  rankPluginsByIntent,
+} from "./intent-search.js?v=20261202-01";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -172,6 +179,133 @@ const sortOptions = {
   ]
 };
 
+const discoverTopics = [
+  { id: "top", label: "Top Picks", mode: "top", matches: () => true },
+  { id: "gems", label: "Hidden Gems", mode: "gems", matches: () => true },
+  { id: "fresh", label: "Fresh", mode: "fresh", matches: () => true },
+  { id: "bar", label: "Bar Widgets", matches: (p) => p.category === "Widgets" || p.kind === "Bar widget" },
+  { id: "launchers", label: "Launchers", matches: (p) => (p.tags || []).includes("launcher") || p.kind === "Panel" || p.kind === "Overlay" },
+  { id: "media", label: "Media", matches: (p) => (p.tags || []).includes("media") },
+  { id: "themes", label: "Themes", matches: (p) => p.category === "Appearance" },
+  { id: "ai", label: "AI & Dev", matches: (p) => (p.tags || []).includes("ai") || p.category === "Developer Tools" },
+  { id: "system", label: "System", matches: (p) => p.category === "System" || p.category === "Hardware" },
+  { id: "games", label: "Games", matches: (p) => (p.tags || []).includes("games") },
+];
+
+const discoverTopicExamples = {
+  top: [
+    ["Minimize windows", "properly minimize windows or add a dock under my app bar"],
+    ["GitHub repos & agents", "overview of github repos, branches, actions and what I am working on with agents"],
+    ["Glassy menu bar", "glassy transparent frosted menu bar"],
+    ["Falling snow", "falling snow particles on top of windows"],
+  ],
+  gems: [
+    ["Glassy menu bar", "glassy transparent frosted menu bar"],
+    ["Floating workspaces", "configure individual workspace floating windows"],
+    ["Icon pack & hacker look", "icon pack to make my desktop look futuristic or hacker like"],
+    ["Logitech devices", "Logitech G mouse keyboard headset battery and controls"],
+  ],
+  fresh: [
+    ["Falling snow", "falling snow particles on top of windows"],
+    ["AI agents dashboard", "track Claude Code, Codex and AI agents"],
+    ["Lock screen themes", "custom lock screen and boot login greeter"],
+    ["Clipboard manager", "clipboard history manager and paste menu"],
+  ],
+  bar: [
+    ["Weather & forecast", "weather forecast widget in bar"],
+    ["Pomodoro timer", "pomodoro timer and focus tracker"],
+    ["Glassy menu bar", "glassy transparent frosted menu bar"],
+    ["Battery & power", "battery power indicator for laptop and wireless devices"],
+  ],
+  launchers: [
+    ["Minimize & dock", "properly minimize windows or add a dock under my app bar"],
+    ["Window switcher", "visual window switcher and alt-tab"],
+    ["App launcher", "fullscreen app launcher with fuzzy search"],
+    ["Clipboard menu", "clipboard history overlay menu"],
+  ],
+  media: [
+    ["Spotify in bar", "spotify music player controls in bar"],
+    ["Volume & mixer", "pipewire audio volume mixer and mic toggle"],
+    ["Bluetooth audio", "bluetooth headphones battery and device switcher"],
+    ["Audio visualizer", "audio spectrum equalizer visualizer"],
+  ],
+  themes: [
+    ["Icon pack & hacker look", "icon pack to make my desktop look futuristic or hacker like"],
+    ["Glassy menu bar", "glassy transparent frosted menu bar"],
+    ["Matrix rain", "matrix digital rain live wallpaper"],
+    ["Blur & rounding", "window blur transparency and corner rounding"],
+  ],
+  ai: [
+    ["GitHub repos & agents", "overview of github repos, branches, actions and what I am working on with agents"],
+    ["AI usage & quota", "track Claude Code and Codex AI usage limits"],
+    ["Local Ollama chat", "local Ollama AI assistant and chat"],
+    ["Docker & dev panel", "docker containers ports and dev dashboard"],
+  ],
+  system: [
+    ["CPU & GPU monitor", "CPU GPU RAM temperature system monitor"],
+    ["Logitech mouse & headset", "Logitech G mouse keyboard headset controls"],
+    ["VPN toggle", "wireguard tailscale VPN toggle in bar"],
+    ["Lock screen & login", "lock screen greeter and fingerprint unlock"],
+  ],
+  games: [
+    ["Falling snow", "falling snow particles on top of windows"],
+    ["Retro games", "retro arcade game in bar"],
+    ["Chess & puzzles", "chess or puzzle mini game"],
+    ["Gaming overlay", "steam gaming FPS overlay"],
+  ],
+};
+
+const discoverRefinementIgnore = new Set([
+  "bar", "quickshell", "hyprland", "omarchy", "plugin", "plugins", "widget", "widgets",
+  "panel", "overlay", "desktop", "system", "other", "with", "your", "from", "into", "that",
+  "this", "using", "shows", "clean", "simple", "quick", "built", "custom", "native", "live",
+]);
+
+function buildDiscoverRefinements(query, pool) {
+  const existing = new Set(
+    String(query || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean),
+  );
+  const counts = new Map();
+  for (const plugin of pool.slice(0, 18)) {
+    for (const rawTag of plugin.tags || []) {
+      const clean = String(rawTag).toLowerCase().trim();
+      if (!clean || clean.length < 2 || existing.has(clean) || discoverRefinementIgnore.has(clean)) continue;
+      counts.set(clean, (counts.get(clean) || 0) + 3);
+    }
+    const words = String(plugin.description || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !existing.has(w) && !discoverRefinementIgnore.has(w) && !/^\d+$/.test(w));
+    const seenInDoc = new Set();
+    for (const w of words) {
+      if (seenInDoc.has(w)) continue;
+      seenInDoc.add(w);
+      counts.set(w, (counts.get(w) || 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .filter(([, score]) => score >= 3)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 4)
+    .map(([term]) => term);
+}
+
+const savedPluginsStorageKey = "omarchy-saved-plugins";
+function loadSavedPlugins() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(savedPluginsStorageKey) || "[]");
+    return new Set(Array.isArray(raw) ? raw.filter((v) => typeof v === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+function persistSavedPlugins(savedSet) {
+  try {
+    localStorage.setItem(savedPluginsStorageKey, JSON.stringify([...savedSet]));
+  } catch {}
+}
+
 const state = {
   plugins: [],
   terms: [],
@@ -184,6 +318,13 @@ const state = {
   showAll: false,
   view: "cards",
   selected: "",
+  discoverTopic: "top",
+  discoverQuery: "",
+  discoverCompatOnly: true,
+  discoverSavedOnly: false,
+  discoverSeed: 0,
+  discoverIndex: 0,
+  savedPlugins: loadSavedPlugins(),
   engagement: {},
   engagementAuthoritative: {},
   engagementEnabled: false,
@@ -243,6 +384,26 @@ const splitPagePrevious = document.querySelector("#split-page-previous");
 const splitPageNext = document.querySelector("#split-page-next");
 const splitPageInput = document.querySelector("#split-page-input");
 const splitPageTotal = document.querySelector("#split-page-total");
+const discoverRoot = document.querySelector("#catalog-discover");
+const discoverAskInput = document.querySelector("#discover-ask-input");
+const discoverAskClear = document.querySelector("#discover-ask-clear");
+const discoverAskExamples = document.querySelector("#discover-ask-examples");
+const discoverTopicsRoot = document.querySelector("#discover-topics");
+const discoverCompatBtn = document.querySelector("#discover-compat");
+const discoverSavedTab = document.querySelector("#discover-saved-tab");
+const discoverSavedCount = document.querySelector("#discover-saved-count");
+const discoverSavedClear = document.querySelector("#discover-saved-clear");
+const discoverCounter = document.querySelector("#discover-counter");
+const discoverStage = document.querySelector("#discover-stage");
+const discoverPrev = document.querySelector("#discover-prev");
+const discoverNext = document.querySelector("#discover-next");
+const discoverShuffle = document.querySelector("#discover-shuffle");
+const discoverStrip = document.querySelector("#discover-strip");
+const discoverLightbox = document.querySelector("#discover-lightbox");
+const intentFallback = document.querySelector("#intent-fallback");
+const intentFallbackSummary = document.querySelector("#intent-fallback-summary");
+const intentFallbackGrid = document.querySelector("#intent-fallback-grid");
+const intentOpenDiscover = document.querySelector("#intent-open-discover");
 const categoryBar = document.querySelector(".category-bar");
 const clearFilters = document.querySelector("#clear-filters");
 const viewDockStatus = document.querySelector("#catalog-view-dock-status");
@@ -807,7 +968,7 @@ function applyAuthoritativeEngagement(pluginId, result, {
   updatePluginHeart(document, pluginId, next, {
     hearted: hasPluginHeart(pluginId),
   });
-  if (state.sort === sortMetric || state.sort === "rank") {
+  if (!discoverView() && (state.sort === sortMetric || state.sort === "rank")) {
     render({ preserveShowAllRange: true, ensurePluginId: focusToken?.pluginId || pluginId });
     if (!restorePluginCardFocus(focusToken) && focusToken) focusCatalogResult();
   } else if (splitView()) {
@@ -1345,9 +1506,9 @@ function dockContextPrefix() {
 
 function syncViewDock(totalItems = lastCatalogTotal, pageState = lastCatalogPageState) {
   if (!viewDock || !pageState) return;
-  const inCatalog = !splitView() && (catalogInView || isCatalogSectionInView());
+  const inCatalog = !splitView() && !discoverView() && (catalogInView || isCatalogSectionInView());
   const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, { inCatalog });
-  const visible = !splitView() && !controls.dockHidden;
+  const visible = !splitView() && !discoverView() && !controls.dockHidden;
   viewDock.hidden = !visible;
   document.body.classList.toggle("catalog-show-all", visible);
   const sourceLabel = state.source === "builtin" ? "built-in" : "community";
@@ -1435,15 +1596,15 @@ function renderPagination(totalItems, pageState) {
   lastCatalogTotal = totalItems;
   lastCatalogPageState = pageState;
   const controls = catalogViewControls(totalItems, state.showAll, pluginsPerPage, {
-    inCatalog: !splitView() && (catalogInView || isCatalogSectionInView()),
+    inCatalog: !splitView() && !discoverView() && (catalogInView || isCatalogSectionInView()),
   });
-  pagination.hidden = controls.paginationHidden || splitView();
+  pagination.hidden = controls.paginationHidden || splitView() || discoverView();
   splitPagePrevious.disabled = !pageState.hasPrevious;
   splitPageNext.disabled = !pageState.hasNext;
   splitPageInput.value = String(pageState.page);
   splitPageInput.max = String(pageState.totalPages);
   splitPageTotal.textContent = `of ${pageState.totalPages} · ${pageSize()} per page`;
-  viewToggle.hidden = controls.browseAllHidden || splitView();
+  viewToggle.hidden = controls.browseAllHidden || splitView() || discoverView();
   const sourceLabel = state.source === "builtin" ? "built-in" : "community";
   viewLabel.textContent = `Browse all ${totalItems} ${sourceLabel} plugin${totalItems === 1 ? "" : "s"}`;
   viewButton.setAttribute("aria-expanded", String(state.showAll));
@@ -1666,12 +1827,13 @@ function renderSplitStats(plugin) {
 }
 
 function setCatalogView(view) {
-  state.view = view === "split" ? "split" : "cards";
-  storeCatalogView(state.view);
+  state.view = view === "split" ? "split" : view === "discover" ? "discover" : "cards";
+  if (state.view !== "discover") storeCatalogView(state.view);
   viewMode.querySelectorAll("[data-view]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
   });
   document.body.classList.toggle("catalog-split-view", splitView());
+  document.body.classList.toggle("catalog-discover-view", discoverView());
   if (splitView()) splitFilters.append(categoriesRoot);
   else categoryBar.insertBefore(categoriesRoot, clearFilters);
 }
@@ -1758,6 +1920,353 @@ function splitView() {
   return state.view === "split";
 }
 
+function discoverView() {
+  return state.view === "discover";
+}
+
+function discoverHash(id, seed) {
+  let hash = (2166136261 ^ seed) >>> 0;
+  const text = String(id || "");
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  hash ^= hash >>> 15;
+  hash = Math.imul(hash, 0x2c1b3c6d) >>> 0;
+  hash ^= hash >>> 12;
+  hash = Math.imul(hash, 0x297a2d39) >>> 0;
+  return (hash ^ (hash >>> 15)) >>> 0;
+}
+
+let discoverPoolCache = { key: "", value: [] };
+let discoverMatchMap = new Map();
+let intentIndexCache = { plugins: null, index: null };
+const preloadedDiscoverUrls = new Set();
+
+function getIntentIndex() {
+  if (intentIndexCache.plugins === state.plugins && intentIndexCache.index) {
+    return intentIndexCache.index;
+  }
+  const community = state.plugins.filter((plugin) => (
+    (plugin.sourceType || "community") === "community" && !plugin.placeholder
+  ));
+  const index = buildIntentIndex(community);
+  intentIndexCache = { plugins: state.plugins, index };
+  return index;
+}
+
+function preloadDiscoverImage(plugin) {
+  const url = plugin?.previewImage || plugin?.previewThumbnail;
+  if (!url || preloadedDiscoverUrls.has(url)) return;
+  preloadedDiscoverUrls.add(url);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = url;
+}
+
+function openDiscoverLightbox(src, alt) {
+  if (!discoverLightbox || !src || discoverLightbox.open) return;
+  const closeButton = document.createElement("button");
+  closeButton.className = "lightbox-close";
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "Close preview");
+  closeButton.textContent = "×";
+
+  const fullImage = document.createElement("img");
+  fullImage.className = "lightbox-img";
+  fullImage.src = src;
+  fullImage.alt = alt || "Plugin preview";
+  fullImage.decoding = "async";
+
+  closeButton.addEventListener("click", () => discoverLightbox.close());
+  discoverLightbox.replaceChildren(closeButton, fullImage);
+  discoverLightbox.showModal();
+}
+
+function discoverPool() {
+  const savedKey = state.discoverSavedOnly ? [...state.savedPlugins].sort().join(",") : "";
+  const query = state.discoverQuery.trim();
+  const key = JSON.stringify([
+    state.plugins.length, state.discoverTopic, query, state.discoverCompatOnly, state.discoverSavedOnly, savedKey, state.discoverSeed, engagementVersion,
+  ]);
+  if (discoverPoolCache.key === key) return discoverPoolCache.value;
+  discoverMatchMap = new Map();
+  if (state.discoverSavedOnly) {
+    const saved = state.plugins.filter((plugin) => state.savedPlugins.has(plugin.id));
+    discoverPoolCache = { key, value: saved };
+    return saved;
+  }
+  if (query) {
+    const ranked = rankPluginsByIntent(query, getIntentIndex(), {
+      compatOnly: state.discoverCompatOnly,
+      limit: 60,
+    });
+    for (const item of ranked) discoverMatchMap.set(item.plugin.id, item.matched);
+    const list = ranked.map((item) => item.plugin);
+    discoverPoolCache = { key, value: list };
+    return list;
+  }
+  const topic = discoverTopics.find((item) => item.id === state.discoverTopic) || discoverTopics[0];
+  let candidates = state.plugins.filter((plugin) => (
+    (plugin.sourceType || "community") === "community"
+    && !plugin.placeholder
+    && topic.matches(plugin)
+    && (!state.discoverCompatOnly || plugin.omarchyCompat?.status === "ready")
+  ));
+  if (state.discoverSeed) {
+    const seed = state.discoverSeed;
+    candidates.sort((a, b) => {
+      const tierA = (a.previewImage || a.previewThumbnail) ? 0 : 1;
+      const tierB = (b.previewImage || b.previewThumbnail) ? 0 : 1;
+      if (tierA !== tierB) return tierA - tierB;
+      return discoverHash(a.id, seed) - discoverHash(b.id, seed);
+    });
+  } else if (topic.mode === "gems" && state.engagementEnabled && state.engagementLoaded) {
+    const gems = selectHiddenGems(candidates, state.engagement, { limit: 60 });
+    candidates = gems.length ? gems : candidates.sort((a, b) => comparePluginInstallRate(a, b, state.engagement));
+  } else if (topic.mode === "fresh") {
+    candidates.sort((a, b) => {
+      const tierA = (a.previewImage || a.previewThumbnail) ? 0 : 1;
+      const tierB = (b.previewImage || b.previewThumbnail) ? 0 : 1;
+      if (tierA !== tierB) return tierA - tierB;
+      return listingTime(b) - listingTime(a) || (b.stars || 0) - (a.stars || 0);
+    });
+  } else {
+    const ranks = state.engagementEnabled ? catalogRanks() : new Map();
+    candidates.sort((a, b) => {
+      const tierA = (a.previewImage || a.previewThumbnail) ? 0 : 1;
+      const tierB = (b.previewImage || b.previewThumbnail) ? 0 : 1;
+      if (tierA !== tierB) return tierA - tierB;
+      const rankA = ranks.get(a.id)?.overall || Infinity;
+      const rankB = ranks.get(b.id)?.overall || Infinity;
+      if (rankA !== rankB) return rankA - rankB;
+      return (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name || "", b.name || "");
+    });
+  }
+  discoverPoolCache = { key, value: candidates };
+  return candidates;
+}
+
+function toggleSavedPlugin(pluginId) {
+  if (!pluginId) return false;
+  let saved;
+  if (state.savedPlugins.has(pluginId)) {
+    state.savedPlugins.delete(pluginId);
+    saved = false;
+  } else {
+    state.savedPlugins.add(pluginId);
+    saved = true;
+  }
+  persistSavedPlugins(state.savedPlugins);
+  if (state.discoverSavedOnly && state.savedPlugins.size === 0) {
+    state.discoverSavedOnly = false;
+    state.discoverIndex = 0;
+  }
+  return saved;
+}
+
+function renderDiscoverView({ focusTarget = "" } = {}) {
+  if (!discoverRoot || !discoverStage || !discoverTopicsRoot) return;
+  const activeBefore = document.activeElement;
+  const hadSaveFocus = Boolean(activeBefore?.matches?.("[data-discover-save]"));
+  const hadExampleFocus = Boolean(discoverAskExamples?.contains(activeBefore));
+  const hasAskQuery = Boolean(state.discoverQuery.trim()) && !state.discoverSavedOnly;
+  if (discoverAskInput && discoverAskInput.value !== state.discoverQuery) {
+    discoverAskInput.value = state.discoverQuery;
+  }
+  if (discoverAskClear) discoverAskClear.hidden = !state.discoverQuery.trim();
+  if (discoverTopicsRoot.children.length !== discoverTopics.length) {
+    discoverTopicsRoot.innerHTML = discoverTopics.map((topic) => (
+      `<button class="discover-topic" type="button" data-discover-topic="${escapeHtml(topic.id)}" aria-pressed="false">${escapeHtml(topic.label)}</button>`
+    )).join("");
+  }
+  discoverTopicsRoot.querySelectorAll("[data-discover-topic]").forEach((button) => {
+    const active = !state.discoverSavedOnly && !hasAskQuery && state.discoverTopic === button.dataset.discoverTopic;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (discoverCompatBtn) {
+    discoverCompatBtn.classList.toggle("active", state.discoverCompatOnly && !state.discoverSavedOnly);
+    discoverCompatBtn.setAttribute("aria-pressed", String(state.discoverCompatOnly && !state.discoverSavedOnly));
+    discoverCompatBtn.hidden = false;
+    discoverCompatBtn.disabled = state.discoverSavedOnly;
+  }
+  if (discoverSavedTab && discoverSavedCount) {
+    const savedTotal = state.savedPlugins.size;
+    discoverSavedTab.hidden = false;
+    discoverSavedTab.disabled = savedTotal === 0 && !state.discoverSavedOnly;
+    discoverSavedTab.classList.toggle("active", state.discoverSavedOnly);
+    discoverSavedTab.setAttribute("aria-pressed", String(state.discoverSavedOnly));
+    discoverSavedCount.textContent = String(savedTotal);
+    if (discoverSavedClear) discoverSavedClear.hidden = savedTotal === 0;
+  }
+  if (discoverShuffle) {
+    discoverShuffle.classList.toggle("active", Boolean(state.discoverSeed) && !state.discoverSavedOnly && !hasAskQuery);
+    discoverShuffle.hidden = false;
+    discoverShuffle.disabled = state.discoverSavedOnly || hasAskQuery;
+  }
+  const pool = discoverPool();
+  if (discoverAskExamples) {
+    if (hasAskQuery) {
+      const refinements = buildDiscoverRefinements(state.discoverQuery, pool);
+      if (refinements.length) {
+        discoverAskExamples.innerHTML = `<span>Refine:</span>${refinements.map((term) => (
+          `<button type="button" data-discover-refine="${escapeHtml(term)}">+ ${escapeHtml(displayTaxonomyTag(term))}</button>`
+        )).join("")}`;
+      } else {
+        discoverAskExamples.innerHTML = `<span>Matches:</span><span class="discover-examples-note">${pool.length} plugin${pool.length === 1 ? "" : "s"} found</span>`;
+      }
+    } else {
+      const examples = discoverTopicExamples[state.discoverTopic] || discoverTopicExamples.top;
+      discoverAskExamples.innerHTML = `<span>Try:</span>${examples.map(([label, query]) => (
+        `<button type="button" data-discover-example="${escapeHtml(query)}">${escapeHtml(label)}</button>`
+      )).join("")}`;
+    }
+    discoverAskExamples.hidden = false;
+  }
+  if (!pool.length) {
+    discoverCounter.textContent = "0 plugins";
+    const emptyTitle = state.discoverSavedOnly
+      ? "No saved plugins yet"
+      : hasAskQuery
+        ? "No close matches for that description"
+        : "No plugins match this topic";
+    const emptyHint = state.discoverSavedOnly
+      ? "Use Save while browsing to collect plugins you want to try."
+      : hasAskQuery && state.discoverCompatOnly
+        ? "Try disabling “Compatible” — some matching plugins may just need a quick Qt 6.12 update."
+        : "Try simpler keywords or pick one of the topics above.";
+    discoverStage.innerHTML = `<div class="discover-empty"><h3>${escapeHtml(emptyTitle)}</h3><p>${escapeHtml(emptyHint)}</p></div>`;
+    discoverStrip.innerHTML = "";
+    discoverPrev.disabled = true;
+    discoverNext.disabled = true;
+    if (discoverShuffle) discoverShuffle.disabled = true;
+    return;
+  }
+  const total = pool.length;
+  state.discoverIndex = ((state.discoverIndex % total) + total) % total;
+  const plugin = pool[state.discoverIndex];
+  discoverCounter.textContent = `${state.discoverIndex + 1} / ${total}`;
+  discoverPrev.disabled = total <= 1;
+  discoverNext.disabled = total <= 1;
+  if (discoverShuffle) discoverShuffle.disabled = total <= 1 || state.discoverSavedOnly || hasAskQuery;
+
+  // Preload next 2 images for instant flicker-free browsing
+  if (total > 1) preloadDiscoverImage(pool[(state.discoverIndex + 1) % total]);
+  if (total > 2) preloadDiscoverImage(pool[(state.discoverIndex + 2) % total]);
+
+  const detailHref = `plugin.html?id=${encodeURIComponent(plugin.id)}`;
+  const previewSrc = plugin.previewImage || plugin.previewThumbnail || "";
+  const preview = previewSrc
+    ? `<button class="discover-media discover-media-zoom" type="button" data-discover-zoom="${escapeHtml(previewSrc)}" aria-label="${escapeHtml(`Zoom ${plugin.name} screenshot`)}">
+         <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(plugin.name)} preview" decoding="async">
+         <span class="discover-zoom-hint" aria-hidden="true">Zoom</span>
+       </button>`
+    : `<a class="discover-media" href="${escapeHtml(detailHref)}" aria-label="${escapeHtml(`Open ${plugin.name} details`)}">
+         <span class="discover-stage-mark" aria-hidden="true">${escapeHtml(plugin.initials || plugin.name?.slice(0, 2) || "OP")}</span>
+       </a>`;
+  const activityState = isRecentlyUpdated(plugin)
+    ? '<span class="card-activity-state is-updated">Updated</span>'
+    : isRecentlyAdded(plugin)
+      ? '<span class="card-activity-state is-new">New</span>'
+      : "";
+  const compatState = compatBadge(plugin);
+  const verificationState = verificationBadge(plugin);
+  const cardStates = activityState || compatState || verificationState
+    ? `<div class="card-status-line discover-status-line">${activityState}${compatState}${verificationState}</div>`
+    : "";
+  const { stars, heart, rankLine } = cardBadges(plugin);
+  const socialCluster = stars || heart || rankLine
+    ? `<div class="discover-social">${stars}${heart}${rankLine}</div>`
+    : "";
+  const engagementHtml = pluginEngagement(plugin);
+  const isSaved = state.savedPlugins.has(plugin.id);
+  const tags = (plugin.tags || []).slice(0, 5).map((tag) => {
+    const label = displayTaxonomyTag(tag);
+    return `<a class="discover-tag" href="index.html?${escapeHtml(new URLSearchParams({ tag }).toString())}#catalog">${escapeHtml(label)}</a>`;
+  }).join("");
+  const copyAction = plugin.installAvailable && plugin.installCommand
+    ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}"><span data-copy-label>Copy install</span></button>`
+    : `<span class="discover-manual-chip">${escapeHtml(plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual")}</span>`;
+  const sourceUrl = plugin.sourceUrl || plugin.repo || "";
+  const safeSourceUrl = /^https?:\/\//i.test(sourceUrl) ? sourceUrl : "";
+  const xShareUrl = pluginShareIntentUrl(plugin);
+  const xShareAction = `<a class="button market-secondary discover-icon-btn has-control-tooltip" href="${escapeHtml(xShareUrl)}" target="_blank" rel="noreferrer" aria-label="Share ${escapeHtml(plugin.name)} on X">${xMarkIcon("x-share-icon")}<span class="control-tooltip" role="tooltip" aria-hidden="true">Share on X</span></a>`;
+  const sourceAction = safeSourceUrl
+    ? `<a class="button market-secondary discover-icon-btn has-control-tooltip" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noreferrer" aria-label="View ${escapeHtml(plugin.name)} source on GitHub"><svg class="discover-github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 8 .2Z"/></svg><span class="control-tooltip" role="tooltip" aria-hidden="true">View source on GitHub</span></a>`
+    : "";
+  const iconActions = `<div class="discover-icon-actions">${xShareAction}${sourceAction}</div>`;
+  const matchedTerms = discoverMatchMap.get(plugin.id) || [];
+  const matchReason = matchedTerms.length
+    ? `<div class="discover-match-reason"><span>Matches</span>${matchedTerms.map((term) => `<code>${escapeHtml(term)}</code>`).join("")}</div>`
+    : "";
+  const ageMeta = listingAgeLabel(plugin);
+
+  discoverStage.innerHTML = `
+    <article class="discover-card" data-card-plugin="${escapeHtml(plugin.id)}" style="--card-accent:${accentColor(plugin.accent)}">
+      ${preview}
+      <div class="discover-info">
+        <div class="discover-eyebrow-row">
+          <span class="discover-category">${escapeHtml(plugin.category || "Plugin")}</span>
+          ${socialCluster}
+        </div>
+        <h3 class="discover-title"><a href="${escapeHtml(detailHref)}">${escapeHtml(plugin.name)}</a></h3>
+        <p class="discover-author">${escapeHtml(plugin.author ? `by @${plugin.author}` : "")}${plugin.kind ? ` · ${escapeHtml(plugin.kind)}` : ""}${ageMeta ? ` · ${escapeHtml(ageMeta)}` : ""}</p>
+        ${matchReason}
+        <p class="discover-desc">${escapeHtml(plugin.description || "")}</p>
+        ${cardStates}
+        <div class="discover-meta-row">
+          ${tags ? `<div class="discover-tags">${tags}</div>` : ""}
+          ${engagementHtml ? `<div class="discover-engagement">${engagementHtml}</div>` : ""}
+        </div>
+        <div class="discover-actions">
+          <a class="button market-primary" href="${escapeHtml(detailHref)}">Open plugin →</a>
+          <button class="button market-secondary discover-save-btn${isSaved ? " is-saved" : ""}" type="button" data-discover-save="${escapeHtml(plugin.id)}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "+ Save"}</button>
+          ${copyAction}
+          ${iconActions}
+        </div>
+      </div>
+    </article>`;
+
+  bindCardActions(discoverStage);
+  discoverStage.querySelector("[data-discover-zoom]")?.addEventListener("click", (event) => {
+    openDiscoverLightbox(event.currentTarget.dataset.discoverZoom, `${plugin.name} desktop preview`);
+  });
+  discoverStage.querySelector("[data-discover-save]")?.addEventListener("click", () => {
+    const nowSaved = toggleSavedPlugin(plugin.id);
+    showToast(nowSaved ? `Saved ${plugin.name}.` : `Removed ${plugin.name} from saved.`);
+    renderDiscoverView({ focusTarget: "save" });
+  });
+
+  if (focusTarget === "save" || hadSaveFocus) {
+    (discoverStage.querySelector("[data-discover-save]") || discoverSavedTab)?.focus({ preventScroll: true });
+  } else if (focusTarget === "title") {
+    discoverStage.querySelector(".discover-title a")?.focus({ preventScroll: true });
+  } else if (hadExampleFocus) {
+    discoverAskInput?.focus({ preventScroll: true });
+  }
+
+  const upcomingCount = Math.min(5, Math.max(0, total - 1));
+  const upcoming = [];
+  for (let offset = 1; offset <= upcomingCount; offset += 1) {
+    const idx = (state.discoverIndex + offset) % total;
+    upcoming.push({ idx, item: pool[idx] });
+  }
+  discoverStrip.innerHTML = upcoming.length
+    ? upcoming.map(({ idx, item }) => {
+        const thumb = item.previewThumbnail || item.previewImage || "";
+        const media = thumb
+          ? `<img src="${escapeHtml(thumb)}" alt="" loading="lazy" decoding="async">`
+          : `<span class="discover-mini-mark" aria-hidden="true">${escapeHtml(item.initials || item.name?.slice(0, 2) || "OP")}</span>`;
+        return `<button class="discover-mini" type="button" data-discover-jump="${idx}">
+          <span class="discover-mini-media">${media}</span>
+          <span class="discover-mini-name">${escapeHtml(item.name)}</span>
+          <span class="discover-mini-author">${escapeHtml(item.author ? `@${item.author}` : item.category || "")}</span>
+        </button>`;
+      }).join("")
+    : `<div class="discover-strip-empty">${state.discoverSavedOnly ? "Save more plugins while browsing to compare them here." : "No additional plugins in this view."}</div>`;
+}
+
 function pageSize() {
   return splitView() ? splitViewPageSize(splitGrid.clientWidth, { rows: splitViewRows }) : pluginsPerPage;
 }
@@ -1836,6 +2345,32 @@ function render({
   countLabel.textContent = state.category === "all"
     ? (state.source === "builtin" ? "built-in plugins" : "community plugins")
     : `${state.source === "builtin" ? "built-in plugins" : "plugins"} in ${catalogFilterLabel(state.category)}`;
+  if (discoverView()) {
+    grid.innerHTML = "";
+    showAllVisible = [];
+    showAllRendered = 0;
+    showAllQueryKey = "";
+    if (loadSentinel) loadSentinel.hidden = true;
+    catalogTitle.textContent = "discover plugins";
+    const pool = discoverPool();
+    count.textContent = String(pool.length);
+    countLabel.textContent = state.discoverCompatOnly ? "compatible plugins to explore" : "community plugins to explore";
+    pluginAuthors.hidden = true;
+    grid.hidden = true;
+    splitRoot.hidden = true;
+    empty.hidden = true;
+    if (intentFallback) intentFallback.hidden = true;
+    if (discoverRoot) {
+      discoverRoot.hidden = false;
+      renderDiscoverView();
+    }
+    renderPagination(0, pageState);
+    placeViewDock();
+    updateUrl(historyMode);
+    if (announce) catalogResultStatus.textContent = `Discover view: ${pool.length} plugin${pool.length === 1 ? "" : "s"} available.`;
+    return;
+  }
+  if (discoverRoot) discoverRoot.hidden = true;
   if (splitView()) {
     grid.innerHTML = "";
     showAllVisible = [];
@@ -1874,7 +2409,49 @@ function render({
   }
   grid.hidden = visible.length === 0 || splitView();
   splitRoot.hidden = visible.length === 0 || !splitView();
-  empty.hidden = visible.length !== 0;
+  let showingIntentFallback = false;
+  if (visible.length === 0 && state.source === "community" && intentFallback && intentFallbackGrid) {
+    const draftTerms = parseSearchDraft(state.query);
+    const allTerms = [...state.terms, ...draftTerms];
+    const rawPhrase = allTerms
+      .filter((term) => term.type === "text" || term.type === "fulltext")
+      .map((term) => term.value)
+      .filter(Boolean)
+      .join(" ");
+    const constraintTerms = allTerms.filter((term) => term.type !== "text" && term.type !== "fulltext");
+    if (isNaturalLanguageQuery(rawPhrase)) {
+      const allowedIds = new Set(
+        searchScopePlugins()
+          .filter((plugin) => (
+            !constraintTerms.length
+            || matchesSearchSelection(pluginSearchContext(plugin), { terms: constraintTerms, draftTerms: [] })
+          ))
+          .map((plugin) => plugin.id),
+      );
+      const smartMatches = allowedIds.size
+        ? rankPluginsByIntent(rawPhrase, getIntentIndex(), {
+            compatOnly: state.compat === "ready",
+            filter: (plugin) => allowedIds.has(plugin.id),
+            limit: 12,
+          })
+        : [];
+      if (smartMatches.length) {
+        showingIntentFallback = true;
+        intentFallback.hidden = false;
+        intentFallbackSummary.textContent = `No exact phrase match — showing ${smartMatches.length} closest plugins for your description.`;
+        intentFallbackGrid.innerHTML = smartMatches
+          .map(({ plugin }) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+          .join("");
+        bindCardActions(intentFallbackGrid);
+        setupPreviewFlip(intentFallbackGrid);
+      }
+    }
+  }
+  if (intentFallback && !showingIntentFallback) {
+    intentFallback.hidden = true;
+    intentFallbackGrid.innerHTML = "";
+  }
+  empty.hidden = visible.length !== 0 || showingIntentFallback;
   renderPagination(visible.length, pageState);
   placeViewDock();
   updateUrl(historyMode);
@@ -2121,15 +2698,19 @@ function resetFilters() {
   render({ announce: true });
 }
 
-function updateUrl(historyMode = "replace") {
+function updateUrl(historyMode = "replace", hash = location.hash) {
   const params = new URLSearchParams();
-  if (state.source === "builtin") params.set("source", "builtin");
-  if (state.source === "community" && state.compat === "ready") params.set("compat", "ready");
-  appendSearchState(params, { terms: state.terms, draft: state.query });
-  if (state.category !== "all") params.set("category", state.category);
-  if (state.sort !== sourceDefaultSort()) params.set("sort", state.sort);
-  appendCatalogViewState(params, { showAll: state.showAll, page: state.page });
-  const next = `${location.pathname}${params.size ? `?${params}` : ""}${location.hash}`;
+  if (discoverView()) {
+    params.set("view", "discover");
+  } else {
+    if (state.source === "builtin") params.set("source", "builtin");
+    if (state.source === "community" && state.compat === "ready") params.set("compat", "ready");
+    appendSearchState(params, { terms: state.terms, draft: state.query });
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.sort !== sourceDefaultSort()) params.set("sort", state.sort);
+    appendCatalogViewState(params, { showAll: state.showAll, page: state.page });
+  }
+  const next = `${location.pathname}${params.size ? `?${params}` : ""}${hash}`;
   if (historyMode === "none" || next === `${location.pathname}${location.search}${location.hash}`) return;
   history[historyMode === "push" ? "pushState" : "replaceState"](null, "", next);
 }
@@ -2980,14 +3561,161 @@ async function init() {
       search.value = earlySearchDraft;
     }
     setCatalogView(readCatalogView());
+    if (new URLSearchParams(location.search).get("view") === "discover") {
+      setCatalogView("discover");
+    }
+    document.querySelector("#hero-discover-link")?.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      wakeHeroQuiet?.();
+      setCatalogView("discover");
+      updateUrl("push", "#catalog");
+      render({ historyMode: "none", announce: true });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    });
+    discoverLightbox?.addEventListener("click", (event) => {
+      if (event.target === discoverLightbox) discoverLightbox.close();
+    });
+    discoverLightbox?.addEventListener("close", () => {
+      discoverLightbox.replaceChildren();
+    });
     viewMode.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => {
         if (button.dataset.view === state.view) return;
+        wakeHeroQuiet?.();
         setCatalogView(button.dataset.view);
         state.page = 1;
         splitFocusPending = splitView();
         render({ announce: true });
       });
+    });
+    discoverTopicsRoot?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-discover-topic]");
+      if (!btn) return;
+      state.discoverSavedOnly = false;
+      state.discoverQuery = "";
+      state.discoverTopic = btn.dataset.discoverTopic;
+      state.discoverSeed = 0;
+      state.discoverIndex = 0;
+      render();
+    });
+    discoverAskInput?.addEventListener("input", () => {
+      state.discoverSavedOnly = false;
+      state.discoverQuery = discoverAskInput.value;
+      state.discoverSeed = 0;
+      state.discoverIndex = 0;
+      render();
+    });
+    discoverAskClear?.addEventListener("click", () => {
+      state.discoverQuery = "";
+      state.discoverIndex = 0;
+      if (discoverAskInput) {
+        discoverAskInput.value = "";
+        discoverAskInput.focus();
+      }
+      render();
+    });
+    discoverAskExamples?.addEventListener("click", (event) => {
+      const exampleBtn = event.target.closest("[data-discover-example]");
+      if (exampleBtn) {
+        state.discoverSavedOnly = false;
+        state.discoverQuery = exampleBtn.dataset.discoverExample || "";
+        state.discoverCompatOnly = false;
+        state.discoverSeed = 0;
+        state.discoverIndex = 0;
+        render();
+        return;
+      }
+      const refineBtn = event.target.closest("[data-discover-refine]");
+      if (refineBtn) {
+        const term = refineBtn.dataset.discoverRefine || "";
+        if (!term) return;
+        state.discoverSavedOnly = false;
+        state.discoverQuery = `${state.discoverQuery.trim()} ${term}`.trim();
+        state.discoverSeed = 0;
+        state.discoverIndex = 0;
+        render();
+      }
+    });
+    discoverSavedClear?.addEventListener("click", () => {
+      state.savedPlugins.clear();
+      persistSavedPlugins(state.savedPlugins);
+      state.discoverSavedOnly = false;
+      state.discoverIndex = 0;
+      showToast("Cleared saved plugins.");
+      render();
+    });
+    intentOpenDiscover?.addEventListener("click", () => {
+      const rawPhrase = [
+        ...state.terms.filter((term) => term.type === "text" || term.type === "fulltext").map((term) => term.value),
+        state.query.trim(),
+      ].filter(Boolean).join(" ");
+      state.discoverSavedOnly = false;
+      state.discoverQuery = rawPhrase;
+      state.discoverCompatOnly = state.compat === "ready";
+      state.discoverSeed = 0;
+      state.discoverIndex = 0;
+      setCatalogView("discover");
+      render({ announce: true });
+    });
+    discoverCompatBtn?.addEventListener("click", () => {
+      state.discoverCompatOnly = !state.discoverCompatOnly;
+      state.discoverIndex = 0;
+      render();
+    });
+    discoverSavedTab?.addEventListener("click", () => {
+      state.discoverSavedOnly = !state.discoverSavedOnly;
+      state.discoverIndex = 0;
+      render();
+    });
+    discoverPrev?.addEventListener("click", () => {
+      state.discoverIndex -= 1;
+      renderDiscoverView();
+    });
+    discoverNext?.addEventListener("click", () => {
+      state.discoverIndex += 1;
+      renderDiscoverView();
+    });
+    discoverShuffle?.addEventListener("click", () => {
+      state.discoverSavedOnly = false;
+      const nextSeed = ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
+      state.discoverSeed = nextSeed === state.discoverSeed ? nextSeed + 1 : nextSeed;
+      state.discoverIndex = 0;
+      renderDiscoverView();
+    });
+    discoverStrip?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-discover-jump]");
+      if (!btn) return;
+      state.discoverIndex = Number(btn.dataset.discoverJump) || 0;
+      renderDiscoverView({ focusTarget: "title" });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!discoverView() || event.defaultPrevented || discoverLightbox?.open) return;
+      if (document.querySelector(".theme-picker:not([hidden]), dialog[open]")) return;
+      const active = document.activeElement;
+      if (active && (
+        active.tagName === "INPUT"
+        || active.tagName === "TEXTAREA"
+        || active.tagName === "SELECT"
+        || active.isContentEditable
+        || active.closest(".theme-picker, .market-header, .search-suggestions")
+      )) return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        state.discoverIndex += 1;
+        renderDiscoverView();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        state.discoverIndex -= 1;
+        renderDiscoverView();
+      } else if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        discoverShuffle?.click();
+      } else if (event.key.toLowerCase() === "s" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        discoverStage?.querySelector("[data-discover-save]")?.click();
+      }
     });
     splitTopRank.addEventListener("click", () => {
       state.sort = state.sort === "rank" ? sourceDefaultSort() : "rank";
@@ -3361,6 +4089,7 @@ async function init() {
       || viewDock.contains(active);
     closeSearchSuggestions();
     restoreUrl();
+    setCatalogView(new URLSearchParams(location.search).get("view") === "discover" ? "discover" : readCatalogView());
     renderSearchTerms();
     renderSourceFilters();
     renderSortOptions();

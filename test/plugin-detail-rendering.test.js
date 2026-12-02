@@ -61,12 +61,13 @@ test("installable unverified plugin details render exact snapshot and mutable-in
   assert.match(html, /<section class="detail-section security-notice-section" id="security" aria-labelledby="security-notice-title">[\s\S]*<strong id="security-notice-title">Security Notice<\/strong>/);
 });
 
-test("detail tags use the curated Games, Security, and AI labels", () => {
+test("detail tags use clickable links with curated Games, Security, and AI labels", () => {
   const html = render({ tags: ["games", "security", "ai", "quickshell"] });
-  assert.match(html, /<span class="tag">Games<\/span>/);
-  assert.match(html, /<span class="tag">Security<\/span>/);
-  assert.match(html, /<span class="tag">AI<\/span>/);
-  assert.match(html, /<span class="tag">quickshell<\/span>/);
+  assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=games#catalog"[^>]*>Games<\/a>/);
+  assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=security#catalog"[^>]*>Security<\/a>/);
+  assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=ai#catalog"[^>]*>AI<\/a>/);
+  assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=quickshell#catalog"[^>]*>quickshell<\/a>/);
+  assert.match(html, /class="detail-share-x" href="https:\/\/x\.com\/intent\/post\?[^"]*" target="_blank" rel="noreferrer" aria-label="Share Community Plugin on X"/);
 });
 
 test("plugin preview uses an escaped native button", () => {
