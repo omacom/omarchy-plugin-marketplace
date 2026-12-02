@@ -1495,9 +1495,9 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261202-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261202-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261202-01");
+  assert.equal(keys[0], "20261202-02");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261202-02");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261202-02");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
@@ -4382,8 +4382,26 @@ test("static Omarchy 4.5+ compatibility checker validates repos, manifests, and 
     buildFixPrompt,
     checkQmlCompatibility,
     checkRepositoryReadiness,
+    isExcludedCompatQmlPath,
     parseGitHubRepoInput,
   } = await import(new URL("../site/assets/js/compat-check.js", import.meta.url));
+
+  assert.equal(isExcludedCompatQmlPath("demo/shell.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("demos/preview.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("examples/widget.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("docs/sample.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("mocks/Bar.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("harness/shell.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("tests/harness/shell.qml"), true);
+  assert.equal(isExcludedCompatQmlPath("ui/DemoCard.qml"), false);
+  assert.equal(isExcludedCompatQmlPath("BarWidget.qml"), false);
+  assert.equal(isExcludedCompatQmlPath("demo/BarWidget.qml", new Set(["demo/BarWidget.qml"])), false);
+  const [buildScriptSource, publishScriptSource] = await Promise.all([
+    readFile(new URL("../scripts/build-catalog.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/publish.js", import.meta.url), "utf8"),
+  ]);
+  assert.match(buildScriptSource, /isExcludedCompatQmlPath\(relativePath, entryPointPaths\)/);
+  assert.match(publishScriptSource, /isExcludedCompatQmlPath\(relativePath, relativeEntryPointPaths\)/);
 
   assert.deepEqual(parseGitHubRepoInput("https://github.com/acme/omarchy-clock.git"), {
     owner: "acme",

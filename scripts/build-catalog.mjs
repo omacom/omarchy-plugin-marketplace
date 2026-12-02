@@ -26,7 +26,11 @@ import {
   sourceRepositoryPluginIds,
   validateRegistryRepositoryMigrations,
 } from "./repository-identity.mjs";
-import { checkQmlCompatibility } from "../site/assets/js/compat-check.js";
+import {
+  checkQmlCompatibility,
+  isExcludedCompatQmlPath,
+  nonRuntimeCompatDirPattern,
+} from "../site/assets/js/compat-check.js";
 
 export { parseGitHubRepository } from "./github-repository.mjs";
 
@@ -1543,7 +1547,6 @@ function suitePlugin(source, context, preview) {
 
 const omarchyCompatMaxQmlFiles = 120;
 const omarchyCompatMaxBytes = 256 * 1024;
-const omarchyCompatExcludedPath = /(?:^|\/)(?:\.github|test|tests|fixtures|node_modules)\//i;
 
 export async function inspectPluginOmarchyCompat(context, manifest, manifestPath, {
   treeIncomplete = false,
@@ -1562,7 +1565,7 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
     if (!isBlob(entry) || typeof entry.path !== "string") continue;
     if (dirPrefix && !entry.path.startsWith(dirPrefix)) continue;
     const relativePath = dirPrefix ? entry.path.slice(dirPrefix.length) : entry.path;
-    if (!/\.qml$/i.test(relativePath) || omarchyCompatExcludedPath.test(relativePath)) continue;
+    if (!/\.qml$/i.test(relativePath) || isExcludedCompatQmlPath(relativePath, entryPointPaths)) continue;
     if (entry.size && entry.size > omarchyCompatMaxBytes) {
       oversizedCount += 1;
       continue;
@@ -2600,7 +2603,7 @@ function flattenGraphqlTree(treeNode, prefix = "") {
         size: Number(child.object?.byteSize) || 0,
       });
     } else if (child.type === "tree") {
-      if (omarchyCompatExcludedPath.test(`${path}/`)) continue;
+      if (nonRuntimeCompatDirPattern.test(`${path}/`)) continue;
       if (Array.isArray(child.object?.entries)) {
         const nested = flattenGraphqlTree(child.object, path);
         entries.push(...nested.entries);
