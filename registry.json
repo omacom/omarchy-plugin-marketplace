@@ -298724,8 +298724,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-01",
       "listedAt": "2026-10-01T22:45:54.602Z",
-      "listingValidatedCommit": "f669178c60ef5288d5cc55d6ab2589c507112219",
-      "listingValidatedAt": "2026-10-01T22:45:54.602Z",
+      "listingValidatedCommit": "204042c451959d6b945571c44ea28e8e61faa0ca",
+      "listingValidatedAt": "2026-12-02T08:23:57.548Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -298734,35 +298734,14 @@
         "pluginIds": [
           "murankar.eso-server-status"
         ],
-        "commit": "f669178c60ef5288d5cc55d6ab2589c507112219",
-        "checkedAt": "2026-10-01T22:45:54.483Z",
+        "commit": "204042c451959d6b945571c44ea28e8e61faa0ca",
+        "checkedAt": "2026-12-02T08:23:57.548Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "murankar/omarchy-eso-server-status",
-        "pluginIds": [
-          "murankar.eso-server-status"
-        ],
-        "commit": "f669178c60ef5288d5cc55d6ab2589c507112219",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T22:45:54.483Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T14:24:29.382Z",
-        "requestEventId": 32293674756,
-        "requestedAt": "2026-10-01T22:23:12Z",
-        "reviewedAt": "2026-10-01T22:45:54.483Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "murankar.eso-server-status": {
@@ -298774,7 +298753,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "murankar/omarchy-eso-server-status",
+        "pluginIds": [
+          "murankar.eso-server-status"
+        ],
+        "commit": "204042c451959d6b945571c44ea28e8e61faa0ca",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T08:23:57.548Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-21T15:15:52.392Z",
+        "requestEventId": 37932801004,
+        "requestedAt": "2026-12-02T08:22:57Z",
+        "reviewedAt": "2026-12-02T08:23:57.548Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f669178c60ef5288d5cc55d6ab2589c507112219",
+          "validatedAt": "2026-10-01T22:45:54.602Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T08:23:57.548Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "murankar/omarchy-eso-server-status",
+            "pluginIds": [
+              "murankar.eso-server-status"
+            ],
+            "commit": "f669178c60ef5288d5cc55d6ab2589c507112219",
+            "checkedAt": "2026-10-01T22:45:54.483Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "murankar/omarchy-eso-server-status",
+            "pluginIds": [
+              "murankar.eso-server-status"
+            ],
+            "commit": "f669178c60ef5288d5cc55d6ab2589c507112219",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-01T22:45:54.483Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-01T14:24:29.382Z",
+            "requestEventId": 32293674756,
+            "requestedAt": "2026-10-01T22:23:12Z",
+            "reviewedAt": "2026-10-01T22:45:54.483Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/nameproof/nordic-weather",
