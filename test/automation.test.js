@@ -4648,6 +4648,38 @@ test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfill
       null,
     );
 
+    // 4b. Undeclared demo/shell.qml is ignored, while a declared entry point under demo/
+    // is still fetched and scanned even when pruned from a GraphQL tree
+    globalThis.fetch = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/demo/BarWidget.qml") || target.endsWith("/demo/shell.qml")) {
+        return new Response("import QtQuick\nimport qs.Commons\nRectangle { color: Color.background }\n", { status: 200 });
+      }
+      return new Response("import QtQuick\nimport qs.Commons as Commons\nRectangle { color: Commons.Color.background }\n", { status: 200 });
+    };
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(
+        {
+          ...baseContext,
+          tree: [
+            ...baseContext.tree,
+            { path: "demo/shell.qml", type: "blob", mode: "100644", size: 120 },
+          ],
+        },
+        manifest,
+        "manifest.json",
+      ),
+      { status: "ready" },
+    );
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(
+        baseContext,
+        { kinds: ["bar-widget"], entryPoints: { barWidget: "demo/BarWidget.qml" } },
+        "manifest.json",
+      ),
+      { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+    );
+
     // 5. backfillOmarchyCompat updates catalog atomically without touching other fields
     const tempDir = await mkdtemp(join(tmpdir(), "omarchy-compat-backfill-"));
     const tempCatalogPath = join(tempDir, "catalog.json");

@@ -1559,6 +1559,7 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
       .map((value) => value.replace(/^\.\//, "")),
   );
   const candidates = [];
+  const seenRelativePaths = new Set();
   let oversizedCount = 0;
 
   for (const entry of context?.tree || []) {
@@ -1566,11 +1567,27 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
     if (dirPrefix && !entry.path.startsWith(dirPrefix)) continue;
     const relativePath = dirPrefix ? entry.path.slice(dirPrefix.length) : entry.path;
     if (!/\.qml$/i.test(relativePath) || isExcludedCompatQmlPath(relativePath, entryPointPaths)) continue;
+    seenRelativePaths.add(relativePath);
     if (entry.size && entry.size > omarchyCompatMaxBytes) {
       oversizedCount += 1;
       continue;
     }
     candidates.push({ fullPath: entry.path, relativePath });
+  }
+
+  for (const entryPoint of entryPointPaths) {
+    if (
+      !/\.qml$/i.test(entryPoint)
+      || entryPoint.startsWith("/")
+      || entryPoint.includes("..")
+      || /[\\:\r\n\0]/.test(entryPoint)
+      || seenRelativePaths.has(entryPoint)
+    ) continue;
+    seenRelativePaths.add(entryPoint);
+    candidates.push({
+      fullPath: `${dirPrefix}${entryPoint}`,
+      relativePath: entryPoint,
+    });
   }
 
   if (!candidates.length) return null;
