@@ -340735,8 +340735,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-09",
       "listedAt": "2026-10-09T02:16:58.283Z",
-      "listingValidatedCommit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
-      "listingValidatedAt": "2026-10-09T02:16:58.283Z",
+      "listingValidatedCommit": "fc4f116c6c99da174472e77e36c5676dd88a8021",
+      "listingValidatedAt": "2026-12-02T08:38:37.824Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -340745,8 +340745,8 @@
         "pluginIds": [
           "io.github.nathankramm.pupa"
         ],
-        "commit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
-        "checkedAt": "2026-10-09T02:16:58.186Z",
+        "commit": "fc4f116c6c99da174472e77e36c5676dd88a8021",
+        "checkedAt": "2026-12-02T08:38:37.824Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -340756,30 +340756,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "nathankramm/omarchy-monarch-money",
-        "pluginIds": [
-          "io.github.nathankramm.pupa"
-        ],
-        "commit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-09T02:16:58.186Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-09T01:53:14.801Z",
-        "requestEventId": 32840367902,
-        "requestedAt": "2026-10-09T02:16:13Z",
-        "reviewedAt": "2026-10-09T02:16:58.187Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.nathankramm.pupa": {
@@ -340795,7 +340771,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nathankramm/omarchy-monarch-money",
+        "pluginIds": [
+          "io.github.nathankramm.pupa"
+        ],
+        "commit": "fc4f116c6c99da174472e77e36c5676dd88a8021",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T08:38:37.824Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-21T19:21:55.467Z",
+        "requestEventId": 37934050739,
+        "requestedAt": "2026-12-02T08:36:51Z",
+        "reviewedAt": "2026-12-02T08:38:37.824Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
+          "validatedAt": "2026-10-09T02:16:58.283Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T08:38:37.824Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "nathankramm/omarchy-monarch-money",
+            "pluginIds": [
+              "io.github.nathankramm.pupa"
+            ],
+            "commit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
+            "checkedAt": "2026-10-09T02:16:58.186Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "nathankramm/omarchy-monarch-money",
+            "pluginIds": [
+              "io.github.nathankramm.pupa"
+            ],
+            "commit": "e8bba05eb8400a1eba44f12d01ae4b1a4199f220",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-09T02:16:58.186Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-09T01:53:14.801Z",
+            "requestEventId": 32840367902,
+            "requestedAt": "2026-10-09T02:16:13Z",
+            "reviewedAt": "2026-10-09T02:16:58.187Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/JesusLovesYou1013/omaskins",
