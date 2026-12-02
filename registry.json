@@ -378075,8 +378075,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-21",
       "listedAt": "2026-10-21T02:13:53.191Z",
-      "listingValidatedCommit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
-      "listingValidatedAt": "2026-10-21T02:13:53.191Z",
+      "listingValidatedCommit": "1b8efa185f281016f84879db5d680803e1332081",
+      "listingValidatedAt": "2026-12-02T05:53:05.167Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -378085,37 +378085,12 @@
         "pluginIds": [
           "bakugo.mullvad"
         ],
-        "commit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
-        "checkedAt": "2026-10-21T02:13:53.027Z",
-        "outcome": "review-required",
+        "commit": "1b8efa185f281016f84879db5d680803e1332081",
+        "checkedAt": "2026-12-02T05:53:05.167Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "callmebakugo/omarchy-mullvad",
-        "pluginIds": [
-          "bakugo.mullvad"
-        ],
-        "commit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T02:13:53.027Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-21T02:10:58.035Z",
-        "requestEventId": 33803894689,
-        "requestedAt": "2026-10-21T02:13:25Z",
-        "reviewedAt": "2026-10-21T02:13:53.027Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "bakugo.mullvad": {
@@ -378130,7 +378105,54 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
+          "validatedAt": "2026-10-21T02:13:53.191Z",
+          "branch": "master",
+          "supersededAt": "2026-12-02T05:53:05.167Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "callmebakugo/omarchy-mullvad",
+            "pluginIds": [
+              "bakugo.mullvad"
+            ],
+            "commit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
+            "checkedAt": "2026-10-21T02:13:53.027Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "callmebakugo/omarchy-mullvad",
+            "pluginIds": [
+              "bakugo.mullvad"
+            ],
+            "commit": "13be1434a6066db89a2af0e1e649a9b0fefe0dab",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-21T02:13:53.027Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-21T02:10:58.035Z",
+            "requestEventId": 33803894689,
+            "requestedAt": "2026-10-21T02:13:25Z",
+            "reviewedAt": "2026-10-21T02:13:53.027Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/git-spren/omarchy-overview",
