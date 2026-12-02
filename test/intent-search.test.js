@@ -161,6 +161,12 @@ test("intent search respects compatOnly and ignores stopword-only input", () => 
     { compatOnly: true },
   );
   assert.equal(compatResults.some((item) => item.plugin.id === "example.logitech-manager"), false);
+  const categoryFiltered = rankPluginsByIntent(
+    "glassy menu bar",
+    index,
+    { filter: (plugin) => plugin.category === "Desktop" },
+  );
+  assert.equal(categoryFiltered.some((item) => item.plugin.id === "example.glassy-bar"), false);
   assert.deepEqual(parseIntentQuery("hello anyone knows a good plugin?", index), []);
   assert.deepEqual(rankPluginsByIntent("hello anyone knows a good plugin?", index), []);
 });

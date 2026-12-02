@@ -166,6 +166,7 @@ export function parseIntentQuery(query, index) {
 
 export function rankPluginsByIntent(query, index, {
   compatOnly = false,
+  filter = null,
   limit = 40,
 } = {}) {
   const groups = parseIntentQuery(query, index);
@@ -187,6 +188,7 @@ export function rankPluginsByIntent(query, index, {
   for (const doc of index.docs) {
     const { plugin, nameTokens, descTokens, tagTokens, kindTokens, bigrams } = doc;
     if (compatOnly && plugin.omarchyCompat?.status !== "ready") continue;
+    if (filter && !filter(plugin)) continue;
 
     let score = 0;
     let coveredWeight = 0;

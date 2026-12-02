@@ -968,7 +968,7 @@ function applyAuthoritativeEngagement(pluginId, result, {
   updatePluginHeart(document, pluginId, next, {
     hearted: hasPluginHeart(pluginId),
   });
-  if (state.sort === sortMetric || state.sort === "rank") {
+  if (!discoverView() && (state.sort === sortMetric || state.sort === "rank")) {
     render({ preserveShowAllRange: true, ensurePluginId: focusToken?.pluginId || pluginId });
     if (!restorePluginCardFocus(focusToken) && focusToken) focusCatalogResult();
   } else if (splitView()) {
@@ -2065,19 +2065,26 @@ function toggleSavedPlugin(pluginId) {
   return saved;
 }
 
-function renderDiscoverView() {
+function renderDiscoverView({ focusTarget = "" } = {}) {
   if (!discoverRoot || !discoverStage || !discoverTopicsRoot) return;
+  const activeBefore = document.activeElement;
+  const hadSaveFocus = Boolean(activeBefore?.matches?.("[data-discover-save]"));
+  const hadExampleFocus = Boolean(discoverAskExamples?.contains(activeBefore));
   const hasAskQuery = Boolean(state.discoverQuery.trim()) && !state.discoverSavedOnly;
   if (discoverAskInput && discoverAskInput.value !== state.discoverQuery) {
     discoverAskInput.value = state.discoverQuery;
   }
   if (discoverAskClear) discoverAskClear.hidden = !state.discoverQuery.trim();
-  discoverTopicsRoot.innerHTML = discoverTopics.map((topic) => {
-    const active = !state.discoverSavedOnly && !hasAskQuery && state.discoverTopic === topic.id;
-    return `<button class="discover-topic${active ? " active" : ""}" type="button" data-discover-topic="${escapeHtml(topic.id)}" aria-pressed="${active}">
-      ${escapeHtml(topic.label)}
-    </button>`;
-  }).join("");
+  if (discoverTopicsRoot.children.length !== discoverTopics.length) {
+    discoverTopicsRoot.innerHTML = discoverTopics.map((topic) => (
+      `<button class="discover-topic" type="button" data-discover-topic="${escapeHtml(topic.id)}" aria-pressed="false">${escapeHtml(topic.label)}</button>`
+    )).join("");
+  }
+  discoverTopicsRoot.querySelectorAll("[data-discover-topic]").forEach((button) => {
+    const active = !state.discoverSavedOnly && !hasAskQuery && state.discoverTopic === button.dataset.discoverTopic;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   if (discoverCompatBtn) {
     discoverCompatBtn.classList.toggle("active", state.discoverCompatOnly && !state.discoverSavedOnly);
     discoverCompatBtn.setAttribute("aria-pressed", String(state.discoverCompatOnly && !state.discoverSavedOnly));
@@ -2179,7 +2186,7 @@ function renderDiscoverView() {
     return `<a class="discover-tag" href="index.html?${escapeHtml(new URLSearchParams({ tag }).toString())}#catalog">${escapeHtml(label)}</a>`;
   }).join("");
   const copyAction = plugin.installAvailable && plugin.installCommand
-    ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}">Copy install</button>`
+    ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}"><span>Copy install</span></button>`
     : `<span class="discover-manual-chip">${escapeHtml(plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual")}</span>`;
   const sourceUrl = plugin.sourceUrl || plugin.repo || "";
   const safeSourceUrl = /^https?:\/\//i.test(sourceUrl) ? sourceUrl : "";
@@ -2221,7 +2228,6 @@ function renderDiscoverView() {
       </div>
     </article>`;
 
-  setupControlTooltips(discoverStage);
   bindCardActions(discoverStage);
   discoverStage.querySelector("[data-discover-zoom]")?.addEventListener("click", (event) => {
     openDiscoverLightbox(event.currentTarget.dataset.discoverZoom, `${plugin.name} desktop preview`);
@@ -2229,16 +2235,16 @@ function renderDiscoverView() {
   discoverStage.querySelector("[data-discover-save]")?.addEventListener("click", () => {
     const nowSaved = toggleSavedPlugin(plugin.id);
     showToast(nowSaved ? `Saved ${plugin.name}.` : `Removed ${plugin.name} from saved.`);
-    renderDiscoverView();
+    renderDiscoverView({ focusTarget: "save" });
   });
-  discoverStage.querySelector("[data-discover-copy]")?.addEventListener("click", async (event) => {
-    const btn = event.currentTarget;
-    if (await copyText(plugin.installCommand, btn)) {
-      const prev = btn.textContent;
-      btn.textContent = "Copied!";
-      window.setTimeout(() => { btn.textContent = prev; }, 1600);
-    }
-  });
+
+  if (focusTarget === "save" || hadSaveFocus) {
+    (discoverStage.querySelector("[data-discover-save]") || discoverSavedTab)?.focus({ preventScroll: true });
+  } else if (focusTarget === "title") {
+    discoverStage.querySelector(".discover-title a")?.focus({ preventScroll: true });
+  } else if (hadExampleFocus) {
+    discoverAskInput?.focus({ preventScroll: true });
+  }
 
   const upcomingCount = Math.min(5, Math.max(0, total - 1));
   const upcoming = [];
@@ -2360,6 +2366,8 @@ function render({
     }
     renderPagination(0, pageState);
     placeViewDock();
+    updateUrl(historyMode);
+    if (announce) catalogResultStatus.textContent = `Discover view: ${pool.length} plugin${pool.length === 1 ? "" : "s"} available.`;
     return;
   }
   if (discoverRoot) discoverRoot.hidden = true;
@@ -2403,15 +2411,30 @@ function render({
   splitRoot.hidden = visible.length === 0 || !splitView();
   let showingIntentFallback = false;
   if (visible.length === 0 && state.source === "community" && intentFallback && intentFallbackGrid) {
-    const rawPhrase = [
-      ...state.terms.filter((term) => term.type === "text" || term.type === "fulltext").map((term) => term.value),
-      state.query.trim(),
-    ].filter(Boolean).join(" ");
+    const draftTerms = parseSearchDraft(state.query);
+    const allTerms = [...state.terms, ...draftTerms];
+    const rawPhrase = allTerms
+      .filter((term) => term.type === "text" || term.type === "fulltext")
+      .map((term) => term.value)
+      .filter(Boolean)
+      .join(" ");
+    const constraintTerms = allTerms.filter((term) => term.type !== "text" && term.type !== "fulltext");
     if (isNaturalLanguageQuery(rawPhrase)) {
-      const smartMatches = rankPluginsByIntent(rawPhrase, getIntentIndex(), {
-        compatOnly: state.compat === "ready",
-        limit: 12,
-      });
+      const allowedIds = new Set(
+        searchScopePlugins()
+          .filter((plugin) => (
+            !constraintTerms.length
+            || matchesSearchSelection(pluginSearchContext(plugin), { terms: constraintTerms, draftTerms: [] })
+          ))
+          .map((plugin) => plugin.id),
+      );
+      const smartMatches = allowedIds.size
+        ? rankPluginsByIntent(rawPhrase, getIntentIndex(), {
+            compatOnly: state.compat === "ready",
+            filter: (plugin) => allowedIds.has(plugin.id),
+            limit: 12,
+          })
+        : [];
       if (smartMatches.length) {
         showingIntentFallback = true;
         intentFallback.hidden = false;
@@ -2675,15 +2698,19 @@ function resetFilters() {
   render({ announce: true });
 }
 
-function updateUrl(historyMode = "replace") {
+function updateUrl(historyMode = "replace", hash = location.hash) {
   const params = new URLSearchParams();
-  if (state.source === "builtin") params.set("source", "builtin");
-  if (state.source === "community" && state.compat === "ready") params.set("compat", "ready");
-  appendSearchState(params, { terms: state.terms, draft: state.query });
-  if (state.category !== "all") params.set("category", state.category);
-  if (state.sort !== sourceDefaultSort()) params.set("sort", state.sort);
-  appendCatalogViewState(params, { showAll: state.showAll, page: state.page });
-  const next = `${location.pathname}${params.size ? `?${params}` : ""}${location.hash}`;
+  if (discoverView()) {
+    params.set("view", "discover");
+  } else {
+    if (state.source === "builtin") params.set("source", "builtin");
+    if (state.source === "community" && state.compat === "ready") params.set("compat", "ready");
+    appendSearchState(params, { terms: state.terms, draft: state.query });
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.sort !== sourceDefaultSort()) params.set("sort", state.sort);
+    appendCatalogViewState(params, { showAll: state.showAll, page: state.page });
+  }
+  const next = `${location.pathname}${params.size ? `?${params}` : ""}${hash}`;
   if (historyMode === "none" || next === `${location.pathname}${location.search}${location.hash}`) return;
   history[historyMode === "push" ? "pushState" : "replaceState"](null, "", next);
 }
@@ -3542,7 +3569,8 @@ async function init() {
       event.preventDefault();
       wakeHeroQuiet?.();
       setCatalogView("discover");
-      render({ announce: true });
+      updateUrl("push", "#catalog");
+      render({ historyMode: "none", announce: true });
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       catalogSection?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     });
@@ -3660,12 +3688,19 @@ async function init() {
       const btn = event.target.closest("[data-discover-jump]");
       if (!btn) return;
       state.discoverIndex = Number(btn.dataset.discoverJump) || 0;
-      renderDiscoverView();
+      renderDiscoverView({ focusTarget: "title" });
     });
     document.addEventListener("keydown", (event) => {
-      if (!discoverView() || discoverLightbox?.open) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!discoverView() || event.defaultPrevented || discoverLightbox?.open) return;
+      if (document.querySelector(".theme-picker:not([hidden]), dialog[open]")) return;
+      const active = document.activeElement;
+      if (active && (
+        active.tagName === "INPUT"
+        || active.tagName === "TEXTAREA"
+        || active.tagName === "SELECT"
+        || active.isContentEditable
+        || active.closest(".theme-picker, .market-header, .search-suggestions")
+      )) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
         state.discoverIndex += 1;
@@ -4054,6 +4089,7 @@ async function init() {
       || viewDock.contains(active);
     closeSearchSuggestions();
     restoreUrl();
+    setCatalogView(new URLSearchParams(location.search).get("view") === "discover" ? "discover" : readCatalogView());
     renderSearchTerms();
     renderSourceFilters();
     renderSortOptions();
