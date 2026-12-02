@@ -2186,7 +2186,7 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
     return `<a class="discover-tag" href="index.html?${escapeHtml(new URLSearchParams({ tag }).toString())}#catalog">${escapeHtml(label)}</a>`;
   }).join("");
   const copyAction = plugin.installAvailable && plugin.installCommand
-    ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}"><span>Copy install</span></button>`
+    ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}"><span data-copy-label>Copy install</span></button>`
     : `<span class="discover-manual-chip">${escapeHtml(plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual")}</span>`;
   const sourceUrl = plugin.sourceUrl || plugin.repo || "";
   const safeSourceUrl = /^https?:\/\//i.test(sourceUrl) ? sourceUrl : "";
