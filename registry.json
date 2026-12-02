@@ -364136,8 +364136,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-16",
       "listedAt": "2026-10-16T18:08:01.926Z",
-      "listingValidatedCommit": "7facb4e1409c584060f07bef663934478add884b",
-      "listingValidatedAt": "2026-10-16T18:08:01.926Z",
+      "listingValidatedCommit": "480c38cdd62b7ef0650874d239f7c26b76c551b8",
+      "listingValidatedAt": "2026-12-02T03:36:27.802Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -364146,12 +364146,15 @@
         "pluginIds": [
           "io.github.jeocrypto.launchpad"
         ],
-        "commit": "7facb4e1409c584060f07bef663934478add884b",
-        "checkedAt": "2026-10-16T18:08:01.778Z",
-        "outcome": "passed",
+        "commit": "480c38cdd62b7ef0650874d239f7c26b76c551b8",
+        "checkedAt": "2026-12-02T03:36:27.802Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
       },
       "plugins": {
         "io.github.jeocrypto.launchpad": {
@@ -364162,7 +364165,51 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeocrypto/omarchy-spotlight-apps",
+        "pluginIds": [
+          "io.github.jeocrypto.launchpad"
+        ],
+        "commit": "480c38cdd62b7ef0650874d239f7c26b76c551b8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-02T03:36:27.802Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T03:31:59.152Z",
+        "requestEventId": 37912010969,
+        "requestedAt": "2026-12-02T03:35:54Z",
+        "reviewedAt": "2026-12-02T03:36:27.802Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "7facb4e1409c584060f07bef663934478add884b",
+          "validatedAt": "2026-10-16T18:08:01.926Z",
+          "branch": "main",
+          "supersededAt": "2026-12-02T03:36:27.802Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jeocrypto/omarchy-spotlight-apps",
+            "pluginIds": [
+              "io.github.jeocrypto.launchpad"
+            ],
+            "commit": "7facb4e1409c584060f07bef663934478add884b",
+            "checkedAt": "2026-10-16T18:08:01.778Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/TylerSw1ft/omarchy-arrange",
