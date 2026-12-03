@@ -455838,8 +455838,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-26",
       "listedAt": "2026-11-26T00:14:42.837Z",
-      "listingValidatedCommit": "11180d9dd5b0cff4b7b1ce0ed5034fac90721a17",
-      "listingValidatedAt": "2026-11-26T00:14:42.837Z",
+      "listingValidatedCommit": "28589caa6715d1e63554be00e1fe40fcf2575efc",
+      "listingValidatedAt": "2026-12-03T23:39:12.096Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -455848,12 +455848,14 @@
         "pluginIds": [
           "aponhcet.gpu"
         ],
-        "commit": "11180d9dd5b0cff4b7b1ce0ed5034fac90721a17",
-        "checkedAt": "2026-11-26T00:14:42.680Z",
-        "outcome": "passed",
+        "commit": "28589caa6715d1e63554be00e1fe40fcf2575efc",
+        "checkedAt": "2026-12-03T23:39:12.095Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "installer"
+        ]
       },
       "plugins": {
         "aponhcet.gpu": {
@@ -455869,7 +455871,50 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aponhcet/omarchy-plugin-gpu",
+        "pluginIds": [
+          "aponhcet.gpu"
+        ],
+        "commit": "28589caa6715d1e63554be00e1fe40fcf2575efc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T23:39:12.095Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T21:28:24.886Z",
+        "requestEventId": 38153629907,
+        "requestedAt": "2026-12-03T23:38:35Z",
+        "reviewedAt": "2026-12-03T23:39:12.096Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "11180d9dd5b0cff4b7b1ce0ed5034fac90721a17",
+          "validatedAt": "2026-11-26T00:14:42.837Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T23:39:12.096Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aponhcet/omarchy-plugin-gpu",
+            "pluginIds": [
+              "aponhcet.gpu"
+            ],
+            "commit": "11180d9dd5b0cff4b7b1ce0ed5034fac90721a17",
+            "checkedAt": "2026-11-26T00:14:42.680Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/z19r/omarculator",
