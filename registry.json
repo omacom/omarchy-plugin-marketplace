@@ -463912,8 +463912,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-01",
       "listedAt": "2026-12-01T15:54:32.293Z",
-      "listingValidatedCommit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
-      "listingValidatedAt": "2026-12-01T15:54:32.293Z",
+      "listingValidatedCommit": "720484500620843ab45efefd331ce3f8244c840e",
+      "listingValidatedAt": "2026-12-03T17:46:59.398Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -463922,35 +463922,14 @@
         "pluginIds": [
           "com.aeonarc.attack-shark-x3"
         ],
-        "commit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
-        "checkedAt": "2026-12-01T15:54:32.070Z",
+        "commit": "720484500620843ab45efefd331ce3f8244c840e",
+        "checkedAt": "2026-12-03T17:46:59.398Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aeonarchq/omarchy-attack-shark-x3",
-        "pluginIds": [
-          "com.aeonarc.attack-shark-x3"
-        ],
-        "commit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T15:54:32.070Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-28T16:36:07.722Z",
-        "requestEventId": 37847099455,
-        "requestedAt": "2026-12-01T15:39:18Z",
-        "reviewedAt": "2026-12-01T15:54:32.070Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "com.aeonarc.attack-shark-x3": {
@@ -463965,7 +463944,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aeonarchq/omarchy-attack-shark-x3",
+        "pluginIds": [
+          "com.aeonarc.attack-shark-x3"
+        ],
+        "commit": "720484500620843ab45efefd331ce3f8244c840e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T17:46:59.398Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T17:20:38.625Z",
+        "requestEventId": 38117701225,
+        "requestedAt": "2026-12-03T17:21:42Z",
+        "reviewedAt": "2026-12-03T17:46:59.398Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
+          "validatedAt": "2026-12-01T15:54:32.293Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T17:46:59.398Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aeonarchq/omarchy-attack-shark-x3",
+            "pluginIds": [
+              "com.aeonarc.attack-shark-x3"
+            ],
+            "commit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
+            "checkedAt": "2026-12-01T15:54:32.070Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aeonarchq/omarchy-attack-shark-x3",
+            "pluginIds": [
+              "com.aeonarc.attack-shark-x3"
+            ],
+            "commit": "74d5f7441721e86ad8d1e6ab1dedd29a1b3c54fd",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T15:54:32.070Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-28T16:36:07.722Z",
+            "requestEventId": 37847099455,
+            "requestedAt": "2026-12-01T15:39:18Z",
+            "reviewedAt": "2026-12-01T15:54:32.070Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/ivancorrea/omarchy-chromeos-lock",
