@@ -470012,6 +470012,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/MauricioMCunha/omarchy-doorman",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T22:13:28.964Z",
+      "listingValidatedCommit": "4c17f6c987193b834f915d0c8fc8ef8529d5a1fd",
+      "listingValidatedAt": "2026-12-03T22:13:28.964Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mauriciomcunha/omarchy-doorman",
+        "pluginIds": [
+          "mauricio.doorman"
+        ],
+        "commit": "4c17f6c987193b834f915d0c8fc8ef8529d5a1fd",
+        "checkedAt": "2026-12-03T22:13:28.737Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mauriciomcunha/omarchy-doorman",
+        "pluginIds": [
+          "mauricio.doorman"
+        ],
+        "commit": "4c17f6c987193b834f915d0c8fc8ef8529d5a1fd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T22:13:28.737Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T22:03:11.998Z",
+        "requestEventId": 38145541332,
+        "requestedAt": "2026-12-03T22:05:00Z",
+        "reviewedAt": "2026-12-03T22:13:28.737Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "mauricio.doorman": {
+          "category": "Developer Tools",
+          "tags": [
+            "security",
+            "ai",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
