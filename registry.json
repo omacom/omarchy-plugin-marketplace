@@ -446072,8 +446072,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T11:22:29.104Z",
-      "listingValidatedCommit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
-      "listingValidatedAt": "2026-11-23T11:22:29.104Z",
+      "listingValidatedCommit": "2e1362662976307b69e126a86c0c2fbea52c2bf7",
+      "listingValidatedAt": "2026-12-03T20:18:40.875Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -446082,35 +446082,14 @@
         "pluginIds": [
           "zizor.omahome"
         ],
-        "commit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
-        "checkedAt": "2026-11-23T11:22:28.903Z",
+        "commit": "2e1362662976307b69e126a86c0c2fbea52c2bf7",
+        "checkedAt": "2026-12-03T20:18:40.875Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "z1z0r/omahome",
-        "pluginIds": [
-          "zizor.omahome"
-        ],
-        "commit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T11:22:28.903Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T10:47:26.895Z",
-        "requestEventId": 36999183196,
-        "requestedAt": "2026-11-23T11:07:53Z",
-        "reviewedAt": "2026-11-23T11:22:28.903Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "zizor.omahome": {
@@ -446120,7 +446099,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "z1z0r/omahome",
+        "pluginIds": [
+          "zizor.omahome"
+        ],
+        "commit": "2e1362662976307b69e126a86c0c2fbea52c2bf7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T20:18:40.875Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T19:53:10.772Z",
+        "requestEventId": 38133573380,
+        "requestedAt": "2026-12-03T19:58:48Z",
+        "reviewedAt": "2026-12-03T20:18:40.875Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
+          "validatedAt": "2026-11-23T11:22:29.104Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T20:18:40.875Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "z1z0r/omahome",
+            "pluginIds": [
+              "zizor.omahome"
+            ],
+            "commit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
+            "checkedAt": "2026-11-23T11:22:28.903Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "z1z0r/omahome",
+            "pluginIds": [
+              "zizor.omahome"
+            ],
+            "commit": "be7dc23c7f47ccff1d9bc0334366d019cf95ea15",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T11:22:28.903Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T10:47:26.895Z",
+            "requestEventId": 36999183196,
+            "requestedAt": "2026-11-23T11:07:53Z",
+            "reviewedAt": "2026-11-23T11:22:28.903Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/nouseridz/Athaan",
