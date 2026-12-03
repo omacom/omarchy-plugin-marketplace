@@ -457489,8 +457489,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-28",
       "listedAt": "2026-11-28T22:23:53.572Z",
-      "listingValidatedCommit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
-      "listingValidatedAt": "2026-11-28T22:23:53.572Z",
+      "listingValidatedCommit": "71fe604e34183b4bc17da895d9006f44030648cd",
+      "listingValidatedAt": "2026-12-03T15:38:19.908Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -457499,8 +457499,8 @@
         "pluginIds": [
           "io.github.palprateek.omafaze"
         ],
-        "commit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
-        "checkedAt": "2026-11-28T22:23:53.372Z",
+        "commit": "71fe604e34183b4bc17da895d9006f44030648cd",
+        "checkedAt": "2026-12-03T15:38:19.908Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -457510,30 +457510,6 @@
           "remote-build",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "palprateek/omafaze",
-        "pluginIds": [
-          "io.github.palprateek.omafaze"
-        ],
-        "commit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-28T22:23:53.372Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-28T11:55:06.386Z",
-        "requestEventId": 37577969558,
-        "requestedAt": "2026-11-28T22:23:20Z",
-        "reviewedAt": "2026-11-28T22:23:53.372Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.palprateek.omafaze": {
@@ -457548,7 +457524,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "palprateek/omafaze",
+        "pluginIds": [
+          "io.github.palprateek.omafaze"
+        ],
+        "commit": "71fe604e34183b4bc17da895d9006f44030648cd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T15:38:19.908Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T12:06:49.322Z",
+        "requestEventId": 38103292759,
+        "requestedAt": "2026-12-03T15:12:51Z",
+        "reviewedAt": "2026-12-03T15:38:19.908Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
+          "validatedAt": "2026-11-28T22:23:53.572Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T15:38:19.908Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "palprateek/omafaze",
+            "pluginIds": [
+              "io.github.palprateek.omafaze"
+            ],
+            "commit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
+            "checkedAt": "2026-11-28T22:23:53.372Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "palprateek/omafaze",
+            "pluginIds": [
+              "io.github.palprateek.omafaze"
+            ],
+            "commit": "6a5fbf2d94cb101bb565ac3a8d4e85191c2f19d8",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-28T22:23:53.372Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-28T11:55:06.386Z",
+            "requestEventId": 37577969558,
+            "requestedAt": "2026-11-28T22:23:20Z",
+            "reviewedAt": "2026-11-28T22:23:53.372Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/vuhungthang/omarchy-pet-studio",
