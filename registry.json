@@ -468605,6 +468605,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/michalbencur/omarchy-incus",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T20:00:24.498Z",
+      "listingValidatedCommit": "53fd982e08c11e316f1c0e65261d2e97ec884476",
+      "listingValidatedAt": "2026-12-03T20:00:24.498Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "michalbencur/omarchy-incus",
+        "pluginIds": [
+          "io.github.michalbencur.incus"
+        ],
+        "commit": "53fd982e08c11e316f1c0e65261d2e97ec884476",
+        "checkedAt": "2026-12-03T20:00:24.360Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.michalbencur.incus": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
