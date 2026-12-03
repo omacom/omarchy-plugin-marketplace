@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:53:04.172Z",
+  "generatedAt": "2026-12-03T15:55:17.771Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -439512,6 +439512,57 @@
       "upstreamValidatedAt": "2026-12-03T15:51:00.184Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "884aac9657195c5145e155cbb4a16f84f38b095409317dc05e2a71ab5474b338",
+      "status": "Available"
+    },
+    {
+      "id": "coniglio.network",
+      "name": "Network + Ping",
+      "description": "Wi-Fi list and connection state",
+      "author": "Stefano Coniglio, from Omarchy's Network widget",
+      "version": "1.0.0",
+      "repo": "https://github.com/stefanoconiglio/omarchy-network",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "b888652e10dc330818c82b4c30506b9038e518bc",
+      "verificationCheckedAt": "2026-12-03T15:55:16.673Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T15:55:16.859Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/stefanoconiglio/omarchy-network.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "System",
+      "tags": [
+        "bar",
+        "system"
+      ],
+      "license": "See repository",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-11-08T17:02:43Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "violet",
+      "initials": "N+",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "b888652e10dc330818c82b4c30506b9038e518bc",
+      "listingValidatedAt": "2026-12-03T15:55:16.859Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "b888652e10dc330818c82b4c30506b9038e518bc",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-03T15:55:17.771Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "b888652e10dc330818c82b4c30506b9038e518bc",
+      "upstreamValidatedAt": "2026-12-03T15:55:17.771Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "d45674e945a1dba7ef1ef6cec2fc2673d5ff33229c262691b3f96daaffb6b465",
       "status": "Available"
     },
     {

@@ -465212,6 +465212,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/stefanoconiglio/omarchy-network",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T15:55:16.859Z",
+      "listingValidatedCommit": "b888652e10dc330818c82b4c30506b9038e518bc",
+      "listingValidatedAt": "2026-12-03T15:55:16.859Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "stefanoconiglio/omarchy-network",
+        "pluginIds": [
+          "coniglio.network"
+        ],
+        "commit": "b888652e10dc330818c82b4c30506b9038e518bc",
+        "checkedAt": "2026-12-03T15:55:16.673Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "coniglio.network": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
