@@ -3774,8 +3774,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-11",
       "listedAt": "2026-08-11T14:30:44.017Z",
-      "listingValidatedCommit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
-      "listingValidatedAt": "2026-09-10T23:29:47.607Z",
+      "listingValidatedCommit": "eb3335246526d7adaa6479f227632959900bd15a",
+      "listingValidatedAt": "2026-12-03T20:09:32.538Z",
       "listingValidatedBranch": "main",
       "plugins": {
         "hass": {
@@ -3792,8 +3792,8 @@
         "pluginIds": [
           "hass"
         ],
-        "commit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
-        "checkedAt": "2026-09-10T23:29:47.607Z",
+        "commit": "eb3335246526d7adaa6479f227632959900bd15a",
+        "checkedAt": "2026-12-03T20:09:32.538Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -3887,6 +3887,49 @@
             "reviewedAt": "2026-08-21T08:06:01.318Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
+          "validatedAt": "2026-09-10T23:29:47.607Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T20:09:32.538Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "konradk/hass",
+            "pluginIds": [
+              "hass"
+            ],
+            "commit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
+            "checkedAt": "2026-09-10T23:29:47.607Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "konradk/hass",
+            "pluginIds": [
+              "hass"
+            ],
+            "commit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-10T23:29:47.607Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-06T18:54:20.617Z",
+            "requestEventId": 30937129425,
+            "requestedAt": "2026-09-10T23:16:40Z",
+            "reviewedAt": "2026-09-10T23:29:47.607Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -3895,19 +3938,19 @@
         "pluginIds": [
           "hass"
         ],
-        "commit": "56f1dcdd201e39cbe116d3cbe2cb22b40f394b9b",
+        "commit": "eb3335246526d7adaa6479f227632959900bd15a",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-10T23:29:47.607Z",
+        "baselineCheckedAt": "2026-12-03T20:09:32.538Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-09-06T18:54:20.617Z",
-        "requestEventId": 30937129425,
-        "requestedAt": "2026-09-10T23:16:40Z",
-        "reviewedAt": "2026-09-10T23:29:47.607Z",
+        "reviewedBaselineCheckedAt": "2026-11-23T13:00:31.652Z",
+        "requestEventId": 38132218392,
+        "requestedAt": "2026-12-03T19:44:59Z",
+        "reviewedAt": "2026-12-03T20:09:32.538Z",
         "reviewer": "HANCORE-linux"
       }
     },
