@@ -467680,6 +467680,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cbcarlson3/omarchy-snap",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T18:49:28.400Z",
+      "listingValidatedCommit": "23ab07f0a583cade01381f5b61cb57212ad73661",
+      "listingValidatedAt": "2026-12-03T18:49:28.400Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cbcarlson3/omarchy-snap",
+        "pluginIds": [
+          "io.github.cbcarlson3.edge-snap"
+        ],
+        "commit": "23ab07f0a583cade01381f5b61cb57212ad73661",
+        "checkedAt": "2026-12-03T18:49:28.222Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.cbcarlson3.edge-snap": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
