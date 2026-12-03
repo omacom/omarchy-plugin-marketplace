@@ -462746,6 +462746,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/meviusisback/omarchy-kill-processes",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T12:41:38.538Z",
+      "listingValidatedCommit": "c9cac47f28d3a50c33a5f7d671ee126e15ed8234",
+      "listingValidatedAt": "2026-12-03T12:41:38.538Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "meviusisback/omarchy-kill-processes",
+        "pluginIds": [
+          "meviusisback.kill-procs"
+        ],
+        "commit": "c9cac47f28d3a50c33a5f7d671ee126e15ed8234",
+        "checkedAt": "2026-12-03T12:41:38.370Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "meviusisback/omarchy-kill-processes",
+        "pluginIds": [
+          "meviusisback.kill-procs"
+        ],
+        "commit": "c9cac47f28d3a50c33a5f7d671ee126e15ed8234",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T12:41:38.370Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T09:40:51.810Z",
+        "requestEventId": 38081604116,
+        "requestedAt": "2026-12-03T11:47:53Z",
+        "reviewedAt": "2026-12-03T12:41:38.370Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "meviusisback.kill-procs": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
