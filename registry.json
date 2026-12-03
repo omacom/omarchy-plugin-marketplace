@@ -435142,8 +435142,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-16",
       "listedAt": "2026-11-16T20:44:24.428Z",
-      "listingValidatedCommit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
-      "listingValidatedAt": "2026-11-16T20:44:24.428Z",
+      "listingValidatedCommit": "be59031b6410adfeab7215b0dede631cf115d20f",
+      "listingValidatedAt": "2026-12-03T21:35:07.635Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -435152,35 +435152,14 @@
         "pluginIds": [
           "foamy.todoist"
         ],
-        "commit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
-        "checkedAt": "2026-11-16T20:44:24.283Z",
+        "commit": "be59031b6410adfeab7215b0dede631cf115d20f",
+        "checkedAt": "2026-12-03T21:35:07.635Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "bundled-executable-binary"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "foamrider/foamy-todoist",
-        "pluginIds": [
-          "foamy.todoist"
-        ],
-        "commit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-16T20:44:24.283Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-16T14:37:26.780Z",
-        "requestEventId": 36325357273,
-        "requestedAt": "2026-11-16T20:43:38Z",
-        "reviewedAt": "2026-11-16T20:44:24.283Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "foamy.todoist": {
@@ -435191,7 +435170,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foamrider/foamy-todoist",
+        "pluginIds": [
+          "foamy.todoist"
+        ],
+        "commit": "be59031b6410adfeab7215b0dede631cf115d20f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T21:35:07.635Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T13:02:52.157Z",
+        "requestEventId": 38142313716,
+        "requestedAt": "2026-12-03T21:30:14Z",
+        "reviewedAt": "2026-12-03T21:35:07.635Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
+          "validatedAt": "2026-11-16T20:44:24.428Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T21:35:07.635Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-todoist",
+            "pluginIds": [
+              "foamy.todoist"
+            ],
+            "commit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
+            "checkedAt": "2026-11-16T20:44:24.283Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foamrider/foamy-todoist",
+            "pluginIds": [
+              "foamy.todoist"
+            ],
+            "commit": "1d4fb0bc32755d2b36198d69df88745922d0384b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-16T20:44:24.283Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-16T14:37:26.780Z",
+            "requestEventId": 36325357273,
+            "requestedAt": "2026-11-16T20:43:38Z",
+            "reviewedAt": "2026-11-16T20:44:24.283Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Juanmartin19l/omarchy-battery-care",
