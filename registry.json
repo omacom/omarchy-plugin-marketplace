@@ -470530,6 +470530,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Apagafuegos/hex-in-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T22:52:01.909Z",
+      "listingValidatedCommit": "d3071d3b06b75fe8daabb065a63abd247afde21d",
+      "listingValidatedAt": "2026-12-03T22:52:01.909Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "apagafuegos/hex-in-omarchy",
+        "pluginIds": [
+          "hex.panel"
+        ],
+        "commit": "d3071d3b06b75fe8daabb065a63abd247afde21d",
+        "checkedAt": "2026-12-03T22:52:01.703Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "apagafuegos/hex-in-omarchy",
+        "pluginIds": [
+          "hex.panel"
+        ],
+        "commit": "d3071d3b06b75fe8daabb065a63abd247afde21d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T22:52:01.703Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T22:50:30.765Z",
+        "requestEventId": 38149754740,
+        "requestedAt": "2026-12-03T22:51:18Z",
+        "reviewedAt": "2026-12-03T22:52:01.703Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "hex.panel": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
