@@ -470615,6 +470615,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jinzoro/omarchy-plugin-sync",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T23:11:59.435Z",
+      "listingValidatedCommit": "0deb99c84ea8b10ae5f0780c2b7e0a22e72f13fb",
+      "listingValidatedAt": "2026-12-03T23:11:59.435Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jinzoro/omarchy-plugin-sync",
+        "pluginIds": [
+          "jinzoro.plugin-sync"
+        ],
+        "commit": "0deb99c84ea8b10ae5f0780c2b7e0a22e72f13fb",
+        "checkedAt": "2026-12-03T23:11:59.270Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jinzoro/omarchy-plugin-sync",
+        "pluginIds": [
+          "jinzoro.plugin-sync"
+        ],
+        "commit": "0deb99c84ea8b10ae5f0780c2b7e0a22e72f13fb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T23:11:59.270Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T23:10:18.570Z",
+        "requestEventId": 38151486752,
+        "requestedAt": "2026-12-03T23:11:08Z",
+        "reviewedAt": "2026-12-03T23:11:59.270Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jinzoro.plugin-sync": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
