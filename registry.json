@@ -465986,6 +465986,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/KushPaffer/omarchy-proxview",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T16:52:28.601Z",
+      "listingValidatedCommit": "f3b078cf9c286ce83928161fe51e99474ef0c23b",
+      "listingValidatedAt": "2026-12-03T16:52:28.601Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kushpaffer/omarchy-proxview",
+        "pluginIds": [
+          "kushpaffer.proxview"
+        ],
+        "commit": "f3b078cf9c286ce83928161fe51e99474ef0c23b",
+        "checkedAt": "2026-12-03T16:52:28.368Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kushpaffer/omarchy-proxview",
+        "pluginIds": [
+          "kushpaffer.proxview"
+        ],
+        "commit": "f3b078cf9c286ce83928161fe51e99474ef0c23b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T16:52:28.368Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T14:29:40.743Z",
+        "requestEventId": 38111894483,
+        "requestedAt": "2026-12-03T16:28:13Z",
+        "reviewedAt": "2026-12-03T16:52:28.368Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kushpaffer.proxview": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
