@@ -469694,6 +469694,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Paszymaja/omarchy-smartthings-appliances",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T21:38:34.225Z",
+      "listingValidatedCommit": "6f6941e81978b62fb26f09a9275823ea31a79ee8",
+      "listingValidatedAt": "2026-12-03T21:38:34.225Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "paszymaja/omarchy-smartthings-appliances",
+        "pluginIds": [
+          "io.github.paszymaja.smartthings-appliances"
+        ],
+        "commit": "6f6941e81978b62fb26f09a9275823ea31a79ee8",
+        "checkedAt": "2026-12-03T21:38:34.053Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.paszymaja.smartthings-appliances": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
