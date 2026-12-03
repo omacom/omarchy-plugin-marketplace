@@ -311332,8 +311332,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T21:53:31.941Z",
-      "listingValidatedCommit": "92b41b3765181228475be41c46ac17968a64166b",
-      "listingValidatedAt": "2026-10-15T23:19:10.347Z",
+      "listingValidatedCommit": "ef26f7c877d26485c705b8b7a3b092f0208d8c3b",
+      "listingValidatedAt": "2026-12-03T16:57:15.936Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -311342,8 +311342,8 @@
         "pluginIds": [
           "mwikala.auto-theme"
         ],
-        "commit": "92b41b3765181228475be41c46ac17968a64166b",
-        "checkedAt": "2026-10-15T23:19:10.347Z",
+        "commit": "ef26f7c877d26485c705b8b7a3b092f0208d8c3b",
+        "checkedAt": "2026-12-03T16:57:15.936Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -311362,28 +311362,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "mwikala/omarchy-auto-theme",
-        "pluginIds": [
-          "mwikala.auto-theme"
-        ],
-        "commit": "92b41b3765181228475be41c46ac17968a64166b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-15T23:19:10.347Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-15T16:04:45.185Z",
-        "requestEventId": 33389456598,
-        "requestedAt": "2026-10-15T23:18:43Z",
-        "reviewedAt": "2026-10-15T23:19:10.347Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -311430,8 +311408,75 @@
             "reviewedAt": "2026-10-02T21:53:31.826Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "92b41b3765181228475be41c46ac17968a64166b",
+          "validatedAt": "2026-10-15T23:19:10.347Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T16:57:15.936Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "mwikala/omarchy-auto-theme",
+            "pluginIds": [
+              "mwikala.auto-theme"
+            ],
+            "commit": "92b41b3765181228475be41c46ac17968a64166b",
+            "checkedAt": "2026-10-15T23:19:10.347Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "mwikala/omarchy-auto-theme",
+            "pluginIds": [
+              "mwikala.auto-theme"
+            ],
+            "commit": "92b41b3765181228475be41c46ac17968a64166b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-15T23:19:10.347Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-15T16:04:45.185Z",
+            "requestEventId": 33389456598,
+            "requestedAt": "2026-10-15T23:18:43Z",
+            "reviewedAt": "2026-10-15T23:19:10.347Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mwikala/omarchy-auto-theme",
+        "pluginIds": [
+          "mwikala.auto-theme"
+        ],
+        "commit": "ef26f7c877d26485c705b8b7a3b092f0208d8c3b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T16:57:15.936Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T16:55:07.779Z",
+        "requestEventId": 38112552509,
+        "requestedAt": "2026-12-03T16:34:18Z",
+        "reviewedAt": "2026-12-03T16:57:15.936Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/hjanuschka/omarchy-pi",
