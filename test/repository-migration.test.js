@@ -261,6 +261,103 @@ test("retired migration chains still reject missing retirement, active reuse, an
   }));
 });
 
+test("retired migration chains allow fresh re-submission of the terminal repository under a new plugin ID", () => {
+  const relistedId = "example.relisted";
+  const relistedCommit = "7".repeat(40);
+  const relistedSource = (overrides = {}) => source({
+    repo: newUrl,
+    listingValidatedCommit: relistedCommit,
+    automatedSecurityBaseline: baseline({
+      repository: newRepository.toLowerCase(),
+      pluginIds: [relistedId],
+      commit: relistedCommit,
+    }),
+    plugins: {
+      [relistedId]: { category: "Other", tags: [] },
+    },
+    ...overrides,
+  });
+
+  const relistedRegistry = migratedRegistry({
+    retiredPluginIds: [pluginId],
+    sources: [relistedSource()],
+  });
+  assert.deepEqual(validateRegistryRepositoryMigrations(relistedRegistry), [migration()]);
+  assert.equal(sourceVerification(relistedRegistry.sources[0]).status, "verified");
+
+  // Re-listed source without repositoryIdentity cannot inherit historical baseline trust from oldRepository
+  const spoofedBaselineSource = relistedSource({
+    automatedSecurityBaseline: baseline({
+      repository: oldRepository.toLowerCase(),
+      pluginIds: [relistedId],
+      commit: relistedCommit,
+    }),
+  });
+  assert.deepEqual(sourceVerification(spoofedBaselineSource), { status: "unverified" });
+
+  // Multi-hop retired chain also allows fresh re-submission at the final repository
+  const finalRepository = "Example/final-plugin";
+  const second = migration({ fromRepository: newRepository, toRepository: finalRepository });
+  assert.equal(
+    validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      repositoryMigrations: [migration(), second],
+      sources: [relistedSource({ repo: `https://github.com/${finalRepository}` })],
+    }).length,
+    2,
+  );
+
+  // Guard rails remain fail-closed
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      retiredPluginIds: [],
+    }),
+    /does not match/,
+  );
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      sources: [relistedSource({
+        plugins: { [pluginId]: { category: "Other", tags: [] } },
+      })],
+    }),
+    /does not match/,
+  );
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      sources: [relistedSource({
+        repositoryIdentity: {
+          schemaVersion: 1,
+          nodeId: "R_kgDOExample",
+          databaseId: 123456789,
+          previousRepositories: [oldRepository],
+        },
+      })],
+    }),
+    /does not match/,
+  );
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      sources: [relistedSource(), relistedSource({ repo: oldUrl, plugins: { "example.other": { category: "Other", tags: [] } } })],
+    }),
+    /does not match/,
+  );
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...relistedRegistry,
+      sources: [relistedSource({ repo: oldUrl })],
+    }),
+    /does not end at an active source or fully retired plugins/,
+  );
+  assert.throws(
+    () => catalogSourcePlan(relistedRegistry, "", [oldRepository]),
+    /Repository migration source is missing/,
+  );
+});
+
 test("source repository identities require global append-only migration evidence", () => {
   const registry = migratedRegistry();
   delete registry.repositoryMigrations;

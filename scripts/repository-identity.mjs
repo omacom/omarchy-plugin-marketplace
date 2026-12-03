@@ -214,6 +214,8 @@ export function validateRegistryRepositoryMigrations(registry) {
     }
   });
 
+  const retired = new Set(registry.retiredPluginIds || []);
+  const activePluginIds = new Set(sources.flatMap(sourceRepositoryPluginIds));
   const activeIdentityRepositories = new Set();
   for (const entries of groups.values()) {
     const from = new Map();
@@ -256,14 +258,17 @@ export function validateRegistryRepositoryMigrations(registry) {
 
     const first = chain[0].migration;
     const source = sourceByRepository.get(tails[0]);
+    const isFullyRetiredChain = (
+      first.pluginIds.every((id) => retired.has(id) && !activePluginIds.has(id))
+      && chain.every(({ migration }) => (
+        JSON.stringify(migration.pluginIds) === JSON.stringify(first.pluginIds)
+      ))
+    );
     if (!source) {
-      const retired = new Set(registry.retiredPluginIds || []);
-      const activePluginIds = new Set(sources.flatMap(sourceRepositoryPluginIds));
       if (
-        !first.pluginIds.every((id) => retired.has(id) && !activePluginIds.has(id))
+        !isFullyRetiredChain
         || chain.some(({ migration }) => (
-          JSON.stringify(migration.pluginIds) !== JSON.stringify(first.pluginIds)
-          || sourceByRepository.has(migration.fromRepository.toLowerCase())
+          sourceByRepository.has(migration.fromRepository.toLowerCase())
           || sourceByRepository.has(migration.toRepository.toLowerCase())
         ))
       ) {
@@ -272,6 +277,15 @@ export function validateRegistryRepositoryMigrations(registry) {
       continue;
     }
     const identity = parseRepositoryIdentity(source.repositoryIdentity);
+    if (
+      !identity
+      && isFullyRetiredChain
+      && chain.every(({ migration }) => (
+        !sourceByRepository.has(migration.fromRepository.toLowerCase())
+      ))
+    ) {
+      continue;
+    }
     const expectedPrevious = new Set(chain.map((entry) => (
       entry.migration.fromRepository.toLowerCase()
     )));

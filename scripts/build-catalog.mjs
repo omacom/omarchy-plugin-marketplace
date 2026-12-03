@@ -23,6 +23,7 @@ import { parseGitHubRepository } from "./github-repository.mjs";
 import {
   assertObservedRepositoryIdentity,
   isObservedRepositoryRename,
+  parseRepositoryIdentity,
   sourceRepositoryPluginIds,
   validateRegistryRepositoryMigrations,
 } from "./repository-identity.mjs";
@@ -2058,7 +2059,16 @@ export function catalogSourcePlan(
     ]));
     const refreshSources = selectedMigrations.map((migration) => {
       const source = sourceByRepository.get(migration.toRepository.toLowerCase());
-      if (!source) throw new Error("Repository migration source is missing");
+      const identity = parseRepositoryIdentity(source?.repositoryIdentity);
+      if (
+        !source
+        || !identity
+        || identity.nodeId !== migration.nodeId
+        || identity.databaseId !== migration.databaseId
+        || JSON.stringify(sourceRepositoryPluginIds(source)) !== JSON.stringify(migration.pluginIds)
+      ) {
+        throw new Error("Repository migration source is missing");
+      }
       return source;
     });
     return {
