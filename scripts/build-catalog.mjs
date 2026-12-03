@@ -2113,9 +2113,10 @@ function repeatedRepositoryMigrationSources(migrations) {
   const priorTargets = new Set();
   const repeatedSources = new Set();
   for (const migration of migrations) {
-    const from = migration.fromRepository.toLowerCase();
-    if (priorTargets.has(from)) repeatedSources.add(from);
-    priorTargets.add(migration.toRepository.toLowerCase());
+    const pluginIdsKey = JSON.stringify(migration.pluginIds);
+    const fromKey = `${migration.fromRepository.toLowerCase()}::${pluginIdsKey}`;
+    if (priorTargets.has(fromKey)) repeatedSources.add(fromKey);
+    priorTargets.add(`${migration.toRepository.toLowerCase()}::${pluginIdsKey}`);
   }
   return repeatedSources;
 }
@@ -2150,7 +2151,7 @@ export function assertRepositoryMigrationPreviousState(sourcePlan, previous) {
     const warning = `${oldRepository}: repository-unreachable`;
     const warningCount = warnings.filter((value) => value === warning).length;
     const repeatedIdentityTransfer = sourcePlan.repeatedMigrationSources.has(
-      migration.fromRepository.toLowerCase(),
+      `${migration.fromRepository.toLowerCase()}::${JSON.stringify(migration.pluginIds)}`,
     );
     if (warningCount !== 1 && !(repeatedIdentityTransfer && warningCount === 0)) {
       throw new Error("Repository migration warning state is ambiguous");

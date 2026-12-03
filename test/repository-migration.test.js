@@ -181,7 +181,7 @@ test("current registry and catalog contain complete active or retired repository
   for (const source of identifiedSources) {
     const identity = parseRepositoryIdentity(source.repositoryIdentity);
     const pluginIds = sourceRepositoryIds(source);
-    const chain = migrations.filter((migration) => (
+    const chain = activeMigrations.filter((migration) => (
       migration.nodeId === identity.nodeId
       && migration.databaseId === identity.databaseId
     ));
@@ -355,6 +355,151 @@ test("retired migration chains allow fresh re-submission of the terminal reposit
   assert.throws(
     () => catalogSourcePlan(relistedRegistry, "", [oldRepository]),
     /Repository migration source is missing/,
+  );
+
+  // Re-listed repository can migrate to a new repository name through the standard rename workflow
+  const renamedRepository = "Example/relisted-renamed";
+  const renamedHead = "8".repeat(40);
+  const relistedCatalog = {
+    ...previousCatalog(),
+    plugins: [{
+      id: relistedId,
+      repo: newUrl,
+      sourceType: "community",
+      upstreamValidatedCommit: relistedCommit,
+    }],
+    warnings: [`${newUrl}: repository-unreachable`],
+  };
+  const relistedMigration = migration({
+    fromRepository: newRepository,
+    toRepository: renamedRepository,
+    pluginIds: [relistedId],
+    listedCommit: relistedCommit,
+    previousValidatedCommit: relistedCommit,
+    observedHeadCommit: renamedHead,
+    observedAt: "2026-09-01T11:00:00.000Z",
+  });
+  const firstRelistedRename = applyRepositoryMigrationPlan(
+    relistedRegistry,
+    relistedCatalog,
+    plan([relistedMigration]),
+  );
+  assert.equal(firstRelistedRename.registry.repositoryMigrations.length, 2);
+  assert.equal(
+    firstRelistedRename.registry.sources[0].repo,
+    `https://github.com/${renamedRepository}`,
+  );
+  assert.deepEqual(
+    firstRelistedRename.registry.sources[0].repositoryIdentity.previousRepositories,
+    [newRepository],
+  );
+  assert.equal(validateRegistryRepositoryMigrations(firstRelistedRename.registry).length, 2);
+  const firstRenamePlan = catalogSourcePlan(firstRelistedRename.registry, "", [newRepository]);
+  assert.equal(
+    assertRepositoryMigrationPreviousState(firstRenamePlan, relistedCatalog)
+      .get(renamedRepository.toLowerCase()).migration.nodeId,
+    "R_kgDOExample",
+  );
+  // First rename of a fresh re-listing still requires the repository-unreachable warning
+  assert.throws(
+    () => assertRepositoryMigrationPreviousState(firstRenamePlan, { ...relistedCatalog, warnings: [] }),
+    /warning state is ambiguous/,
+  );
+  // Re-listed active source cannot smuggle the retired segment's repository into previousRepositories
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...firstRelistedRename.registry,
+      sources: [{
+        ...firstRelistedRename.registry.sources[0],
+        repositoryIdentity: {
+          ...firstRelistedRename.registry.sources[0].repositoryIdentity,
+          previousRepositories: [oldRepository, newRepository],
+        },
+      }],
+    }),
+    /does not match/,
+  );
+  // Second rename of the re-listed repository works without an unreachable warning
+  const secondRenamedRepository = "Example/relisted-final";
+  const secondRenamedHead = "9".repeat(40);
+  const afterFirstRenameCatalog = {
+    ...relistedCatalog,
+    plugins: [{
+      id: relistedId,
+      repo: `https://github.com/${renamedRepository}`,
+      sourceType: "community",
+      upstreamValidatedCommit: renamedHead,
+    }],
+    warnings: [],
+  };
+  const secondRelistedMigration = migration({
+    fromRepository: renamedRepository,
+    toRepository: secondRenamedRepository,
+    pluginIds: [relistedId],
+    listedCommit: relistedCommit,
+    previousValidatedCommit: renamedHead,
+    observedHeadCommit: secondRenamedHead,
+    observedAt: "2026-09-02T11:00:00.000Z",
+  });
+  const secondRelistedRename = applyRepositoryMigrationPlan(
+    firstRelistedRename.registry,
+    afterFirstRenameCatalog,
+    plan([secondRelistedMigration]),
+  );
+  assert.equal(secondRelistedRename.registry.repositoryMigrations.length, 3);
+  assert.deepEqual(
+    secondRelistedRename.registry.sources[0].repositoryIdentity.previousRepositories,
+    [newRepository, renamedRepository],
+  );
+  assert.equal(validateRegistryRepositoryMigrations(secondRelistedRename.registry).length, 3);
+  const secondRenamePlan = catalogSourcePlan(secondRelistedRename.registry, "", [renamedRepository]);
+  assert.equal(
+    assertRepositoryMigrationPreviousState(secondRenamePlan, afterFirstRenameCatalog)
+      .get(secondRenamedRepository.toLowerCase()).migration.nodeId,
+    "R_kgDOExample",
+  );
+
+  // Delisting the re-listed and re-migrated plugin preserves valid two-segment retired history
+  const delistedSecond = planPluginDelisting(
+    secondRelistedRename.registry,
+    {
+      ...afterFirstRenameCatalog,
+      plugins: [{
+        id: relistedId,
+        repo: `https://github.com/${secondRenamedRepository}`,
+        sourceType: "community",
+      }],
+    },
+    [relistedId],
+    { generatedAt: "2026-09-03T10:00:00.000Z" },
+  );
+  assert.equal(validateRegistryRepositoryMigrations(delistedSecond.nextRegistry).length, 3);
+
+  // Reject inconsistent cross-segment history (non-retired prior segment or repeated plugin IDs)
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...firstRelistedRename.registry,
+      retiredPluginIds: [],
+    }),
+    /inconsistent listing history/,
+  );
+  assert.throws(
+    () => validateRegistryRepositoryMigrations({
+      ...delistedSecond.nextRegistry,
+      repositoryMigrations: [
+        ...delistedSecond.nextRegistry.repositoryMigrations,
+        migration({
+          fromRepository: secondRenamedRepository,
+          toRepository: "Example/relisted-oscillate",
+          pluginIds: [pluginId],
+          listedCommit: "a".repeat(40),
+          previousValidatedCommit: "a".repeat(40),
+          observedHeadCommit: "a".repeat(40),
+          observedAt: "2026-09-04T11:00:00.000Z",
+        }),
+      ],
+    }),
+    /repeats plugin IDs across listing segments/,
   );
 });
 

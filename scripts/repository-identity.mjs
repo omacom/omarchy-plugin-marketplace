@@ -256,37 +256,69 @@ export function validateRegistryRepositoryMigrations(registry) {
       throw new Error("Repository migration history is not one append-only chain");
     }
 
-    const first = chain[0].migration;
+    const segments = [];
+    for (const entry of chain) {
+      const pluginIdsKey = JSON.stringify(entry.migration.pluginIds);
+      const current = segments.at(-1);
+      if (current && current.pluginIdsKey === pluginIdsKey) {
+        current.entries.push(entry);
+      } else {
+        segments.push({
+          pluginIdsKey,
+          pluginIds: entry.migration.pluginIds,
+          entries: [entry],
+        });
+      }
+    }
+
+    const seenSegmentPluginIds = new Set();
+    const seenSegmentListedCommits = new Set();
+    for (let segmentIndex = 0; segmentIndex < segments.length; segmentIndex += 1) {
+      const segment = segments[segmentIndex];
+      if (segment.pluginIds.some((id) => seenSegmentPluginIds.has(id))) {
+        throw new Error("Repository migration chain repeats plugin IDs across listing segments");
+      }
+      for (const id of segment.pluginIds) seenSegmentPluginIds.add(id);
+      if (segmentIndex > 0) {
+        const previousSegment = segments[segmentIndex - 1];
+        const previousLast = previousSegment.entries.at(-1).migration;
+        const currentFirst = segment.entries[0].migration;
+        if (
+          !previousSegment.pluginIds.every((id) => retired.has(id) && !activePluginIds.has(id))
+          || segment.entries.some((entry) => seenSegmentListedCommits.has(entry.migration.listedCommit))
+          || Date.parse(currentFirst.observedAt) <= Date.parse(previousLast.observedAt)
+        ) {
+          throw new Error("Repository migration chain contains an inconsistent listing history");
+        }
+      }
+      for (const entry of segment.entries) seenSegmentListedCommits.add(entry.migration.listedCommit);
+    }
+
+    const finalSegment = segments.at(-1);
+    const finalEntries = finalSegment.entries;
+    const finalFirst = finalEntries[0].migration;
     const source = sourceByRepository.get(tails[0]);
-    const isFullyRetiredChain = (
-      first.pluginIds.every((id) => retired.has(id) && !activePluginIds.has(id))
-      && chain.every(({ migration }) => (
-        JSON.stringify(migration.pluginIds) === JSON.stringify(first.pluginIds)
-      ))
+    const isFinalSegmentFullyRetired = finalSegment.pluginIds.every(
+      (id) => retired.has(id) && !activePluginIds.has(id),
     );
+    const hasActivePreviousRepository = chain.some((entry) => (
+      sourceByRepository.has(entry.migration.fromRepository.toLowerCase())
+    ));
     if (!source) {
       if (
-        !isFullyRetiredChain
-        || chain.some(({ migration }) => (
-          sourceByRepository.has(migration.fromRepository.toLowerCase())
-          || sourceByRepository.has(migration.toRepository.toLowerCase())
-        ))
+        !isFinalSegmentFullyRetired
+        || hasActivePreviousRepository
+        || sourceByRepository.has(tails[0])
       ) {
         throw new Error("Repository migration chain does not end at an active source or fully retired plugins");
       }
       continue;
     }
     const identity = parseRepositoryIdentity(source.repositoryIdentity);
-    if (
-      !identity
-      && isFullyRetiredChain
-      && chain.every(({ migration }) => (
-        !sourceByRepository.has(migration.fromRepository.toLowerCase())
-      ))
-    ) {
+    if (!identity && isFinalSegmentFullyRetired && !hasActivePreviousRepository) {
       continue;
     }
-    const expectedPrevious = new Set(chain.map((entry) => (
+    const expectedPrevious = new Set(finalEntries.map((entry) => (
       entry.migration.fromRepository.toLowerCase()
     )));
     const actualPrevious = new Set(identity?.previousRepositories.map((entry) => entry.toLowerCase()) || []);
@@ -300,23 +332,20 @@ export function validateRegistryRepositoryMigrations(registry) {
     ]);
     if (
       !identity
-      || identity.nodeId !== first.nodeId
-      || identity.databaseId !== first.databaseId
+      || identity.nodeId !== finalFirst.nodeId
+      || identity.databaseId !== finalFirst.databaseId
       || JSON.stringify([...actualPrevious].sort()) !== JSON.stringify([...expectedPrevious].sort())
-      || JSON.stringify(sourceRepositoryPluginIds(source)) !== JSON.stringify(first.pluginIds)
-      || chain.some((entry) => (
-        entry.migration.nodeId !== first.nodeId
-        || entry.migration.databaseId !== first.databaseId
-        || JSON.stringify(entry.migration.pluginIds) !== JSON.stringify(first.pluginIds)
+      || JSON.stringify(sourceRepositoryPluginIds(source)) !== finalSegment.pluginIdsKey
+      || finalEntries.some((entry) => (
+        entry.migration.nodeId !== finalFirst.nodeId
+        || entry.migration.databaseId !== finalFirst.databaseId
         || !listingCommits.has(entry.migration.listedCommit)
       ))
     ) {
       throw new Error("Repository migration does not match its active source identity");
     }
-    for (const previous of expectedPrevious) {
-      if (sourceByRepository.has(previous)) {
-        throw new Error("A migrated repository remains an active registry source");
-      }
+    if (hasActivePreviousRepository) {
+      throw new Error("A migrated repository remains an active registry source");
     }
     activeIdentityRepositories.add(tails[0]);
   }
