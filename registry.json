@@ -457728,8 +457728,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-28",
       "listedAt": "2026-11-28T20:18:39.809Z",
-      "listingValidatedCommit": "44e228bf0db734931ca9279ba8699d4daedd1036",
-      "listingValidatedAt": "2026-11-28T20:18:39.809Z",
+      "listingValidatedCommit": "389954b83b90defb015234e709148138451da063",
+      "listingValidatedAt": "2026-12-03T16:54:31.360Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -457738,35 +457738,14 @@
         "pluginIds": [
           "fbnmtz.workspaces"
         ],
-        "commit": "44e228bf0db734931ca9279ba8699d4daedd1036",
-        "checkedAt": "2026-11-28T20:18:39.601Z",
+        "commit": "389954b83b90defb015234e709148138451da063",
+        "checkedAt": "2026-12-03T16:54:31.360Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "fbnmtz/fbnmtz.workspaces",
-        "pluginIds": [
-          "fbnmtz.workspaces"
-        ],
-        "commit": "44e228bf0db734931ca9279ba8699d4daedd1036",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-28T20:18:39.601Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-28T20:12:44.058Z",
-        "requestEventId": 37572493377,
-        "requestedAt": "2026-11-28T20:18:07Z",
-        "reviewedAt": "2026-11-28T20:18:39.601Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "fbnmtz.workspaces": {
@@ -457778,7 +457757,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fbnmtz/fbnmtz.workspaces",
+        "pluginIds": [
+          "fbnmtz.workspaces"
+        ],
+        "commit": "389954b83b90defb015234e709148138451da063",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T16:54:31.360Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T15:50:18.439Z",
+        "requestEventId": 38112128274,
+        "requestedAt": "2026-12-03T16:30:23Z",
+        "reviewedAt": "2026-12-03T16:54:31.360Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "44e228bf0db734931ca9279ba8699d4daedd1036",
+          "validatedAt": "2026-11-28T20:18:39.809Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T16:54:31.360Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "fbnmtz/fbnmtz.workspaces",
+            "pluginIds": [
+              "fbnmtz.workspaces"
+            ],
+            "commit": "44e228bf0db734931ca9279ba8699d4daedd1036",
+            "checkedAt": "2026-11-28T20:18:39.601Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "fbnmtz/fbnmtz.workspaces",
+            "pluginIds": [
+              "fbnmtz.workspaces"
+            ],
+            "commit": "44e228bf0db734931ca9279ba8699d4daedd1036",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-28T20:18:39.601Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-28T20:12:44.058Z",
+            "requestEventId": 37572493377,
+            "requestedAt": "2026-11-28T20:18:07Z",
+            "reviewedAt": "2026-11-28T20:18:39.601Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/SonOfMaaJo/omarchy-gopass",
