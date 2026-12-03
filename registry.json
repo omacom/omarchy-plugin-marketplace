@@ -338614,8 +338614,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T19:12:15.054Z",
-      "listingValidatedCommit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
-      "listingValidatedAt": "2026-10-07T21:27:23.477Z",
+      "listingValidatedCommit": "12ea0ca17a6825ecab2d323bbdc83845fbbabbb2",
+      "listingValidatedAt": "2026-12-03T21:48:07.682Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -338624,8 +338624,8 @@
         "pluginIds": [
           "io.github.arikisonfire.sbx-enclave"
         ],
-        "commit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
-        "checkedAt": "2026-10-07T21:27:23.476Z",
+        "commit": "12ea0ca17a6825ecab2d323bbdc83845fbbabbb2",
+        "checkedAt": "2026-12-03T21:48:07.682Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -338649,28 +338649,6 @@
           }
         }
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "arikisonfire/omarchy-sbx-enclave",
-        "pluginIds": [
-          "io.github.arikisonfire.sbx-enclave"
-        ],
-        "commit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-07T21:27:23.476Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-07T19:28:21.128Z",
-        "requestEventId": 32727687661,
-        "requestedAt": "2026-10-07T21:24:32Z",
-        "reviewedAt": "2026-10-07T21:27:23.477Z",
-        "reviewer": "HANCORE-linux"
-      },
       "listingValidationHistory": [
         {
           "commit": "ef4ecba989371143048f46471119028cdaa4f365",
@@ -338691,8 +338669,75 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
+          "validatedAt": "2026-10-07T21:27:23.477Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T21:48:07.682Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "arikisonfire/omarchy-sbx-enclave",
+            "pluginIds": [
+              "io.github.arikisonfire.sbx-enclave"
+            ],
+            "commit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
+            "checkedAt": "2026-10-07T21:27:23.476Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "arikisonfire/omarchy-sbx-enclave",
+            "pluginIds": [
+              "io.github.arikisonfire.sbx-enclave"
+            ],
+            "commit": "f729095d127e7a90c0b70c717dbae1c1cb50cb0e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-07T21:27:23.476Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-07T19:28:21.128Z",
+            "requestEventId": 32727687661,
+            "requestedAt": "2026-10-07T21:24:32Z",
+            "reviewedAt": "2026-10-07T21:27:23.477Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "arikisonfire/omarchy-sbx-enclave",
+        "pluginIds": [
+          "io.github.arikisonfire.sbx-enclave"
+        ],
+        "commit": "12ea0ca17a6825ecab2d323bbdc83845fbbabbb2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T21:48:07.682Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T16:30:56.041Z",
+        "requestEventId": 38143638621,
+        "requestedAt": "2026-12-03T21:44:07Z",
+        "reviewedAt": "2026-12-03T21:48:07.682Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/GlacierHubAB/omarchy-super-hints",
