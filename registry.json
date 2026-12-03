@@ -434017,8 +434017,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-18",
       "listedAt": "2026-11-18T16:26:49.985Z",
-      "listingValidatedCommit": "a105454488979098f47b808bb5092210addde627",
-      "listingValidatedAt": "2026-11-18T16:26:49.985Z",
+      "listingValidatedCommit": "6de0326bb7294695afe66c5065bfb589e8483eee",
+      "listingValidatedAt": "2026-12-03T10:45:19.649Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -434027,8 +434027,8 @@
         "pluginIds": [
           "menelaostx99.ripe"
         ],
-        "commit": "a105454488979098f47b808bb5092210addde627",
-        "checkedAt": "2026-11-18T16:26:49.822Z",
+        "commit": "6de0326bb7294695afe66c5065bfb589e8483eee",
+        "checkedAt": "2026-12-03T10:45:19.649Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -434036,28 +434036,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "menelaostx99/ripe",
-        "pluginIds": [
-          "menelaostx99.ripe"
-        ],
-        "commit": "a105454488979098f47b808bb5092210addde627",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-18T16:26:49.822Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-17T17:21:46.089Z",
-        "requestEventId": 36551462422,
-        "requestedAt": "2026-11-18T16:26:04Z",
-        "reviewedAt": "2026-11-18T16:26:49.822Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "menelaostx99.ripe": {
@@ -434068,7 +434046,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "menelaostx99/ripe",
+        "pluginIds": [
+          "menelaostx99.ripe"
+        ],
+        "commit": "6de0326bb7294695afe66c5065bfb589e8483eee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T10:45:19.649Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T10:40:44.100Z",
+        "requestEventId": 38075391193,
+        "requestedAt": "2026-12-03T10:43:36Z",
+        "reviewedAt": "2026-12-03T10:45:19.649Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a105454488979098f47b808bb5092210addde627",
+          "validatedAt": "2026-11-18T16:26:49.985Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T10:45:19.649Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "menelaostx99/ripe",
+            "pluginIds": [
+              "menelaostx99.ripe"
+            ],
+            "commit": "a105454488979098f47b808bb5092210addde627",
+            "checkedAt": "2026-11-18T16:26:49.822Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "menelaostx99/ripe",
+            "pluginIds": [
+              "menelaostx99.ripe"
+            ],
+            "commit": "a105454488979098f47b808bb5092210addde627",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-18T16:26:49.822Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-17T17:21:46.089Z",
+            "requestEventId": 36551462422,
+            "requestedAt": "2026-11-18T16:26:04Z",
+            "reviewedAt": "2026-11-18T16:26:49.822Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/0w3n-N/omarchy-audio-focus",
