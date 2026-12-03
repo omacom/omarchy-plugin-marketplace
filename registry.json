@@ -468330,6 +468330,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/q7r/omarchy-rdp",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T19:42:47.410Z",
+      "listingValidatedCommit": "f4ebe566f2d3946293e1e480692e86a4d4e72669",
+      "listingValidatedAt": "2026-12-03T19:42:47.410Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "q7r/omarchy-rdp",
+        "pluginIds": [
+          "io.github.q7r.rdp"
+        ],
+        "commit": "f4ebe566f2d3946293e1e480692e86a4d4e72669",
+        "checkedAt": "2026-12-03T19:42:47.187Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.q7r.rdp": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
