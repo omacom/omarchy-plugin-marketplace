@@ -468794,6 +468794,77 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Shubham-0-0-7/omarchy-cloudflare-warp",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T20:11:24.055Z",
+      "listingValidatedCommit": "485cf2ec2322ee478636bda4dfee94b02fdf4ad3",
+      "listingValidatedAt": "2026-12-03T20:11:24.055Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "shubham-0-0-7/omarchy-cloudflare-warp",
+        "pluginIds": [
+          "io.github.shubham-0-0-7.cloudflare-warp"
+        ],
+        "commit": "485cf2ec2322ee478636bda4dfee94b02fdf4ad3",
+        "checkedAt": "2026-12-03T20:11:23.877Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "shubham-0-0-7/omarchy-cloudflare-warp",
+        "pluginIds": [
+          "io.github.shubham-0-0-7.cloudflare-warp"
+        ],
+        "commit": "485cf2ec2322ee478636bda4dfee94b02fdf4ad3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T20:11:23.877Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T19:18:35.364Z",
+        "requestEventId": 38133024562,
+        "requestedAt": "2026-12-03T19:53:12Z",
+        "reviewedAt": "2026-12-03T20:11:23.877Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.shubham-0-0-7.cloudflare-warp": {
+          "category": "Widgets",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
