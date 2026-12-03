@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:06:44.069Z",
+  "generatedAt": "2026-12-03T11:09:52.605Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -437838,6 +437838,60 @@
       "upstreamValidatedAt": "2026-12-03T11:06:44.069Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "02a7f230ed275b9f0a59502479e56cf98aaea956697c50a1e18c3c96caa998f6",
+      "status": "Manual setup"
+    },
+    {
+      "id": "maximilian-maag.nextcloud",
+      "name": "Nextcloud",
+      "description": "Nextcloud sync status in the Omarchy bar. Shows sync state, opens the client on click, and suppresses the duplicate system-tray SNI entry.",
+      "author": "Maximilian Maag",
+      "version": "1.1.0",
+      "repo": "https://github.com/Maximilian-Maag/omarchy-nextcloud",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+      "verificationCheckedAt": "2026-12-03T11:09:51.817Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-03T11:09:51.817Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:09:51.988Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "category": "System",
+      "tags": [
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-11-29T14:51:11Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "violet",
+      "initials": "N",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+      "listingValidatedAt": "2026-12-03T11:09:51.988Z",
+      "listingValidatedBranch": "master",
+      "upstreamObservedCommit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+      "upstreamObservedBranch": "master",
+      "upstreamCheckedAt": "2026-12-03T11:09:52.605Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+      "upstreamValidatedAt": "2026-12-03T11:09:52.605Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "93b0abff1593525181f77dc1102f3d41392e6d6bd4e8b1ee8f5bd1405e549e86",
       "status": "Manual setup"
     },
     {
