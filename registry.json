@@ -465358,6 +465358,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/shuv1337/sidecarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T16:04:53.206Z",
+      "listingValidatedCommit": "fa854ca041a11db6c0a09be8b0caf9a332729d45",
+      "listingValidatedAt": "2026-12-03T16:04:53.206Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "shuv1337/sidecarchy",
+        "pluginIds": [
+          "dev.shuv.sidecarchy"
+        ],
+        "commit": "fa854ca041a11db6c0a09be8b0caf9a332729d45",
+        "checkedAt": "2026-12-03T16:04:52.981Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "shuv1337/sidecarchy",
+        "pluginIds": [
+          "dev.shuv.sidecarchy"
+        ],
+        "commit": "fa854ca041a11db6c0a09be8b0caf9a332729d45",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T16:04:52.981Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T15:23:11.908Z",
+        "requestEventId": 38106674343,
+        "requestedAt": "2026-12-03T15:42:26Z",
+        "reviewedAt": "2026-12-03T16:04:52.981Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "dev.shuv.sidecarchy": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
