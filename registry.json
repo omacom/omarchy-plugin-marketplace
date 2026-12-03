@@ -464280,6 +464280,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/airtzro/claude-critter",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T14:46:24.044Z",
+      "listingValidatedCommit": "05355fac8daa689b4676488fb9edfb001c864f0d",
+      "listingValidatedAt": "2026-12-03T14:46:24.044Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "airtzro/claude-critter",
+        "pluginIds": [
+          "airtzro.claude-critter"
+        ],
+        "commit": "05355fac8daa689b4676488fb9edfb001c864f0d",
+        "checkedAt": "2026-12-03T14:46:23.820Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "airtzro/claude-critter",
+        "pluginIds": [
+          "airtzro.claude-critter"
+        ],
+        "commit": "05355fac8daa689b4676488fb9edfb001c864f0d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T14:46:23.820Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T14:57:07.998Z",
+        "requestEventId": 38097482997,
+        "requestedAt": "2026-12-03T14:22:35Z",
+        "reviewedAt": "2026-12-03T14:46:23.820Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "airtzro.claude-critter": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
