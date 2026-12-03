@@ -396331,8 +396331,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T16:24:24.310Z",
-      "listingValidatedCommit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
-      "listingValidatedAt": "2026-10-28T16:24:24.310Z",
+      "listingValidatedCommit": "3d2bb79b4f6ea7509217b585ef1417fae21a216d",
+      "listingValidatedAt": "2026-12-03T12:53:34.176Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -396341,8 +396341,8 @@
         "pluginIds": [
           "paulbob.super-battery"
         ],
-        "commit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
-        "checkedAt": "2026-10-28T16:24:24.182Z",
+        "commit": "3d2bb79b4f6ea7509217b585ef1417fae21a216d",
+        "checkedAt": "2026-12-03T12:53:34.176Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -396350,28 +396350,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "paul-bob/omarchy-super-battery",
-        "pluginIds": [
-          "paulbob.super-battery"
-        ],
-        "commit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T16:24:24.182Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T15:07:11.355Z",
-        "requestEventId": 34495272065,
-        "requestedAt": "2026-10-28T16:14:51Z",
-        "reviewedAt": "2026-10-28T16:24:24.183Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "paulbob.super-battery": {
@@ -396383,7 +396361,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "paul-bob/omarchy-super-battery",
+        "pluginIds": [
+          "paulbob.super-battery"
+        ],
+        "commit": "3d2bb79b4f6ea7509217b585ef1417fae21a216d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T12:53:34.176Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-24T16:39:09.191Z",
+        "requestEventId": 38081802849,
+        "requestedAt": "2026-12-03T11:50:01Z",
+        "reviewedAt": "2026-12-03T12:53:34.176Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
+          "validatedAt": "2026-10-28T16:24:24.310Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T12:53:34.176Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "paul-bob/omarchy-super-battery",
+            "pluginIds": [
+              "paulbob.super-battery"
+            ],
+            "commit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
+            "checkedAt": "2026-10-28T16:24:24.182Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "paul-bob/omarchy-super-battery",
+            "pluginIds": [
+              "paulbob.super-battery"
+            ],
+            "commit": "30d1a4621a5e2f682665d7546209abf6e93f1361",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T16:24:24.182Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T15:07:11.355Z",
+            "requestEventId": 34495272065,
+            "requestedAt": "2026-10-28T16:14:51Z",
+            "reviewedAt": "2026-10-28T16:24:24.183Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/wdbarnes220/shell-scratchpad",
