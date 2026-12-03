@@ -466371,6 +466371,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Carloj005/omarchy-youtube-music",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T17:21:44.465Z",
+      "listingValidatedCommit": "7d463d094bf66c820cb72650dd3d68b15a9fa890",
+      "listingValidatedAt": "2026-12-03T17:21:44.465Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "carloj005/omarchy-youtube-music",
+        "pluginIds": [
+          "io.github.carloj005.youtube-music"
+        ],
+        "commit": "7d463d094bf66c820cb72650dd3d68b15a9fa890",
+        "checkedAt": "2026-12-03T17:21:44.322Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.carloj005.youtube-music": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
