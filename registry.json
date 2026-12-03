@@ -463444,6 +463444,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/abdelkareemkobo/omarchy-watch-gt4",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T13:49:06.791Z",
+      "listingValidatedCommit": "55842ddb807b7e2d0be91bdea2bb988f28734743",
+      "listingValidatedAt": "2026-12-03T13:49:06.791Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "abdelkareemkobo/omarchy-watch-gt4",
+        "pluginIds": [
+          "kobo.watch-gt4"
+        ],
+        "commit": "55842ddb807b7e2d0be91bdea2bb988f28734743",
+        "checkedAt": "2026-12-03T13:49:06.572Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "abdelkareemkobo/omarchy-watch-gt4",
+        "pluginIds": [
+          "kobo.watch-gt4"
+        ],
+        "commit": "55842ddb807b7e2d0be91bdea2bb988f28734743",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T13:49:06.572Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T12:19:23.665Z",
+        "requestEventId": 38091066399,
+        "requestedAt": "2026-12-03T13:23:34Z",
+        "reviewedAt": "2026-12-03T13:49:06.572Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kobo.watch-gt4": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
