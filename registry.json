@@ -463250,6 +463250,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/KushPaffer/omarchy-watt",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T13:34:24.565Z",
+      "listingValidatedCommit": "531c0e66f9219c10c6b78483c438a21eb699ca5c",
+      "listingValidatedAt": "2026-12-03T13:34:24.565Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kushpaffer/omarchy-watt",
+        "pluginIds": [
+          "kushpaffer.watt"
+        ],
+        "commit": "531c0e66f9219c10c6b78483c438a21eb699ca5c",
+        "checkedAt": "2026-12-03T13:34:24.372Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kushpaffer/omarchy-watt",
+        "pluginIds": [
+          "kushpaffer.watt"
+        ],
+        "commit": "531c0e66f9219c10c6b78483c438a21eb699ca5c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T13:34:24.372Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T12:01:36.178Z",
+        "requestEventId": 38090892681,
+        "requestedAt": "2026-12-03T13:21:49Z",
+        "reviewedAt": "2026-12-03T13:34:24.372Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kushpaffer.watt": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "power-management"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
