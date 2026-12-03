@@ -440,9 +440,9 @@ jobs:
           done < "$staged_files"
           if ! git diff --cached --no-renames --quiet; then
             if [ "$PUBLICATION_KIND" = update ]; then
-              git commit -m "Update ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
+              git commit --quiet -m "Update ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
             else
-              git commit -m "Add ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
+              git commit --quiet -m "Add ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
             fi
           fi
 

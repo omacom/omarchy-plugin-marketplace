@@ -1968,6 +1968,8 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       await writeFile(githubOutput, "");
 
       runGit(directory, ["init", "--quiet", "--bare", "-b", "main", remote]);
+      runGit(remote, ["config", "uploadpack.allowFilter", "true"]);
+      runGit(remote, ["config", "uploadpack.allowAnySHA1InWant", "true"]);
       runGit(directory, ["clone", "--quiet", `file://${remote}`, producer]);
       await mkdir(join(producer, "site/assets/img/plugins"), { recursive: true });
       await writeFile(join(producer, "README.md"), "untouched\n");
@@ -1981,6 +1983,12 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       runGit(producer, ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--quiet", "-m", "Init"]);
       runGit(producer, ["push", "--quiet", "origin", "main"]);
       const baseCommit = runGit(producer, ["rev-parse", "HEAD"]);
+      const missingBlobs = [
+        runGit(producer, ["rev-parse", "HEAD:README.md"]),
+        runGit(producer, ["rev-parse", "HEAD:site/assets/img/plugins/keep-card.webp"]),
+        runGit(producer, ["rev-parse", "HEAD:site/assets/img/plugins/old-card.webp"]),
+        runGit(producer, ["rev-parse", "HEAD:site/assets/img/plugins/mod-card.webp"]),
+      ];
 
       // Mutate producer working tree as approve build does
       await writeFile(join(producer, "registry.json"), '{"v":2}\n');
@@ -1991,8 +1999,8 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       } else if (scenario === "delta-previews") {
         await rm(join(producer, "site/assets/img/plugins/old-card.webp"));
         await writeFile(join(producer, "site/assets/img/plugins/mod-card.webp"), "mod-v2");
-        // Reuse exact deleted bytes to exercise --no-renames / diff.renames=false on blobless sparse checkout
-        await writeFile(join(producer, "site/assets/img/plugins/new-card.webp"), "old-bytes-rename-candidate");
+        // Use high-similarity bytes (>80% overlap, distinct OID) to exercise --no-renames / diff.renames=false without writing old-card's blob OID
+        await writeFile(join(producer, "site/assets/img/plugins/new-card.webp"), "old-bytes-rename-candidate-v2");
       }
 
       const bundleRun = runWorkflowScript(bundleScript, {
@@ -2041,9 +2049,35 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       assert.equal(setSparse.status, 0, setSparse.stderr);
       runGit(consumer, ["checkout", "--quiet", baseCommit]);
 
+      const assertMissingBlobsAbsent = (stage) => {
+        const missingSet = new Set(
+          runGit(consumer, ["rev-list", "--objects", "--missing=print", baseCommit])
+            .split("\n")
+            .filter((line) => line.startsWith("?"))
+            .map((line) => line.slice(1)),
+        );
+        for (const oid of missingBlobs) {
+          assert.ok(missingSet.has(oid), `${scenario} (${stage}): expected untouched blob ${oid} to stay absent`);
+        }
+      };
+      assertMissingBlobsAbsent("after-checkout");
+
+      // Block lazy promisor fetches and record any remote upload-pack calls during apply & prepare
+      const uploadPackLog = join(directory, "upload-pack.log");
+      const uploadPackWrapper = join(directory, "upload-pack-wrapper.sh");
+      await writeFile(uploadPackLog, "");
+      await writeFile(
+        uploadPackWrapper,
+        `#!/bin/sh\nprintf 'called\\n' >> '${uploadPackLog}'\nexec git-upload-pack "$@"\n`,
+      );
+      await chmod(uploadPackWrapper, 0o755);
+      runGit(consumer, ["config", "remote.origin.promisor", "false"]);
+      runGit(consumer, ["config", "remote.origin.uploadpack", uploadPackWrapper]);
+
       const applyRun = runWorkflowScript(applyScript, {
         cwd: consumer,
         env: {
+          GIT_NO_LAZY_FETCH: "1",
           RUNNER_TEMP: runnerTemp,
           EXPECTED_CATALOG_SHA: outputs.catalog_sha,
           EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
@@ -2051,10 +2085,13 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
         },
       });
       assert.equal(applyRun.status, 0, `${scenario} apply: ${applyRun.stderr}`);
+      assert.equal(await readFile(uploadPackLog, "utf8"), "", `${scenario}: apply must not contact remote`);
+      assertMissingBlobsAbsent("after-apply");
 
       const prepareRun = runWorkflowScript(prepareScript, {
         cwd: consumer,
         env: {
+          GIT_NO_LAZY_FETCH: "1",
           RUNNER_TEMP: runnerTemp,
           ISSUE_NUMBER: "42",
           PLUGIN_NAME: "Demo",
@@ -2063,6 +2100,9 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
         },
       });
       assert.equal(prepareRun.status, 0, `${scenario} prepare: ${prepareRun.stderr}`);
+      const prepareCalls = (await readFile(uploadPackLog, "utf8")).trim().split("\n").filter(Boolean);
+      assert.equal(prepareCalls.length, 1, `${scenario}: prepare should only call remote for git fetch origin main`);
+      assertMissingBlobsAbsent("after-prepare");
       runGit(consumer, ["push", "--quiet", "origin", "HEAD:main"]);
 
       const treeFiles = runGit(remote, ["ls-tree", "-r", "--name-only", "main"]).split("\n").sort();
@@ -2096,7 +2136,7 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
           "site/explorer-data.json",
         ]);
         assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/mod-card.webp"]), "mod-v2");
-        assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/new-card.webp"]), "old-bytes-rename-candidate");
+        assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/new-card.webp"]), "old-bytes-rename-candidate-v2");
       }
       assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/keep-card.webp"]), "keep-bytes");
       assert.equal(runGit(remote, ["show", "main:README.md"]), "untouched");
