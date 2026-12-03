@@ -109417,8 +109417,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-30",
       "listedAt": "2026-08-30T06:07:54.826Z",
-      "listingValidatedCommit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
-      "listingValidatedAt": "2026-09-02T01:25:08.443Z",
+      "listingValidatedCommit": "8b5bdcbde8a29972c469cdd12a33d34714685709",
+      "listingValidatedAt": "2026-12-03T13:07:35.411Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -109427,15 +109427,12 @@
         "pluginIds": [
           "io.github.bitshiftxr.atrium"
         ],
-        "commit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
-        "checkedAt": "2026-09-02T01:25:08.443Z",
-        "outcome": "review-required",
+        "commit": "8b5bdcbde8a29972c469cdd12a33d34714685709",
+        "checkedAt": "2026-12-03T13:07:35.411Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ]
+        "capabilities": []
       },
       "plugins": {
         "io.github.bitshiftxr.atrium": {
@@ -109537,30 +109534,53 @@
             "reviewedAt": "2026-08-30T17:53:56.377Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
+          "validatedAt": "2026-09-02T01:25:08.443Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T13:07:35.411Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bitshiftxr/atrium",
+            "pluginIds": [
+              "io.github.bitshiftxr.atrium"
+            ],
+            "commit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
+            "checkedAt": "2026-09-02T01:25:08.443Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bitshiftxr/atrium",
+            "pluginIds": [
+              "io.github.bitshiftxr.atrium"
+            ],
+            "commit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-02T01:25:08.443Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-31T23:47:53.058Z",
+            "requestEventId": 30383053529,
+            "requestedAt": "2026-09-02T00:35:44Z",
+            "reviewedAt": "2026-09-02T01:25:08.443Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bitshiftxr/atrium",
-        "pluginIds": [
-          "io.github.bitshiftxr.atrium"
-        ],
-        "commit": "d54e28559e974f8b90cf53a44903b14efe1173e2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-02T01:25:08.443Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-31T23:47:53.058Z",
-        "requestEventId": 30383053529,
-        "requestedAt": "2026-09-02T00:35:44Z",
-        "reviewedAt": "2026-09-02T01:25:08.443Z",
-        "reviewer": "HANCORE-linux"
-      }
+      ]
     },
     {
       "repo": "https://github.com/DevInBlack001/omarchy-wazuh-view",
