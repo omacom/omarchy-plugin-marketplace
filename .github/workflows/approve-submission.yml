@@ -144,18 +144,32 @@ jobs:
           cp registry.json "$bundle/registry.json"
           cp site/catalog.json "$bundle/site/catalog.json"
           cp site/explorer-data.json "$bundle/site/explorer-data.json"
+          changed_previews_raw="$RUNNER_TEMP/changed-previews.raw.z"
+          changed_previews="$RUNNER_TEMP/changed-previews.z"
+          deleted_previews_raw="$RUNNER_TEMP/deleted-previews.raw.z"
+          deleted_previews="$RUNNER_TEMP/deleted-previews.z"
+          type_changed_previews="$RUNNER_TEMP/type-changed-previews.z"
+          git diff --no-renames --name-only -z --diff-filter=T -- site/assets/img/plugins/ > "$type_changed_previews"
+          if [ -s "$type_changed_previews" ]; then
+            echo "Unexpected type-changed preview path in site/assets/img/plugins/." >&2
+            exit 1
+          fi
+          git diff --no-renames --name-only -z --diff-filter=AM -- site/assets/img/plugins/ > "$changed_previews_raw"
+          git ls-files --others --exclude-standard -z -- site/assets/img/plugins/ >> "$changed_previews_raw"
+          sort -zu "$changed_previews_raw" > "$changed_previews"
           while IFS= read -r -d '' preview_path; do
             [[ $preview_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
               echo "Unexpected preview file path: ${preview_path}" >&2
               exit 1
             }
+            if [ -L "$preview_path" ] || [ ! -f "$preview_path" ]; then
+              echo "Unexpected non-regular preview file: ${preview_path}" >&2
+              exit 1
+            fi
             cp "$preview_path" "$bundle/$preview_path"
-          done < <(
-            {
-              git diff --name-only -z --diff-filter=AM -- site/assets/img/plugins/
-              git ls-files --others --exclude-standard -z -- site/assets/img/plugins/
-            } | sort -zu
-          )
+          done < "$changed_previews"
+          git diff --no-renames --name-only -z --diff-filter=D -- site/assets/img/plugins/ > "$deleted_previews_raw"
+          sort -zu "$deleted_previews_raw" > "$deleted_previews"
           {
             while IFS= read -r -d '' deleted_path; do
               [[ $deleted_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
@@ -163,7 +177,7 @@ jobs:
                 exit 1
               }
               printf '%s\n' "$deleted_path"
-            done < <(git diff --name-only -z --diff-filter=D -- site/assets/img/plugins/ | sort -zu)
+            done < "$deleted_previews"
           } > "$bundle/DELETED_PREVIEWS"
           (
             cd "$bundle"
@@ -370,15 +384,17 @@ jobs:
           cp "$bundle/registry.json" registry.json
           cp "$bundle/site/catalog.json" site/catalog.json
           cp "$bundle/site/explorer-data.json" site/explorer-data.json
-          while IFS= read -r deleted_path; do
+          while IFS= read -r deleted_path || [ -n "$deleted_path" ]; do
             [ -n "$deleted_path" ] || continue
             [[ $deleted_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
               echo "Artifact contains an invalid deleted preview path." >&2
               exit 1
             }
-            git rm --sparse --ignore-unmatch -f -- "$deleted_path"
+            git rm --sparse -f -- "$deleted_path"
           done < "$bundle/DELETED_PREVIEWS"
           if [ -d "$bundle/site/assets/img/plugins" ]; then
+            bundled_previews="$RUNNER_TEMP/bundled-previews.z"
+            (cd "$bundle" && find site/assets/img/plugins -type f -print0 | sort -z) > "$bundled_previews"
             while IFS= read -r -d '' preview_path; do
               [[ $preview_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
                 echo "Artifact contains an invalid preview path." >&2
@@ -386,7 +402,7 @@ jobs:
               }
               mkdir -p site/assets/img/plugins
               cp "$bundle/$preview_path" "$preview_path"
-            done < <(cd "$bundle" && find site/assets/img/plugins -type f -print0 | sort -z)
+            done < "$bundled_previews"
           fi
 
       - name: Prepare tested plugin publication
@@ -400,11 +416,14 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config diff.renames false
           git add registry.json site/catalog.json site/explorer-data.json
           if [ -d site/assets/img/plugins ] && [ -n "$(find site/assets/img/plugins -type f -print -quit)" ]; then
             git add --sparse -- site/assets/img/plugins/
           fi
-          while IFS= read -r staged_path; do
+          staged_files="$RUNNER_TEMP/staged-publication-files.z"
+          git diff --cached --no-renames --name-only -z > "$staged_files"
+          while IFS= read -r -d '' staged_path; do
             case "$staged_path" in
               registry.json|site/catalog.json|site/explorer-data.json) ;;
               site/assets/img/plugins/*.webp)
@@ -418,12 +437,12 @@ jobs:
                 exit 1
                 ;;
             esac
-          done < <(git diff --cached --name-only)
-          if ! git diff --cached --quiet; then
+          done < "$staged_files"
+          if ! git diff --cached --no-renames --quiet; then
             if [ "$PUBLICATION_KIND" = update ]; then
-              git commit -m "Update ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
+              git commit --quiet -m "Update ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
             else
-              git commit -m "Add ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
+              git commit --quiet -m "Add ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"
             fi
           fi
 

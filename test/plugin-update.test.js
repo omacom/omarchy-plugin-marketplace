@@ -586,4 +586,18 @@ test("plugin update validation report appends informational Omarchy QML compatib
   });
   assert.match(ready, /^<!-- marketplace-update-validation -->\n<!-- marketplace-update-validation-commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n/);
   assert.doesNotMatch(ready, /Omarchy QML compatibility/);
+
+  const malformed = buildPluginUpdateValidationReport({
+    ...base,
+    request: {
+      ...base.request,
+      commitSha: "short",
+    },
+    manifests: [{
+      id: "example.plugin",
+      omarchyCompat: { status: "ready" },
+    }],
+  });
+  assert.match(malformed, /^<!-- marketplace-update-validation -->\n## Plugin update validation/);
+  assert.doesNotMatch(malformed, /marketplace-update-validation-commit:/);
 });
