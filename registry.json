@@ -462233,6 +462233,42 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cd-4/omadays",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:35:59.172Z",
+      "listingValidatedCommit": "dcf4be260ad551eba8e6b0c7e4c91f095dd640b8",
+      "listingValidatedAt": "2026-12-03T11:35:59.172Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cd-4/omadays",
+        "pluginIds": [
+          "cd-4.omadays"
+        ],
+        "commit": "dcf4be260ad551eba8e6b0c7e4c91f095dd640b8",
+        "checkedAt": "2026-12-03T11:35:59.017Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "cd-4.omadays": {
+          "category": "Other",
+          "tags": [
+            "games"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
