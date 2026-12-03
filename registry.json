@@ -462689,6 +462689,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/abdelkareemkobo/omarchy-freebuds",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T12:29:40.567Z",
+      "listingValidatedCommit": "a3f222a2435a6b5f3c7eb26a3d359473996d97d1",
+      "listingValidatedAt": "2026-12-03T12:29:40.567Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "abdelkareemkobo/omarchy-freebuds",
+        "pluginIds": [
+          "kobo.freebuds"
+        ],
+        "commit": "a3f222a2435a6b5f3c7eb26a3d359473996d97d1",
+        "checkedAt": "2026-12-03T12:29:40.398Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "abdelkareemkobo/omarchy-freebuds",
+        "pluginIds": [
+          "kobo.freebuds"
+        ],
+        "commit": "a3f222a2435a6b5f3c7eb26a3d359473996d97d1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T12:29:40.398Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T11:43:40.943Z",
+        "requestEventId": 38081596333,
+        "requestedAt": "2026-12-03T11:47:48Z",
+        "reviewedAt": "2026-12-03T12:29:40.398Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kobo.freebuds": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
