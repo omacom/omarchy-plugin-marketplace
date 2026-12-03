@@ -390491,8 +390491,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-26",
       "listedAt": "2026-10-26T09:05:30.975Z",
-      "listingValidatedCommit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
-      "listingValidatedAt": "2026-11-03T22:59:57.876Z",
+      "listingValidatedCommit": "60c9748ac9eb27780f02df7485a4fce9e17b0445",
+      "listingValidatedAt": "2026-12-03T18:35:14.467Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -390501,8 +390501,8 @@
         "pluginIds": [
           "hello-lock"
         ],
-        "commit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
-        "checkedAt": "2026-11-03T22:59:57.876Z",
+        "commit": "60c9748ac9eb27780f02df7485a4fce9e17b0445",
+        "checkedAt": "2026-12-03T18:35:14.467Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -390561,6 +390561,51 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
+          "validatedAt": "2026-11-03T22:59:57.876Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T18:35:14.467Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "denonmaryland/hello-lock",
+            "pluginIds": [
+              "hello-lock"
+            ],
+            "commit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
+            "checkedAt": "2026-11-03T22:59:57.876Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "denonmaryland/hello-lock",
+            "pluginIds": [
+              "hello-lock"
+            ],
+            "commit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T22:59:57.876Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-03T20:03:34.271Z",
+            "requestEventId": 35071051721,
+            "requestedAt": "2026-11-03T22:22:30Z",
+            "reviewedAt": "2026-11-03T22:59:57.876Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -390569,20 +390614,20 @@
         "pluginIds": [
           "hello-lock"
         ],
-        "commit": "1959e1ff99785df6fabf47a9853ea43950ce711d",
+        "commit": "60c9748ac9eb27780f02df7485a4fce9e17b0445",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T22:59:57.876Z",
+        "baselineCheckedAt": "2026-12-03T18:35:14.467Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "installer",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-03T20:03:34.271Z",
-        "requestEventId": 35071051721,
-        "requestedAt": "2026-11-03T22:22:30Z",
-        "reviewedAt": "2026-11-03T22:59:57.876Z",
+        "reviewedBaselineCheckedAt": "2026-12-03T07:59:23.323Z",
+        "requestEventId": 38122567342,
+        "requestedAt": "2026-12-03T18:08:25Z",
+        "reviewedAt": "2026-12-03T18:35:14.467Z",
         "reviewer": "HANCORE-linux"
       }
     },
