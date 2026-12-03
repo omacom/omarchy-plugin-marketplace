@@ -2578,8 +2578,8 @@ test("automation deploys refreshed catalogs and uses listing-specific approval",
     assert.match(workflow, /fetch-depth: 0/);
     assert.match(workflow, /persist-credentials: false/);
   }
-  // Each approval uploads two full-site artifacts of about 370 MB. Only the
-  // run's first attempt reads them, minutes later: a rerun skips approve.
+  // Publication artifacts use delta previews, while Pages artifacts remain full-site.
+  // Only the run's first attempt reads them, minutes later: a rerun skips approve.
   assert.deepEqual(approve.match(/retention-days: \d+/g), ["retention-days: 1", "retention-days: 1"]);
   assert.match(refresh, /retention-days: 7/);
   for (const workflow of [approve, refresh, deploy]) {
@@ -2616,8 +2616,8 @@ test("automation deploys refreshed catalogs and uses listing-specific approval",
   assert.match(approveJob, /permissions:\s+contents: read\s+issues: read/);
   assert.doesNotMatch(approveJob, /contents: write|pages: write|id-token: write/);
   assert.doesNotMatch(approveJob, /APPROVAL_REQUESTED_AT: \$\{\{ github\.event\.issue\.updated_at \}\}/);
-  assert.ok(approveJob.indexOf("run: npm run build") < approveJob.indexOf("run: npm test"));
-  assert.ok(approveJob.indexOf("run: npm test") < approveJob.indexOf("actions/upload-pages-artifact@"));
+  assert.ok(approveJob.indexOf("run: npm run build") < approveJob.indexOf("run: npm run test:publication"));
+  assert.ok(approveJob.indexOf("run: npm run test:publication") < approveJob.indexOf("actions/upload-pages-artifact@"));
   assert.ok(approveJob.indexOf("actions/upload-pages-artifact@") < approveJob.indexOf("name: Recheck approval"));
   assert.match(approvalPublishJob, /permissions:\s+contents: write\s+issues: read/);
   assert.ok(
@@ -2634,7 +2634,7 @@ test("automation deploys refreshed catalogs and uses listing-specific approval",
   assert.match(approvalFinalPushStep, /commits\/HEAD[\s\S]*APPROVED_COMMIT/);
   assert.match(approvalFinalPushStep, /commits\/HEAD[\s\S]*push origin HEAD:main/);
   assert.doesNotMatch(approvalFinalPushStep, /git add|git commit|git fetch/);
-  assert.doesNotMatch(approvalPublishJob, /npm ci|npm run build|npm test|setup-node/);
+  assert.doesNotMatch(approvalPublishJob, /npm ci|npm run build|npm test|npm run test:publication|setup-node/);
   assert.match(approvalPublishJob, /git fetch origin main[\s\S]*remote_main[\s\S]*EXPECTED_BASE_COMMIT/);
   assert.match(validationAnalyzeJob, /permissions:\s+contents: read\s+issues: read/);
   assert.doesNotMatch(validate, /^concurrency:/m);
@@ -2667,7 +2667,7 @@ test("automation deploys refreshed catalogs and uses listing-specific approval",
   assert.doesNotMatch(validationPublishJob, /result == 'cancelled'/);
   assert.match(approvalPublishJob, /push origin HEAD:main/);
   assert.match(approvalDeployJob, /needs: \[approve, publish\]/);
-  assert.doesNotMatch(approvalDeployJob, /actions\/checkout|npm ci|npm run build|npm test|upload-pages-artifact/);
+  assert.doesNotMatch(approvalDeployJob, /actions\/checkout|npm ci|npm run build|npm test|npm run test:publication|upload-pages-artifact/);
   assert.match(approvalDeployJob, /git ls-remote[\s\S]*EXPECTED_COMMIT/);
   assert.match(approvalDeployJob, /actions\/deploy-pages@[a-f0-9]{40}/);
 
@@ -4867,4 +4867,25 @@ test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned
   assert.match(pluginJs, /compatCheckerUrl\(plugin\)/);
   assert.match(publishJs, /urlParams\.get\("repo"\)/);
   assert.match(publishJs, /urlParams\.get\("manifest"\)/);
+});
+
+test("submission validation report includes machine-readable full commit SHA marker", async () => {
+  const { buildSubmissionValidationReport } = await import(
+    new URL("../scripts/validate-submission.mjs", import.meta.url),
+  );
+  const sha = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
+  const report = buildSubmissionValidationReport("https://github.com/example/plugin", {
+    repository: "example/plugin",
+    commitSha: sha.toUpperCase(),
+    preview: true,
+    manifests: [{
+      id: "example.plugin",
+      name: "Example Plugin",
+      version: "1.0.0",
+      path: "manifest.json",
+    }],
+  });
+  assert.match(report, /^<!-- marketplace-validation -->\n<!-- marketplace-validation-commit:a1b2c3d4e5f60718293a4b5c6d7e8f9012345678 -->\n/);
+  assert.match(report, /Quattro compatibility passed at commit `a1b2c3d`/);
+  assert.match(report, /it is not a security review\./);
 });

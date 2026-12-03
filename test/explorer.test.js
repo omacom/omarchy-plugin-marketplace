@@ -1051,7 +1051,7 @@ test("catalog writers publish catalog and Explorer data as one checksummed trans
     assert.ok(catalogStageLines.every((line) => line.includes("site/explorer-data.json")), `${name} must stage catalog and Explorer data together`);
   }
 
-  assert.match(approvalWorkflow, /find registry\.json site\/catalog\.json site\/explorer-data\.json site\/assets\/img\/plugins -type f/);
+  assert.match(approvalWorkflow, /find DELETED_PREVIEWS registry\.json site\/catalog\.json site\/explorer-data\.json site\/assets\/img\/plugins -type f/);
   assert.match(refreshWorkflow, /find site\/catalog\.json site\/explorer-data\.json site\/assets\/img\/plugins -type f/);
   const verificationProducer = workflowJobSource(verificationWorkflow, "analyze", "publish");
   assert.ok(verificationProducer.indexOf("node scripts/verify-listed-plugin.mjs") < verificationProducer.indexOf("run: npm run build:explorer"));

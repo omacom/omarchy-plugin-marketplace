@@ -132,24 +132,42 @@ jobs:
 
       - name: Test marketplace
         id: tests
-        run: npm test
+        run: npm run test:publication
 
       - name: Bundle tested publication files
         id: bundle
         run: |
           set -euo pipefail
           bundle="$RUNNER_TEMP/approved-publication"
-          mkdir -p "$bundle/site/assets/img"
+          rm -rf "$bundle"
+          mkdir -p "$bundle/site/assets/img/plugins"
           cp registry.json "$bundle/registry.json"
           cp site/catalog.json "$bundle/site/catalog.json"
           cp site/explorer-data.json "$bundle/site/explorer-data.json"
-          if ! cp -al site/assets/img/plugins "$bundle/site/assets/img/plugins" 2>/dev/null; then
-            rm -rf "$bundle/site/assets/img/plugins"
-            cp -a site/assets/img/plugins "$bundle/site/assets/img/plugins"
-          fi
+          while IFS= read -r -d '' preview_path; do
+            [[ $preview_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
+              echo "Unexpected preview file path: ${preview_path}" >&2
+              exit 1
+            }
+            cp "$preview_path" "$bundle/$preview_path"
+          done < <(
+            {
+              git diff --name-only -z --diff-filter=AM -- site/assets/img/plugins/
+              git ls-files --others --exclude-standard -z -- site/assets/img/plugins/
+            } | sort -zu
+          )
+          {
+            while IFS= read -r -d '' deleted_path; do
+              [[ $deleted_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
+                echo "Unexpected deleted preview file path: ${deleted_path}" >&2
+                exit 1
+              }
+              printf '%s\n' "$deleted_path"
+            done < <(git diff --name-only -z --diff-filter=D -- site/assets/img/plugins/ | sort -zu)
+          } > "$bundle/DELETED_PREVIEWS"
           (
             cd "$bundle"
-            find registry.json site/catalog.json site/explorer-data.json site/assets/img/plugins -type f -print0 \
+            find DELETED_PREVIEWS registry.json site/catalog.json site/explorer-data.json site/assets/img/plugins -type f -print0 \
               | sort -z \
               | xargs -0 sha256sum > SHA256SUMS
           )
@@ -274,6 +292,12 @@ jobs:
         with:
           ref: ${{ needs.approve.outputs.base_commit }}
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /registry.json
+            /site/catalog.json
+            /site/explorer-data.json
+          sparse-checkout-cone-mode: false
 
       - name: Download tested publication files
         id: download
@@ -303,8 +327,10 @@ jobs:
           expected_files="$(
             cd "$bundle"
             {
-              printf '%s\n' SHA256SUMS registry.json site/catalog.json site/explorer-data.json
-              find site/assets/img/plugins -type f -print
+              printf '%s\n' DELETED_PREVIEWS SHA256SUMS registry.json site/catalog.json site/explorer-data.json
+              if [ -d site/assets/img/plugins ]; then
+                find site/assets/img/plugins -maxdepth 1 -type f -name '*.webp' -print
+              fi
             } | sort
           )"
           if [ "$actual_files" != "$expected_files" ]; then
@@ -319,9 +345,12 @@ jobs:
           verified_manifest="$RUNNER_TEMP/approved-publication.SHA256SUMS"
           (
             cd "$bundle"
-            find registry.json site/catalog.json site/explorer-data.json site/assets/img/plugins -type f -print0 \
-              | sort -z \
-              | xargs -0 sha256sum > "$verified_manifest"
+            {
+              printf '%s\0' DELETED_PREVIEWS registry.json site/catalog.json site/explorer-data.json
+              if [ -d site/assets/img/plugins ]; then
+                find site/assets/img/plugins -type f -print0
+              fi
+            } | sort -z | xargs -0 sha256sum > "$verified_manifest"
           )
           if ! cmp -s "$bundle/SHA256SUMS" "$verified_manifest"; then
             echo "Artifact file set does not match the tested publication manifest." >&2
@@ -341,10 +370,23 @@ jobs:
           cp "$bundle/registry.json" registry.json
           cp "$bundle/site/catalog.json" site/catalog.json
           cp "$bundle/site/explorer-data.json" site/explorer-data.json
-          rm -rf site/assets/img/plugins
-          if ! cp -al "$bundle/site/assets/img/plugins" site/assets/img/plugins 2>/dev/null; then
-            rm -rf site/assets/img/plugins
-            cp -a "$bundle/site/assets/img/plugins" site/assets/img/plugins
+          while IFS= read -r deleted_path; do
+            [ -n "$deleted_path" ] || continue
+            [[ $deleted_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
+              echo "Artifact contains an invalid deleted preview path." >&2
+              exit 1
+            }
+            git rm --sparse --ignore-unmatch -f -- "$deleted_path"
+          done < "$bundle/DELETED_PREVIEWS"
+          if [ -d "$bundle/site/assets/img/plugins" ]; then
+            while IFS= read -r -d '' preview_path; do
+              [[ $preview_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
+                echo "Artifact contains an invalid preview path." >&2
+                exit 1
+              }
+              mkdir -p site/assets/img/plugins
+              cp "$bundle/$preview_path" "$preview_path"
+            done < <(cd "$bundle" && find site/assets/img/plugins -type f -print0 | sort -z)
           fi
 
       - name: Prepare tested plugin publication
@@ -358,7 +400,25 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add registry.json site/catalog.json site/explorer-data.json site/assets/img/plugins/
+          git add registry.json site/catalog.json site/explorer-data.json
+          if [ -d site/assets/img/plugins ] && [ -n "$(find site/assets/img/plugins -type f -print -quit)" ]; then
+            git add --sparse -- site/assets/img/plugins/
+          fi
+          while IFS= read -r staged_path; do
+            case "$staged_path" in
+              registry.json|site/catalog.json|site/explorer-data.json) ;;
+              site/assets/img/plugins/*.webp)
+                [[ $staged_path =~ ^site/assets/img/plugins/[A-Za-z0-9._-]+\.webp$ ]] || {
+                  echo "Unexpected staged preview path: ${staged_path}" >&2
+                  exit 1
+                }
+                ;;
+              *)
+                echo "Unexpected staged publication file: ${staged_path}" >&2
+                exit 1
+                ;;
+            esac
+          done < <(git diff --cached --name-only)
           if ! git diff --cached --quiet; then
             if [ "$PUBLICATION_KIND" = update ]; then
               git commit -m "Update ${PLUGIN_NAME} plugin (#${ISSUE_NUMBER})"

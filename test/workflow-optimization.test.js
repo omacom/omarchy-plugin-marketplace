@@ -1822,51 +1822,62 @@ test("sparse-checkout workflows include every local module imported by their scr
   const workflowFiles = (await readdir(new URL(".github/workflows/", root)))
     .filter((file) => file.endsWith(".yml"))
     .sort();
-  let checkedWorkflows = 0;
+  let checkedJobsWithScripts = 0;
 
   for (const file of workflowFiles) {
     const source = await readFile(new URL(`.github/workflows/${file}`, root), "utf8");
-    const sparseMatch = source.match(/sparse-checkout:\s*\|\n((?:[ \t]+\S+\n)+)/);
-    if (!sparseMatch) continue;
-    checkedWorkflows += 1;
+    const jobsStart = source.indexOf("\njobs:\n");
+    if (jobsStart < 0) continue;
+    const jobMatches = [...source.slice(jobsStart + 7).matchAll(/^  ([a-z0-9-]+):\n/gm)];
+    for (let index = 0; index < jobMatches.length; index += 1) {
+      const jobName = jobMatches[index][1];
+      const start = jobsStart + 7 + jobMatches[index].index;
+      const end = index + 1 < jobMatches.length
+        ? jobsStart + 7 + jobMatches[index + 1].index
+        : source.length;
+      const jobBlock = source.slice(start, end);
+      const sparseMatch = jobBlock.match(/sparse-checkout:\s*\|\n((?:[ \t]+\S+\n)+)/);
+      if (!sparseMatch) continue;
 
-    const checkoutPaths = sparseMatch[1]
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-    const entrypoints = [...new Set(
-      [...source.matchAll(/\bnode\s+(scripts\/[A-Za-z0-9._/-]+\.mjs)\b/g)]
-        .map((match) => match[1]),
-    )];
-    assert.ok(entrypoints.length > 0, `${file} should reference at least one script entrypoint`);
+      const checkoutPaths = sparseMatch[1]
+        .split("\n")
+        .map((line) => line.trim().replace(/^\//, ""))
+        .filter(Boolean);
+      const entrypoints = [...new Set(
+        [...jobBlock.matchAll(/\bnode\s+(scripts\/[A-Za-z0-9._/-]+\.mjs)\b/g)]
+          .map((match) => match[1]),
+      )];
+      if (entrypoints.length === 0) continue;
+      checkedJobsWithScripts += 1;
 
-    const seen = new Set();
-    const queue = [...entrypoints];
-    while (queue.length > 0) {
-      const relativePath = queue.shift();
-      if (seen.has(relativePath)) continue;
-      seen.add(relativePath);
+      const seen = new Set();
+      const queue = [...entrypoints];
+      while (queue.length > 0) {
+        const relativePath = queue.shift();
+        if (seen.has(relativePath)) continue;
+        seen.add(relativePath);
 
-      const covered = checkoutPaths.some(
-        (entry) => relativePath === entry || relativePath.startsWith(`${entry}/`),
-      );
-      assert.ok(
-        covered,
-        `${file} sparse-checkout is missing imported module ${relativePath}`,
-      );
+        const covered = checkoutPaths.some(
+          (entry) => relativePath === entry || relativePath.startsWith(`${entry}/`),
+        );
+        assert.ok(
+          covered,
+          `${file} (${jobName}) sparse-checkout is missing imported module ${relativePath}`,
+        );
 
-      const moduleSource = await readFile(new URL(relativePath, root), "utf8");
-      const baseDir = dirname(relativePath);
-      for (const match of moduleSource.matchAll(
-        /(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?["'](\.[^"']+)["']/g,
-      )) {
-        const resolved = posix.normalize(posix.join(baseDir, match[1]));
-        if (!seen.has(resolved)) queue.push(resolved);
+        const moduleSource = await readFile(new URL(relativePath, root), "utf8");
+        const baseDir = dirname(relativePath);
+        for (const match of moduleSource.matchAll(
+          /(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?["'](\.[^"']+)["']/g,
+        )) {
+          const resolved = posix.normalize(posix.join(baseDir, match[1]));
+          if (!seen.has(resolved)) queue.push(resolved);
+        }
       }
     }
   }
 
-  assert.ok(checkedWorkflows >= 2, "expected sparse-checkout workflows to be verified");
+  assert.ok(checkedJobsWithScripts >= 2, "expected sparse-checkout script jobs to be verified");
 });
 
 test("validation steps fail loudly when node crashes without emitting a report marker", async () => {
@@ -1924,6 +1935,193 @@ test("validation steps fail loudly when node crashes without emitting a report m
       });
       assert.equal(needsFixes.status, 0, `${item.workflow}: ${needsFixes.stderr}`);
       assert.equal(await readFile(output, "utf8"), "result=needs-fixes\n");
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  }
+});
+
+test("approval delta publication bundle applies preview adds, updates, deletes, and rejects tampering on sparse checkout", async () => {
+  const workflow = await readFile(
+    new URL(".github/workflows/approve-submission.yml", root),
+    "utf8",
+  );
+  const bundleScript = workflowStepScript(workflow, "Bundle tested publication files");
+  const applyScript = workflowStepScript(workflow, "Verify and apply tested publication files");
+  const prepareScript = workflowStepScript(workflow, "Prepare tested plugin publication");
+
+  const runGit = (cwd, args) => {
+    const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+    assert.equal(result.status, 0, `git ${args.join(" ")}: ${result.stderr}`);
+    return result.stdout.trim();
+  };
+
+  for (const scenario of ["zero-previews", "delta-previews"]) {
+    const directory = await mkdtemp(join(tmpdir(), `marketplace-delta-pub-${scenario}-`));
+    try {
+      const remote = join(directory, "remote.git");
+      const producer = join(directory, "producer");
+      const consumer = join(directory, "consumer");
+      const runnerTemp = join(directory, "runner-temp");
+      const githubOutput = join(directory, "github-output");
+      await mkdir(runnerTemp);
+      await writeFile(githubOutput, "");
+
+      runGit(directory, ["init", "--quiet", "--bare", "-b", "main", remote]);
+      runGit(directory, ["clone", "--quiet", `file://${remote}`, producer]);
+      await mkdir(join(producer, "site/assets/img/plugins"), { recursive: true });
+      await writeFile(join(producer, "README.md"), "untouched\n");
+      await writeFile(join(producer, "registry.json"), '{"v":1}\n');
+      await writeFile(join(producer, "site/catalog.json"), '{"v":1}\n');
+      await writeFile(join(producer, "site/explorer-data.json"), '{"v":1}\n');
+      await writeFile(join(producer, "site/assets/img/plugins/keep-card.webp"), "keep-bytes");
+      await writeFile(join(producer, "site/assets/img/plugins/old-card.webp"), "old-bytes");
+      await writeFile(join(producer, "site/assets/img/plugins/mod-card.webp"), "mod-v1");
+      runGit(producer, ["add", "."]);
+      runGit(producer, ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--quiet", "-m", "Init"]);
+      runGit(producer, ["push", "--quiet", "origin", "main"]);
+      const baseCommit = runGit(producer, ["rev-parse", "HEAD"]);
+
+      // Mutate producer working tree as approve build does
+      await writeFile(join(producer, "registry.json"), '{"v":2}\n');
+      await writeFile(join(producer, "site/catalog.json"), '{"v":2}\n');
+      await writeFile(join(producer, "site/explorer-data.json"), '{"v":2}\n');
+      if (scenario === "delta-previews") {
+        await rm(join(producer, "site/assets/img/plugins/old-card.webp"));
+        await writeFile(join(producer, "site/assets/img/plugins/mod-card.webp"), "mod-v2");
+        await writeFile(join(producer, "site/assets/img/plugins/new-card.webp"), "new-bytes");
+      }
+
+      const bundleRun = runWorkflowScript(bundleScript, {
+        cwd: producer,
+        env: { RUNNER_TEMP: runnerTemp, GITHUB_OUTPUT: githubOutput },
+      });
+      assert.equal(bundleRun.status, 0, `${scenario} bundle: ${bundleRun.stderr}`);
+
+      const outputs = Object.fromEntries(
+        (await readFile(githubOutput, "utf8"))
+          .trim()
+          .split("\n")
+          .map((line) => line.split("=")),
+      );
+      const bundleDir = join(runnerTemp, "approved-publication");
+      const bundledPreviews = await readdir(join(bundleDir, "site/assets/img/plugins"));
+      if (scenario === "zero-previews") {
+        assert.deepEqual(bundledPreviews, []);
+        assert.equal(await readFile(join(bundleDir, "DELETED_PREVIEWS"), "utf8"), "");
+        // Simulate upload-artifact dropping empty directories
+        await rm(join(bundleDir, "site/assets/img/plugins"), { recursive: true, force: true });
+      } else {
+        assert.deepEqual(bundledPreviews.sort(), ["mod-card.webp", "new-card.webp"]);
+        assert.equal(
+          await readFile(join(bundleDir, "DELETED_PREVIEWS"), "utf8"),
+          "site/assets/img/plugins/old-card.webp\n",
+        );
+      }
+
+      // Sparse checkout in consumer (matches publish job)
+      runGit(directory, ["clone", "--quiet", "--depth=1", "--no-checkout", `file://${remote}`, consumer]);
+      runGit(consumer, ["sparse-checkout", "init", "--no-cone"]);
+      const setSparse = spawnSync("git", ["sparse-checkout", "set", "--stdin"], {
+        cwd: consumer,
+        input: "/registry.json\n/site/catalog.json\n/site/explorer-data.json\n",
+        encoding: "utf8",
+      });
+      assert.equal(setSparse.status, 0, setSparse.stderr);
+      runGit(consumer, ["checkout", "--quiet", baseCommit]);
+
+      const applyRun = runWorkflowScript(applyScript, {
+        cwd: consumer,
+        env: {
+          RUNNER_TEMP: runnerTemp,
+          EXPECTED_CATALOG_SHA: outputs.catalog_sha,
+          EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
+          EXPECTED_PUBLICATION_SHA: outputs.publication_sha,
+        },
+      });
+      assert.equal(applyRun.status, 0, `${scenario} apply: ${applyRun.stderr}`);
+
+      const prepareRun = runWorkflowScript(prepareScript, {
+        cwd: consumer,
+        env: {
+          ISSUE_NUMBER: "42",
+          PLUGIN_NAME: "Demo",
+          PUBLICATION_KIND: scenario === "zero-previews" ? "update" : "listing",
+          EXPECTED_BASE_COMMIT: baseCommit,
+        },
+      });
+      assert.equal(prepareRun.status, 0, `${scenario} prepare: ${prepareRun.stderr}`);
+
+      const treeFiles = runGit(consumer, ["ls-tree", "-r", "--name-only", "HEAD"]).split("\n").sort();
+      if (scenario === "zero-previews") {
+        assert.deepEqual(treeFiles, [
+          "README.md",
+          "registry.json",
+          "site/assets/img/plugins/keep-card.webp",
+          "site/assets/img/plugins/mod-card.webp",
+          "site/assets/img/plugins/old-card.webp",
+          "site/catalog.json",
+          "site/explorer-data.json",
+        ]);
+      } else {
+        assert.deepEqual(treeFiles, [
+          "README.md",
+          "registry.json",
+          "site/assets/img/plugins/keep-card.webp",
+          "site/assets/img/plugins/mod-card.webp",
+          "site/assets/img/plugins/new-card.webp",
+          "site/catalog.json",
+          "site/explorer-data.json",
+        ]);
+        assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/mod-card.webp"]), "mod-v2");
+        assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/new-card.webp"]), "new-bytes");
+      }
+      assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/keep-card.webp"]), "keep-bytes");
+      assert.equal(runGit(consumer, ["show", "HEAD:README.md"]), "untouched");
+
+      // Fail-closed tampering checks on delta bundle
+      if (scenario === "delta-previews") {
+        // 1. Unexpected extra file
+        await writeFile(join(bundleDir, "site/assets/img/plugins/evil.txt"), "bad");
+        const badFile = runWorkflowScript(applyScript, {
+          cwd: consumer,
+          env: {
+            RUNNER_TEMP: runnerTemp,
+            EXPECTED_CATALOG_SHA: outputs.catalog_sha,
+            EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
+            EXPECTED_PUBLICATION_SHA: outputs.publication_sha,
+          },
+        });
+        assert.notEqual(badFile.status, 0);
+        await rm(join(bundleDir, "site/assets/img/plugins/evil.txt"));
+
+        // 2. Symlink in bundle
+        await symlink(join(consumer, "registry.json"), join(bundleDir, "site/assets/img/plugins/link.webp"));
+        const badLink = runWorkflowScript(applyScript, {
+          cwd: consumer,
+          env: {
+            RUNNER_TEMP: runnerTemp,
+            EXPECTED_CATALOG_SHA: outputs.catalog_sha,
+            EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
+            EXPECTED_PUBLICATION_SHA: outputs.publication_sha,
+          },
+        });
+        assert.notEqual(badLink.status, 0);
+        await rm(join(bundleDir, "site/assets/img/plugins/link.webp"));
+
+        // 3. Invalid path in DELETED_PREVIEWS (tampered manifest)
+        await writeFile(join(bundleDir, "DELETED_PREVIEWS"), "README.md\n");
+        const badDelete = runWorkflowScript(applyScript, {
+          cwd: consumer,
+          env: {
+            RUNNER_TEMP: runnerTemp,
+            EXPECTED_CATALOG_SHA: outputs.catalog_sha,
+            EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
+            EXPECTED_PUBLICATION_SHA: outputs.publication_sha,
+          },
+        });
+        assert.notEqual(badDelete.status, 0);
+      }
     } finally {
       await rm(directory, { recursive: true, force: true });
     }

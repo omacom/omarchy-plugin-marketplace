@@ -90,6 +90,40 @@ export async function writeValidationMetadata(path, repoUrl, result) {
   await writeFile(resolve(path), `${JSON.stringify(metadata, null, 2)}\n`);
 }
 
+export function buildSubmissionValidationReport(repoUrl, result) {
+  const manifestList = result.manifests
+    .map((manifest) => `- \`${safeInline(manifest.id)}\` — ${safeMarkdownText(manifest.name)} ${safeMarkdownText(manifest.version)} (\`${safeInline(manifest.path)}\`)`)
+    .join("\n");
+  const compatIssues = [...new Set(
+    result.manifests
+      .filter((manifest) => manifest?.omarchyCompat?.status === "needs-fixes")
+      .flatMap((manifest) => manifest.omarchyCompat.issues || []),
+  )].sort();
+  const hasCompatFixes = result.manifests.some((manifest) => manifest?.omarchyCompat?.status === "needs-fixes");
+  const compatNoticeLine = hasCompatFixes
+    ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
+    : "";
+  const fullCommit = /^[a-f0-9]{40}$/i.test(result.commitSha || "")
+    ? result.commitSha.toLowerCase()
+    : "";
+  const commitMarkerLine = fullCommit
+    ? `\n<!-- marketplace-validation-commit:${fullCommit} -->`
+    : "";
+
+  return `<!-- marketplace-validation -->${commitMarkerLine}
+## Marketplace validation
+
+✅ Repository is public and reachable: [${safeInline(result.repository)}](${repoUrl})
+✅ Found ${result.manifests.length} valid, uniquely identified plugin manifest${result.manifests.length === 1 ? "" : "s"}
+✅ Root README and license files detected
+✅ Quattro compatibility passed at commit \`${safeInline((fullCommit || result.commitSha).slice(0, 7))}\`
+${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}${compatNoticeLine}
+
+${manifestList}
+
+**Ready for listing review.** Validation checks this commit’s structure and Quattro compatibility; it is not a security review.`;
+}
+
 async function main() {
   const explicitRepo = process.argv.find((argument) => argument.startsWith("--repo="))?.slice(7);
   let repoUrl;
@@ -107,31 +141,7 @@ async function main() {
     ]);
     assertSubmissionIsUnlisted(result, catalog, registry.retiredPluginIds);
     await writeValidationMetadata(process.env.VALIDATION_METADATA_PATH, repoUrl, result);
-    const manifestList = result.manifests
-      .map((manifest) => `- \`${safeInline(manifest.id)}\` — ${safeMarkdownText(manifest.name)} ${safeMarkdownText(manifest.version)} (\`${safeInline(manifest.path)}\`)`)
-      .join("\n");
-    const compatIssues = [...new Set(
-      result.manifests
-        .filter((manifest) => manifest?.omarchyCompat?.status === "needs-fixes")
-        .flatMap((manifest) => manifest.omarchyCompat.issues || []),
-    )].sort();
-    const hasCompatFixes = result.manifests.some((manifest) => manifest?.omarchyCompat?.status === "needs-fixes");
-    const compatNoticeLine = hasCompatFixes
-      ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
-      : "";
-
-    console.log(`<!-- marketplace-validation -->
-## Marketplace validation
-
-✅ Repository is public and reachable: [${safeInline(result.repository)}](${repoUrl})
-✅ Found ${result.manifests.length} valid, uniquely identified plugin manifest${result.manifests.length === 1 ? "" : "s"}
-✅ Root README and license files detected
-✅ Quattro compatibility passed at commit \`${safeInline(result.commitSha.slice(0, 7))}\`
-${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}${compatNoticeLine}
-
-${manifestList}
-
-**Ready for listing review.** Validation checks this commit’s structure and Quattro compatibility; it is not a security review.`);
+    console.log(buildSubmissionValidationReport(repoUrl, result));
   } catch (error) {
     const failureError = error instanceof Error ? error : new Error("Unknown validation failure");
     if (!failureError.code) {

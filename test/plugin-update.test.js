@@ -573,6 +573,7 @@ test("plugin update validation report appends informational Omarchy QML compatib
       omarchyCompat: { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
     }],
   });
+  assert.match(withIssues, /^<!-- marketplace-update-validation -->\n<!-- marketplace-update-validation-commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n/);
   assert.match(withIssues, /Omarchy QML compatibility \(informational, non-blocking\): static check reported `qt612-unqualified-color`/);
   assert.match(withIssues, /https:\/\/plugins\.omarchy\.org\/publish\.html\?repo=https%3A%2F%2Fgithub\.com%2Fexample%2Fplugin#check-plugin/);
 
@@ -583,5 +584,6 @@ test("plugin update validation report appends informational Omarchy QML compatib
       omarchyCompat: { status: "ready" },
     }],
   });
+  assert.match(ready, /^<!-- marketplace-update-validation -->\n<!-- marketplace-update-validation-commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n/);
   assert.doesNotMatch(ready, /Omarchy QML compatibility/);
 });
