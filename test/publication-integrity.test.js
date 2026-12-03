@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { allowedTags, maximumSubmissionTags } from "../scripts/submission.mjs";
+import {
+  createSearchTerm,
+  matchesCommittedSearchTerm,
+  pluginKindKey,
+} from "../site/assets/js/search.js";
 
 const root = new URL("../", import.meta.url);
 const [registry, catalog, explorer] = await Promise.all([
@@ -89,4 +94,24 @@ test("publication registry tags and retired plugin IDs remain valid", () => {
     .map((plugin) => plugin.id)
     .sort();
   assert.deepEqual(catalogGames, registryGames);
+});
+
+test("publication catalog plugin kinds have unique stable query keys", () => {
+  const kindsByKey = new Map();
+  for (const plugin of catalog.plugins) {
+    const key = pluginKindKey(plugin.kind);
+    assert.ok(key, `missing kind key for ${plugin.id}`);
+    const existing = kindsByKey.get(key);
+    assert.ok(!existing || existing === plugin.kind, `${existing} collides with ${plugin.kind}`);
+    kindsByKey.set(key, plugin.kind);
+    assert.equal(
+      matchesCommittedSearchTerm(
+        createSearchTerm("kind", key),
+        { pluginKind: plugin.kind },
+      ),
+      true,
+      plugin.id,
+    );
+  }
+  assert.equal(kindsByKey.size, new Set(catalog.plugins.map((plugin) => plugin.kind)).size);
 });

@@ -429,8 +429,9 @@ export function buildPluginUpdateValidationReport(result) {
   const compatNoticeLine = hasCompatFixes
     ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at ${checkerUrl}`
     : "";
-  const fullCommit = /^[a-f0-9]{40}$/i.test(result?.request?.commitSha || "")
-    ? result.request.commitSha.toLowerCase()
+  const rawCommit = String(result?.request?.commitSha || "");
+  const fullCommit = fullCommitPattern.test(rawCommit)
+    ? rawCommit.toLowerCase()
     : "";
   const commitMarkerLine = fullCommit
     ? `\n<!-- marketplace-update-validation-commit:${fullCommit} -->`
@@ -440,7 +441,7 @@ export function buildPluginUpdateValidationReport(result) {
 
 ✅ Existing plugin source confirmed: [${safeInline(result.request.repository)}](${result.request.repoUrl})
 ✅ Exact configured plugin set confirmed: ${pluginIds}
-✅ Quattro compatibility passed at update commit \`${safeInline((fullCommit || result.request.commitSha).slice(0, 7))}…\`${compatNoticeLine}
+✅ Quattro compatibility passed at update commit \`${safeInline((fullCommit || rawCommit).slice(0, 7))}…\`${compatNoticeLine}
 
 **Ready for verified update review.** The automated security baseline must complete before a maintainer applies \`approved-and-verified\`. The current marketplace snapshot remains unchanged until publication succeeds.
 `;

@@ -4888,4 +4888,18 @@ test("submission validation report includes machine-readable full commit SHA mar
   assert.match(report, /^<!-- marketplace-validation -->\n<!-- marketplace-validation-commit:a1b2c3d4e5f60718293a4b5c6d7e8f9012345678 -->\n/);
   assert.match(report, /Quattro compatibility passed at commit `a1b2c3d`/);
   assert.match(report, /it is not a security review\./);
+
+  const malformedReport = buildSubmissionValidationReport("https://github.com/example/plugin", {
+    repository: "example/plugin",
+    commitSha: "not-a-full-sha",
+    preview: false,
+    manifests: [{
+      id: "example.plugin",
+      name: "Example Plugin",
+      version: "1.0.0",
+      path: "manifest.json",
+    }],
+  });
+  assert.match(malformedReport, /^<!-- marketplace-validation -->\n## Marketplace validation/);
+  assert.doesNotMatch(malformedReport, /marketplace-validation-commit:/);
 });

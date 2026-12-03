@@ -41,7 +41,7 @@ function workflowStep(source, name) {
   assert.ok(stepStart >= 0, `${name} step must exist`);
   const searchStart = stepStart + stepMarker.length;
   const nextStep = source.indexOf("\n      - name: ", searchStart);
-  const nextJobOffset = source.slice(searchStart).search(/\n  [a-z0-9-]+:\n/);
+  const nextJobOffset = source.slice(searchStart).search(/\n  [a-z0-9_-]+:\n/);
   const nextJob = nextJobOffset >= 0 ? searchStart + nextJobOffset : -1;
   const boundaries = [nextStep, nextJob].filter((boundary) => boundary >= 0);
   return source.slice(stepStart, boundaries.length > 0 ? Math.min(...boundaries) : undefined);
@@ -1828,7 +1828,7 @@ test("sparse-checkout workflows include every local module imported by their scr
     const source = await readFile(new URL(`.github/workflows/${file}`, root), "utf8");
     const jobsStart = source.indexOf("\njobs:\n");
     if (jobsStart < 0) continue;
-    const jobMatches = [...source.slice(jobsStart + 7).matchAll(/^  ([a-z0-9-]+):\n/gm)];
+    const jobMatches = [...source.slice(jobsStart + 7).matchAll(/^  ([a-z0-9_-]+):\n/gm)];
     for (let index = 0; index < jobMatches.length; index += 1) {
       const jobName = jobMatches[index][1];
       const start = jobsStart + 7 + jobMatches[index].index;
@@ -1956,7 +1956,7 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
     return result.stdout.trim();
   };
 
-  for (const scenario of ["zero-previews", "delta-previews"]) {
+  for (const scenario of ["zero-previews", "delete-only", "delta-previews"]) {
     const directory = await mkdtemp(join(tmpdir(), `marketplace-delta-pub-${scenario}-`));
     try {
       const remote = join(directory, "remote.git");
@@ -1975,7 +1975,7 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       await writeFile(join(producer, "site/catalog.json"), '{"v":1}\n');
       await writeFile(join(producer, "site/explorer-data.json"), '{"v":1}\n');
       await writeFile(join(producer, "site/assets/img/plugins/keep-card.webp"), "keep-bytes");
-      await writeFile(join(producer, "site/assets/img/plugins/old-card.webp"), "old-bytes");
+      await writeFile(join(producer, "site/assets/img/plugins/old-card.webp"), "old-bytes-rename-candidate");
       await writeFile(join(producer, "site/assets/img/plugins/mod-card.webp"), "mod-v1");
       runGit(producer, ["add", "."]);
       runGit(producer, ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--quiet", "-m", "Init"]);
@@ -1986,10 +1986,13 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       await writeFile(join(producer, "registry.json"), '{"v":2}\n');
       await writeFile(join(producer, "site/catalog.json"), '{"v":2}\n');
       await writeFile(join(producer, "site/explorer-data.json"), '{"v":2}\n');
-      if (scenario === "delta-previews") {
+      if (scenario === "delete-only") {
+        await rm(join(producer, "site/assets/img/plugins/old-card.webp"));
+      } else if (scenario === "delta-previews") {
         await rm(join(producer, "site/assets/img/plugins/old-card.webp"));
         await writeFile(join(producer, "site/assets/img/plugins/mod-card.webp"), "mod-v2");
-        await writeFile(join(producer, "site/assets/img/plugins/new-card.webp"), "new-bytes");
+        // Reuse exact deleted bytes to exercise --no-renames / diff.renames=false on blobless sparse checkout
+        await writeFile(join(producer, "site/assets/img/plugins/new-card.webp"), "old-bytes-rename-candidate");
       }
 
       const bundleRun = runWorkflowScript(bundleScript, {
@@ -2011,6 +2014,14 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
         assert.equal(await readFile(join(bundleDir, "DELETED_PREVIEWS"), "utf8"), "");
         // Simulate upload-artifact dropping empty directories
         await rm(join(bundleDir, "site/assets/img/plugins"), { recursive: true, force: true });
+      } else if (scenario === "delete-only") {
+        assert.deepEqual(bundledPreviews, []);
+        assert.equal(
+          await readFile(join(bundleDir, "DELETED_PREVIEWS"), "utf8"),
+          "site/assets/img/plugins/old-card.webp\n",
+        );
+        // Simulate upload-artifact dropping empty directories
+        await rm(join(bundleDir, "site/assets/img/plugins"), { recursive: true, force: true });
       } else {
         assert.deepEqual(bundledPreviews.sort(), ["mod-card.webp", "new-card.webp"]);
         assert.equal(
@@ -2019,8 +2030,8 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
         );
       }
 
-      // Sparse checkout in consumer (matches publish job)
-      runGit(directory, ["clone", "--quiet", "--depth=1", "--no-checkout", `file://${remote}`, consumer]);
+      // Blobless sparse checkout in consumer (matches publish job)
+      runGit(directory, ["clone", "--quiet", "--depth=1", "--filter=blob:none", "--no-checkout", `file://${remote}`, consumer]);
       runGit(consumer, ["sparse-checkout", "init", "--no-cone"]);
       const setSparse = spawnSync("git", ["sparse-checkout", "set", "--stdin"], {
         cwd: consumer,
@@ -2044,15 +2055,17 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
       const prepareRun = runWorkflowScript(prepareScript, {
         cwd: consumer,
         env: {
+          RUNNER_TEMP: runnerTemp,
           ISSUE_NUMBER: "42",
           PLUGIN_NAME: "Demo",
-          PUBLICATION_KIND: scenario === "zero-previews" ? "update" : "listing",
+          PUBLICATION_KIND: scenario === "delta-previews" ? "listing" : "update",
           EXPECTED_BASE_COMMIT: baseCommit,
         },
       });
       assert.equal(prepareRun.status, 0, `${scenario} prepare: ${prepareRun.stderr}`);
+      runGit(consumer, ["push", "--quiet", "origin", "HEAD:main"]);
 
-      const treeFiles = runGit(consumer, ["ls-tree", "-r", "--name-only", "HEAD"]).split("\n").sort();
+      const treeFiles = runGit(remote, ["ls-tree", "-r", "--name-only", "main"]).split("\n").sort();
       if (scenario === "zero-previews") {
         assert.deepEqual(treeFiles, [
           "README.md",
@@ -2060,6 +2073,15 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
           "site/assets/img/plugins/keep-card.webp",
           "site/assets/img/plugins/mod-card.webp",
           "site/assets/img/plugins/old-card.webp",
+          "site/catalog.json",
+          "site/explorer-data.json",
+        ]);
+      } else if (scenario === "delete-only") {
+        assert.deepEqual(treeFiles, [
+          "README.md",
+          "registry.json",
+          "site/assets/img/plugins/keep-card.webp",
+          "site/assets/img/plugins/mod-card.webp",
           "site/catalog.json",
           "site/explorer-data.json",
         ]);
@@ -2073,15 +2095,35 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
           "site/catalog.json",
           "site/explorer-data.json",
         ]);
-        assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/mod-card.webp"]), "mod-v2");
-        assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/new-card.webp"]), "new-bytes");
+        assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/mod-card.webp"]), "mod-v2");
+        assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/new-card.webp"]), "old-bytes-rename-candidate");
       }
-      assert.equal(runGit(consumer, ["show", "HEAD:site/assets/img/plugins/keep-card.webp"]), "keep-bytes");
-      assert.equal(runGit(consumer, ["show", "HEAD:README.md"]), "untouched");
+      assert.equal(runGit(remote, ["show", "main:site/assets/img/plugins/keep-card.webp"]), "keep-bytes");
+      assert.equal(runGit(remote, ["show", "main:README.md"]), "untouched");
 
       // Fail-closed tampering checks on delta bundle
       if (scenario === "delta-previews") {
+        const resetConsumer = async () => {
+          runGit(consumer, ["reset", "--hard", "--quiet", baseCommit]);
+          await rm(join(consumer, "site/assets/img/plugins"), { recursive: true, force: true });
+        };
+        const recomputeBundleManifest = async () => {
+          const manifestRun = runWorkflowScript(
+            [
+              "set -euo pipefail",
+              'cd "$BUNDLE_DIR"',
+              '{ printf "%s\\0" DELETED_PREVIEWS registry.json site/catalog.json site/explorer-data.json; if [ -d site/assets/img/plugins ]; then find site/assets/img/plugins -type f -print0; fi; } | sort -z | xargs -0 sha256sum > SHA256SUMS',
+            ].join("\n"),
+            { cwd: directory, env: { BUNDLE_DIR: bundleDir } },
+          );
+          assert.equal(manifestRun.status, 0, manifestRun.stderr);
+          return createHash("sha256")
+            .update(await readFile(join(bundleDir, "SHA256SUMS")))
+            .digest("hex");
+        };
+
         // 1. Unexpected extra file
+        await resetConsumer();
         await writeFile(join(bundleDir, "site/assets/img/plugins/evil.txt"), "bad");
         const badFile = runWorkflowScript(applyScript, {
           cwd: consumer,
@@ -2093,9 +2135,11 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
           },
         });
         assert.notEqual(badFile.status, 0);
+        assert.match(badFile.stderr, /Artifact contains files outside the publication bundle\./);
         await rm(join(bundleDir, "site/assets/img/plugins/evil.txt"));
 
         // 2. Symlink in bundle
+        await resetConsumer();
         await symlink(join(consumer, "registry.json"), join(bundleDir, "site/assets/img/plugins/link.webp"));
         const badLink = runWorkflowScript(applyScript, {
           cwd: consumer,
@@ -2107,20 +2151,57 @@ test("approval delta publication bundle applies preview adds, updates, deletes, 
           },
         });
         assert.notEqual(badLink.status, 0);
+        assert.match(badLink.stderr, /Artifact contains an unexpected symbolic link\./);
         await rm(join(bundleDir, "site/assets/img/plugins/link.webp"));
 
-        // 3. Invalid path in DELETED_PREVIEWS (tampered manifest)
+        // 3. Invalid path in DELETED_PREVIEWS with valid recomputed checksums
+        await resetConsumer();
         await writeFile(join(bundleDir, "DELETED_PREVIEWS"), "README.md\n");
+        const badDeletePubSha = await recomputeBundleManifest();
         const badDelete = runWorkflowScript(applyScript, {
           cwd: consumer,
           env: {
             RUNNER_TEMP: runnerTemp,
             EXPECTED_CATALOG_SHA: outputs.catalog_sha,
             EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
-            EXPECTED_PUBLICATION_SHA: outputs.publication_sha,
+            EXPECTED_PUBLICATION_SHA: badDeletePubSha,
           },
         });
         assert.notEqual(badDelete.status, 0);
+        assert.match(badDelete.stderr, /Artifact contains an invalid deleted preview path\./);
+
+        // 4. Untracked preview path in DELETED_PREVIEWS fails closed at git rm
+        await resetConsumer();
+        await writeFile(join(bundleDir, "DELETED_PREVIEWS"), "site/assets/img/plugins/missing-card.webp\n");
+        const missingDeletePubSha = await recomputeBundleManifest();
+        const missingDelete = runWorkflowScript(applyScript, {
+          cwd: consumer,
+          env: {
+            RUNNER_TEMP: runnerTemp,
+            EXPECTED_CATALOG_SHA: outputs.catalog_sha,
+            EXPECTED_EXPLORER_SHA: outputs.explorer_sha,
+            EXPECTED_PUBLICATION_SHA: missingDeletePubSha,
+          },
+        });
+        assert.notEqual(missingDelete.status, 0);
+        assert.match(missingDelete.stderr, /did not match any files/);
+
+        // 5. Unexpected staged file is rejected by prepare allowlist
+        await resetConsumer();
+        await writeFile(join(consumer, "README.md"), "tampered\n");
+        runGit(consumer, ["add", "--sparse", "--", "README.md"]);
+        const badStage = runWorkflowScript(prepareScript, {
+          cwd: consumer,
+          env: {
+            RUNNER_TEMP: runnerTemp,
+            ISSUE_NUMBER: "42",
+            PLUGIN_NAME: "Demo",
+            PUBLICATION_KIND: "listing",
+            EXPECTED_BASE_COMMIT: baseCommit,
+          },
+        });
+        assert.notEqual(badStage.status, 0);
+        assert.match(badStage.stderr, /Unexpected staged publication file: README\.md/);
       }
     } finally {
       await rm(directory, { recursive: true, force: true });

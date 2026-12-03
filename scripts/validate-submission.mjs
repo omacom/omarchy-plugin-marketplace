@@ -103,8 +103,9 @@ export function buildSubmissionValidationReport(repoUrl, result) {
   const compatNoticeLine = hasCompatFixes
     ? `\n⚠️ Omarchy QML compatibility (informational, non-blocking): static check reported ${compatIssues.map((id) => `\`${safeInline(id)}\``).join(", ") || "compatibility issues"} — inspect and generate an AI fix prompt at https://plugins.omarchy.org/publish.html?repo=${encodeURIComponent(repoUrl)}#check-plugin`
     : "";
-  const fullCommit = /^[a-f0-9]{40}$/i.test(result.commitSha || "")
-    ? result.commitSha.toLowerCase()
+  const rawCommit = String(result?.commitSha || "");
+  const fullCommit = /^[a-f0-9]{40}$/i.test(rawCommit)
+    ? rawCommit.toLowerCase()
     : "";
   const commitMarkerLine = fullCommit
     ? `\n<!-- marketplace-validation-commit:${fullCommit} -->`
@@ -116,7 +117,7 @@ export function buildSubmissionValidationReport(repoUrl, result) {
 ✅ Repository is public and reachable: [${safeInline(result.repository)}](${repoUrl})
 ✅ Found ${result.manifests.length} valid, uniquely identified plugin manifest${result.manifests.length === 1 ? "" : "s"}
 ✅ Root README and license files detected
-✅ Quattro compatibility passed at commit \`${safeInline((fullCommit || result.commitSha).slice(0, 7))}\`
+✅ Quattro compatibility passed at commit \`${safeInline((fullCommit || rawCommit).slice(0, 7))}\`
 ${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}${compatNoticeLine}
 
 ${manifestList}
