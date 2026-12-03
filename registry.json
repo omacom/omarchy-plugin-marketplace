@@ -461832,6 +461832,72 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Maximilian-Maag/omarchy-runner",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:06:43.033Z",
+      "listingValidatedCommit": "a335070287c57807abc188f2d5135aea723742bf",
+      "listingValidatedAt": "2026-12-03T11:06:43.033Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "maximilian-maag/omarchy-runner",
+        "pluginIds": [
+          "maximilian-maag.runner"
+        ],
+        "commit": "a335070287c57807abc188f2d5135aea723742bf",
+        "checkedAt": "2026-12-03T11:06:42.830Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "package-manager",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maximilian-maag/omarchy-runner",
+        "pluginIds": [
+          "maximilian-maag.runner"
+        ],
+        "commit": "a335070287c57807abc188f2d5135aea723742bf",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T11:06:42.830Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-29T15:01:46.833Z",
+        "requestEventId": 38076949669,
+        "requestedAt": "2026-12-03T10:58:59Z",
+        "reviewedAt": "2026-12-03T11:06:42.830Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "maximilian-maag.runner": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [

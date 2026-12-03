@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:03:23.594Z",
+  "generatedAt": "2026-12-03T11:06:44.069Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -437785,6 +437785,60 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "0cda06a4b674ca64efb5bad2684f8c800750eb82221780a63376913f7bbf1224",
       "status": "Available"
+    },
+    {
+      "id": "maximilian-maag.runner",
+      "name": "Runner",
+      "description": "A KRunner-style command launcher for the Omarchy shell: ALT+SPACE opens a centered, theme-following search box that fuzzy-matches applications, calculations, files, bookmarks, windows, sessions, web searches and plugin commands.",
+      "author": "Maximilian-Maag",
+      "version": "0.7.0",
+      "repo": "https://github.com/Maximilian-Maag/omarchy-runner",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "a335070287c57807abc188f2d5135aea723742bf",
+      "verificationCheckedAt": "2026-12-03T11:06:42.830Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-03T11:06:42.830Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:06:43.033Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "category": "Productivity",
+      "tags": [
+        "launcher",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-11-29T14:56:24Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "lime",
+      "initials": "R",
+      "kind": "Plugin",
+      "listingValidatedCommit": "a335070287c57807abc188f2d5135aea723742bf",
+      "listingValidatedAt": "2026-12-03T11:06:43.033Z",
+      "listingValidatedBranch": "master",
+      "upstreamObservedCommit": "a335070287c57807abc188f2d5135aea723742bf",
+      "upstreamObservedBranch": "master",
+      "upstreamCheckedAt": "2026-12-03T11:06:44.069Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "a335070287c57807abc188f2d5135aea723742bf",
+      "upstreamValidatedAt": "2026-12-03T11:06:44.069Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "02a7f230ed275b9f0a59502479e56cf98aaea956697c50a1e18c3c96caa998f6",
+      "status": "Manual setup"
     },
     {
       "id": "omarchy.active-window",
