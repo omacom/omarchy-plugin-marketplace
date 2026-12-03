@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T17:12:29.397Z",
+  "generatedAt": "2026-12-03T17:14:53.147Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -440289,6 +440289,71 @@
       "upstreamValidatedAt": "2026-12-03T17:12:29.397Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "536f5c662cdecdd854966fb1c0e4f269f668ad8bae2cf5a75d487f716e091ca2",
+      "status": "Available"
+    },
+    {
+      "id": "matias.agents-cloud",
+      "name": "Agents Cloud",
+      "description": "Drop-in fork of Omarchy Agents adding on-demand cloud GPU model recipes (Google Colab, extensible to RunPod/AWS/DO) with live CU metering and idle auto-stop.",
+      "author": "Edney Matias",
+      "version": "0.2.0",
+      "repo": "https://github.com/edneymatias/agents-cloud",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "f7819a45464cddfe97e29fa1f931c101093cff72",
+      "verificationCheckedAt": "2026-12-03T17:14:52.044Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T17:14:52.264Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/edneymatias/agents-cloud.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Developer Tools",
+      "tags": [
+        "ai",
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-03T14:40:14Z",
+      "repositoryRelease": {
+        "tag": "runtimes-v1",
+        "url": "https://github.com/edneymatias/agents-cloud/releases/tag/runtimes-v1",
+        "publishedAt": "2026-12-02T17:06:41Z"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "third-party-service-restricted"
+        ]
+      },
+      "accent": "cyan",
+      "initials": "AC",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/11-edneymatias-agents-cloud-detail.webp",
+      "previewWidth": 1600,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/11-edneymatias-agents-cloud-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 405,
+      "previewSourceWidth": 2560,
+      "previewSourceHeight": 1440,
+      "listingValidatedCommit": "f7819a45464cddfe97e29fa1f931c101093cff72",
+      "listingValidatedAt": "2026-12-03T17:14:52.264Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "f7819a45464cddfe97e29fa1f931c101093cff72",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-03T17:14:53.147Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "f7819a45464cddfe97e29fa1f931c101093cff72",
+      "upstreamValidatedAt": "2026-12-03T17:14:53.147Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "7397e3d2b95f703cdef7ce96d76e51b82023da0645cdd8069e16b36d67512d2b",
       "status": "Available"
     },
     {
