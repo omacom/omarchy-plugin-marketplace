@@ -166063,8 +166063,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-08",
       "listedAt": "2026-09-08T11:24:57.548Z",
-      "listingValidatedCommit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
-      "listingValidatedAt": "2026-09-17T23:27:21.828Z",
+      "listingValidatedCommit": "916e564e2bcf877485204449419e5bcf4f46b24e",
+      "listingValidatedAt": "2026-12-03T13:50:58.078Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -166073,8 +166073,8 @@
         "pluginIds": [
           "szaidi.scoring-matrix"
         ],
-        "commit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
-        "checkedAt": "2026-09-17T23:27:21.828Z",
+        "commit": "916e564e2bcf877485204449419e5bcf4f46b24e",
+        "checkedAt": "2026-12-03T13:50:58.078Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -166094,29 +166094,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "szaidi-code/scoring-matrix",
-        "pluginIds": [
-          "szaidi.scoring-matrix"
-        ],
-        "commit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-17T23:27:21.828Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-15T04:15:05.233Z",
-        "requestEventId": 31355000189,
-        "requestedAt": "2026-09-17T23:06:13Z",
-        "reviewedAt": "2026-09-17T23:27:21.828Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -166165,8 +166142,78 @@
             "reviewedAt": "2026-09-08T11:24:57.478Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
+          "validatedAt": "2026-09-17T23:27:21.828Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T13:50:58.078Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "szaidi-code/scoring-matrix",
+            "pluginIds": [
+              "szaidi.scoring-matrix"
+            ],
+            "commit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
+            "checkedAt": "2026-09-17T23:27:21.828Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "szaidi-code/scoring-matrix",
+            "pluginIds": [
+              "szaidi.scoring-matrix"
+            ],
+            "commit": "b3163afb0f75e906ed05836d1be05e929cf7a70e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-17T23:27:21.828Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-15T04:15:05.233Z",
+            "requestEventId": 31355000189,
+            "requestedAt": "2026-09-17T23:06:13Z",
+            "reviewedAt": "2026-09-17T23:27:21.828Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "szaidi-code/scoring-matrix",
+        "pluginIds": [
+          "szaidi.scoring-matrix"
+        ],
+        "commit": "916e564e2bcf877485204449419e5bcf4f46b24e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T13:50:58.078Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-25T06:22:06.297Z",
+        "requestEventId": 38091143226,
+        "requestedAt": "2026-12-03T13:24:20Z",
+        "reviewedAt": "2026-12-03T13:50:58.078Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/andrewmp1/omarchy-magic-trackpad",
