@@ -23,6 +23,7 @@ import { parseGitHubRepository } from "./github-repository.mjs";
 import {
   assertObservedRepositoryIdentity,
   isObservedRepositoryRename,
+  parseRepositoryIdentity,
   sourceRepositoryPluginIds,
   validateRegistryRepositoryMigrations,
 } from "./repository-identity.mjs";
@@ -2058,7 +2059,16 @@ export function catalogSourcePlan(
     ]));
     const refreshSources = selectedMigrations.map((migration) => {
       const source = sourceByRepository.get(migration.toRepository.toLowerCase());
-      if (!source) throw new Error("Repository migration source is missing");
+      const identity = parseRepositoryIdentity(source?.repositoryIdentity);
+      if (
+        !source
+        || !identity
+        || identity.nodeId !== migration.nodeId
+        || identity.databaseId !== migration.databaseId
+        || JSON.stringify(sourceRepositoryPluginIds(source)) !== JSON.stringify(migration.pluginIds)
+      ) {
+        throw new Error("Repository migration source is missing");
+      }
       return source;
     });
     return {
@@ -2103,9 +2113,10 @@ function repeatedRepositoryMigrationSources(migrations) {
   const priorTargets = new Set();
   const repeatedSources = new Set();
   for (const migration of migrations) {
-    const from = migration.fromRepository.toLowerCase();
-    if (priorTargets.has(from)) repeatedSources.add(from);
-    priorTargets.add(migration.toRepository.toLowerCase());
+    const pluginIdsKey = JSON.stringify(migration.pluginIds);
+    const fromKey = `${migration.fromRepository.toLowerCase()}::${pluginIdsKey}`;
+    if (priorTargets.has(fromKey)) repeatedSources.add(fromKey);
+    priorTargets.add(`${migration.toRepository.toLowerCase()}::${pluginIdsKey}`);
   }
   return repeatedSources;
 }
@@ -2140,7 +2151,7 @@ export function assertRepositoryMigrationPreviousState(sourcePlan, previous) {
     const warning = `${oldRepository}: repository-unreachable`;
     const warningCount = warnings.filter((value) => value === warning).length;
     const repeatedIdentityTransfer = sourcePlan.repeatedMigrationSources.has(
-      migration.fromRepository.toLowerCase(),
+      `${migration.fromRepository.toLowerCase()}::${JSON.stringify(migration.pluginIds)}`,
     );
     if (warningCount !== 1 && !(repeatedIdentityTransfer && warningCount === 0)) {
       throw new Error("Repository migration warning state is ambiguous");
