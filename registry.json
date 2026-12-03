@@ -467069,6 +467069,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/vaultys/omarchy-vaultysid",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T18:10:06.372Z",
+      "listingValidatedCommit": "299efc5c09dae31a95dc5a07a7f25b38055f131d",
+      "listingValidatedAt": "2026-12-03T18:10:06.372Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vaultys/omarchy-vaultysid",
+        "pluginIds": [
+          "vaultys.vaultysid"
+        ],
+        "commit": "299efc5c09dae31a95dc5a07a7f25b38055f131d",
+        "checkedAt": "2026-12-03T18:10:06.184Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vaultys/omarchy-vaultysid",
+        "pluginIds": [
+          "vaultys.vaultysid"
+        ],
+        "commit": "299efc5c09dae31a95dc5a07a7f25b38055f131d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T18:10:06.184Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T17:29:13.100Z",
+        "requestEventId": 38120163173,
+        "requestedAt": "2026-12-03T17:45:05Z",
+        "reviewedAt": "2026-12-03T18:10:06.184Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "vaultys.vaultysid": {
+          "category": "System",
+          "tags": [
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
