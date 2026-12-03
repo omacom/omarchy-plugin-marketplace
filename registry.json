@@ -466878,6 +466878,68 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/MrRoiz/omacabin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T17:54:47.416Z",
+      "listingValidatedCommit": "54ed0e70f9c886b1e19943303dbb7f70695a0e0d",
+      "listingValidatedAt": "2026-12-03T17:54:47.416Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mrroiz/omacabin",
+        "pluginIds": [
+          "roiz.omacabin"
+        ],
+        "commit": "54ed0e70f9c886b1e19943303dbb7f70695a0e0d",
+        "checkedAt": "2026-12-03T17:54:47.199Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mrroiz/omacabin",
+        "pluginIds": [
+          "roiz.omacabin"
+        ],
+        "commit": "54ed0e70f9c886b1e19943303dbb7f70695a0e0d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T17:54:47.199Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T13:17:40.103Z",
+        "requestEventId": 38118411092,
+        "requestedAt": "2026-12-03T17:27:51Z",
+        "reviewedAt": "2026-12-03T17:54:47.199Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "roiz.omacabin": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
