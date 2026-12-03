@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:10:07.762Z",
+  "generatedAt": "2026-12-03T18:13:36.634Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -441048,6 +441048,58 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "ccffca0619b2d4c5f58d936c4bb974637a57ad978039f960a154110b04f88ca7",
       "status": "Manual setup"
+    },
+    {
+      "id": "io.github.eduardoscottp.youtube-music-controls",
+      "name": "YouTube Music Controls",
+      "description": "Keep YouTube Music in the flow: direct playback controls in the bar and music that stays on when the window gets out of the way.",
+      "author": "Eduardo Scott",
+      "version": "1.0.0",
+      "repo": "https://github.com/eduardoscottp/omarchy-youtube-music-controls",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "f85f6e55e82cec3705302c550e47460ed95e2ccd",
+      "verificationCheckedAt": "2026-12-03T18:13:35.754Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T18:13:35.932Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/eduardoscottp/omarchy-youtube-music-controls.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "media",
+        "quickshell"
+      ],
+      "license": "See repository",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-11-18T02:32:09Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "third-party-service-restricted"
+        ]
+      },
+      "accent": "coral",
+      "initials": "YM",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "f85f6e55e82cec3705302c550e47460ed95e2ccd",
+      "listingValidatedAt": "2026-12-03T18:13:35.932Z",
+      "listingValidatedBranch": "master",
+      "upstreamObservedCommit": "f85f6e55e82cec3705302c550e47460ed95e2ccd",
+      "upstreamObservedBranch": "master",
+      "upstreamCheckedAt": "2026-12-03T18:13:36.634Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "f85f6e55e82cec3705302c550e47460ed95e2ccd",
+      "upstreamValidatedAt": "2026-12-03T18:13:36.634Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "6a66626d3beac7aa2395a2d3b228939bcea4dca4b0e092b068dc2d6a15c10cb8",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
