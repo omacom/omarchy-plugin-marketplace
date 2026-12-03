@@ -425235,8 +425235,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-13",
       "listedAt": "2026-11-13T15:23:02.863Z",
-      "listingValidatedCommit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
-      "listingValidatedAt": "2026-11-13T15:23:02.863Z",
+      "listingValidatedCommit": "1b4e022c4a0ea9a6c5fa41cb5c0003cd3a326ca9",
+      "listingValidatedAt": "2026-12-03T11:46:59.525Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -425245,8 +425245,8 @@
         "pluginIds": [
           "io.github.abdulrahmanhr.peel"
         ],
-        "commit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
-        "checkedAt": "2026-11-13T15:23:02.683Z",
+        "commit": "1b4e022c4a0ea9a6c5fa41cb5c0003cd3a326ca9",
+        "checkedAt": "2026-12-03T11:46:59.524Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -425255,29 +425255,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "abdulrahmanhr/omarchy-peel",
-        "pluginIds": [
-          "io.github.abdulrahmanhr.peel"
-        ],
-        "commit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-13T15:23:02.683Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-13T14:49:26.578Z",
-        "requestEventId": 36043447346,
-        "requestedAt": "2026-11-13T15:20:15Z",
-        "reviewedAt": "2026-11-13T15:23:02.683Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.abdulrahmanhr.peel": {
@@ -425289,7 +425266,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "abdulrahmanhr/omarchy-peel",
+        "pluginIds": [
+          "io.github.abdulrahmanhr.peel"
+        ],
+        "commit": "1b4e022c4a0ea9a6c5fa41cb5c0003cd3a326ca9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T11:46:59.524Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-24T13:38:07.126Z",
+        "requestEventId": 38079085082,
+        "requestedAt": "2026-12-03T11:21:07Z",
+        "reviewedAt": "2026-12-03T11:46:59.525Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
+          "validatedAt": "2026-11-13T15:23:02.863Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T11:46:59.525Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "abdulrahmanhr/omarchy-peel",
+            "pluginIds": [
+              "io.github.abdulrahmanhr.peel"
+            ],
+            "commit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
+            "checkedAt": "2026-11-13T15:23:02.683Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "abdulrahmanhr/omarchy-peel",
+            "pluginIds": [
+              "io.github.abdulrahmanhr.peel"
+            ],
+            "commit": "1a3a56f86ac2c55e38e6e4df8edf55553bee1a3b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-13T15:23:02.683Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-13T14:49:26.578Z",
+            "requestEventId": 36043447346,
+            "requestedAt": "2026-11-13T15:20:15Z",
+            "reviewedAt": "2026-11-13T15:23:02.683Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/ShadowPJ/omarchy-autodock",
