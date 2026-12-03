@@ -465925,6 +465925,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Lyten02/omarchy-weather-desk",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T16:49:58.279Z",
+      "listingValidatedCommit": "a8a633de80e94bd63fa8b80fe09ea94f95769b00",
+      "listingValidatedAt": "2026-12-03T16:49:58.279Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lyten02/omarchy-weather-desk",
+        "pluginIds": [
+          "io.github.lyten02.weather-desk"
+        ],
+        "commit": "a8a633de80e94bd63fa8b80fe09ea94f95769b00",
+        "checkedAt": "2026-12-03T16:49:58.105Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lyten02/omarchy-weather-desk",
+        "pluginIds": [
+          "io.github.lyten02.weather-desk"
+        ],
+        "commit": "a8a633de80e94bd63fa8b80fe09ea94f95769b00",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T16:49:58.105Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T14:31:32.845Z",
+        "requestEventId": 38111430787,
+        "requestedAt": "2026-12-03T16:24:08Z",
+        "reviewedAt": "2026-12-03T16:49:58.105Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.lyten02.weather-desk": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
