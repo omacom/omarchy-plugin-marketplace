@@ -355759,8 +355759,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-13",
       "listedAt": "2026-10-13T16:33:00.638Z",
-      "listingValidatedCommit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
-      "listingValidatedAt": "2026-10-13T16:33:00.638Z",
+      "listingValidatedCommit": "fe1aaf455a41bf7dd5ced78fa6615972d05c7c50",
+      "listingValidatedAt": "2026-12-03T12:09:29.389Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -355769,8 +355769,8 @@
         "pluginIds": [
           "namelessnovice.sporetify"
         ],
-        "commit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
-        "checkedAt": "2026-10-13T16:33:00.503Z",
+        "commit": "fe1aaf455a41bf7dd5ced78fa6615972d05c7c50",
+        "checkedAt": "2026-12-03T12:09:29.389Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -355778,28 +355778,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "radoslavmuntag/sporetify",
-        "pluginIds": [
-          "namelessnovice.sporetify"
-        ],
-        "commit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-13T16:33:00.503Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-13T08:15:09.536Z",
-        "requestEventId": 33152361926,
-        "requestedAt": "2026-10-13T16:32:25Z",
-        "reviewedAt": "2026-10-13T16:33:00.503Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "namelessnovice.sporetify": {
@@ -355815,7 +355793,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "radoslavmuntag/sporetify",
+        "pluginIds": [
+          "namelessnovice.sporetify"
+        ],
+        "commit": "fe1aaf455a41bf7dd5ced78fa6615972d05c7c50",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T12:09:29.389Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-24T15:51:41.619Z",
+        "requestEventId": 38081264690,
+        "requestedAt": "2026-12-03T11:44:14Z",
+        "reviewedAt": "2026-12-03T12:09:29.389Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
+          "validatedAt": "2026-10-13T16:33:00.638Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T12:09:29.389Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "radoslavmuntag/sporetify",
+            "pluginIds": [
+              "namelessnovice.sporetify"
+            ],
+            "commit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
+            "checkedAt": "2026-10-13T16:33:00.503Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "radoslavmuntag/sporetify",
+            "pluginIds": [
+              "namelessnovice.sporetify"
+            ],
+            "commit": "f523aa51e22d1e89ff1aa30ed6e80ff370716986",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-13T16:33:00.503Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-13T08:15:09.536Z",
+            "requestEventId": 33152361926,
+            "requestedAt": "2026-10-13T16:32:25Z",
+            "reviewedAt": "2026-10-13T16:33:00.503Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/devSviat/omarchy-nightlight",
