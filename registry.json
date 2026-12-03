@@ -468981,6 +468981,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nsoler/omarchy-disk-led",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T20:20:42.291Z",
+      "listingValidatedCommit": "589d69a2df55972f4c317212e042d2fae7e2ce0f",
+      "listingValidatedAt": "2026-12-03T20:20:42.291Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nsoler/omarchy-disk-led",
+        "pluginIds": [
+          "nsoler.disk-led"
+        ],
+        "commit": "589d69a2df55972f4c317212e042d2fae7e2ce0f",
+        "checkedAt": "2026-12-03T20:20:42.093Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nsoler/omarchy-disk-led",
+        "pluginIds": [
+          "nsoler.disk-led"
+        ],
+        "commit": "589d69a2df55972f4c317212e042d2fae7e2ce0f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T20:20:42.093Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T05:37:54.299Z",
+        "requestEventId": 38133696318,
+        "requestedAt": "2026-12-03T20:00:03Z",
+        "reviewedAt": "2026-12-03T20:20:42.093Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "nsoler.disk-led": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
