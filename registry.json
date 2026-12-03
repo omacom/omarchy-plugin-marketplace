@@ -462450,6 +462450,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/linuxfruitsaladai/OMX-LockScreen-LFS",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:52:27.378Z",
+      "listingValidatedCommit": "3f93893126087d4ad8d6556aaf2bf778b3311444",
+      "listingValidatedAt": "2026-12-03T11:52:27.378Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "linuxfruitsaladai/omx-lockscreen-lfs",
+        "pluginIds": [
+          "linuxfruitsaladai.omx-lockscreen-lfs"
+        ],
+        "commit": "3f93893126087d4ad8d6556aaf2bf778b3311444",
+        "checkedAt": "2026-12-03T11:52:27.215Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "linuxfruitsaladai/omx-lockscreen-lfs",
+        "pluginIds": [
+          "linuxfruitsaladai.omx-lockscreen-lfs"
+        ],
+        "commit": "3f93893126087d4ad8d6556aaf2bf778b3311444",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T11:52:27.215Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-02T22:53:53.968Z",
+        "requestEventId": 38079937199,
+        "requestedAt": "2026-12-03T11:29:52Z",
+        "reviewedAt": "2026-12-03T11:52:27.215Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "linuxfruitsaladai.omx-lockscreen-lfs": {
+          "category": "Appearance",
+          "tags": [
+            "security",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
