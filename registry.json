@@ -456215,8 +456215,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-27",
       "listedAt": "2026-11-27T13:16:08.417Z",
-      "listingValidatedCommit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
-      "listingValidatedAt": "2026-11-27T13:16:08.417Z",
+      "listingValidatedCommit": "11ba069bd1f3257955e153f7812fb564ce81b046",
+      "listingValidatedAt": "2026-12-03T15:08:59.453Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -456225,8 +456225,8 @@
         "pluginIds": [
           "io.github.andrecards.openbot-dock"
         ],
-        "commit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
-        "checkedAt": "2026-11-27T13:16:08.252Z",
+        "commit": "11ba069bd1f3257955e153f7812fb564ce81b046",
+        "checkedAt": "2026-12-03T15:08:59.453Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -456234,28 +456234,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "andrecards/openbot-agent-dock",
-        "pluginIds": [
-          "io.github.andrecards.openbot-dock"
-        ],
-        "commit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-27T13:16:08.252Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-27T05:10:33.149Z",
-        "requestEventId": 37473178724,
-        "requestedAt": "2026-11-27T13:15:31Z",
-        "reviewedAt": "2026-11-27T13:16:08.252Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.andrecards.openbot-dock": {
@@ -456271,7 +456249,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "andrecards/openbot-agent-dock",
+        "pluginIds": [
+          "io.github.andrecards.openbot-dock"
+        ],
+        "commit": "11ba069bd1f3257955e153f7812fb564ce81b046",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T15:08:59.453Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-27T18:12:51.232Z",
+        "requestEventId": 38100071377,
+        "requestedAt": "2026-12-03T14:45:20Z",
+        "reviewedAt": "2026-12-03T15:08:59.453Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
+          "validatedAt": "2026-11-27T13:16:08.417Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T15:08:59.453Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "andrecards/openbot-agent-dock",
+            "pluginIds": [
+              "io.github.andrecards.openbot-dock"
+            ],
+            "commit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
+            "checkedAt": "2026-11-27T13:16:08.252Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "andrecards/openbot-agent-dock",
+            "pluginIds": [
+              "io.github.andrecards.openbot-dock"
+            ],
+            "commit": "037c8133eb6ba436454ed5e093e41f5ad33548cc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-27T13:16:08.252Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-27T05:10:33.149Z",
+            "requestEventId": 37473178724,
+            "requestedAt": "2026-11-27T13:15:31Z",
+            "reviewedAt": "2026-11-27T13:16:08.252Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/uBruckhaus/omarchy-settings-manager",
