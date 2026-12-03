@@ -151484,8 +151484,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-05",
       "listedAt": "2026-09-05T16:50:43.262Z",
-      "listingValidatedCommit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
-      "listingValidatedAt": "2026-10-01T05:17:38.250Z",
+      "listingValidatedCommit": "202eaf730e9491fa24f3110ce7df8a6ad2c5d151",
+      "listingValidatedAt": "2026-12-03T18:51:39.012Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -151494,17 +151494,12 @@
         "pluginIds": [
           "davedes.mouse-keybind-settings"
         ],
-        "commit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
-        "checkedAt": "2026-10-01T05:17:38.249Z",
-        "outcome": "review-required",
+        "commit": "202eaf730e9491fa24f3110ce7df8a6ad2c5d151",
+        "checkedAt": "2026-12-03T18:51:39.012Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "package-manager",
-          "service-management"
-        ]
+        "capabilities": []
       },
       "plugins": {
         "davedes.mouse-keybind-settings": {
@@ -151614,32 +151609,57 @@
             "reviewedAt": "2026-09-11T20:09:50.640Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
+          "validatedAt": "2026-10-01T05:17:38.250Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T18:51:39.012Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "davedes83/mouse-keybind-plugin",
+            "pluginIds": [
+              "davedes.mouse-keybind-settings"
+            ],
+            "commit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
+            "checkedAt": "2026-10-01T05:17:38.249Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "davedes83/mouse-keybind-plugin",
+            "pluginIds": [
+              "davedes.mouse-keybind-settings"
+            ],
+            "commit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-01T05:17:38.249Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-23T18:10:55.636Z",
+            "requestEventId": 32224073596,
+            "requestedAt": "2026-10-01T05:17:03Z",
+            "reviewedAt": "2026-10-01T05:17:38.250Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "davedes83/mouse-keybind-plugin",
-        "pluginIds": [
-          "davedes.mouse-keybind-settings"
-        ],
-        "commit": "5faa1d291c1f8593cf220621b9bbabb739c8c754",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T05:17:38.249Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-23T18:10:55.636Z",
-        "requestEventId": 32224073596,
-        "requestedAt": "2026-10-01T05:17:03Z",
-        "reviewedAt": "2026-10-01T05:17:38.250Z",
-        "reviewer": "HANCORE-linux"
-      }
+      ]
     },
     {
       "repo": "https://github.com/netors/omcron",
