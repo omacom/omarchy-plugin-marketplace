@@ -468401,6 +468401,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/migbernsil/omarchy-connections",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T19:49:05.768Z",
+      "listingValidatedCommit": "ee24e91ed0fb2a4cd35dc85bf9e87f8838baf507",
+      "listingValidatedAt": "2026-12-03T19:49:05.768Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "migbernsil/omarchy-connections",
+        "pluginIds": [
+          "miguel.connections"
+        ],
+        "commit": "ee24e91ed0fb2a4cd35dc85bf9e87f8838baf507",
+        "checkedAt": "2026-12-03T19:49:05.618Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "migbernsil/omarchy-connections",
+        "pluginIds": [
+          "miguel.connections"
+        ],
+        "commit": "ee24e91ed0fb2a4cd35dc85bf9e87f8838baf507",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T19:49:05.618Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T18:17:46.338Z",
+        "requestEventId": 38130205116,
+        "requestedAt": "2026-12-03T19:24:15Z",
+        "reviewedAt": "2026-12-03T19:49:05.618Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "miguel.connections": {
+          "category": "System",
+          "tags": [
+            "system",
+            "vpn",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
