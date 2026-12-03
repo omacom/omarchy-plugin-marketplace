@@ -468240,6 +468240,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/KewkLW/omaaudiodoc",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T19:38:33.241Z",
+      "listingValidatedCommit": "a0d96e15b2e92359375182982a6a06e5c9015d74",
+      "listingValidatedAt": "2026-12-03T19:38:33.241Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kewklw/omaaudiodoc",
+        "pluginIds": [
+          "kewk.omaaudiodoc"
+        ],
+        "commit": "a0d96e15b2e92359375182982a6a06e5c9015d74",
+        "checkedAt": "2026-12-03T19:38:33.037Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kewklw/omaaudiodoc",
+        "pluginIds": [
+          "kewk.omaaudiodoc"
+        ],
+        "commit": "a0d96e15b2e92359375182982a6a06e5c9015d74",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T19:38:33.037Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-03T19:15:42.295Z",
+        "requestEventId": 38129530020,
+        "requestedAt": "2026-12-03T19:17:11Z",
+        "reviewedAt": "2026-12-03T19:38:33.037Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kewk.omaaudiodoc": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "media",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
