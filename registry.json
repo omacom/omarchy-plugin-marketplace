@@ -197529,7 +197529,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "OmaFlow requires its native app and systemd user services. Follow the upstream installation instructions to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
