@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:25:23.769Z",
+  "generatedAt": "2026-12-03T11:28:28.971Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -438070,6 +438070,54 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "62c5bce50b368952005b279af23f05c57a28362a8f1b09133dd2af30e3f1768d",
       "status": "Manual setup"
+    },
+    {
+      "id": "io.github.spacefoon.copy-indicator",
+      "name": "Copy Indicator",
+      "description": "Briefly confirms clipboard updates in the Omarchy bar.",
+      "author": "SpaceFoon",
+      "version": "0.1.0",
+      "repo": "https://github.com/SpaceFoon/Omarchy-Copy-Indicator",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "288ede25512e837c0c9f5659b3b8fa2b1ae58d2d",
+      "verificationCheckedAt": "2026-12-03T11:28:27.813Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T11:28:28.033Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/SpaceFoon/Omarchy-Copy-Indicator.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-11-30T10:39:25Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "violet",
+      "initials": "CI",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "288ede25512e837c0c9f5659b3b8fa2b1ae58d2d",
+      "listingValidatedAt": "2026-12-03T11:28:28.033Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "288ede25512e837c0c9f5659b3b8fa2b1ae58d2d",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-03T11:28:28.971Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "288ede25512e837c0c9f5659b3b8fa2b1ae58d2d",
+      "upstreamValidatedAt": "2026-12-03T11:28:28.971Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "76ac88bbd5342312791a9665ec83708d831b45c0563cbb09c993c17c2d3c1187",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
