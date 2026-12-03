@@ -402617,8 +402617,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-30",
       "listedAt": "2026-10-30T23:02:32.836Z",
-      "listingValidatedCommit": "51cfcce0337765ab38bb722765cc0b0f6aa270fa",
-      "listingValidatedAt": "2026-11-03T01:00:36.829Z",
+      "listingValidatedCommit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+      "listingValidatedAt": "2026-12-03T14:55:47.426Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -402627,12 +402627,14 @@
         "pluginIds": [
           "konochi.konocontrol"
         ],
-        "commit": "51cfcce0337765ab38bb722765cc0b0f6aa270fa",
-        "checkedAt": "2026-11-03T01:00:36.829Z",
-        "outcome": "passed",
+        "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+        "checkedAt": "2026-12-03T14:55:47.426Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege"
+        ]
       },
       "plugins": {
         "konochi.konocontrol": {
@@ -402665,8 +402667,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "51cfcce0337765ab38bb722765cc0b0f6aa270fa",
+          "validatedAt": "2026-11-03T01:00:36.829Z",
+          "branch": "main",
+          "supersededAt": "2026-12-03T14:55:47.426Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "xvvhang/omarchy-konocontrol-plugin",
+            "pluginIds": [
+              "konochi.konocontrol"
+            ],
+            "commit": "51cfcce0337765ab38bb722765cc0b0f6aa270fa",
+            "checkedAt": "2026-11-03T01:00:36.829Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xvvhang/omarchy-konocontrol-plugin",
+        "pluginIds": [
+          "konochi.konocontrol"
+        ],
+        "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-03T14:55:47.426Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-30T06:45:13.740Z",
+        "requestEventId": 38099140230,
+        "requestedAt": "2026-12-03T14:37:07Z",
+        "reviewedAt": "2026-12-03T14:55:47.426Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/remigius-labs/omarchy-cve-vulnerability-scanner",
