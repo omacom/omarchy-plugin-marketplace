@@ -470729,6 +470729,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Herbonius/omarchy-tiled-drawer",
+      "type": "plugin-source",
+      "addedAt": "2026-12-03",
+      "listedAt": "2026-12-03T23:19:57.005Z",
+      "listingValidatedCommit": "5f60126864f00f501cc8189454ef1cec0adf73e6",
+      "listingValidatedAt": "2026-12-03T23:19:57.005Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "herbonius/omarchy-tiled-drawer",
+        "pluginIds": [
+          "io.github.herbonius.tiled-drawer"
+        ],
+        "commit": "5f60126864f00f501cc8189454ef1cec0adf73e6",
+        "checkedAt": "2026-12-03T23:19:56.783Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.herbonius.tiled-drawer": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
