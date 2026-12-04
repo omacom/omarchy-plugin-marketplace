@@ -471205,6 +471205,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/TopGoy333/omarchyplus",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T01:33:43.516Z",
+      "listingValidatedCommit": "dc95501eaac2651e56928a70d4ce0e49b6f8c889",
+      "listingValidatedAt": "2026-12-04T01:33:43.516Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "topgoy333/omarchyplus",
+        "pluginIds": [
+          "topgoy333.omarchyplus"
+        ],
+        "commit": "dc95501eaac2651e56928a70d4ce0e49b6f8c889",
+        "checkedAt": "2026-12-04T01:33:43.342Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "topgoy333/omarchyplus",
+        "pluginIds": [
+          "topgoy333.omarchyplus"
+        ],
+        "commit": "dc95501eaac2651e56928a70d4ce0e49b6f8c889",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T01:33:43.342Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T01:19:43.143Z",
+        "requestEventId": 38161641148,
+        "requestedAt": "2026-12-04T01:28:17Z",
+        "reviewedAt": "2026-12-04T01:33:43.342Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "topgoy333.omarchyplus": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
