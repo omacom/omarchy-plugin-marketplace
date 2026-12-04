@@ -396391,8 +396391,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T00:21:52.924Z",
-      "listingValidatedCommit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
-      "listingValidatedAt": "2026-10-28T14:14:11.055Z",
+      "listingValidatedCommit": "bc1da8a105079e72dbb440eb54ce6d46a21f974d",
+      "listingValidatedAt": "2026-12-04T00:57:34.474Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -396401,8 +396401,8 @@
         "pluginIds": [
           "lbssousa.omaskpass"
         ],
-        "commit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
-        "checkedAt": "2026-10-28T14:14:11.055Z",
+        "commit": "bc1da8a105079e72dbb440eb54ce6d46a21f974d",
+        "checkedAt": "2026-12-04T00:57:34.474Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -396424,28 +396424,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lbssousa/omaskpass",
-        "pluginIds": [
-          "lbssousa.omaskpass"
-        ],
-        "commit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T14:14:11.055Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T09:22:09.341Z",
-        "requestEventId": 34482861502,
-        "requestedAt": "2026-10-28T14:13:09Z",
-        "reviewedAt": "2026-10-28T14:14:11.055Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -396492,8 +396470,75 @@
             "reviewedAt": "2026-10-28T00:21:52.758Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
+          "validatedAt": "2026-10-28T14:14:11.055Z",
+          "branch": "main",
+          "supersededAt": "2026-12-04T00:57:34.474Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lbssousa/omaskpass",
+            "pluginIds": [
+              "lbssousa.omaskpass"
+            ],
+            "commit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
+            "checkedAt": "2026-10-28T14:14:11.055Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lbssousa/omaskpass",
+            "pluginIds": [
+              "lbssousa.omaskpass"
+            ],
+            "commit": "3a8f5a590e3ade3f9208d8fa446c66872abf9052",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T14:14:11.055Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T09:22:09.341Z",
+            "requestEventId": 34482861502,
+            "requestedAt": "2026-10-28T14:13:09Z",
+            "reviewedAt": "2026-10-28T14:14:11.055Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lbssousa/omaskpass",
+        "pluginIds": [
+          "lbssousa.omaskpass"
+        ],
+        "commit": "bc1da8a105079e72dbb440eb54ce6d46a21f974d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T00:57:34.474Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-13T00:29:28.463Z",
+        "requestEventId": 38159031913,
+        "requestedAt": "2026-12-04T00:47:11Z",
+        "reviewedAt": "2026-12-04T00:57:34.474Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/CIKR-Repos/omarchy-anyconnect-sso",
