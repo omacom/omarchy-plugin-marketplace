@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T02:41:28.264Z",
+  "generatedAt": "2026-12-04T02:54:20.315Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -219710,15 +219710,15 @@
       "name": "Screen Time",
       "description": "Daily screen time per app in your Omarchy bar, with daily limits, terminal projects, Steam games, trends and a yearly overview. An optional browser extension adds focused site totals by domain, such as youtube.com. Fully local: nothing leaves your machine.",
       "author": "nabdalla",
-      "version": "0.8.2",
+      "version": "0.8.3",
       "repo": "https://github.com/nabdalla-prog/Rimuru-screentime",
       "sourceType": "community",
-      "verificationStatus": "unverified",
+      "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
-      "verificationCoverage": "update-unverified",
+      "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "12e6fdfa13a65ba273fbaf1952846a8137bcdf04",
-      "verificationCheckedAt": "2026-09-21T21:40:21.365Z",
+      "verificationCommit": "399d149927c4bb8507f3f626aff6dcfce78dbe09",
+      "verificationCheckedAt": "2026-12-04T02:54:19.632Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-09-21",
       "listedAt": "2026-09-21T21:40:21.457Z",
@@ -219734,11 +219734,18 @@
       ],
       "license": "MIT",
       "stars": 4,
-      "repositoryUpdatedAt": "2026-11-16T17:16:38Z",
+      "repositoryUpdatedAt": "2026-12-04T00:31:13Z",
       "repositoryRelease": {
-        "tag": "v0.6.2",
-        "url": "https://github.com/nabdalla-prog/Rimuru-screentime/releases/tag/v0.6.2",
-        "publishedAt": "2026-09-21T03:21:36Z"
+        "tag": "v0.8.3",
+        "url": "https://github.com/nabdalla-prog/Rimuru-screentime/releases/tag/v0.8.3",
+        "publishedAt": "2026-12-04T00:31:15Z"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color",
+          "third-party-service-restricted"
+        ]
       },
       "accent": "amber",
       "initials": "ST",
@@ -219751,26 +219758,19 @@
       "previewThumbnailHeight": 720,
       "previewSourceWidth": 750,
       "previewSourceHeight": 1140,
-      "listingValidatedCommit": "12e6fdfa13a65ba273fbaf1952846a8137bcdf04",
-      "listingValidatedAt": "2026-09-21T21:40:21.457Z",
+      "listingValidatedCommit": "399d149927c4bb8507f3f626aff6dcfce78dbe09",
+      "listingValidatedAt": "2026-12-04T02:54:19.632Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "0518847fc99c41ea8363e87c58c9569dd62dc193",
+      "upstreamObservedCommit": "399d149927c4bb8507f3f626aff6dcfce78dbe09",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-03T03:47:24.560Z",
+      "upstreamCheckedAt": "2026-12-04T02:54:20.315Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "0518847fc99c41ea8363e87c58c9569dd62dc193",
-      "upstreamValidatedAt": "2026-11-16T23:01:25.424Z",
+      "upstreamValidatedCommit": "399d149927c4bb8507f3f626aff6dcfce78dbe09",
+      "upstreamValidatedAt": "2026-12-04T02:54:20.315Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "2e5243620be22b605837e3c356dde79075235e3b6b2529bf957e1cf7806e7e2d",
-      "versionUpdatedAt": "2026-11-16T23:01:25.424Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color",
-          "third-party-service-restricted"
-        ]
-      }
+      "upstreamSourceFingerprint": "5850f2f7983722c468671304deb8ba14b0921e06cbd7be0fe16c7b780a482567",
+      "versionUpdatedAt": "2026-12-04T02:54:20.315Z",
+      "status": "Available"
     },
     {
       "id": "davidcbradleyjr.lanes",
