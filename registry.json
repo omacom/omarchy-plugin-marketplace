@@ -473380,6 +473380,72 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/emilsall/omarchy-now-playing-wallpaper",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T13:02:28.463Z",
+      "listingValidatedCommit": "6cc791e3aea606dc3b89fb89abef49f5f727d569",
+      "listingValidatedAt": "2026-12-04T13:02:28.463Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "emilsall/omarchy-now-playing-wallpaper",
+        "pluginIds": [
+          "emilsall.now-playing-wallpaper"
+        ],
+        "commit": "6cc791e3aea606dc3b89fb89abef49f5f727d569",
+        "checkedAt": "2026-12-04T13:02:28.253Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "emilsall/omarchy-now-playing-wallpaper",
+        "pluginIds": [
+          "emilsall.now-playing-wallpaper"
+        ],
+        "commit": "6cc791e3aea606dc3b89fb89abef49f5f727d569",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T13:02:28.253Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T12:35:04.863Z",
+        "requestEventId": 38216308816,
+        "requestedAt": "2026-12-04T12:54:38Z",
+        "reviewedAt": "2026-12-04T13:02:28.253Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "emilsall.now-playing-wallpaper": {
+          "category": "Appearance",
+          "tags": [
+            "media",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
