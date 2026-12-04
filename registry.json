@@ -473277,6 +473277,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/FabioCuccaro/omarcade",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T12:47:41.458Z",
+      "listingValidatedCommit": "236fe278ec0de839507bac8d7ff976bc48fd800c",
+      "listingValidatedAt": "2026-12-04T12:47:41.458Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fabiocuccaro/omarcade",
+        "pluginIds": [
+          "io.github.fabiocuccaro.omarcade"
+        ],
+        "commit": "236fe278ec0de839507bac8d7ff976bc48fd800c",
+        "checkedAt": "2026-12-04T12:47:41.296Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fabiocuccaro/omarcade",
+        "pluginIds": [
+          "io.github.fabiocuccaro.omarcade"
+        ],
+        "commit": "236fe278ec0de839507bac8d7ff976bc48fd800c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T12:47:41.296Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T12:44:02.811Z",
+        "requestEventId": 38215489563,
+        "requestedAt": "2026-12-04T12:45:51Z",
+        "reviewedAt": "2026-12-04T12:47:41.296Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.fabiocuccaro.omarcade": {
+          "category": "Other",
+          "tags": [
+            "games"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
