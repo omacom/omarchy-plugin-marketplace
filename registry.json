@@ -471801,6 +471801,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/ic0d3-graves/dmr",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T02:21:02.968Z",
+      "listingValidatedCommit": "1d711977cddfb96e597c6bd0fc6a074fed65164d",
+      "listingValidatedAt": "2026-12-04T02:21:02.968Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ic0d3-graves/dmr",
+        "pluginIds": [
+          "ggraves.usccb-daily-readings"
+        ],
+        "commit": "1d711977cddfb96e597c6bd0fc6a074fed65164d",
+        "checkedAt": "2026-12-04T02:21:02.783Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "ggraves.usccb-daily-readings": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
