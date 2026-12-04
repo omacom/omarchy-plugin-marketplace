@@ -1495,15 +1495,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261204-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261204-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261204-01");
+  assert.equal(keys[0], "20261204-02");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261204-02");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261204-02");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261204-01");
+  assert.equal(styleKeys[0], "20261204-02");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1524,6 +1524,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.style, /\.discover-github-icon\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*none;/);
   assert.match(files.index, /class="mobile-bottom"[\s\S]*>Home<[\s\S]*>Browse<[\s\S]*href="explore\.html"[\s\S]*>Explore<[\s\S]*>Publish</);
   for (const page of [files.plugin, files.develop, files.publish]) assert.match(page, /class="sidebar-link" href="explore\.html">Explore plugins<\/a>/);
+  assert.match(files.plugin, /<a class="aside-link" id="aside-similar-link" href="#similar" hidden>Similar plugins<\/a>/);
   assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*href="publish\.html#check-plugin" aria-label="Check plugin compatibility for Omarchy 4\.5 \/ 4\.6\+">Check[\s\S]*class="market-nav-cta" href="publish\.html" aria-label="Build and publish a plugin">Build &amp; Publish/);
   assert.match(files.develop, /class="sidebar-link active" href="develop\.html" aria-current="page">Development guide<\/a>/);
   assert.match(files.develop, /<span class="status"><i class="status-dot" aria-hidden="true"><\/i>Stable<\/span>/);
@@ -1629,7 +1630,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.plugin, /id="aside-verification-link" href="#verification" hidden>Verification status<\/a>[\s\S]*id="aside-security-link" href="#security" hidden>Security Notice<\/a>[\s\S]*href="#terms">Terms of Use<\/a>/);
   assert.match(files.plugin, /id="mobile-install-link" href="#install" data-section-ids="install verification security">Install<\/a>/);
   assert.doesNotMatch(files.plugin, /href="#trust"|Trust & source/);
-  assert.match(files.pluginJs, /const securityContext = plugin\.upstreamCheckStatus === "failed"[\s\S]*compatibility has not been confirmed[\s\S]*command[\s\S]*clones the repository’s current HEAD[\s\S]*pluginStatus === "Manual setup"[\s\S]*Manual installation follows the upstream project’s instructions/);
+  assert.match(files.pluginJs, /const securityContext = plugin\.upstreamCheckStatus === "failed"[\s\S]*Compatibility has not been confirmed[\s\S]*command[\s\S]*clones the repository’s current HEAD[\s\S]*pluginStatus === "Manual setup"[\s\S]*Manual installation follows upstream instructions/);
   assert.match(files.pluginJs, /class="callout prominent-callout install-security-note"[\s\S]*<strong id="security-notice-title">Security Notice<\/strong>[\s\S]*\$\{securityContext\}[\s\S]*Third-party plugins run as unsandboxed code[\s\S]*not a security audit or guarantee[\s\S]*report suspicious plugins ASAP/);
   assert.match(files.pluginJs, /const verificationStatusSection = isThirdPartyListing[\s\S]*<section class="detail-section" id="verification"><h2>Verification status<\/h2><div class="placeholder-install verification-status-note"><ul class="verification-status-list">\$\{snapshotNotice\}\$\{updateNotice\}\$\{contributorAction\}<\/ul><\/div><\/section>/);
   assert.match(files.pluginJs, /snapshotNotice[\s\S]*verification-snapshot[\s\S]*Snapshot verified:<\/strong> Marketplace verification covers only the exact commit[\s\S]*verification-unverified[\s\S]*Snapshot unverified:<\/strong> This listed commit has not been verified/);

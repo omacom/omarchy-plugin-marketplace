@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detailTemplate, setupPreviewLightbox } from "../site/assets/js/plugin.js";
+import { detailTemplate, selectAuthorPlugins, selectSimilarPlugins, setupPreviewLightbox, setupSimilarTabs } from "../site/assets/js/plugin.js";
 
 const verifiedCommit = "1".repeat(40);
 const upstreamCommit = "2".repeat(40);
@@ -53,8 +53,8 @@ test("installable unverified plugin details render exact snapshot and mutable-in
   assert.match(html, /<h2>Install<\/h2>/);
   assert.match(html, /Snapshot unverified:<\/strong> This listed commit has not been verified\./);
   assert.match(html, /Contributor action:<\/strong> Submit the exact listed commit/);
-  assert.match(html, /This Omarchy command clones the repository’s current HEAD\./);
-  assert.doesNotMatch(html, /Manual installation follows the upstream project’s instructions\./);
+  assert.match(html, /This command clones the repository’s current HEAD, not the verified snapshot/);
+  assert.doesNotMatch(html, /Manual installation follows upstream instructions/);
   assert.match(html, /href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/issues\/new\?template=verify-plugin\.yml"/);
   assert.match(html, /href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/security\/advisories\/new"/);
   assert.doesNotMatch(html, /github\.com\/HANCORE-linux\/omarchy-plugin-marketplace/);
@@ -161,8 +161,8 @@ test("manual setup plugin details render the manual-install security context", (
   assert.match(html, /<h2>Availability<\/h2>/);
   assert.match(html, /<strong>Manual setup<\/strong>/);
   assert.match(html, /Snapshot unverified:<\/strong> This listed commit has not been verified\./);
-  assert.match(html, /Manual installation follows the upstream project’s instructions\./);
-  assert.doesNotMatch(html, /This Omarchy command clones the repository’s current HEAD\./);
+  assert.match(html, /Manual installation follows upstream instructions and is not bound to the listed or verified snapshot/);
+  assert.doesNotMatch(html, /This command clones the repository’s current HEAD/);
 });
 
 test("verified plugin details render only the exact verified snapshot", () => {
@@ -269,9 +269,8 @@ test("compatibility failures override stale manual status and install commands",
 
   assertCommunitySectionOrder(html);
   assert.match(html, /<strong>Compatibility failed<\/strong>/);
-  assert.match(html, /Marketplace installation is unavailable because compatibility has not been confirmed\./);
-  assert.match(html, /Installation through another method is not bound to the marketplace’s listed or verified snapshot/);
-  assert.doesNotMatch(html, /Manual installation follows the upstream project’s instructions\.|data-install-copy/);
+  assert.match(html, /Compatibility has not been confirmed — any external install is not bound to the listed or verified snapshot\./);
+  assert.doesNotMatch(html, /Manual installation follows upstream instructions|data-install-copy/);
 });
 
 test("mismatched snapshot commits fail closed as unverified", () => {
@@ -325,4 +324,358 @@ test("built-in plugin author renders as plain text", () => {
 
   assert.match(html, /<span>by Example Maintainer<\/span>/);
   assert.doesNotMatch(html, /<a href="index\.html\?author=/);
+});
+
+test("selectSimilarPlugins ranks topical matches, excludes broken or duplicate entries, and diversifies authors", () => {
+  const target = communityPlugin({
+    id: "alpha.spotify-bar",
+    name: "Spotify Bar",
+    category: "Media",
+    kind: "bar-widget",
+    tags: ["spotify", "music", "bar-widget"],
+    description: "Show current Spotify track and playback controls in the bar.",
+    repo: "https://github.com/alice/spotify-bar",
+    author: "Alice",
+  });
+  const candidates = [
+    target,
+    communityPlugin({
+      id: "alpha.spotify-bar-dup",
+      name: "Spotify Bar Duplicate Repo",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Duplicate repository entry.",
+      repo: "https://github.com/alice/spotify-bar.git/",
+      author: "Alice",
+    }),
+    communityPlugin({
+      id: "bob.failed-spotify",
+      name: "Broken Spotify",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Failed check should be excluded.",
+      repo: "https://github.com/bob/broken-spotify",
+      author: "Bob",
+      upstreamCheckStatus: "failed",
+    }),
+    communityPlugin({
+      id: "carol.placeholder-music",
+      name: "Coming Soon Music",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Placeholder should be excluded.",
+      repo: "https://github.com/carol/coming-soon",
+      author: "Carol",
+      placeholder: true,
+    }),
+    communityPlugin({
+      id: "dan.unrelated-vpn",
+      name: "WireGuard VPN",
+      category: "Security",
+      kind: "service",
+      tags: ["vpn", "wireguard"],
+      description: "Manage encrypted WireGuard tunnels.",
+      repo: "https://github.com/dan/wireguard",
+      author: "Dan",
+    }),
+    communityPlugin({
+      id: "erin.mpris-player",
+      name: "MPRIS Music Bar",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "spotify", "mpris"],
+      description: "Spotify and MPRIS track display with playback controls.",
+      repo: "https://github.com/erin/mpris-player",
+      author: "Erin",
+      stars: 42,
+      omarchyCompat: { status: "ready" },
+    }),
+    communityPlugin({
+      id: "erin.spotify-mini",
+      name: "Spotify Mini",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["spotify", "music"],
+      description: "Second Spotify widget from the same author.",
+      repo: "https://github.com/erin/spotify-mini",
+      author: "Erin",
+      stars: 30,
+    }),
+    communityPlugin({
+      id: "frank.now-playing",
+      name: "Now Playing",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "audio"],
+      description: "Live playback status for media players.",
+      repo: "https://github.com/frank/now-playing",
+      author: "Frank",
+      stars: 18,
+    }),
+    communityPlugin({
+      id: "grace.mpd-bar",
+      name: "MPD Controls",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "mpd"],
+      description: "Compact music player bar widget.",
+      repo: "https://github.com/grace/mpd-bar",
+      author: "Grace",
+      stars: 12,
+    }),
+    communityPlugin({
+      id: "heidi.radio-stream",
+      name: "Radio Stream",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "radio"],
+      description: "Internet radio playback controls.",
+      repo: "https://github.com/heidi/radio-stream",
+      author: "Heidi",
+      stars: 9,
+    }),
+    communityPlugin({
+      id: "ivan.lyrics-view",
+      name: "Spotify Lyrics",
+      category: "Media",
+      kind: "overlay",
+      tags: ["spotify", "lyrics"],
+      description: "Synced Spotify track lyrics overlay.",
+      repo: "https://github.com/ivan/lyrics-view",
+      author: "Ivan",
+      stars: 25,
+    }),
+    communityPlugin({
+      id: "judy.album-art",
+      name: "Album Art Popup",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music"],
+      description: "Display cover art for current track.",
+      repo: "https://github.com/judy/album-art",
+      author: "Judy",
+      stars: 7,
+    }),
+  ];
+
+  const similar = selectSimilarPlugins(target, candidates, { limit: 6 });
+  const ids = similar.map((item) => item.id);
+  assert.equal(similar.length, 6);
+  assert.equal(ids[0], "erin.mpris-player");
+  assert.ok(!ids.includes("alpha.spotify-bar"));
+  assert.ok(!ids.includes("alpha.spotify-bar-dup"));
+  assert.ok(!ids.includes("bob.failed-spotify"));
+  assert.ok(!ids.includes("carol.placeholder-music"));
+  assert.ok(!ids.includes("dan.unrelated-vpn"));
+  // Distinct authors fill all 6 slots before repeating Erin's second plugin.
+  assert.ok(!ids.includes("erin.spotify-mini"));
+  assert.deepEqual(selectSimilarPlugins(target, [target, candidates[4]], { limit: 6 }), []);
+});
+
+test("detailTemplate renders up to six escaped similar plugin cards after terms and rejects unsafe preview URLs", () => {
+  const similarPlugins = Array.from({ length: 7 }, (_, index) => communityPlugin({
+    id: `example.similar-${index + 1}`,
+    name: index === 0 ? `<script>alert(1)</script> Twin` : `Similar ${index + 1}`,
+    initials: `S${index + 1}`,
+    author: index === 0 ? `<b>Bad</b>` : `Author ${index + 1}`,
+    repo: `https://github.com/author${index + 1}/similar-${index + 1}`,
+    description: `Related plugin number ${index + 1}.`,
+    tags: ["desktop", "launcher"],
+    stars: 10 + index,
+    omarchyCompat: index === 0 ? { status: "ready" } : undefined,
+    previewThumbnail: index === 0
+      ? "javascript:alert(1)"
+      : index === 1
+        ? "assets/img/plugins/similar-2-card.webp"
+        : "",
+  }));
+
+  const html = detailTemplate(communityPlugin(), { views: 0, copies: 0, hearts: 0 }, { similarPlugins });
+  const termsIndex = html.indexOf('id="terms"');
+  const similarIndex = html.indexOf('id="similar"');
+  assert.ok(termsIndex >= 0 && similarIndex > termsIndex);
+  assert.equal((html.match(/class="similar-card"/g) || []).length, 6);
+  assert.match(html, /href="plugin\.html\?id=example\.similar-1"/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Twin/);
+  assert.doesNotMatch(html, /<script>alert\(1\)<\/script>|javascript:alert\(1\)/);
+  assert.match(html, /<img src="assets\/img\/plugins\/similar-2-card\.webp"/);
+  assert.match(html, /<span class="similar-card-compat">Compatible<\/span>/);
+  assert.match(html, /<a class="similar-browse-link" href="index\.html\?category=Desktop#catalog">Browse Desktop <span aria-hidden="true">→<\/span><\/a>/);
+  assert.doesNotMatch(render(), /id="similar"/);
+});
+
+test("selectAuthorPlugins lists other healthy community plugins by the same publisher", () => {
+  const target = communityPlugin({
+    id: "alice.clock",
+    name: "Alice Clock",
+    repo: "https://github.com/AliceDev/alice-clock",
+    author: "Alice",
+  });
+  const candidates = [
+    target,
+    communityPlugin({
+      id: "alice.clock-dup",
+      name: "Clock Dup",
+      repo: "https://github.com/alicedev/alice-clock.git/",
+    }),
+    communityPlugin({
+      id: "alice.broken",
+      name: "Broken",
+      repo: "https://github.com/alicedev/broken",
+      upstreamCheckStatus: "failed",
+    }),
+    communityPlugin({
+      id: "alice.soon",
+      name: "Coming Soon",
+      repo: "https://github.com/alicedev/soon",
+      placeholder: true,
+    }),
+    communityPlugin({
+      id: "alice.builtin",
+      name: "Built-in",
+      repo: "https://github.com/alicedev/builtin",
+      builtIn: true,
+    }),
+    communityPlugin({
+      id: "bob.other",
+      name: "Bob Plugin",
+      repo: "https://github.com/bob/other",
+      stars: 500,
+    }),
+    communityPlugin({
+      id: "alice.notes",
+      name: "Notes",
+      repo: "https://github.com/alicedev/notes",
+      stars: 40,
+    }),
+    communityPlugin({
+      id: "alice.weather",
+      name: "Weather",
+      repo: "https://github.com/ALICEDEV/weather",
+      stars: 12,
+      omarchyCompat: { status: "ready" },
+    }),
+    communityPlugin({
+      id: "alice.timer",
+      name: "Timer",
+      repo: "https://github.com/alicedev/timer",
+      stars: 28,
+      omarchyCompat: { status: "ready" },
+    }),
+  ];
+
+  const picked = selectAuthorPlugins(target, candidates, { limit: 6 });
+  assert.deepEqual(picked.map((item) => item.id), ["alice.timer", "alice.weather", "alice.notes"]);
+  assert.deepEqual(selectAuthorPlugins({ ...target, builtIn: true }, candidates, { limit: 6 }), []);
+});
+
+test("listing checks collapse for healthy plugins and auto-open for compatibility issues or failures", () => {
+  const healthyHtml = render({
+    listingValidatedCommit: verifiedCommit,
+    listingValidatedAt: "2026-08-20T12:00:00.000Z",
+    listingValidatedBranch: "main",
+    upstreamCheckStatus: "passed",
+    upstreamValidatedCommit: verifiedCommit,
+    upstreamObservedCommit: verifiedCommit,
+    upstreamObservedBranch: "main",
+    upstreamCheckedAt: "2026-08-20T12:00:00.000Z",
+    omarchyCompat: { status: "ready" },
+  });
+  assert.match(healthyHtml, /<details class="listing-checks-details">/);
+  assert.doesNotMatch(healthyHtml, /<details class="listing-checks-details" open>/);
+  assert.match(healthyHtml, /<summary class="listing-checks-summary">[\s\S]*<h3 id="listing-checks-title">Listing checks<\/h3>[\s\S]*Passed[\s\S]*Compatible[\s\S]*<code>1111111<\/code>[\s\S]*No changes/);
+  assert.match(healthyHtml, /class="detail-action-buttons"[\s\S]*class="detail-share-x"[\s\S]*class="detail-source-link" href="https:\/\/github\.com\/example\/community-plugin" target="_blank" rel="noreferrer" aria-label="View Community Plugin source on GitHub"/);
+  assert.doesNotMatch(render({ sourceUrl: "javascript:alert(1)", repo: "javascript:alert(1)" }), /class="detail-source-link"/);
+
+  const needsFixesHtml = render({
+    listingValidatedCommit: verifiedCommit,
+    listingValidatedAt: "2026-08-20T12:00:00.000Z",
+    listingValidatedBranch: "main",
+    upstreamCheckStatus: "passed",
+    omarchyCompat: { status: "needs-fixes", issues: [{ summary: "Deprecated import" }] },
+  });
+  assert.match(needsFixesHtml, /<details class="listing-checks-details" open>/);
+
+  const failedHtml = render({
+    listingValidatedCommit: verifiedCommit,
+    listingValidatedAt: "2026-08-20T12:00:00.000Z",
+    listingValidatedBranch: "main",
+    upstreamCheckStatus: "failed",
+  });
+  assert.match(failedHtml, /<details class="listing-checks-details" open>/);
+});
+
+test("detailTemplate renders and toggles the Similar plugins and More by author tabs", () => {
+  const similarPlugins = [communityPlugin({
+    id: "other.peer",
+    name: "Peer Plugin",
+    repo: "https://github.com/other/peer",
+  })];
+  const authorPlugins = [communityPlugin({
+    id: "example.second",
+    name: "Second Plugin",
+    repo: "https://github.com/example/second",
+  })];
+
+  const html = detailTemplate(communityPlugin(), { views: 0, copies: 0, hearts: 0 }, {
+    similarPlugins,
+    authorPlugins,
+    authorPluginCount: 4,
+  });
+  assert.match(html, /data-similar-tab="related" aria-pressed="true">Similar plugins<\/button>/);
+  assert.match(html, /data-similar-tab="author" aria-pressed="false">More by @example <span class="similar-tab-count">4<\/span><\/button>/);
+  assert.match(html, /data-similar-browse="related" href="index\.html\?category=Desktop#catalog"/);
+  assert.match(html, /data-similar-browse="author" href="index\.html\?author=example#catalog" hidden>/);
+  assert.match(html, /data-similar-panel="related">[\s\S]*other\.peer/);
+  assert.match(html, /data-similar-panel="author" hidden>[\s\S]*example\.second/);
+
+  const authorOnlyHtml = detailTemplate(communityPlugin(), { views: 0, copies: 0, hearts: 0 }, {
+    similarPlugins: [],
+    authorPlugins,
+  });
+  assert.match(authorOnlyHtml, /<h2 id="similar-plugins-title">More by @example<\/h2>/);
+  assert.doesNotMatch(authorOnlyHtml, /data-similar-tab=/);
+
+  const makeEl = (dataset, initial = {}) => {
+    const attrs = { ...initial };
+    const listeners = new Map();
+    return {
+      dataset,
+      hidden: Boolean(initial.hidden),
+      setAttribute: (k, v) => { attrs[k] = String(v); },
+      getAttribute: (k) => attrs[k],
+      addEventListener: (type, fn) => listeners.set(type, fn),
+      click: () => listeners.get("click")?.(),
+    };
+  };
+  const relatedTab = makeEl({ similarTab: "related" }, { "aria-pressed": "true" });
+  const authorTab = makeEl({ similarTab: "author" }, { "aria-pressed": "false" });
+  const relatedPanel = makeEl({ similarPanel: "related" }, { hidden: false });
+  const authorPanel = makeEl({ similarPanel: "author" }, { hidden: true });
+  const relatedBrowse = makeEl({ similarBrowse: "related" }, { hidden: false });
+  const authorBrowse = makeEl({ similarBrowse: "author" }, { hidden: true });
+  const root = {
+    querySelectorAll: (selector) => ({
+      "[data-similar-tab]": [relatedTab, authorTab],
+      "[data-similar-panel]": [relatedPanel, authorPanel],
+      "[data-similar-browse]": [relatedBrowse, authorBrowse],
+    })[selector] || [],
+  };
+
+  setupSimilarTabs(root);
+  authorTab.click();
+  assert.equal(relatedTab.getAttribute("aria-pressed"), "false");
+  assert.equal(authorTab.getAttribute("aria-pressed"), "true");
+  assert.equal(relatedPanel.hidden, true);
+  assert.equal(authorPanel.hidden, false);
+  assert.equal(relatedBrowse.hidden, true);
+  assert.equal(authorBrowse.hidden, false);
+
+  relatedTab.click();
+  assert.equal(relatedTab.getAttribute("aria-pressed"), "true");
+  assert.equal(authorTab.getAttribute("aria-pressed"), "false");
+  assert.equal(relatedPanel.hidden, false);
+  assert.equal(authorPanel.hidden, true);
+  assert.equal(relatedBrowse.hidden, false);
+  assert.equal(authorBrowse.hidden, true);
 });
