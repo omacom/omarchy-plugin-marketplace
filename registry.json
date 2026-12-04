@@ -446872,8 +446872,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T09:10:36.280Z",
-      "listingValidatedCommit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
-      "listingValidatedAt": "2026-11-23T09:10:36.280Z",
+      "listingValidatedCommit": "3a52afe0e7a9001f94230250cedf351c2fe5fba9",
+      "listingValidatedAt": "2026-12-04T01:55:28.118Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -446882,8 +446882,8 @@
         "pluginIds": [
           "io.github.cwilliams5.legato"
         ],
-        "commit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
-        "checkedAt": "2026-11-23T09:10:36.135Z",
+        "commit": "3a52afe0e7a9001f94230250cedf351c2fe5fba9",
+        "checkedAt": "2026-12-04T01:55:28.118Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -446891,28 +446891,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "cwilliams5/omarchy-legato",
-        "pluginIds": [
-          "io.github.cwilliams5.legato"
-        ],
-        "commit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T09:10:36.135Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T04:25:54.916Z",
-        "requestEventId": 36988663046,
-        "requestedAt": "2026-11-23T09:09:46Z",
-        "reviewedAt": "2026-11-23T09:10:36.135Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.cwilliams5.legato": {
@@ -446924,7 +446902,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cwilliams5/omarchy-legato",
+        "pluginIds": [
+          "io.github.cwilliams5.legato"
+        ],
+        "commit": "3a52afe0e7a9001f94230250cedf351c2fe5fba9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T01:55:28.118Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-26T23:01:50.149Z",
+        "requestEventId": 38162469369,
+        "requestedAt": "2026-12-04T01:40:08Z",
+        "reviewedAt": "2026-12-04T01:55:28.118Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
+          "validatedAt": "2026-11-23T09:10:36.280Z",
+          "branch": "main",
+          "supersededAt": "2026-12-04T01:55:28.118Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "cwilliams5/omarchy-legato",
+            "pluginIds": [
+              "io.github.cwilliams5.legato"
+            ],
+            "commit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
+            "checkedAt": "2026-11-23T09:10:36.135Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "cwilliams5/omarchy-legato",
+            "pluginIds": [
+              "io.github.cwilliams5.legato"
+            ],
+            "commit": "ce22e65edb3ec32fe2a844ef416eb012842e2304",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T09:10:36.135Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T04:25:54.916Z",
+            "requestEventId": 36988663046,
+            "requestedAt": "2026-11-23T09:09:46Z",
+            "reviewedAt": "2026-11-23T09:10:36.135Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/avillagran/omarchy-ambient-plugin",
