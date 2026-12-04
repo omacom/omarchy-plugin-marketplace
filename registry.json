@@ -473468,6 +473468,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/1weell/omarchy-token-meter",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T13:21:01.172Z",
+      "listingValidatedCommit": "6e41b69af6c88423e454571c874088f8ed901cf2",
+      "listingValidatedAt": "2026-12-04T13:21:01.172Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "1weell/omarchy-token-meter",
+        "pluginIds": [
+          "io.github.1weell.token-meter"
+        ],
+        "commit": "6e41b69af6c88423e454571c874088f8ed901cf2",
+        "checkedAt": "2026-12-04T13:21:00.970Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "1weell/omarchy-token-meter",
+        "pluginIds": [
+          "io.github.1weell.token-meter"
+        ],
+        "commit": "6e41b69af6c88423e454571c874088f8ed901cf2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T13:21:00.970Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T13:16:13.883Z",
+        "requestEventId": 38218810540,
+        "requestedAt": "2026-12-04T13:20:14Z",
+        "reviewedAt": "2026-12-04T13:21:00.970Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.1weell.token-meter": {
+          "category": "Widgets",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
