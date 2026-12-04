@@ -25,7 +25,7 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261202-02";
+} from "./shared.js?v=20261204-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -33,8 +33,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261202-02";
-import { repositoryPublisher } from "./search.js?v=20261202-02";
+} from "./engagement.js?v=20261204-01";
+import { repositoryPublisher } from "./search.js?v=20261204-01";
 
 function safeGitHubWebUrl(value) {
   try {
@@ -335,7 +335,7 @@ export function detailTemplate(plugin, engagement, {
             ${engagementSummary(plugin, engagement, { detail: true, pending: pendingEngagement })}
             ${pluginHeartButton(plugin, engagement, { detail: true, hearted, pending: pendingEngagement })}
           </div>` : ""}
-          <a class="detail-share-x" href="${escapeHtml(pluginShareIntentUrl(plugin))}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Share ${plugin.name} on X`)}">${xMarkIcon("x-share-icon")}<span>Share on X</span></a>
+          <a class="detail-share-x" href="${escapeHtml(pluginShareIntentUrl(plugin))}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Share ${plugin.name} on X`)}">${xMarkIcon("x-share-icon")}<span>Share</span></a>
         </div>
       </header>
       <p class="detail-description">${escapeHtml(plugin.description)}</p>${preview}<div class="plugin-tags">${tags}</div>

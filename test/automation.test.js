@@ -1495,15 +1495,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261202-02");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261202-02");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261202-02");
+  assert.equal(keys[0], "20261204-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261204-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261204-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261202-01");
+  assert.equal(styleKeys[0], "20261204-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1517,7 +1517,11 @@ test("entry modules and their shared dependency use one cache key", async () => 
   }
   assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 2);
   assert.doesNotMatch(files.index, /id="hero-status-pill"/);
-  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Build &amp; Publish[\s\S]*class="market-hero-sublink"[\s\S]*href="publish\.html#check-plugin">Check a plugin \(4\.5 \/ 4\.6\+\)/);
+  assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*Build &amp; Publish[\s\S]*class="market-hero-meta"[\s\S]*id="hero-author-stat"[\s\S]*id="hero-discover-link"[\s\S]*href="publish\.html#check-plugin"[^>]*>Compatibility check/);
+  assert.doesNotMatch(files.index, /class="market-hero-sublink"/);
+  assert.match(files.style, /\.home-page:not\(\.is-past-hero\)\s+\.market-nav\s+\.square-action\s*\{\s*border-color:\s*transparent;\s*\}/);
+  assert.match(files.style, /\.x-share-icon\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*none;/);
+  assert.match(files.style, /\.discover-github-icon\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*none;/);
   assert.match(files.index, /class="mobile-bottom"[\s\S]*>Home<[\s\S]*>Browse<[\s\S]*href="explore\.html"[\s\S]*>Explore<[\s\S]*>Publish</);
   for (const page of [files.plugin, files.develop, files.publish]) assert.match(page, /class="sidebar-link" href="explore\.html">Explore plugins<\/a>/);
   assert.match(files.index, /class="market-nav"[\s\S]*href="#catalog" aria-label="Browse plugins" aria-current="page">Browse[\s\S]*href="explore\.html">Explore[\s\S]*href="publish\.html#check-plugin" aria-label="Check plugin compatibility for Omarchy 4\.5 \/ 4\.6\+">Check[\s\S]*class="market-nav-cta" href="publish\.html" aria-label="Build and publish a plugin">Build &amp; Publish/);
