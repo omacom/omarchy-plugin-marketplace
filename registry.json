@@ -395797,8 +395797,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-27",
       "listedAt": "2026-10-27T22:55:51.232Z",
-      "listingValidatedCommit": "bba7aaa27097b060a4173a0468601d42645f38df",
-      "listingValidatedAt": "2026-11-07T19:16:02.862Z",
+      "listingValidatedCommit": "bc62d252581662ff8a9ad1a3a93a9596455159bb",
+      "listingValidatedAt": "2026-12-04T03:09:29.709Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -395807,8 +395807,8 @@
         "pluginIds": [
           "lbssousa.fingerprint"
         ],
-        "commit": "bba7aaa27097b060a4173a0468601d42645f38df",
-        "checkedAt": "2026-11-07T19:16:02.862Z",
+        "commit": "bc62d252581662ff8a9ad1a3a93a9596455159bb",
+        "checkedAt": "2026-12-04T03:09:29.709Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -395830,28 +395830,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lbssousa/fingerprint-omarchy",
-        "pluginIds": [
-          "lbssousa.fingerprint"
-        ],
-        "commit": "bba7aaa27097b060a4173a0468601d42645f38df",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-07T19:16:02.862Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-07T18:32:41.624Z",
-        "requestEventId": 35454617485,
-        "requestedAt": "2026-11-07T19:15:30Z",
-        "reviewedAt": "2026-11-07T19:16:02.862Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -395898,8 +395876,75 @@
             "reviewedAt": "2026-10-27T22:55:51.088Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "bba7aaa27097b060a4173a0468601d42645f38df",
+          "validatedAt": "2026-11-07T19:16:02.862Z",
+          "branch": "main",
+          "supersededAt": "2026-12-04T03:09:29.709Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lbssousa/fingerprint-omarchy",
+            "pluginIds": [
+              "lbssousa.fingerprint"
+            ],
+            "commit": "bba7aaa27097b060a4173a0468601d42645f38df",
+            "checkedAt": "2026-11-07T19:16:02.862Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lbssousa/fingerprint-omarchy",
+            "pluginIds": [
+              "lbssousa.fingerprint"
+            ],
+            "commit": "bba7aaa27097b060a4173a0468601d42645f38df",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-07T19:16:02.862Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-07T18:32:41.624Z",
+            "requestEventId": 35454617485,
+            "requestedAt": "2026-11-07T19:15:30Z",
+            "reviewedAt": "2026-11-07T19:16:02.862Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lbssousa/fingerprint-omarchy",
+        "pluginIds": [
+          "lbssousa.fingerprint"
+        ],
+        "commit": "bc62d252581662ff8a9ad1a3a93a9596455159bb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T03:09:29.709Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T02:37:55.298Z",
+        "requestEventId": 38168460308,
+        "requestedAt": "2026-12-04T03:08:02Z",
+        "reviewedAt": "2026-12-04T03:09:29.709Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/dpetrariu/omafin",
