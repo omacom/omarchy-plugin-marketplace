@@ -448157,8 +448157,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T16:30:28.866Z",
-      "listingValidatedCommit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
-      "listingValidatedAt": "2026-11-23T16:30:28.866Z",
+      "listingValidatedCommit": "a48327812bce525ca04cb9b1c6f434bdf493f293",
+      "listingValidatedAt": "2026-12-04T01:38:43.181Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -448167,8 +448167,8 @@
         "pluginIds": [
           "kartabas.omatranslate"
         ],
-        "commit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
-        "checkedAt": "2026-11-23T16:30:28.675Z",
+        "commit": "a48327812bce525ca04cb9b1c6f434bdf493f293",
+        "checkedAt": "2026-12-04T01:38:43.181Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -448176,28 +448176,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kartabas/omatranslate",
-        "pluginIds": [
-          "kartabas.omatranslate"
-        ],
-        "commit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T16:30:28.675Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T15:50:58.129Z",
-        "requestEventId": 37031255812,
-        "requestedAt": "2026-11-23T16:24:25Z",
-        "reviewedAt": "2026-11-23T16:30:28.675Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "kartabas.omatranslate": {
@@ -448211,7 +448189,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kartabas/omatranslate",
+        "pluginIds": [
+          "kartabas.omatranslate"
+        ],
+        "commit": "a48327812bce525ca04cb9b1c6f434bdf493f293",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T01:38:43.181Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-26T01:11:42.249Z",
+        "requestEventId": 38161786805,
+        "requestedAt": "2026-12-04T01:30:12Z",
+        "reviewedAt": "2026-12-04T01:38:43.181Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
+          "validatedAt": "2026-11-23T16:30:28.866Z",
+          "branch": "master",
+          "supersededAt": "2026-12-04T01:38:43.181Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kartabas/omatranslate",
+            "pluginIds": [
+              "kartabas.omatranslate"
+            ],
+            "commit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
+            "checkedAt": "2026-11-23T16:30:28.675Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kartabas/omatranslate",
+            "pluginIds": [
+              "kartabas.omatranslate"
+            ],
+            "commit": "dbd001c75b2b4b1de35bfd51451e1ca282af0f22",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T16:30:28.675Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T15:50:58.129Z",
+            "requestEventId": 37031255812,
+            "requestedAt": "2026-11-23T16:24:25Z",
+            "reviewedAt": "2026-11-23T16:30:28.675Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Magonox/omarchy-goop",
