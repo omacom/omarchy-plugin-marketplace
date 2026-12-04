@@ -67,7 +67,7 @@ test("detail tags use clickable links with curated Games, Security, and AI label
   assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=security#catalog"[^>]*>Security<\/a>/);
   assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=ai#catalog"[^>]*>AI<\/a>/);
   assert.match(html, /<a class="tag tag-link" href="index\.html\?tag=quickshell#catalog"[^>]*>quickshell<\/a>/);
-  assert.match(html, /class="detail-share-x" href="https:\/\/x\.com\/intent\/post\?[^"]*" target="_blank" rel="noreferrer" aria-label="Share Community Plugin on X"/);
+  assert.match(html, /class="detail-share-x" href="https:\/\/x\.com\/intent\/post\?[^"]*" target="_blank" rel="noreferrer" aria-label="Share Community Plugin on X">[\s\S]*<span>Share<\/span><\/a>/);
 });
 
 test("plugin preview uses an escaped native button", () => {

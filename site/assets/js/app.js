@@ -47,14 +47,14 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261202-02";
+} from "./shared.js?v=20261204-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261202-02";
+} from "./engagement.js?v=20261204-01";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -83,18 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261202-02";
+} from "./search.js?v=20261204-01";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261202-02";
+} from "./taxonomy.js?v=20261204-01";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261202-02";
+} from "./intent-search.js?v=20261204-01";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -334,7 +334,6 @@ const state = {
 const grid = document.querySelector("#plugin-grid");
 const heroBrowseLabel = document.querySelector("#hero-browse-label");
 const heroAuthorStat = document.querySelector("#hero-author-stat");
-const heroAuthorSep = document.querySelector("#hero-author-sep");
 const catalogTitle = document.querySelector("#catalog-title");
 const count = document.querySelector("#plugin-count");
 const countLabel = document.querySelector("#plugin-count-label");
@@ -2780,10 +2779,8 @@ function renderHeroStats() {
     heroBrowseLabel.textContent = `Browse ${countText} ${community.length === 1 ? "plugin" : "plugins"}`;
   }
   const authorCount = catalogAuthorCount(community);
-  if (heroAuthorStat && heroAuthorSep && authorCount > 0) {
+  if (heroAuthorStat && authorCount > 0) {
     heroAuthorStat.innerHTML = `<strong>${escapeHtml(authorCount.toLocaleString("en-US"))}</strong> ${authorCount === 1 ? "author" : "authors"}`;
-    heroAuthorStat.hidden = false;
-    heroAuthorSep.hidden = false;
   }
 }
 
