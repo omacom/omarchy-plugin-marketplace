@@ -472371,6 +472371,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/edwinkrisnha/omarchy-keepass",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T04:46:32.318Z",
+      "listingValidatedCommit": "72ecb27279f9f356d5393d30bfe0347035c0e7d5",
+      "listingValidatedAt": "2026-12-04T04:46:32.318Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "edwinkrisnha/omarchy-keepass",
+        "pluginIds": [
+          "edwin.keepass"
+        ],
+        "commit": "72ecb27279f9f356d5393d30bfe0347035c0e7d5",
+        "checkedAt": "2026-12-04T04:46:32.100Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "edwinkrisnha/omarchy-keepass",
+        "pluginIds": [
+          "edwin.keepass"
+        ],
+        "commit": "72ecb27279f9f356d5393d30bfe0347035c0e7d5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T04:46:32.100Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T04:44:26.255Z",
+        "requestEventId": 38175344497,
+        "requestedAt": "2026-12-04T04:45:40Z",
+        "reviewedAt": "2026-12-04T04:46:32.100Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "edwin.keepass": {
+          "category": "Productivity",
+          "tags": [
+            "security",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
