@@ -1368,7 +1368,7 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .gems-section .market-section-head { flex-wrap: wrap; gap: 8px 24px; }
 .gems-section .recent-summary { white-space: normal; }
 .market-hero {
-  position: relative; width: 100%; margin-bottom: 36px; padding: 72px 0 56px; overflow: hidden;
+  position: relative; width: 100%; margin-bottom: 36px; padding: 72px 0 24px; overflow: hidden;
   border-bottom: 1px solid var(--line);
   background-color: var(--hero-bg, var(--bg));
   background-image: radial-gradient(ellipse 56% 58% at 50% 34%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 72%);
@@ -2382,7 +2382,7 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   }
   .gems-section { width: calc(100% - 36px); }
 
-  .market-hero { padding: 48px 0 48px; }
+  .market-hero { padding: 48px 0 24px; }
   .home-page .market-hero { margin-top: -44px; padding-top: 84px; }
   .market-hero-meta { margin-top: 18px; flex-direction: column; gap: 6px; font-size: 11.5px; }
   .market-hero-meta-sep { display: none; }
