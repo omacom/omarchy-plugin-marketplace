@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:02:29.349Z",
+  "generatedAt": "2026-12-04T13:15:41.704Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -389334,15 +389334,15 @@
       "name": "UniFi",
       "description": "Switch, add and remove UniFi VPN policy routes per device from the Omarchy bar, upload a WireGuard .conf as a new VPN client, plus WAN rates and the busiest clients.",
       "author": "tolixx",
-      "version": "0.4.1",
+      "version": "0.4.4",
       "repo": "https://github.com/tolixx/omarchy-unifi",
       "sourceType": "community",
-      "verificationStatus": "unverified",
+      "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
-      "verificationCoverage": "update-unverified",
+      "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "a36d6fefb1b249552518c3e54d592b7b9d6d51ee",
-      "verificationCheckedAt": "2026-11-11T18:21:57.694Z",
+      "verificationCommit": "b2ee7918924384597073707f79e1cbea07d68eee",
+      "verificationCheckedAt": "2026-12-04T13:15:40.821Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-11-11",
       "listedAt": "2026-11-11T18:21:57.847Z",
@@ -389357,7 +389357,13 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "repositoryUpdatedAt": "2026-11-17T15:42:06Z",
+      "repositoryUpdatedAt": "2026-12-04T13:02:02Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
       "accent": "amber",
       "initials": "U",
       "kind": "Bar widget",
@@ -389369,25 +389375,19 @@
       "previewThumbnailHeight": 720,
       "previewSourceWidth": 860,
       "previewSourceHeight": 1480,
-      "listingValidatedCommit": "a36d6fefb1b249552518c3e54d592b7b9d6d51ee",
-      "listingValidatedAt": "2026-11-11T18:21:57.847Z",
+      "listingValidatedCommit": "b2ee7918924384597073707f79e1cbea07d68eee",
+      "listingValidatedAt": "2026-12-04T13:15:40.821Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "2fa03a592bc28b2eb134fd14e3907cf6526a70cd",
+      "upstreamObservedCommit": "b2ee7918924384597073707f79e1cbea07d68eee",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-04T05:11:45.050Z",
+      "upstreamCheckedAt": "2026-12-04T13:15:41.704Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "2fa03a592bc28b2eb134fd14e3907cf6526a70cd",
-      "upstreamValidatedAt": "2026-11-18T13:01:18.217Z",
+      "upstreamValidatedCommit": "b2ee7918924384597073707f79e1cbea07d68eee",
+      "upstreamValidatedAt": "2026-12-04T13:15:41.704Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "56277952bcdce201fcf5ffbe186e8aea3314b308e9631d6b7250e1ef4234efc1",
-      "versionUpdatedAt": "2026-11-18T13:01:18.217Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "4658409989bf778185615165577e3413a5e0697675bff6f5fe88eefb7d62dfb1",
+      "versionUpdatedAt": "2026-12-04T13:15:41.704Z",
+      "status": "Available"
     },
     {
       "id": "io.github.henniedebruin.swiftwall",
