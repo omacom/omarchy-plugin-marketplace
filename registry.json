@@ -472740,6 +472740,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Bekkenes/omarchy-homeassistant",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T08:07:32.862Z",
+      "listingValidatedCommit": "de3850c15f4db4b2551bcbfd667e47f2f04295d4",
+      "listingValidatedAt": "2026-12-04T08:07:32.862Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bekkenes/omarchy-homeassistant",
+        "pluginIds": [
+          "io.github.bekkenes.homeassistant"
+        ],
+        "commit": "de3850c15f4db4b2551bcbfd667e47f2f04295d4",
+        "checkedAt": "2026-12-04T08:07:32.674Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.bekkenes.homeassistant": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
