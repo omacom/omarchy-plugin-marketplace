@@ -52,6 +52,20 @@ function safeGitHubWebUrl(value) {
   }
 }
 
+function safeExternalWebUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function githubMarkIcon(className = "detail-github-icon") {
+  return `<svg class="${className}" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 8 .2Z"/></svg>`;
+}
+
 function authorLink(plugin) {
   const login = repositoryPublisher(plugin.repo);
   if (!login || plugin.builtIn) return escapeHtml(plugin.author);
@@ -396,6 +410,65 @@ export function selectSimilarPlugins(target, plugins, { limit = 6 } = {}) {
   return picked;
 }
 
+export function selectAuthorPlugins(target, plugins, { limit = 6 } = {}) {
+  const maxItems = Math.max(0, Math.trunc(Number(limit)) || 0);
+  if (!target || target.builtIn || !Array.isArray(plugins) || !plugins.length || maxItems === 0) return [];
+
+  const targetLogin = repositoryPublisher(target.repo);
+  if (!targetLogin) return [];
+  const normalizedTargetLogin = targetLogin.toLowerCase();
+  const targetId = String(target.id || "");
+  const targetRepo = normalizedRepoKey(target.repo);
+  const seenIds = new Set([targetId]);
+  const seenRepos = new Set(targetRepo ? [targetRepo] : []);
+  const matches = [];
+
+  for (const candidate of plugins) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const candidateId = String(candidate.id || "");
+    if (!candidateId || seenIds.has(candidateId)) continue;
+    if (candidate.builtIn || candidate.placeholder || candidate.upstreamCheckStatus === "failed") continue;
+    const candidateLogin = repositoryPublisher(candidate.repo);
+    if (!candidateLogin || candidateLogin.toLowerCase() !== normalizedTargetLogin) continue;
+    const candidateRepo = normalizedRepoKey(candidate.repo);
+    if (candidateRepo && seenRepos.has(candidateRepo)) continue;
+
+    seenIds.add(candidateId);
+    if (candidateRepo) seenRepos.add(candidateRepo);
+    matches.push(candidate);
+  }
+
+  matches.sort((a, b) => (
+    Number(b.omarchyCompat?.status === "ready") - Number(a.omarchyCompat?.status === "ready")
+    || (Number(b.stars) || 0) - (Number(a.stars) || 0)
+    || String(a.name || "").localeCompare(String(b.name || ""))
+    || String(a.id || "").localeCompare(String(b.id || ""))
+  ));
+
+  return matches.slice(0, maxItems);
+}
+
+export function setupSimilarTabs(root) {
+  const tabs = [...root.querySelectorAll("[data-similar-tab]")];
+  if (!tabs.length) return;
+  const panels = [...root.querySelectorAll("[data-similar-panel]")];
+  const browseLinks = [...root.querySelectorAll("[data-similar-browse]")];
+  const activate = (key) => {
+    tabs.forEach((tab) => {
+      tab.setAttribute("aria-pressed", String(tab.dataset.similarTab === key));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.similarPanel !== key;
+    });
+    browseLinks.forEach((link) => {
+      link.hidden = link.dataset.similarBrowse !== key;
+    });
+  };
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => activate(tab.dataset.similarTab));
+  });
+}
+
 function similarPluginCard(item) {
   const previewSrc = safePreviewSrc(item.previewThumbnail || item.previewImage);
   const media = previewSrc
@@ -434,6 +507,8 @@ export function detailTemplate(plugin, engagement, {
   hearted = false,
   pendingEngagement = false,
   similarPlugins = [],
+  authorPlugins = [],
+  authorPluginCount = null,
 } = {}) {
   const securityReportUrl = "https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new";
   const verificationRequestUrl = "https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml";
@@ -489,14 +564,14 @@ export function detailTemplate(plugin, engagement, {
     ? `<section class="detail-section" id="verification"><h2>Verification status</h2><div class="placeholder-install verification-status-note"><ul class="verification-status-list">${snapshotNotice}${updateNotice}${contributorAction}</ul></div></section>`
     : "";
   const securityContext = plugin.upstreamCheckStatus === "failed"
-    ? "Marketplace installation is unavailable because compatibility has not been confirmed. Installation through another method is not bound to the marketplace’s listed or verified snapshot and may install or execute different code."
+    ? "Compatibility has not been confirmed — any external install is not bound to the listed or verified snapshot."
     : command
-      ? "This Omarchy command clones the repository’s current HEAD. It is not bound to the marketplace’s verified snapshot and may install a different commit. Check the installed commit before enabling it."
+      ? "This command clones the repository’s current HEAD, not the verified snapshot — check the commit before enabling."
       : pluginStatus === "Manual setup"
-        ? "Manual installation follows the upstream project’s instructions. It is not bound to the marketplace’s listed or verified snapshot and may install or execute different code. Check the installed commit before enabling it."
-        : "Marketplace installation is unavailable because compatibility has not been confirmed. Installation through another method is not bound to the marketplace’s listed or verified snapshot and may install or execute different code.";
+        ? "Manual installation follows upstream instructions and is not bound to the listed or verified snapshot — check the commit before enabling."
+        : "Compatibility has not been confirmed — any external install is not bound to the listed or verified snapshot.";
   const installSecurityNotice = isThirdPartyListing
-    ? `<div class="callout prominent-callout install-security-note"><strong id="security-notice-title">Security Notice</strong><p>${securityContext}</p><p>Third-party plugins run as unsandboxed code. Automated checks are limited and are not a security audit or guarantee. Inspect the source and capabilities, and <a href="${securityReportUrl}" target="_blank" rel="noreferrer">report suspicious plugins ASAP <span aria-hidden="true">↗</span></a>.</p></div>`
+    ? `<div class="callout prominent-callout install-security-note"><strong id="security-notice-title">Security Notice</strong><p>${securityContext} Third-party plugins run as unsandboxed code; automated checks are not a security audit or guarantee. Inspect the source and <a href="${securityReportUrl}" target="_blank" rel="noreferrer">report suspicious plugins ASAP <span aria-hidden="true">↗</span></a>.</p></div>`
     : "";
   const securityNoticeSection = installSecurityNotice
     ? `<section class="detail-section security-notice-section" id="security" aria-labelledby="security-notice-title">${installSecurityNotice}</section>`
@@ -521,7 +596,7 @@ export function detailTemplate(plugin, engagement, {
   const sourceNote = plugin.builtIn
     ? `<div class="placeholder-install terms-source-note"><strong>Official Omarchy source</strong><p>This first-party plugin is included with Omarchy Quattro. Review its source in the official Omarchy repository.</p></div>`
     : "";
-  const sourceUrl = plugin.sourceUrl || plugin.repo;
+  const sourceUrl = safeExternalWebUrl(plugin.sourceUrl || plugin.repo);
   const shortSha = (value) => /^[a-f0-9]{40}$/i.test(value || "") ? value.slice(0, 7) : "unknown";
   const repositoryUrl = String(plugin.repo || "").replace(/\/+$/, "");
   const commitLink = (sha, label) => /^[a-f0-9]{40}$/i.test(sha || "")
@@ -572,22 +647,51 @@ export function detailTemplate(plugin, engagement, {
   const omarchyCompatRow = omarchyCompat
     ? `<div class="listing-check-row listing-check-compat-row"><dt>Omarchy compatibility</dt><dd><div class="listing-check-compat-head"><span class="listing-check-status ${omarchyCompat.tone}">${escapeHtml(omarchyCompat.detailLabel)}</span>${omarchyCompat.status === "needs-fixes" && inspectCompatUrl ? `<a class="listing-check-action" href="${escapeHtml(inspectCompatUrl)}">Inspect &amp; get AI fix prompt →</a>` : ""}</div><small class="listing-check-detail">${escapeHtml(compatNote)}</small></dd></div>`
     : "";
+  const checksExpandedByDefault = plugin.upstreamCheckStatus === "failed" || omarchyCompat?.status === "needs-fixes";
+  const summaryCommit = shortSha(check.checkedCommit || plugin.listingValidatedCommit);
+  const summaryBranch = String(plugin.upstreamObservedBranch || plugin.listingValidatedBranch || "").trim();
+  const summaryDiffLabel = check.comparison === "changed"
+    ? "Upstream changed"
+    : check.comparison === "unknown"
+      ? "Diff unknown"
+      : "No changes";
+  const summaryPills = [
+    `<span class="listing-checks-pill ${check.statusTone}"><i class="listing-checks-dot" aria-hidden="true"></i>${escapeHtml(check.statusLabel)}</span>`,
+    omarchyCompat
+      ? `<span class="listing-checks-pill ${omarchyCompat.tone}"><i class="listing-checks-dot" aria-hidden="true"></i>${escapeHtml(omarchyCompat.detailLabel)}</span>`
+      : "",
+  ].filter(Boolean).join("");
+  const summaryMeta = [
+    summaryCommit !== "unknown" ? `<code>${escapeHtml(summaryCommit)}</code>` : "",
+    summaryBranch ? `<span>${escapeHtml(summaryBranch)}</span>` : "",
+    `<span>${escapeHtml(summaryDiffLabel)}</span>`,
+  ].filter(Boolean).join('<span class="listing-checks-sep" aria-hidden="true">·</span>');
   const provenance = !plugin.builtIn && !plugin.placeholder && plugin.listingValidatedCommit
     ? `<section class="listing-checks" aria-labelledby="listing-checks-title">
-        <h3 id="listing-checks-title">Listing checks</h3>
-        <dl>
-          <div class="listing-check-row"><dt>Compatibility</dt><dd><span class="listing-check-status ${check.statusTone}">${check.statusLabel}</span></dd></div>
-          ${omarchyCompatRow}
-          <div class="listing-check-row"><dt>Last checked</dt><dd><time datetime="${escapeHtml(plugin.upstreamCheckedAt || "")}">${escapeHtml(formatCheckTime(plugin.upstreamCheckedAt))}</time></dd></div>
-          <div class="listing-check-row"><dt>Last known release</dt><dd>${repositoryRelease}</dd></div>
-          <div class="listing-check-row"><dt>${check.commitLabel}</dt><dd>${commitLink(check.checkedCommit, `View ${check.commitLabel.toLowerCase()}`)}</dd></div>
-          ${lastSuccessful}
-          ${lastCompatible}
-          <div class="listing-check-row"><dt>${snapshotVerified ? "Verified snapshot" : "Listing snapshot"}</dt><dd>${commitLink(plugin.listingValidatedCommit, snapshotVerified ? "View verified snapshot" : "View listing snapshot")}<small>${escapeHtml(formatDate(plugin.listingValidatedAt))}</small></dd></div>
-          <div class="listing-check-row"><dt>Branch</dt><dd>${branchLink}</dd></div>
-          <div class="listing-check-row"><dt>Upstream changes</dt><dd>${comparison}</dd></div>
-        </dl>
+        <details class="listing-checks-details"${checksExpandedByDefault ? " open" : ""}>
+          <summary class="listing-checks-summary">
+            <h3 id="listing-checks-title">Listing checks</h3>
+            <span class="listing-checks-summary-pills">${summaryPills}</span>
+            <span class="listing-checks-summary-meta">${summaryMeta}</span>
+            <span class="listing-checks-toggle" aria-hidden="true"><span class="listing-checks-toggle-open">Details</span><span class="listing-checks-toggle-close">Hide</span><span class="listing-checks-chevron"></span></span>
+          </summary>
+          <dl>
+            <div class="listing-check-row"><dt>Compatibility</dt><dd><span class="listing-check-status ${check.statusTone}">${check.statusLabel}</span></dd></div>
+            ${omarchyCompatRow}
+            <div class="listing-check-row"><dt>Last checked</dt><dd><time datetime="${escapeHtml(plugin.upstreamCheckedAt || "")}">${escapeHtml(formatCheckTime(plugin.upstreamCheckedAt))}</time></dd></div>
+            <div class="listing-check-row"><dt>Last known release</dt><dd>${repositoryRelease}</dd></div>
+            <div class="listing-check-row"><dt>${check.commitLabel}</dt><dd>${commitLink(check.checkedCommit, `View ${check.commitLabel.toLowerCase()}`)}</dd></div>
+            ${lastSuccessful}
+            ${lastCompatible}
+            <div class="listing-check-row"><dt>${snapshotVerified ? "Verified snapshot" : "Listing snapshot"}</dt><dd>${commitLink(plugin.listingValidatedCommit, snapshotVerified ? "View verified snapshot" : "View listing snapshot")}<small>${escapeHtml(formatDate(plugin.listingValidatedAt))}</small></dd></div>
+            <div class="listing-check-row"><dt>Branch</dt><dd>${branchLink}</dd></div>
+            <div class="listing-check-row"><dt>Upstream changes</dt><dd>${comparison}</dd></div>
+          </dl>
+        </details>
       </section>`
+    : "";
+  const termsFallbackNote = !sourceNote && !provenance
+    ? `<p class="terms-fallback-note">Review the upstream repository and license before enabling this plugin.</p>`
     : "";
   const versionLabel = pluginVersionLabel(plugin);
   const manifestVersion = versionLabel
@@ -597,16 +701,43 @@ export function detailTemplate(plugin, engagement, {
   const categoryHref = plugin.category
     ? `index.html?${new URLSearchParams({ category: plugin.category }).toString()}#catalog`
     : "index.html#catalog";
+  const authorLogin = !plugin.builtIn ? repositoryPublisher(plugin.repo) : "";
+  const authorHref = authorLogin
+    ? `index.html?${new URLSearchParams({ author: authorLogin }).toString()}#catalog`
+    : "";
   const similarItems = Array.isArray(similarPlugins) ? similarPlugins.slice(0, 6) : [];
-  const similarSection = similarItems.length
+  const authorItems = authorLogin && Array.isArray(authorPlugins) ? authorPlugins.slice(0, 6) : [];
+  const authorTotal = Math.max(authorItems.length, Math.trunc(Number(authorPluginCount)) || 0);
+  const similarSection = similarItems.length && authorItems.length
     ? `<section class="detail-section similar-plugins-section" id="similar" aria-labelledby="similar-plugins-title">
         <div class="similar-plugins-head">
-          <h2 id="similar-plugins-title">Similar plugins</h2>
-          ${plugin.category ? `<a class="similar-browse-link" href="${escapeHtml(categoryHref)}">Browse ${escapeHtml(plugin.category)} <span aria-hidden="true">→</span></a>` : ""}
+          <div class="similar-plugins-tabs">
+            <h2 id="similar-plugins-title"><button class="similar-tab" type="button" data-similar-tab="related" aria-pressed="true">Similar plugins</button></h2>
+            <button class="similar-tab" type="button" data-similar-tab="author" aria-pressed="false">More by @${escapeHtml(authorLogin)} <span class="similar-tab-count">${escapeHtml(String(authorTotal))}</span></button>
+          </div>
+          ${plugin.category ? `<a class="similar-browse-link" data-similar-browse="related" href="${escapeHtml(categoryHref)}">Browse ${escapeHtml(plugin.category)} <span aria-hidden="true">→</span></a>` : ""}
+          <a class="similar-browse-link" data-similar-browse="author" href="${escapeHtml(authorHref)}" hidden>All by @${escapeHtml(authorLogin)} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="similar-plugins-grid">${similarItems.map(similarPluginCard).join("")}</div>
+        <div class="similar-plugins-grid" data-similar-panel="related">${similarItems.map(similarPluginCard).join("")}</div>
+        <div class="similar-plugins-grid" data-similar-panel="author" hidden>${authorItems.map(similarPluginCard).join("")}</div>
       </section>`
-    : "";
+    : similarItems.length
+      ? `<section class="detail-section similar-plugins-section" id="similar" aria-labelledby="similar-plugins-title">
+          <div class="similar-plugins-head">
+            <h2 id="similar-plugins-title">Similar plugins</h2>
+            ${plugin.category ? `<a class="similar-browse-link" href="${escapeHtml(categoryHref)}">Browse ${escapeHtml(plugin.category)} <span aria-hidden="true">→</span></a>` : ""}
+          </div>
+          <div class="similar-plugins-grid">${similarItems.map(similarPluginCard).join("")}</div>
+        </section>`
+      : authorItems.length
+        ? `<section class="detail-section similar-plugins-section" id="similar" aria-labelledby="similar-plugins-title">
+            <div class="similar-plugins-head">
+              <h2 id="similar-plugins-title">More by @${escapeHtml(authorLogin)}</h2>
+              <a class="similar-browse-link" href="${escapeHtml(authorHref)}">All by @${escapeHtml(authorLogin)} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="similar-plugins-grid">${authorItems.map(similarPluginCard).join("")}</div>
+          </section>`
+        : "";
 
   return `
     <article class="plugin-detail-article" style="--card-accent:${accentColor(plugin.accent)}">
@@ -618,14 +749,17 @@ export function detailTemplate(plugin, engagement, {
             ${engagementSummary(plugin, engagement, { detail: true, pending: pendingEngagement })}
             ${pluginHeartButton(plugin, engagement, { detail: true, hearted, pending: pendingEngagement })}
           </div>` : ""}
-          <a class="detail-share-x" href="${escapeHtml(pluginShareIntentUrl(plugin))}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Share ${plugin.name} on X`)}">${xMarkIcon("x-share-icon")}<span>Share</span></a>
+          <div class="detail-action-buttons">
+            <a class="detail-share-x" href="${escapeHtml(pluginShareIntentUrl(plugin))}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`Share ${plugin.name} on X`)}">${xMarkIcon("x-share-icon")}<span>Share</span></a>
+            ${sourceUrl ? `<a class="detail-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`View ${plugin.name} source on GitHub`)}">${githubMarkIcon("detail-github-icon")}<span>View source <span aria-hidden="true">↗</span></span></a>` : ""}
+          </div>
         </div>
       </header>
       <p class="detail-description">${escapeHtml(plugin.description)}</p>${preview}<div class="plugin-tags">${tags}</div>
       <section class="detail-section${isThirdPartyListing ? " detail-section-before-verification" : ""}" id="install"><h2>${plugin.builtIn ? escapeHtml(plugin.officialCommandLabel) : availabilityHeading}</h2>${install}</section>
       ${verificationStatusSection}
       ${securityNoticeSection}
-      <section class="detail-section" id="terms"><h2>Terms of Use</h2>${sourceNote}${provenance}<p style="margin-top:18px"><a class="button primary" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">View source ↗</a></p></section>
+      <section class="detail-section" id="terms"><h2>Terms of Use</h2>${sourceNote}${provenance}${termsFallbackNote}</section>
       ${similarSection}
     </article>`;
 }
@@ -686,19 +820,30 @@ async function init() {
     document.querySelector("#crumb-name").textContent = plugin.name;
     content.className = "";
     const similarPlugins = selectSimilarPlugins(plugin, catalog.plugins, { limit: 6 });
+    const allAuthorPlugins = selectAuthorPlugins(plugin, catalog.plugins, { limit: Infinity });
+    const authorPlugins = allAuthorPlugins.slice(0, 6);
+    const authorLogin = !plugin.builtIn ? repositoryPublisher(plugin.repo) : "";
     content.innerHTML = detailTemplate(plugin, pluginEngagement, {
       engagementEnabled,
       hearted: hasPluginHeart(plugin.id),
       pendingEngagement: engagementEnabled,
       similarPlugins,
+      authorPlugins,
+      authorPluginCount: allAuthorPlugins.length,
     });
     setupControlTooltips(content);
     setupDetailMetaLineStarts(content);
     setupPreviewLightbox(content, document.querySelector("#preview-lightbox"));
+    setupSimilarTabs(content);
     document.querySelector("#aside-verification-link").hidden = !content.querySelector("#verification");
     document.querySelector("#aside-security-link").hidden = !content.querySelector("#security");
     const asideSimilarLink = document.querySelector("#aside-similar-link");
-    if (asideSimilarLink) asideSimilarLink.hidden = !content.querySelector("#similar");
+    if (asideSimilarLink) {
+      asideSimilarLink.hidden = !content.querySelector("#similar");
+      if (!similarPlugins.length && authorPlugins.length && authorLogin) {
+        asideSimilarLink.textContent = `More by @${authorLogin}`;
+      }
+    }
     if (currentHashId() === "trust") {
       const url = new URL(location.href);
       url.hash = "terms";
