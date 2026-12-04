@@ -471651,6 +471651,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/DragonsBloodKush/omarchy-grok-build",
+      "type": "plugin-source",
+      "addedAt": "2026-12-04",
+      "listedAt": "2026-12-04T01:59:08.441Z",
+      "listingValidatedCommit": "cbd5e18f7fb1642ea5aed62d0f46dc6d950a2a77",
+      "listingValidatedAt": "2026-12-04T01:59:08.441Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dragonsbloodkush/omarchy-grok-build",
+        "pluginIds": [
+          "dragonsbloodkush.grok-build"
+        ],
+        "commit": "cbd5e18f7fb1642ea5aed62d0f46dc6d950a2a77",
+        "checkedAt": "2026-12-04T01:59:08.211Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "dragonsbloodkush.grok-build": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
