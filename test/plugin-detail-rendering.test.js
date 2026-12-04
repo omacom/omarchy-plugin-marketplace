@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detailTemplate, setupPreviewLightbox } from "../site/assets/js/plugin.js";
+import { detailTemplate, selectSimilarPlugins, setupPreviewLightbox } from "../site/assets/js/plugin.js";
 
 const verifiedCommit = "1".repeat(40);
 const upstreamCommit = "2".repeat(40);
@@ -325,4 +325,182 @@ test("built-in plugin author renders as plain text", () => {
 
   assert.match(html, /<span>by Example Maintainer<\/span>/);
   assert.doesNotMatch(html, /<a href="index\.html\?author=/);
+});
+
+test("selectSimilarPlugins ranks topical matches, excludes broken or duplicate entries, and diversifies authors", () => {
+  const target = communityPlugin({
+    id: "alpha.spotify-bar",
+    name: "Spotify Bar",
+    category: "Media",
+    kind: "bar-widget",
+    tags: ["spotify", "music", "bar-widget"],
+    description: "Show current Spotify track and playback controls in the bar.",
+    repo: "https://github.com/alice/spotify-bar",
+    author: "Alice",
+  });
+  const candidates = [
+    target,
+    communityPlugin({
+      id: "alpha.spotify-bar-dup",
+      name: "Spotify Bar Duplicate Repo",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Duplicate repository entry.",
+      repo: "https://github.com/alice/spotify-bar.git/",
+      author: "Alice",
+    }),
+    communityPlugin({
+      id: "bob.failed-spotify",
+      name: "Broken Spotify",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Failed check should be excluded.",
+      repo: "https://github.com/bob/broken-spotify",
+      author: "Bob",
+      upstreamCheckStatus: "failed",
+    }),
+    communityPlugin({
+      id: "carol.placeholder-music",
+      name: "Coming Soon Music",
+      category: "Media",
+      tags: ["spotify", "music"],
+      description: "Placeholder should be excluded.",
+      repo: "https://github.com/carol/coming-soon",
+      author: "Carol",
+      placeholder: true,
+    }),
+    communityPlugin({
+      id: "dan.unrelated-vpn",
+      name: "WireGuard VPN",
+      category: "Security",
+      kind: "service",
+      tags: ["vpn", "wireguard"],
+      description: "Manage encrypted WireGuard tunnels.",
+      repo: "https://github.com/dan/wireguard",
+      author: "Dan",
+    }),
+    communityPlugin({
+      id: "erin.mpris-player",
+      name: "MPRIS Music Bar",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "spotify", "mpris"],
+      description: "Spotify and MPRIS track display with playback controls.",
+      repo: "https://github.com/erin/mpris-player",
+      author: "Erin",
+      stars: 42,
+      omarchyCompat: { status: "ready" },
+    }),
+    communityPlugin({
+      id: "erin.spotify-mini",
+      name: "Spotify Mini",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["spotify", "music"],
+      description: "Second Spotify widget from the same author.",
+      repo: "https://github.com/erin/spotify-mini",
+      author: "Erin",
+      stars: 30,
+    }),
+    communityPlugin({
+      id: "frank.now-playing",
+      name: "Now Playing",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "audio"],
+      description: "Live playback status for media players.",
+      repo: "https://github.com/frank/now-playing",
+      author: "Frank",
+      stars: 18,
+    }),
+    communityPlugin({
+      id: "grace.mpd-bar",
+      name: "MPD Controls",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "mpd"],
+      description: "Compact music player bar widget.",
+      repo: "https://github.com/grace/mpd-bar",
+      author: "Grace",
+      stars: 12,
+    }),
+    communityPlugin({
+      id: "heidi.radio-stream",
+      name: "Radio Stream",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music", "radio"],
+      description: "Internet radio playback controls.",
+      repo: "https://github.com/heidi/radio-stream",
+      author: "Heidi",
+      stars: 9,
+    }),
+    communityPlugin({
+      id: "ivan.lyrics-view",
+      name: "Spotify Lyrics",
+      category: "Media",
+      kind: "overlay",
+      tags: ["spotify", "lyrics"],
+      description: "Synced Spotify track lyrics overlay.",
+      repo: "https://github.com/ivan/lyrics-view",
+      author: "Ivan",
+      stars: 25,
+    }),
+    communityPlugin({
+      id: "judy.album-art",
+      name: "Album Art Popup",
+      category: "Media",
+      kind: "bar-widget",
+      tags: ["music"],
+      description: "Display cover art for current track.",
+      repo: "https://github.com/judy/album-art",
+      author: "Judy",
+      stars: 7,
+    }),
+  ];
+
+  const similar = selectSimilarPlugins(target, candidates, { limit: 6 });
+  const ids = similar.map((item) => item.id);
+  assert.equal(similar.length, 6);
+  assert.equal(ids[0], "erin.mpris-player");
+  assert.ok(!ids.includes("alpha.spotify-bar"));
+  assert.ok(!ids.includes("alpha.spotify-bar-dup"));
+  assert.ok(!ids.includes("bob.failed-spotify"));
+  assert.ok(!ids.includes("carol.placeholder-music"));
+  assert.ok(!ids.includes("dan.unrelated-vpn"));
+  // Distinct authors fill all 6 slots before repeating Erin's second plugin.
+  assert.ok(!ids.includes("erin.spotify-mini"));
+  assert.deepEqual(selectSimilarPlugins(target, [target, candidates[4]], { limit: 6 }), []);
+});
+
+test("detailTemplate renders up to six escaped similar plugin cards after terms and rejects unsafe preview URLs", () => {
+  const similarPlugins = Array.from({ length: 7 }, (_, index) => communityPlugin({
+    id: `example.similar-${index + 1}`,
+    name: index === 0 ? `<script>alert(1)</script> Twin` : `Similar ${index + 1}`,
+    initials: `S${index + 1}`,
+    author: index === 0 ? `<b>Bad</b>` : `Author ${index + 1}`,
+    repo: `https://github.com/author${index + 1}/similar-${index + 1}`,
+    description: `Related plugin number ${index + 1}.`,
+    tags: ["desktop", "launcher"],
+    stars: 10 + index,
+    omarchyCompat: index === 0 ? { status: "ready" } : undefined,
+    previewThumbnail: index === 0
+      ? "javascript:alert(1)"
+      : index === 1
+        ? "assets/img/plugins/similar-2-card.webp"
+        : "",
+  }));
+
+  const html = detailTemplate(communityPlugin(), { views: 0, copies: 0, hearts: 0 }, { similarPlugins });
+  const termsIndex = html.indexOf('id="terms"');
+  const similarIndex = html.indexOf('id="similar"');
+  assert.ok(termsIndex >= 0 && similarIndex > termsIndex);
+  assert.equal((html.match(/class="similar-card"/g) || []).length, 6);
+  assert.match(html, /href="plugin\.html\?id=example\.similar-1"/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Twin/);
+  assert.doesNotMatch(html, /<script>alert\(1\)<\/script>|javascript:alert\(1\)/);
+  assert.match(html, /<img src="assets\/img\/plugins\/similar-2-card\.webp"/);
+  assert.match(html, /<span class="similar-card-compat">Compatible<\/span>/);
+  assert.match(html, /<a class="similar-browse-link" href="index\.html\?category=Desktop#catalog">Browse Desktop <span aria-hidden="true">→<\/span><\/a>/);
+  assert.doesNotMatch(render(), /id="similar"/);
 });

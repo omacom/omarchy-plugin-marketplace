@@ -25,7 +25,7 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261204-01";
+} from "./shared.js?v=20261204-02";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -33,8 +33,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261204-01";
-import { repositoryPublisher } from "./search.js?v=20261204-01";
+} from "./engagement.js?v=20261204-02";
+import { repositoryPublisher } from "./search.js?v=20261204-02";
 
 function safeGitHubWebUrl(value) {
   try {
@@ -157,10 +157,283 @@ export function setupPreviewLightbox(root, dialog) {
   });
 }
 
+function safePreviewSrc(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  if (/^assets\/img\/plugins\/[a-z0-9._/-]+$/i.test(raw) && !raw.includes("..")) return raw;
+  try {
+    const url = new URL(raw);
+    if (url.protocol === "https:") return url.href;
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+const similarStopWords = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "been", "by", "for", "from", "has", "have",
+  "in", "into", "is", "it", "its", "of", "on", "or", "that", "the", "their", "this", "to",
+  "with", "your", "you", "via", "using", "built", "based", "support", "supports", "status",
+  "omarchy", "plugin", "plugins", "widget", "widgets", "quickshell", "hyprland", "shell",
+  "bar", "panel", "overlay", "module", "app", "apps", "tool", "tools", "custom", "simple",
+  "lightweight", "minimal", "modern", "clean", "show", "shows", "display", "displays",
+  "desktop", "linux", "quick", "fast", "easy", "control", "manager", "real", "time", "live",
+]);
+
+const genericSimilarTags = new Set([
+  "bar", "bar-widget", "desktop", "hyprland", "menu", "omarchy", "overlay", "panel",
+  "plugin", "quickshell", "service", "widget",
+]);
+
+function stemSimilarToken(token) {
+  if (token.length <= 3) return token;
+  if (token.endsWith("ies") && token.length > 4) return `${token.slice(0, -3)}y`;
+  if (token.endsWith("ing") && token.length > 5) return token.slice(0, -3);
+  if (token.endsWith("ed") && token.length > 4) return token.slice(0, -2);
+  if (token.endsWith("es") && token.length > 4) return token.slice(0, -2);
+  if (token.endsWith("s") && !token.endsWith("ss") && !token.endsWith("us") && token.length > 3) return token.slice(0, -1);
+  return token;
+}
+
+function similarTokenList(value) {
+  let text = String(value || "").toLowerCase();
+  if (/[^\x00-\x7f]/.test(text)) {
+    text = text.normalize("NFKD").replace(/\p{M}+/gu, "");
+  }
+  return text
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token.length >= 2 && !similarStopWords.has(token))
+    .map(stemSimilarToken)
+    .filter((token) => token.length >= 2 && !similarStopWords.has(token));
+}
+
+function similarBigrams(list) {
+  const pairs = new Set();
+  for (let i = 0; i < list.length - 1; i += 1) {
+    if (list[i] !== list[i + 1]) pairs.add(`${list[i]} ${list[i + 1]}`);
+  }
+  return pairs;
+}
+
+function normalizedTagList(plugin) {
+  return [...new Set(
+    (Array.isArray(plugin?.tags) ? plugin.tags : [])
+      .map((tag) => String(tag || "").trim().toLowerCase())
+      .filter(Boolean),
+  )];
+}
+
+function normalizedRepoKey(value) {
+  return String(value || "").trim().toLowerCase().replace(/\/+$/, "").replace(/\.git$/i, "").replace(/\/+$/, "");
+}
+
+function authorIdentity(plugin) {
+  const login = repositoryPublisher(plugin?.repo);
+  if (login && !plugin?.builtIn) return login.toLowerCase();
+  return String(plugin?.author || "").trim().toLowerCase();
+}
+
+export function selectSimilarPlugins(target, plugins, { limit = 6 } = {}) {
+  const maxItems = Math.max(0, Math.trunc(Number(limit)) || 0);
+  if (!target || !Array.isArray(plugins) || !plugins.length || maxItems === 0) return [];
+
+  const targetId = String(target.id || "");
+  const targetRepo = normalizedRepoKey(target.repo);
+  const targetCategory = String(target.category || "").trim().toLowerCase();
+  const targetKind = String(target.kind || "").trim().toLowerCase();
+  const targetAuthor = authorIdentity(target);
+  const targetTags = normalizedTagList(target);
+  const targetSpecificTags = new Set(targetTags.filter((tag) => !genericSimilarTags.has(tag)));
+  const targetGenericTags = new Set(targetTags.filter((tag) => genericSimilarTags.has(tag)));
+  const targetNameList = similarTokenList(target.name);
+  const targetDescList = similarTokenList(target.description);
+  const targetNameTokens = new Set(targetNameList);
+  const targetTagTokens = new Set([...targetSpecificTags].flatMap(similarTokenList));
+  const targetQueryTerms = new Set([...targetNameTokens, ...targetDescList, ...targetTagTokens]);
+  const targetPairSet = new Set([...similarBigrams(targetNameList), ...similarBigrams(targetDescList)]);
+
+  const eligible = [];
+  const seenIds = new Set([targetId]);
+  const seenRepos = new Set(targetRepo ? [targetRepo] : []);
+  const termDf = new Map();
+  const tagDf = new Map();
+
+  for (const candidate of plugins) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const candidateId = String(candidate.id || "");
+    if (!candidateId || seenIds.has(candidateId)) continue;
+    if (candidate.placeholder || candidate.upstreamCheckStatus === "failed") continue;
+    const candidateRepo = normalizedRepoKey(candidate.repo);
+    if (candidateRepo && !candidate.builtIn && seenRepos.has(candidateRepo)) continue;
+
+    seenIds.add(candidateId);
+    if (candidateRepo && !candidate.builtIn) seenRepos.add(candidateRepo);
+
+    const tags = normalizedTagList(candidate);
+    const nameList = similarTokenList(candidate.name);
+    const descList = similarTokenList(candidate.description);
+    const nameTokens = new Set(nameList);
+    const descTokens = new Set(descList);
+    const tagTokens = new Set(tags.filter((tag) => !genericSimilarTags.has(tag)).flatMap(similarTokenList));
+
+    for (const tag of tags) {
+      if (targetSpecificTags.has(tag)) tagDf.set(tag, (tagDf.get(tag) || 0) + 1);
+    }
+    if (targetQueryTerms.size) {
+      for (const term of targetQueryTerms) {
+        if (nameTokens.has(term) || tagTokens.has(term) || descTokens.has(term)) {
+          termDf.set(term, (termDf.get(term) || 0) + 1);
+        }
+      }
+    }
+
+    eligible.push({
+      plugin: candidate,
+      tags,
+      nameList,
+      descList,
+      nameTokens,
+      descTokens,
+      tagTokens,
+    });
+  }
+
+  const total = Math.max(1, eligible.length);
+  const idf = (dfMap, key) => Math.log(1 + total / (1 + (dfMap.get(key) || 0)));
+  const scored = [];
+
+  for (const entry of eligible) {
+    const { plugin, tags, nameList, descList, nameTokens, descTokens, tagTokens } = entry;
+    let score = 0;
+    let topicalOverlap = 0;
+
+    for (const tag of tags) {
+      if (targetSpecificTags.has(tag)) {
+        const w = 4.5 * Math.min(4.5, idf(tagDf, tag));
+        score += w;
+        topicalOverlap += w;
+      } else if (targetGenericTags.has(tag)) {
+        score += 0.35;
+      }
+    }
+
+    for (const term of targetQueryTerms) {
+      const weight = Math.min(5, idf(termDf, term));
+      let hit = 0;
+      if (nameTokens.has(term)) hit = Math.max(hit, (targetNameTokens.has(term) ? 4.4 : 3.0) * weight);
+      if (tagTokens.has(term)) hit = Math.max(hit, 2.8 * weight);
+      if (descTokens.has(term)) hit = Math.max(hit, 1.7 * weight);
+      if (hit > 0) {
+        score += hit;
+        topicalOverlap += hit;
+      }
+    }
+
+    if (targetPairSet.size && topicalOverlap > 0) {
+      const candidatePairs = new Set([...similarBigrams(nameList), ...similarBigrams(descList)]);
+      let bigramHits = 0;
+      for (const pair of targetPairSet) {
+        if (candidatePairs.has(pair)) {
+          bigramHits += 1;
+          if (bigramHits >= 3) break;
+        }
+      }
+      if (bigramHits > 0) {
+        score += bigramHits * 5;
+        topicalOverlap += bigramHits * 5;
+      }
+    }
+
+    const sameCategory = Boolean(targetCategory && String(plugin.category || "").trim().toLowerCase() === targetCategory);
+    const sameKind = Boolean(targetKind && String(plugin.kind || "").trim().toLowerCase() === targetKind);
+    if (sameCategory) score += 2.4;
+    if (sameKind) score += 1.2;
+
+    if (topicalOverlap <= 0 && !sameCategory) continue;
+
+    if (plugin.omarchyCompat?.status === "ready") score *= 1.15;
+    if (safePreviewSrc(plugin.previewThumbnail || plugin.previewImage)) score *= 1.08;
+    const candidateAuthor = authorIdentity(plugin);
+    if (targetAuthor && candidateAuthor === targetAuthor) score *= 0.72;
+    score += Math.min(2.2, Math.log10(1 + Math.max(0, Number(plugin.stars) || 0)) * 0.85);
+
+    scored.push({
+      plugin,
+      score,
+      author: candidateAuthor,
+      stars: Number(plugin.stars) || 0,
+    });
+  }
+
+  scored.sort((a, b) => (
+    b.score - a.score
+    || b.stars - a.stars
+    || String(a.plugin.name || "").localeCompare(String(b.plugin.name || ""))
+    || String(a.plugin.id || "").localeCompare(String(b.plugin.id || ""))
+  ));
+
+  const picked = [];
+  const pickedIds = new Set();
+  const authorCounts = new Map();
+  const tryPick = (maxPerAuthor) => {
+    for (const item of scored) {
+      if (picked.length >= maxItems) break;
+      if (pickedIds.has(item.plugin.id)) continue;
+      const count = item.author ? (authorCounts.get(item.author) || 0) : 0;
+      if (item.author && count >= maxPerAuthor) continue;
+      picked.push(item.plugin);
+      pickedIds.add(item.plugin.id);
+      if (item.author) authorCounts.set(item.author, count + 1);
+    }
+  };
+
+  tryPick(1);
+  if (picked.length < maxItems) tryPick(2);
+  if (picked.length < maxItems) tryPick(maxItems);
+
+  return picked;
+}
+
+function similarPluginCard(item) {
+  const previewSrc = safePreviewSrc(item.previewThumbnail || item.previewImage);
+  const media = previewSrc
+    ? `<div class="similar-card-media image-preview"><img src="${escapeHtml(previewSrc)}" alt="" width="${Number(item.previewThumbnailWidth || item.previewWidth) || 720}" height="${Number(item.previewThumbnailHeight || item.previewHeight) || 405}" loading="lazy" decoding="async"></div>`
+    : `<div class="similar-card-media" aria-hidden="true"><span class="similar-card-mark">${escapeHtml(item.initials || "")}</span></div>`;
+  const login = repositoryPublisher(item.repo);
+  const authorText = login && !item.builtIn ? `by @${login}` : (item.author ? `by ${item.author}` : "");
+  const topBadge = item.builtIn
+    ? '<span class="similar-card-builtin">Built-in</span>'
+    : `<span class="similar-card-stars" aria-label="${escapeHtml(`${formatStars(item.stars)} repository stars`)}"><svg class="social-glyph star-glyph" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 .5 8.9 4.6l4.6.6-3.35 3.15L11 13 7 10.75 3 13l.85-4.65L.5 5.2l4.6-.6Z"/></svg><span aria-hidden="true">${escapeHtml(formatStars(item.stars))}</span></span>`;
+  const footState = item.omarchyCompat?.status === "ready"
+    ? '<span class="similar-card-compat">Compatible</span>'
+    : `<span class="similar-card-category">${escapeHtml(item.category || "Plugin")}</span>`;
+  const primaryTag = (Array.isArray(item.tags) ? item.tags : [])
+    .find((tag) => tag && !genericSimilarTags.has(String(tag).toLowerCase()));
+  const footRight = primaryTag
+    ? `<span class="similar-card-tag">${escapeHtml(displayTaxonomyTag(primaryTag))}</span>`
+    : '<span class="similar-card-arrow" aria-hidden="true">→</span>';
+
+  return `<a class="similar-card" href="plugin.html?id=${encodeURIComponent(item.id)}" style="--card-accent:${accentColor(item.accent)}">
+    ${media}
+    <div class="similar-card-body">
+      <div class="similar-card-head">
+        <strong class="similar-card-name">${escapeHtml(item.name)}</strong>
+        ${topBadge}
+      </div>
+      ${authorText ? `<span class="similar-card-author">${escapeHtml(authorText)}</span>` : ""}
+      <p class="similar-card-desc">${escapeHtml(item.description || "")}</p>
+      <div class="similar-card-foot">${footState}${footRight}</div>
+    </div>
+  </a>`;
+}
+
 export function detailTemplate(plugin, engagement, {
   engagementEnabled = false,
   hearted = false,
   pendingEngagement = false,
+  similarPlugins = [],
 } = {}) {
   const securityReportUrl = "https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new";
   const verificationRequestUrl = "https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml";
@@ -324,6 +597,16 @@ export function detailTemplate(plugin, engagement, {
   const categoryHref = plugin.category
     ? `index.html?${new URLSearchParams({ category: plugin.category }).toString()}#catalog`
     : "index.html#catalog";
+  const similarItems = Array.isArray(similarPlugins) ? similarPlugins.slice(0, 6) : [];
+  const similarSection = similarItems.length
+    ? `<section class="detail-section similar-plugins-section" id="similar" aria-labelledby="similar-plugins-title">
+        <div class="similar-plugins-head">
+          <h2 id="similar-plugins-title">Similar plugins</h2>
+          ${plugin.category ? `<a class="similar-browse-link" href="${escapeHtml(categoryHref)}">Browse ${escapeHtml(plugin.category)} <span aria-hidden="true">→</span></a>` : ""}
+        </div>
+        <div class="similar-plugins-grid">${similarItems.map(similarPluginCard).join("")}</div>
+      </section>`
+    : "";
 
   return `
     <article class="plugin-detail-article" style="--card-accent:${accentColor(plugin.accent)}">
@@ -343,6 +626,7 @@ export function detailTemplate(plugin, engagement, {
       ${verificationStatusSection}
       ${securityNoticeSection}
       <section class="detail-section" id="terms"><h2>Terms of Use</h2>${sourceNote}${provenance}<p style="margin-top:18px"><a class="button primary" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">View source ↗</a></p></section>
+      ${similarSection}
     </article>`;
 }
 
@@ -401,16 +685,20 @@ async function init() {
     document.title = `${plugin.name} | Omarchy Plugins`;
     document.querySelector("#crumb-name").textContent = plugin.name;
     content.className = "";
+    const similarPlugins = selectSimilarPlugins(plugin, catalog.plugins, { limit: 6 });
     content.innerHTML = detailTemplate(plugin, pluginEngagement, {
       engagementEnabled,
       hearted: hasPluginHeart(plugin.id),
       pendingEngagement: engagementEnabled,
+      similarPlugins,
     });
     setupControlTooltips(content);
     setupDetailMetaLineStarts(content);
     setupPreviewLightbox(content, document.querySelector("#preview-lightbox"));
     document.querySelector("#aside-verification-link").hidden = !content.querySelector("#verification");
     document.querySelector("#aside-security-link").hidden = !content.querySelector("#security");
+    const asideSimilarLink = document.querySelector("#aside-similar-link");
+    if (asideSimilarLink) asideSimilarLink.hidden = !content.querySelector("#similar");
     if (currentHashId() === "trust") {
       const url = new URL(location.href);
       url.hash = "terms";
