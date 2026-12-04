@@ -378456,8 +378456,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-20",
       "listedAt": "2026-10-20T01:17:21.004Z",
-      "listingValidatedCommit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
-      "listingValidatedAt": "2026-10-20T01:17:21.004Z",
+      "listingValidatedCommit": "e09fb79cfe3b6b1dd3f2d34984f2c238bda2cb23",
+      "listingValidatedAt": "2026-12-04T11:42:52.041Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -378466,39 +378466,14 @@
         "pluginIds": [
           "daniel-marr.omafilee"
         ],
-        "commit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
-        "checkedAt": "2026-10-20T01:17:20.832Z",
+        "commit": "e09fb79cfe3b6b1dd3f2d34984f2c238bda2cb23",
+        "checkedAt": "2026-12-04T11:42:52.041Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege",
-          "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "daniel-marr/omarchy-plugin-omafilee",
-        "pluginIds": [
-          "daniel-marr.omafilee"
-        ],
-        "commit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-20T01:17:20.832Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-20T00:47:59.156Z",
-        "requestEventId": 33699827380,
-        "requestedAt": "2026-10-20T01:11:06Z",
-        "reviewedAt": "2026-10-20T01:17:20.832Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "daniel-marr.omafilee": {
@@ -378514,7 +378489,77 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "daniel-marr/omarchy-plugin-omafilee",
+        "pluginIds": [
+          "daniel-marr.omafilee"
+        ],
+        "commit": "e09fb79cfe3b6b1dd3f2d34984f2c238bda2cb23",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-04T11:42:52.041Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T11:35:14.388Z",
+        "requestEventId": 38209715955,
+        "requestedAt": "2026-12-04T11:41:57Z",
+        "reviewedAt": "2026-12-04T11:42:52.041Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
+          "validatedAt": "2026-10-20T01:17:21.004Z",
+          "branch": "main",
+          "supersededAt": "2026-12-04T11:42:52.041Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "daniel-marr/omarchy-plugin-omafilee",
+            "pluginIds": [
+              "daniel-marr.omafilee"
+            ],
+            "commit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
+            "checkedAt": "2026-10-20T01:17:20.832Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "daniel-marr/omarchy-plugin-omafilee",
+            "pluginIds": [
+              "daniel-marr.omafilee"
+            ],
+            "commit": "470ebfe74853b8ad65ab47c0d1fa44a62fec722c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-20T01:17:20.832Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-20T00:47:59.156Z",
+            "requestEventId": 33699827380,
+            "requestedAt": "2026-10-20T01:11:06Z",
+            "reviewedAt": "2026-10-20T01:17:20.832Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/dmkenney/omacus",
