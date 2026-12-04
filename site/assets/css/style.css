@@ -1899,18 +1899,54 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
 }
 .engagement-copy-icon { width: 13px; height: 13px; color: var(--faint); }
 .detail-header-actions {
-  display: flex; margin-top: 14px; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  display: flex; margin-top: 14px; align-items: center; flex-wrap: wrap; gap: 8px;
 }
 .detail-action-buttons {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
 }
 .detail-engagement-cluster {
-  display: flex; margin-top: 14px; align-items: center; flex-wrap: wrap; gap: 14px;
+  display: flex; margin-top: 14px; align-items: center; flex-wrap: wrap; gap: 8px;
 }
 .detail-header-actions .detail-engagement-cluster { margin-top: 0; }
 .detail-engagement-cluster[hidden] { display: none; }
-.detail-engagement { margin-top: 0; gap: 17px; }
-.detail-heart { height: 25px; border-color: var(--line); background: var(--panel); }
+.detail-engagement {
+  min-height: 25px; margin-top: 0; padding-right: 12px; margin-right: 4px;
+  border-right: 1px solid var(--line); gap: 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 1;
+}
+.detail-engagement[hidden],
+.detail-engagement.is-pending { border-right-color: transparent; }
+.detail-engagement .engagement-metric { height: 25px; }
+.detail-engagement .engagement-visual { gap: 6px; }
+.detail-engagement .engagement-glyph {
+  width: 13px; height: 13px; color: var(--muted); font-size: 13px;
+  transform: translate(-1.5px, 0);
+}
+.detail-engagement .engagement-copy-icon { width: 12px; height: 12px; color: var(--muted); }
+.detail-engagement .engagement-copy-icon::before,
+.detail-engagement .engagement-copy-icon::after { width: 6px; height: 6px; }
+.detail-engagement .engagement-copy-icon::after { background: var(--bg); }
+.detail-engagement [data-engagement-value] {
+  display: inline-block; color: var(--text); font-weight: 650; line-height: 1;
+  transform: translateY(.13em);
+}
+.detail-engagement .engagement-name {
+  display: inline-block; color: var(--faint); font-size: 11px; font-weight: 500;
+  letter-spacing: .06em; line-height: 1; transform: translateY(.13em);
+}
+.detail-heart {
+  width: auto; min-width: 0; height: 25px; padding: 0 9px; gap: 6px;
+  border-color: var(--line); background: var(--panel);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.detail-heart:hover:not([aria-disabled="true"]),
+.detail-heart:focus-visible { border-color: var(--accent); background: var(--panel-2); }
+.detail-heart .heart-glyph {
+  width: 12px; height: 12px; font-size: 12px; transform: translate(-1px, 0);
+}
+.detail-heart .social-count {
+  display: inline-block; line-height: 1; transform: translateY(.13em);
+}
 .detail-share-x,
 .detail-source-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 25px; padding: 0 9px;
@@ -1931,9 +1967,10 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
 .detail-github-icon { width: 12px; height: 12px; fill: currentColor; stroke: none; display: block; flex: none; }
 .detail-share-x > span,
 .detail-source-link > span { display: inline-block; margin-right: -.06em; transform: translateY(.13em); }
-@media (prefers-reduced-motion: reduce) { .detail-share-x, .detail-source-link { transition: none; } }
-.detail-engagement .engagement-visual { gap: 6px; }
-.detail-engagement .engagement-name { color: var(--faint); font-size: 9px; letter-spacing: .08em; }
+@media (max-width: 520px) {
+  .detail-engagement { padding-right: 0; margin-right: 0; border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .detail-heart, .detail-share-x, .detail-source-link { transition: none; } }
 .plugin-card-body .plugin-description {
   display: block; min-height: 21px; max-height: 21px; margin: 4px 0 9px; overflow: hidden;
   color: var(--muted); font-size: 13px; line-height: 1.6; text-overflow: clip; white-space: nowrap;
