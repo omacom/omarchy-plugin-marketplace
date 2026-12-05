@@ -360598,8 +360598,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-13",
       "listedAt": "2026-10-13T20:32:41.776Z",
-      "listingValidatedCommit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
-      "listingValidatedAt": "2026-10-26T05:56:22.345Z",
+      "listingValidatedCommit": "b8dff18da281a62730b8e512e8838d45f5bce4c5",
+      "listingValidatedAt": "2026-12-05T16:30:25.931Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -360608,8 +360608,8 @@
         "pluginIds": [
           "omuseful"
         ],
-        "commit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
-        "checkedAt": "2026-10-26T05:56:22.345Z",
+        "commit": "b8dff18da281a62730b8e512e8838d45f5bce4c5",
+        "checkedAt": "2026-12-05T16:30:25.931Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -360632,30 +360632,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "yaeloss/omuseful",
-        "pluginIds": [
-          "omuseful"
-        ],
-        "commit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T05:56:22.345Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-25T17:58:49.121Z",
-        "requestEventId": 34228569287,
-        "requestedAt": "2026-10-26T05:55:52Z",
-        "reviewedAt": "2026-10-26T05:56:22.345Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -360706,8 +360682,81 @@
             "reviewedAt": "2026-10-13T20:32:41.649Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
+          "validatedAt": "2026-10-26T05:56:22.345Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T16:30:25.931Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "yaeloss/omuseful",
+            "pluginIds": [
+              "omuseful"
+            ],
+            "commit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
+            "checkedAt": "2026-10-26T05:56:22.345Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "yaeloss/omuseful",
+            "pluginIds": [
+              "omuseful"
+            ],
+            "commit": "7b0a25c6ae02b70e8664a267543696bd2fac9707",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T05:56:22.345Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-25T17:58:49.121Z",
+            "requestEventId": 34228569287,
+            "requestedAt": "2026-10-26T05:55:52Z",
+            "reviewedAt": "2026-10-26T05:56:22.345Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yaeloss/omuseful",
+        "pluginIds": [
+          "omuseful"
+        ],
+        "commit": "b8dff18da281a62730b8e512e8838d45f5bce4c5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:30:25.931Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:18:09.811Z",
+        "requestEventId": 38326531659,
+        "requestedAt": "2026-12-05T16:13:44Z",
+        "reviewedAt": "2026-12-05T16:30:25.931Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/samcapshaw/omarchy-mail",
