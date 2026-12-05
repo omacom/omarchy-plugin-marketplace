@@ -476054,6 +476054,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Rizmi/omarchy-orbital-lock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T15:38:53.791Z",
+      "listingValidatedCommit": "ef900ec0925b255f8afea8725cbd774b7de62786",
+      "listingValidatedAt": "2026-12-05T15:38:53.791Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rizmi/omarchy-orbital-lock",
+        "pluginIds": [
+          "io.github.rizmi.orbital-lock"
+        ],
+        "commit": "ef900ec0925b255f8afea8725cbd774b7de62786",
+        "checkedAt": "2026-12-05T15:38:53.606Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rizmi/omarchy-orbital-lock",
+        "pluginIds": [
+          "io.github.rizmi.orbital-lock"
+        ],
+        "commit": "ef900ec0925b255f8afea8725cbd774b7de62786",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:38:53.606Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T14:56:48.124Z",
+        "requestEventId": 38322587802,
+        "requestedAt": "2026-12-05T15:04:44Z",
+        "reviewedAt": "2026-12-05T15:38:53.606Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rizmi.orbital-lock": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell",
+            "security",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
