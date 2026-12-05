@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:46:55.701Z",
+  "generatedAt": "2026-12-05T04:02:23.520Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -444936,6 +444936,65 @@
       "upstreamValidatedAt": "2026-12-05T02:27:41.051Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "83d5eea305dcd60ee2819c5adef6500c3be3260f786186fc7c4900e7578409f0",
+      "status": "Available"
+    },
+    {
+      "id": "s.omaslots",
+      "name": "Omaslots",
+      "description": "A scratchpad and clipboard holder in the Omarchy bar: 9 numbered note slots (5 to 9 if you prefer fewer) in a terminal-style panel that follows your theme, saved as plain Markdown files.",
+      "author": "Sam Velez",
+      "version": "0.6.3",
+      "repo": "https://github.com/samuevelez-cyber/omaslots",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "5ae34be931569ece300560309c5abab192071bed",
+      "verificationCheckedAt": "2026-12-05T04:02:22.463Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T04:02:22.647Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/samuevelez-cyber/omaslots.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Productivity",
+      "tags": [
+        "bar",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-05T03:57:39Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "cyan",
+      "initials": "O",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/16-samuevelez-cyber-omaslots-detail.webp",
+      "previewWidth": 932,
+      "previewHeight": 714,
+      "previewThumbnail": "assets/img/plugins/16-samuevelez-cyber-omaslots-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 552,
+      "previewSourceWidth": 932,
+      "previewSourceHeight": 714,
+      "listingValidatedCommit": "5ae34be931569ece300560309c5abab192071bed",
+      "listingValidatedAt": "2026-12-05T04:02:22.647Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "5ae34be931569ece300560309c5abab192071bed",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-05T04:02:23.520Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "5ae34be931569ece300560309c5abab192071bed",
+      "upstreamValidatedAt": "2026-12-05T04:02:23.520Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "2286f30a42ac402e67e9d8492c6b4f545122835c68d9e35457be644a82dfe51d",
       "status": "Available"
     },
     {
