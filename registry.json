@@ -474270,6 +474270,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nmyers217/omarchy-omen",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T02:27:40.383Z",
+      "listingValidatedCommit": "e02140ac3f162ae494cbcd81490ad58cf3c67028",
+      "listingValidatedAt": "2026-12-05T02:27:40.383Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nmyers217/omarchy-omen",
+        "pluginIds": [
+          "nmyers217.omen"
+        ],
+        "commit": "e02140ac3f162ae494cbcd81490ad58cf3c67028",
+        "checkedAt": "2026-12-05T02:27:40.220Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "sudoers-modification",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nmyers217/omarchy-omen",
+        "pluginIds": [
+          "nmyers217.omen"
+        ],
+        "commit": "e02140ac3f162ae494cbcd81490ad58cf3c67028",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T02:27:40.220Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "sudoers-modification",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T02:25:49.870Z",
+        "requestEventId": 38285762063,
+        "requestedAt": "2026-12-05T02:27:08Z",
+        "reviewedAt": "2026-12-05T02:27:40.221Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "nmyers217.omen": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "power-management",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
