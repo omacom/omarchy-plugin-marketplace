@@ -480871,6 +480871,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jvdp11/omarchy-launcher",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T21:18:20.793Z",
+      "listingValidatedCommit": "8503163d6e3ac0a3cf88dd82fff0c827bc8df79f",
+      "listingValidatedAt": "2026-12-05T21:18:20.793Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jvdp11/omarchy-launcher",
+        "pluginIds": [
+          "jvdp.launcher"
+        ],
+        "commit": "8503163d6e3ac0a3cf88dd82fff0c827bc8df79f",
+        "checkedAt": "2026-12-05T21:18:20.640Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jvdp11/omarchy-launcher",
+        "pluginIds": [
+          "jvdp.launcher"
+        ],
+        "commit": "8503163d6e3ac0a3cf88dd82fff0c827bc8df79f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T21:18:20.640Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:09:34.037Z",
+        "requestEventId": 38343361990,
+        "requestedAt": "2026-12-05T21:10:36Z",
+        "reviewedAt": "2026-12-05T21:18:20.640Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jvdp.launcher": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
