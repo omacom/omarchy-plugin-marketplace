@@ -294211,8 +294211,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-01",
       "listedAt": "2026-10-01T01:47:13.694Z",
-      "listingValidatedCommit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
-      "listingValidatedAt": "2026-10-01T01:47:13.694Z",
+      "listingValidatedCommit": "9a8d57ee69136ef3643cac309724c83a427b715e",
+      "listingValidatedAt": "2026-12-05T15:27:16.340Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -294221,39 +294221,16 @@
         "pluginIds": [
           "bramvanoploo.omarchy-facelock"
         ],
-        "commit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
-        "checkedAt": "2026-10-01T01:47:13.583Z",
+        "commit": "9a8d57ee69136ef3643cac309724c83a427b715e",
+        "checkedAt": "2026-12-05T15:27:16.340Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
+          "privilege",
           "service-management",
-          "privilege"
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bramvanoploo/omarchy-facelock",
-        "pluginIds": [
-          "bramvanoploo.omarchy-facelock"
-        ],
-        "commit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T01:47:13.583Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T01:38:37.242Z",
-        "requestEventId": 32214509924,
-        "requestedAt": "2026-10-01T01:42:17Z",
-        "reviewedAt": "2026-10-01T01:47:13.583Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "bramvanoploo.omarchy-facelock": {
@@ -294269,7 +294246,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bramvanoploo/omarchy-facelock",
+        "pluginIds": [
+          "bramvanoploo.omarchy-facelock"
+        ],
+        "commit": "9a8d57ee69136ef3643cac309724c83a427b715e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:27:16.340Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T07:47:57.293Z",
+        "requestEventId": 38322274349,
+        "requestedAt": "2026-12-05T14:59:12Z",
+        "reviewedAt": "2026-12-05T15:27:16.340Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
+          "validatedAt": "2026-10-01T01:47:13.694Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T15:27:16.340Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bramvanoploo/omarchy-facelock",
+            "pluginIds": [
+              "bramvanoploo.omarchy-facelock"
+            ],
+            "commit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
+            "checkedAt": "2026-10-01T01:47:13.583Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bramvanoploo/omarchy-facelock",
+            "pluginIds": [
+              "bramvanoploo.omarchy-facelock"
+            ],
+            "commit": "357bc5660e55a522681ed6ec0aaf0004fd7daa7a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-01T01:47:13.583Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-01T01:38:37.242Z",
+            "requestEventId": 32214509924,
+            "requestedAt": "2026-10-01T01:42:17Z",
+            "reviewedAt": "2026-10-01T01:47:13.583Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/DasPoxy/taskchy",
