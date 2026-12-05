@@ -395255,8 +395255,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-26",
       "listedAt": "2026-10-26T07:38:22.208Z",
-      "listingValidatedCommit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
-      "listingValidatedAt": "2026-10-26T07:38:22.208Z",
+      "listingValidatedCommit": "9740a9b6873d035de11d6f83ce0cf37fbfa625d0",
+      "listingValidatedAt": "2026-12-05T22:01:13.009Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -395265,35 +395265,14 @@
         "pluginIds": [
           "eric.session-restore"
         ],
-        "commit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
-        "checkedAt": "2026-10-26T07:38:22.105Z",
+        "commit": "9740a9b6873d035de11d6f83ce0cf37fbfa625d0",
+        "checkedAt": "2026-12-05T22:01:13.009Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "westphae/omarchy-session-restore",
-        "pluginIds": [
-          "eric.session-restore"
-        ],
-        "commit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T07:38:22.105Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-26T01:38:29.269Z",
-        "requestEventId": 34234570520,
-        "requestedAt": "2026-10-26T07:34:44Z",
-        "reviewedAt": "2026-10-26T07:38:22.105Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "eric.session-restore": {
@@ -395305,7 +395284,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "westphae/omarchy-session-restore",
+        "pluginIds": [
+          "eric.session-restore"
+        ],
+        "commit": "9740a9b6873d035de11d6f83ce0cf37fbfa625d0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T22:01:13.009Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:58:01.564Z",
+        "requestEventId": 38346131768,
+        "requestedAt": "2026-12-05T22:00:24Z",
+        "reviewedAt": "2026-12-05T22:01:13.009Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
+          "validatedAt": "2026-10-26T07:38:22.208Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T22:01:13.009Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "westphae/omarchy-session-restore",
+            "pluginIds": [
+              "eric.session-restore"
+            ],
+            "commit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
+            "checkedAt": "2026-10-26T07:38:22.105Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "westphae/omarchy-session-restore",
+            "pluginIds": [
+              "eric.session-restore"
+            ],
+            "commit": "05c131e85b0d2c248847a06d3061f235e7b7c18c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T07:38:22.105Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-26T01:38:29.269Z",
+            "requestEventId": 34234570520,
+            "requestedAt": "2026-10-26T07:34:44Z",
+            "reviewedAt": "2026-10-26T07:38:22.105Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/martellj/thermoslop-omarchy",
