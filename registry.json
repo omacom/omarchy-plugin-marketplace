@@ -365221,8 +365221,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-15",
       "listedAt": "2026-10-15T06:57:32.693Z",
-      "listingValidatedCommit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
-      "listingValidatedAt": "2026-10-26T23:07:59.736Z",
+      "listingValidatedCommit": "aeed550a870cf534c7dc40cc241648deecfcfb56",
+      "listingValidatedAt": "2026-12-05T15:03:42.771Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -365231,12 +365231,13 @@
         "pluginIds": [
           "cosmergon.shikigon"
         ],
-        "commit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
-        "checkedAt": "2026-10-26T23:07:59.736Z",
+        "commit": "aeed550a870cf534c7dc40cc241648deecfcfb56",
+        "checkedAt": "2026-12-05T15:03:42.771Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "privilege",
           "package-manager"
         ]
       },
@@ -365250,27 +365251,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rkocosmergon/shikigon",
-        "pluginIds": [
-          "cosmergon.shikigon"
-        ],
-        "commit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T23:07:59.736Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-23T18:01:58.550Z",
-        "requestEventId": 34313692014,
-        "requestedAt": "2026-10-26T23:07:25Z",
-        "reviewedAt": "2026-10-26T23:07:59.736Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -365315,8 +365295,73 @@
             "reviewedAt": "2026-10-15T06:57:32.581Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
+          "validatedAt": "2026-10-26T23:07:59.736Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T15:03:42.771Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rkocosmergon/shikigon",
+            "pluginIds": [
+              "cosmergon.shikigon"
+            ],
+            "commit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
+            "checkedAt": "2026-10-26T23:07:59.736Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rkocosmergon/shikigon",
+            "pluginIds": [
+              "cosmergon.shikigon"
+            ],
+            "commit": "0d056e81d3c06fd3c5293d42567f23ec00ba1bcf",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T23:07:59.736Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-23T18:01:58.550Z",
+            "requestEventId": 34313692014,
+            "requestedAt": "2026-10-26T23:07:25Z",
+            "reviewedAt": "2026-10-26T23:07:59.736Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rkocosmergon/shikigon",
+        "pluginIds": [
+          "cosmergon.shikigon"
+        ],
+        "commit": "aeed550a870cf534c7dc40cc241648deecfcfb56",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:03:42.771Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T06:59:39.774Z",
+        "requestEventId": 38321789634,
+        "requestedAt": "2026-12-05T14:49:56Z",
+        "reviewedAt": "2026-12-05T15:03:42.771Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/siygle/omarchy-stock-hq",
