@@ -481743,6 +481743,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/dmitry-solomadin/omarchy-aerial",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T23:36:56.570Z",
+      "listingValidatedCommit": "05cd1507241a5a0172d5a287e254aa6940c28981",
+      "listingValidatedAt": "2026-12-05T23:36:56.570Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dmitry-solomadin/omarchy-aerial",
+        "pluginIds": [
+          "io.github.dmitry-solomadin.aerial"
+        ],
+        "commit": "05cd1507241a5a0172d5a287e254aa6940c28981",
+        "checkedAt": "2026-12-05T23:36:56.392Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dmitry-solomadin/omarchy-aerial",
+        "pluginIds": [
+          "io.github.dmitry-solomadin.aerial"
+        ],
+        "commit": "05cd1507241a5a0172d5a287e254aa6940c28981",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T23:36:56.392Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T23:34:59.019Z",
+        "requestEventId": 38351243407,
+        "requestedAt": "2026-12-05T23:36:01Z",
+        "reviewedAt": "2026-12-05T23:36:56.392Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dmitry-solomadin.aerial": {
+          "category": "Appearance",
+          "tags": [
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
