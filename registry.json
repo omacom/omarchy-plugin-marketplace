@@ -308233,8 +308233,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T04:30:09.317Z",
-      "listingValidatedCommit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
-      "listingValidatedAt": "2026-10-21T20:26:45.713Z",
+      "listingValidatedCommit": "e8fabb0b83f3f7bb39de4c9205de125e6975c2e7",
+      "listingValidatedAt": "2026-12-05T15:47:34.640Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -308243,14 +308243,15 @@
         "pluginIds": [
           "io.github.abdulrahmanhr.typesuggest"
         ],
-        "commit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
-        "checkedAt": "2026-10-21T20:26:45.713Z",
+        "commit": "e8fabb0b83f3f7bb39de4c9205de125e6975c2e7",
+        "checkedAt": "2026-12-05T15:47:34.640Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management",
-          "installer"
+          "installer",
+          "privilege"
         ]
       },
       "plugins": {
@@ -308492,6 +308493,51 @@
             "reviewedAt": "2026-10-15T21:36:29.407Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
+          "validatedAt": "2026-10-21T20:26:45.713Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T15:47:34.640Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "abdulrahmanhr/omarchy-typesuggest",
+            "pluginIds": [
+              "io.github.abdulrahmanhr.typesuggest"
+            ],
+            "commit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
+            "checkedAt": "2026-10-21T20:26:45.713Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "abdulrahmanhr/omarchy-typesuggest",
+            "pluginIds": [
+              "io.github.abdulrahmanhr.typesuggest"
+            ],
+            "commit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-21T20:26:45.713Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-21T18:41:30.072Z",
+            "requestEventId": 33882632462,
+            "requestedAt": "2026-10-21T19:44:33Z",
+            "reviewedAt": "2026-10-21T20:26:45.713Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -308500,20 +308546,21 @@
         "pluginIds": [
           "io.github.abdulrahmanhr.typesuggest"
         ],
-        "commit": "0556e8216fb39c84ac58aebb73c10db0e1b51b85",
+        "commit": "e8fabb0b83f3f7bb39de4c9205de125e6975c2e7",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T20:26:45.713Z",
+        "baselineCheckedAt": "2026-12-05T15:47:34.640Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "service-management",
-          "installer"
+          "installer",
+          "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-21T18:41:30.072Z",
-        "requestEventId": 33882632462,
-        "requestedAt": "2026-10-21T19:44:33Z",
-        "reviewedAt": "2026-10-21T20:26:45.713Z",
+        "reviewedBaselineCheckedAt": "2026-12-05T11:27:16.505Z",
+        "requestEventId": 38324052338,
+        "requestedAt": "2026-12-05T15:31:24Z",
+        "reviewedAt": "2026-12-05T15:47:34.640Z",
         "reviewer": "HANCORE-linux"
       }
     },
