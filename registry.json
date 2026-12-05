@@ -459622,8 +459622,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-25",
       "listedAt": "2026-11-25T14:45:25.644Z",
-      "listingValidatedCommit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
-      "listingValidatedAt": "2026-11-25T14:45:25.644Z",
+      "listingValidatedCommit": "d12bcdc72f20f0fc361ae4a512e2288383acf67a",
+      "listingValidatedAt": "2026-12-05T18:43:57.262Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -459632,35 +459632,14 @@
         "pluginIds": [
           "spinbloom"
         ],
-        "commit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
-        "checkedAt": "2026-11-25T14:45:25.483Z",
+        "commit": "d12bcdc72f20f0fc361ae4a512e2288383acf67a",
+        "checkedAt": "2026-12-05T18:43:57.262Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "texacony/spinbloom",
-        "pluginIds": [
-          "spinbloom"
-        ],
-        "commit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-25T14:45:25.483Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-24T23:42:12.034Z",
-        "requestEventId": 37261941144,
-        "requestedAt": "2026-11-25T14:19:50Z",
-        "reviewedAt": "2026-11-25T14:45:25.483Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "spinbloom": {
@@ -459672,7 +459651,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "texacony/spinbloom",
+        "pluginIds": [
+          "spinbloom"
+        ],
+        "commit": "d12bcdc72f20f0fc361ae4a512e2288383acf67a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T18:43:57.262Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T18:38:48.532Z",
+        "requestEventId": 38335255099,
+        "requestedAt": "2026-12-05T18:40:34Z",
+        "reviewedAt": "2026-12-05T18:43:57.262Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
+          "validatedAt": "2026-11-25T14:45:25.644Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T18:43:57.262Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "texacony/spinbloom",
+            "pluginIds": [
+              "spinbloom"
+            ],
+            "commit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
+            "checkedAt": "2026-11-25T14:45:25.483Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "texacony/spinbloom",
+            "pluginIds": [
+              "spinbloom"
+            ],
+            "commit": "37917f73ed372db638f24cdb1fc477bf8c2d7f9d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-25T14:45:25.483Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-24T23:42:12.034Z",
+            "requestEventId": 37261941144,
+            "requestedAt": "2026-11-25T14:19:50Z",
+            "reviewedAt": "2026-11-25T14:45:25.483Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tlemoss/omarchy-events",
