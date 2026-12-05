@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:54:55.909Z",
+  "generatedAt": "2026-12-05T13:56:46.514Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -108127,17 +108127,17 @@
       "name": "Nexthop",
       "description": "Splits your Wi-Fi from your ISP, hop by hop. Continuous latency, jitter and loss on both legs of your connection, with history, outage detection and speed tests.",
       "author": "Extreme Labs",
-      "version": "0.2.71",
+      "version": "0.2.73",
       "repo": "https://github.com/x3me/omarchy-nexthop",
       "sourceType": "community",
       "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "132dba95bd9ef62d3205ff944ab6855a927318f6",
-      "verificationCheckedAt": "2026-10-01T06:29:26.192Z",
+      "verificationCommit": "a9a11ca2404994cf283023f55abd3484aa65be68",
+      "verificationCheckedAt": "2026-12-05T13:56:45.818Z",
       "verificationMethod": "maintainer-reviewed",
-      "verificationReviewedAt": "2026-10-01T06:29:26.192Z",
+      "verificationReviewedAt": "2026-12-05T13:56:45.818Z",
       "verificationReviewedBy": "HANCORE-linux",
       "manifestPath": "manifest.json",
       "addedAt": "2026-08-30",
@@ -108154,7 +108154,13 @@
       ],
       "license": "MIT",
       "stars": 68,
-      "repositoryUpdatedAt": "2026-09-25T14:48:17Z",
+      "repositoryUpdatedAt": "2026-12-05T13:32:31Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
       "accent": "violet",
       "initials": "N",
       "kind": "Bar widget",
@@ -108166,25 +108172,19 @@
       "previewThumbnailHeight": 720,
       "previewSourceWidth": 655,
       "previewSourceHeight": 725,
-      "listingValidatedCommit": "132dba95bd9ef62d3205ff944ab6855a927318f6",
-      "listingValidatedAt": "2026-10-01T06:29:26.192Z",
+      "listingValidatedCommit": "a9a11ca2404994cf283023f55abd3484aa65be68",
+      "listingValidatedAt": "2026-12-05T13:56:45.818Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "132dba95bd9ef62d3205ff944ab6855a927318f6",
+      "upstreamObservedCommit": "a9a11ca2404994cf283023f55abd3484aa65be68",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-05T13:18:39.689Z",
+      "upstreamCheckedAt": "2026-12-05T13:56:46.514Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "132dba95bd9ef62d3205ff944ab6855a927318f6",
-      "upstreamValidatedAt": "2026-10-01T06:29:26.560Z",
+      "upstreamValidatedCommit": "a9a11ca2404994cf283023f55abd3484aa65be68",
+      "upstreamValidatedAt": "2026-12-05T13:56:46.514Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "8e0935d73d558887c0bb717208679378d3597c93099e734838c032720bd71b33",
-      "versionUpdatedAt": "2026-09-30T13:23:15.671Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "33d078ceb77a12a9e60fc044b9c9a76d4baee93c3a332a598697b847516861f8",
+      "versionUpdatedAt": "2026-12-05T13:56:46.514Z",
+      "status": "Available"
     },
     {
       "id": "io.github.alexdont.tmux-helper",
