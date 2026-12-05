@@ -468592,8 +468592,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-01",
       "listedAt": "2026-12-01T15:19:59.564Z",
-      "listingValidatedCommit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
-      "listingValidatedAt": "2026-12-01T15:19:59.564Z",
+      "listingValidatedCommit": "1f9be0d0fcab98f58f1759ad934fa77256e6bde1",
+      "listingValidatedAt": "2026-12-05T15:33:45.001Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -468602,35 +468602,15 @@
         "pluginIds": [
           "io.github.muadzhdz.omamouse"
         ],
-        "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
-        "checkedAt": "2026-12-01T15:19:59.390Z",
+        "commit": "1f9be0d0fcab98f58f1759ad934fa77256e6bde1",
+        "checkedAt": "2026-12-05T15:33:45.001Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege"
+          "privilege",
+          "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "muadzhdz/omamouse",
-        "pluginIds": [
-          "io.github.muadzhdz.omamouse"
-        ],
-        "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T15:19:59.390Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-29T08:08:27.339Z",
-        "requestEventId": 37843265917,
-        "requestedAt": "2026-12-01T15:06:33Z",
-        "reviewedAt": "2026-12-01T15:19:59.390Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.muadzhdz.omamouse": {
@@ -468646,7 +468626,74 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "muadzhdz/omamouse",
+        "pluginIds": [
+          "io.github.muadzhdz.omamouse"
+        ],
+        "commit": "1f9be0d0fcab98f58f1759ad934fa77256e6bde1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:33:45.001Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T12:14:12.065Z",
+        "requestEventId": 38322484360,
+        "requestedAt": "2026-12-05T15:02:57Z",
+        "reviewedAt": "2026-12-05T15:33:45.001Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+          "validatedAt": "2026-12-01T15:19:59.564Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T15:33:45.001Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "muadzhdz/omamouse",
+            "pluginIds": [
+              "io.github.muadzhdz.omamouse"
+            ],
+            "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+            "checkedAt": "2026-12-01T15:19:59.390Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "muadzhdz/omamouse",
+            "pluginIds": [
+              "io.github.muadzhdz.omamouse"
+            ],
+            "commit": "cea5d9deeefed9b24cc9e543bf94f6fdf0640195",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T15:19:59.390Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-29T08:08:27.339Z",
+            "requestEventId": 37843265917,
+            "requestedAt": "2026-12-01T15:06:33Z",
+            "reviewedAt": "2026-12-01T15:19:59.390Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/VivatVibe/omarchy-catbatt",
