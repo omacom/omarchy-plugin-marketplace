@@ -430003,8 +430003,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-11",
       "listedAt": "2026-11-11T16:25:48.173Z",
-      "listingValidatedCommit": "ada675218cc1261c54932a2c1a14028be87aac86",
-      "listingValidatedAt": "2026-11-11T16:25:48.173Z",
+      "listingValidatedCommit": "0ac592dca64f80bbd0cd0087a5d86c39ae3a90d8",
+      "listingValidatedAt": "2026-12-05T21:22:11.178Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -430013,8 +430013,8 @@
         "pluginIds": [
           "h3man.jarvis"
         ],
-        "commit": "ada675218cc1261c54932a2c1a14028be87aac86",
-        "checkedAt": "2026-11-11T16:25:48.019Z",
+        "commit": "0ac592dca64f80bbd0cd0087a5d86c39ae3a90d8",
+        "checkedAt": "2026-12-05T21:22:11.178Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -430025,31 +430025,6 @@
           "installer",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "robindoris/omajarv",
-        "pluginIds": [
-          "h3man.jarvis"
-        ],
-        "commit": "ada675218cc1261c54932a2c1a14028be87aac86",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-11T16:25:48.019Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-11T16:19:58.576Z",
-        "requestEventId": 35819343045,
-        "requestedAt": "2026-11-11T16:25:03Z",
-        "reviewedAt": "2026-11-11T16:25:48.019Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "h3man.jarvis": {
@@ -430065,7 +430040,85 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "robindoris/omajarv",
+        "pluginIds": [
+          "h3man.jarvis"
+        ],
+        "commit": "0ac592dca64f80bbd0cd0087a5d86c39ae3a90d8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T21:22:11.178Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:10:41.942Z",
+        "requestEventId": 38343515232,
+        "requestedAt": "2026-12-05T21:13:16Z",
+        "reviewedAt": "2026-12-05T21:22:11.178Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ada675218cc1261c54932a2c1a14028be87aac86",
+          "validatedAt": "2026-11-11T16:25:48.173Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T21:22:11.178Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "robindoris/omajarv",
+            "pluginIds": [
+              "h3man.jarvis"
+            ],
+            "commit": "ada675218cc1261c54932a2c1a14028be87aac86",
+            "checkedAt": "2026-11-11T16:25:48.019Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "robindoris/omajarv",
+            "pluginIds": [
+              "h3man.jarvis"
+            ],
+            "commit": "ada675218cc1261c54932a2c1a14028be87aac86",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-11T16:25:48.019Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-11T16:19:58.576Z",
+            "requestEventId": 35819343045,
+            "requestedAt": "2026-11-11T16:25:03Z",
+            "reviewedAt": "2026-11-11T16:25:48.019Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/thebenwalther/drivescope",
