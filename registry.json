@@ -399604,8 +399604,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-27",
       "listedAt": "2026-10-27T23:10:58.033Z",
-      "listingValidatedCommit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
-      "listingValidatedAt": "2026-10-27T23:10:58.033Z",
+      "listingValidatedCommit": "08806259811a82757152ab50e7a0643b0dfaf8a2",
+      "listingValidatedAt": "2026-12-05T21:38:03.218Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -399614,8 +399614,8 @@
         "pluginIds": [
           "dpetrariu.omafin"
         ],
-        "commit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
-        "checkedAt": "2026-10-27T23:10:57.942Z",
+        "commit": "08806259811a82757152ab50e7a0643b0dfaf8a2",
+        "checkedAt": "2026-12-05T21:38:03.218Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -399625,30 +399625,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dpetrariu/omafin",
-        "pluginIds": [
-          "dpetrariu.omafin"
-        ],
-        "commit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-27T23:10:57.942Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-27T20:55:19.289Z",
-        "requestEventId": 34419654546,
-        "requestedAt": "2026-10-27T22:40:12Z",
-        "reviewedAt": "2026-10-27T23:10:57.942Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "dpetrariu.omafin": {
@@ -399660,7 +399636,82 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dpetrariu/omafin",
+        "pluginIds": [
+          "dpetrariu.omafin"
+        ],
+        "commit": "08806259811a82757152ab50e7a0643b0dfaf8a2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T21:38:03.218Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:34:32.254Z",
+        "requestEventId": 38344860017,
+        "requestedAt": "2026-12-05T21:37:30Z",
+        "reviewedAt": "2026-12-05T21:38:03.218Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
+          "validatedAt": "2026-10-27T23:10:58.033Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T21:38:03.218Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dpetrariu/omafin",
+            "pluginIds": [
+              "dpetrariu.omafin"
+            ],
+            "commit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
+            "checkedAt": "2026-10-27T23:10:57.942Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dpetrariu/omafin",
+            "pluginIds": [
+              "dpetrariu.omafin"
+            ],
+            "commit": "39eb684b23572a0a360ae8a59e1b5af535bc390b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-27T23:10:57.942Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-27T20:55:19.289Z",
+            "requestEventId": 34419654546,
+            "requestedAt": "2026-10-27T22:40:12Z",
+            "reviewedAt": "2026-10-27T23:10:57.942Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/avillagran/omarchy-mailbox",
