@@ -476764,8 +476764,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-05",
       "listedAt": "2026-12-05T07:52:15.113Z",
-      "listingValidatedCommit": "ca903aebefd9f538de23df480ac87f271d45c792",
-      "listingValidatedAt": "2026-12-05T15:32:19.282Z",
+      "listingValidatedCommit": "39d2cb8a3549748071536f3edcf3c1c42804fb8e",
+      "listingValidatedAt": "2026-12-05T16:50:33.888Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -476774,8 +476774,8 @@
         "pluginIds": [
           "io.github.ratandeepbansal.speakup"
         ],
-        "commit": "ca903aebefd9f538de23df480ac87f271d45c792",
-        "checkedAt": "2026-12-05T15:32:19.282Z",
+        "commit": "39d2cb8a3549748071536f3edcf3c1c42804fb8e",
+        "checkedAt": "2026-12-05T16:50:33.888Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -476798,28 +476798,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ratandeepbansal/speakup",
-        "pluginIds": [
-          "io.github.ratandeepbansal.speakup"
-        ],
-        "commit": "ca903aebefd9f538de23df480ac87f271d45c792",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T15:32:19.282Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T12:35:47.870Z",
-        "requestEventId": 38322463487,
-        "requestedAt": "2026-12-05T15:02:36Z",
-        "reviewedAt": "2026-12-05T15:32:19.282Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -476868,8 +476846,75 @@
             "reviewedAt": "2026-12-05T07:52:14.947Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "ca903aebefd9f538de23df480ac87f271d45c792",
+          "validatedAt": "2026-12-05T15:32:19.282Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T16:50:33.888Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ratandeepbansal/speakup",
+            "pluginIds": [
+              "io.github.ratandeepbansal.speakup"
+            ],
+            "commit": "ca903aebefd9f538de23df480ac87f271d45c792",
+            "checkedAt": "2026-12-05T15:32:19.282Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ratandeepbansal/speakup",
+            "pluginIds": [
+              "io.github.ratandeepbansal.speakup"
+            ],
+            "commit": "ca903aebefd9f538de23df480ac87f271d45c792",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T15:32:19.282Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T12:35:47.870Z",
+            "requestEventId": 38322463487,
+            "requestedAt": "2026-12-05T15:02:36Z",
+            "reviewedAt": "2026-12-05T15:32:19.282Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ratandeepbansal/speakup",
+        "pluginIds": [
+          "io.github.ratandeepbansal.speakup"
+        ],
+        "commit": "39d2cb8a3549748071536f3edcf3c1c42804fb8e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:50:33.888Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:58:33.582Z",
+        "requestEventId": 38328118723,
+        "requestedAt": "2026-12-05T16:44:37Z",
+        "reviewedAt": "2026-12-05T16:50:33.888Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/ipkalid/omarchy-dev-ports",
