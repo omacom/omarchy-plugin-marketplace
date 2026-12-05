@@ -476111,6 +476111,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/CatalinGB/omarchy-filen",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T15:41:28.424Z",
+      "listingValidatedCommit": "b97b62d097f732d492775035f757fb92c33e23d7",
+      "listingValidatedAt": "2026-12-05T15:41:28.424Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "catalingb/omarchy-filen",
+        "pluginIds": [
+          "io.github.catalingb.filen"
+        ],
+        "commit": "b97b62d097f732d492775035f757fb92c33e23d7",
+        "checkedAt": "2026-12-05T15:41:28.203Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "catalingb/omarchy-filen",
+        "pluginIds": [
+          "io.github.catalingb.filen"
+        ],
+        "commit": "b97b62d097f732d492775035f757fb92c33e23d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:41:28.203Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:15:51.544Z",
+        "requestEventId": 38323716257,
+        "requestedAt": "2026-12-05T15:25:22Z",
+        "reviewedAt": "2026-12-05T15:41:28.203Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.catalingb.filen": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
