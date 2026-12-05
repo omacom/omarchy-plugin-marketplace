@@ -478836,6 +478836,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jhomudev/omonkey-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T17:59:04.709Z",
+      "listingValidatedCommit": "c899f201725ebf39fe4fe616205c9f771f0e9eeb",
+      "listingValidatedAt": "2026-12-05T17:59:04.709Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jhomudev/omonkey-plugin",
+        "pluginIds": [
+          "local.omonkey"
+        ],
+        "commit": "c899f201725ebf39fe4fe616205c9f771f0e9eeb",
+        "checkedAt": "2026-12-05T17:59:04.525Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jhomudev/omonkey-plugin",
+        "pluginIds": [
+          "local.omonkey"
+        ],
+        "commit": "c899f201725ebf39fe4fe616205c9f771f0e9eeb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T17:59:04.525Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T17:23:00.027Z",
+        "requestEventId": 38331494385,
+        "requestedAt": "2026-12-05T17:41:56Z",
+        "reviewedAt": "2026-12-05T17:59:04.525Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "local.omonkey": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
