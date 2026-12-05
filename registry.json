@@ -354919,8 +354919,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-11",
       "listedAt": "2026-10-11T16:56:25.451Z",
-      "listingValidatedCommit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
-      "listingValidatedAt": "2026-10-11T16:56:25.451Z",
+      "listingValidatedCommit": "e6c782cc61a9b16be425a5e77d2ee487be7d152d",
+      "listingValidatedAt": "2026-12-05T18:40:04.384Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -354929,8 +354929,8 @@
         "pluginIds": [
           "slipsknuten.caster"
         ],
-        "commit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
-        "checkedAt": "2026-10-11T16:56:25.339Z",
+        "commit": "e6c782cc61a9b16be425a5e77d2ee487be7d152d",
+        "checkedAt": "2026-12-05T18:40:04.384Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -354938,28 +354938,6 @@
           "remote-build",
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "slipsknuten/omarchy-caster",
-        "pluginIds": [
-          "slipsknuten.caster"
-        ],
-        "commit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-11T16:56:25.339Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-11T16:47:40.044Z",
-        "requestEventId": 32994650409,
-        "requestedAt": "2026-10-11T16:55:55Z",
-        "reviewedAt": "2026-10-11T16:56:25.339Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "slipsknuten.caster": {
@@ -354975,7 +354953,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "slipsknuten/omarchy-caster",
+        "pluginIds": [
+          "slipsknuten.caster"
+        ],
+        "commit": "e6c782cc61a9b16be425a5e77d2ee487be7d152d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T18:40:04.384Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T18:19:32.706Z",
+        "requestEventId": 38334196954,
+        "requestedAt": "2026-12-05T18:23:56Z",
+        "reviewedAt": "2026-12-05T18:40:04.384Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
+          "validatedAt": "2026-10-11T16:56:25.451Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T18:40:04.384Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "slipsknuten/omarchy-caster",
+            "pluginIds": [
+              "slipsknuten.caster"
+            ],
+            "commit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
+            "checkedAt": "2026-10-11T16:56:25.339Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "slipsknuten/omarchy-caster",
+            "pluginIds": [
+              "slipsknuten.caster"
+            ],
+            "commit": "70bcd140e3f2d6695107e39a8622484fdab38ccc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-11T16:56:25.339Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-11T16:47:40.044Z",
+            "requestEventId": 32994650409,
+            "requestedAt": "2026-10-11T16:55:55Z",
+            "reviewedAt": "2026-10-11T16:56:25.339Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/depletionmode/omarchy-semsearch",
