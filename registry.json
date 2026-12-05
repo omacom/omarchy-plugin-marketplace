@@ -437506,8 +437506,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-16",
       "listedAt": "2026-11-16T19:36:08.120Z",
-      "listingValidatedCommit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
-      "listingValidatedAt": "2026-11-16T19:36:08.120Z",
+      "listingValidatedCommit": "b047bf69c37a7117556f603740d18e5a633ade0b",
+      "listingValidatedAt": "2026-12-05T15:19:43.197Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -437516,37 +437516,14 @@
         "pluginIds": [
           "owee.weather"
         ],
-        "commit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
-        "checkedAt": "2026-11-16T19:36:07.974Z",
+        "commit": "b047bf69c37a7117556f603740d18e5a633ade0b",
+        "checkedAt": "2026-12-05T15:19:43.197Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "plapie690/omarchy-owee",
-        "pluginIds": [
-          "owee.weather"
-        ],
-        "commit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-16T19:36:07.974Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-16T16:52:08.200Z",
-        "requestEventId": 36318658051,
-        "requestedAt": "2026-11-16T19:35:16Z",
-        "reviewedAt": "2026-11-16T19:36:07.974Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "owee.weather": {
@@ -437557,7 +437534,75 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "plapie690/omarchy-owee",
+        "pluginIds": [
+          "owee.weather"
+        ],
+        "commit": "b047bf69c37a7117556f603740d18e5a633ade0b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T15:19:43.197Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T10:41:49.400Z",
+        "requestEventId": 38321945572,
+        "requestedAt": "2026-12-05T14:52:58Z",
+        "reviewedAt": "2026-12-05T15:19:43.197Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
+          "validatedAt": "2026-11-16T19:36:08.120Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T15:19:43.197Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "plapie690/omarchy-owee",
+            "pluginIds": [
+              "owee.weather"
+            ],
+            "commit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
+            "checkedAt": "2026-11-16T19:36:07.974Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "plapie690/omarchy-owee",
+            "pluginIds": [
+              "owee.weather"
+            ],
+            "commit": "0cf3925676739c3dd9fe5d0c78ceec87feacc0e3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-16T19:36:07.974Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-16T16:52:08.200Z",
+            "requestEventId": 36318658051,
+            "requestedAt": "2026-11-16T19:35:16Z",
+            "reviewedAt": "2026-11-16T19:36:07.974Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/aesthytik/omarchy-touchbar-dictate",
