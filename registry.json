@@ -477898,6 +477898,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jvdp11/omarchy-privacy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T17:11:58.173Z",
+      "listingValidatedCommit": "a5eea7ca85129a4412fba35e612b989be7b08a02",
+      "listingValidatedAt": "2026-12-05T17:11:58.173Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jvdp11/omarchy-privacy",
+        "pluginIds": [
+          "jvdp.privacy"
+        ],
+        "commit": "a5eea7ca85129a4412fba35e612b989be7b08a02",
+        "checkedAt": "2026-12-05T17:11:57.955Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "jvdp.privacy": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "security",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
