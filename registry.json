@@ -273487,8 +273487,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T14:47:53.324Z",
-      "listingValidatedCommit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
-      "listingValidatedAt": "2026-10-26T09:57:31.524Z",
+      "listingValidatedCommit": "fbc39911b51116381c64fd880ae51835a3199144",
+      "listingValidatedAt": "2026-12-05T15:29:06.890Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -273497,15 +273497,14 @@
         "pluginIds": [
           "io.github.szlukabence.omarchy-dock"
         ],
-        "commit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
-        "checkedAt": "2026-10-26T09:57:31.524Z",
+        "commit": "fbc39911b51116381c64fd880ae51835a3199144",
+        "checkedAt": "2026-12-05T15:29:06.890Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
-          "package-manager",
-          "installer"
+          "package-manager"
         ]
       },
       "plugins": {
@@ -273711,6 +273710,53 @@
             "reviewedAt": "2026-10-07T22:04:18.310Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
+          "validatedAt": "2026-10-26T09:57:31.524Z",
+          "branch": "master",
+          "supersededAt": "2026-12-05T15:29:06.890Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "szlukabence/omarchy-dock",
+            "pluginIds": [
+              "io.github.szlukabence.omarchy-dock"
+            ],
+            "commit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
+            "checkedAt": "2026-10-26T09:57:31.524Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "szlukabence/omarchy-dock",
+            "pluginIds": [
+              "io.github.szlukabence.omarchy-dock"
+            ],
+            "commit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T09:57:31.524Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-22T17:02:06.585Z",
+            "requestEventId": 34245277300,
+            "requestedAt": "2026-10-26T09:54:47Z",
+            "reviewedAt": "2026-10-26T09:57:31.524Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -273719,21 +273765,20 @@
         "pluginIds": [
           "io.github.szlukabence.omarchy-dock"
         ],
-        "commit": "7ea3b111ef423225c27a344ea31bc585fd64b1db",
+        "commit": "fbc39911b51116381c64fd880ae51835a3199144",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T09:57:31.524Z",
+        "baselineCheckedAt": "2026-12-05T15:29:06.890Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege",
-          "package-manager",
-          "installer"
+          "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-22T17:02:06.585Z",
-        "requestEventId": 34245277300,
-        "requestedAt": "2026-10-26T09:54:47Z",
-        "reviewedAt": "2026-10-26T09:57:31.524Z",
+        "reviewedBaselineCheckedAt": "2026-12-05T12:39:20.512Z",
+        "requestEventId": 38322430125,
+        "requestedAt": "2026-12-05T15:02:01Z",
+        "reviewedAt": "2026-12-05T15:29:06.890Z",
         "reviewer": "HANCORE-linux"
       }
     },
