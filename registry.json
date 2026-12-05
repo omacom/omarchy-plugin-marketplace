@@ -479439,8 +479439,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-05",
       "listedAt": "2026-12-05T16:04:04.058Z",
-      "listingValidatedCommit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
-      "listingValidatedAt": "2026-12-05T16:04:04.058Z",
+      "listingValidatedCommit": "8e57fb2471d1135db8ef7fc6f88c1f5f396a3c35",
+      "listingValidatedAt": "2026-12-05T20:55:47.530Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -479449,41 +479449,17 @@
         "pluginIds": [
           "io.github.maxwelhoener.omarchy-voice"
         ],
-        "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
-        "checkedAt": "2026-12-05T16:04:03.874Z",
+        "commit": "8e57fb2471d1135db8ef7fc6f88c1f5f396a3c35",
+        "checkedAt": "2026-12-05T20:55:47.530Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege",
-          "package-manager",
           "service-management",
-          "installer"
+          "privilege",
+          "installer",
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "maxwelhoener/omarchy-voice",
-        "pluginIds": [
-          "io.github.maxwelhoener.omarchy-voice"
-        ],
-        "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T16:04:03.874Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T15:38:07.308Z",
-        "requestEventId": 38324824535,
-        "requestedAt": "2026-12-05T15:44:25Z",
-        "reviewedAt": "2026-12-05T16:04:03.874Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.maxwelhoener.omarchy-voice": {
@@ -479499,7 +479475,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maxwelhoener/omarchy-voice",
+        "pluginIds": [
+          "io.github.maxwelhoener.omarchy-voice"
+        ],
+        "commit": "8e57fb2471d1135db8ef7fc6f88c1f5f396a3c35",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T20:55:47.530Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T19:38:23.957Z",
+        "requestEventId": 38341804781,
+        "requestedAt": "2026-12-05T20:41:53Z",
+        "reviewedAt": "2026-12-05T20:55:47.530Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+          "validatedAt": "2026-12-05T16:04:04.058Z",
+          "branch": "master",
+          "supersededAt": "2026-12-05T20:55:47.530Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "maxwelhoener/omarchy-voice",
+            "pluginIds": [
+              "io.github.maxwelhoener.omarchy-voice"
+            ],
+            "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+            "checkedAt": "2026-12-05T16:04:03.874Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "maxwelhoener/omarchy-voice",
+            "pluginIds": [
+              "io.github.maxwelhoener.omarchy-voice"
+            ],
+            "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T16:04:03.874Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T15:38:07.308Z",
+            "requestEventId": 38324824535,
+            "requestedAt": "2026-12-05T15:44:25Z",
+            "reviewedAt": "2026-12-05T16:04:03.874Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/pphatdev/omac-dock",
