@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T06:48:28.689Z",
+  "generatedAt": "2026-12-05T07:27:23.050Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -445170,6 +445170,66 @@
       "upstreamValidatedAt": "2026-12-05T06:46:26.996Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "1005f6c7de904901b193b57a3427c24fcdfc0a06471de6e01c9000608bfa0254",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.riegojerey.dual-battery-power",
+      "name": "Dual Battery Power",
+      "description": "The Omarchy Power widget with each battery shown on its own, for dual-battery laptops like the ThinkPad T480",
+      "author": "riegojerey",
+      "version": "1.0.0",
+      "repo": "https://github.com/riegojerey/omarchy-dual-battery-power",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "e985dbcc70f21592f9db58ed4984d5bb8c67e40b",
+      "verificationCheckedAt": "2026-12-05T07:27:22.270Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T07:27:22.431Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/riegojerey/omarchy-dual-battery-power.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Hardware",
+      "tags": [
+        "bar",
+        "power-management",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-05T07:23:39Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "third-party-service-restricted"
+        ]
+      },
+      "accent": "violet",
+      "initials": "DB",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/10-riegojerey-omarchy-dual-battery-power-detail.webp",
+      "previewWidth": 560,
+      "previewHeight": 800,
+      "previewThumbnail": "assets/img/plugins/10-riegojerey-omarchy-dual-battery-power-card.webp",
+      "previewThumbnailWidth": 504,
+      "previewThumbnailHeight": 720,
+      "previewSourceWidth": 560,
+      "previewSourceHeight": 800,
+      "listingValidatedCommit": "e985dbcc70f21592f9db58ed4984d5bb8c67e40b",
+      "listingValidatedAt": "2026-12-05T07:27:22.431Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "e985dbcc70f21592f9db58ed4984d5bb8c67e40b",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-05T07:27:23.050Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "e985dbcc70f21592f9db58ed4984d5bb8c67e40b",
+      "upstreamValidatedAt": "2026-12-05T07:27:23.050Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "51653e95afe87f64b545d6c59ad2258941e53a7b00079eb8ad8ea57eae793051",
       "status": "Available"
     },
     {
