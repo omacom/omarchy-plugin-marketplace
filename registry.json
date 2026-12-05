@@ -474207,6 +474207,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/marselnenaj/omarchy-console",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T02:04:05.394Z",
+      "listingValidatedCommit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+      "listingValidatedAt": "2026-12-05T02:04:05.394Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "marselnenaj/omarchy-console",
+        "pluginIds": [
+          "io.github.marselnenaj.console-capture"
+        ],
+        "commit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+        "checkedAt": "2026-12-05T02:04:05.228Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "marselnenaj/omarchy-console",
+        "pluginIds": [
+          "io.github.marselnenaj.console-capture"
+        ],
+        "commit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T02:04:05.228Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T02:01:36.413Z",
+        "requestEventId": 38284444643,
+        "requestedAt": "2026-12-05T02:03:12Z",
+        "reviewedAt": "2026-12-05T02:04:05.228Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.marselnenaj.console-capture": {
+          "category": "Hardware",
+          "tags": [
+            "games",
+            "media",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [

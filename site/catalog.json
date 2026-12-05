@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:09:32.285Z",
+  "generatedAt": "2026-12-05T02:04:06.034Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -444810,6 +444810,74 @@
       "upstreamValidatedAt": "2026-12-05T00:50:52.985Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "67815cb5a544b3780f0fd72bd869857dd707419fad2663bb1e9af47819b169d2",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.marselnenaj.console-capture",
+      "name": "Console",
+      "description": "Play a console or any HDMI device through a capture card, in a low-latency window with sharpening and frame generation",
+      "author": "marselnenaj",
+      "version": "0.2.3",
+      "repo": "https://github.com/marselnenaj/omarchy-console",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+      "verificationCheckedAt": "2026-12-05T02:04:05.228Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-05T02:04:05.228Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T02:04:05.394Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/marselnenaj/omarchy-console.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Hardware",
+      "tags": [
+        "games",
+        "media",
+        "bar"
+      ],
+      "license": "MIT",
+      "stars": 1,
+      "repositoryUpdatedAt": "2026-12-05T01:59:56Z",
+      "repositoryRelease": {
+        "tag": "v0.2.3",
+        "url": "https://github.com/marselnenaj/omarchy-console/releases/tag/v0.2.3",
+        "publishedAt": "2026-12-05T01:59:56Z"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "cyan",
+      "initials": "C",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/11-marselnenaj-omarchy-console-detail.webp",
+      "previewWidth": 880,
+      "previewHeight": 902,
+      "previewThumbnail": "assets/img/plugins/11-marselnenaj-omarchy-console-card.webp",
+      "previewThumbnailWidth": 702,
+      "previewThumbnailHeight": 720,
+      "previewSourceWidth": 880,
+      "previewSourceHeight": 902,
+      "listingValidatedCommit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+      "listingValidatedAt": "2026-12-05T02:04:05.394Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-05T02:04:06.034Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "f4a7566fd7497bc0adf57f70ee53078d3b0408d4",
+      "upstreamValidatedAt": "2026-12-05T02:04:06.034Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "cac9669d88c09c3f015374e044b3adab32e601e75aabbbdec7a7fa96da62aa89",
       "status": "Available"
     },
     {
