@@ -477541,6 +477541,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/lipchanskiy/omarchy-zettel",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T16:56:08.736Z",
+      "listingValidatedCommit": "24df5a8f5f29c65d966edf00d311da10f42fb728",
+      "listingValidatedAt": "2026-12-05T16:56:08.736Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lipchanskiy/omarchy-zettel",
+        "pluginIds": [
+          "lipchanskiy.zettel"
+        ],
+        "commit": "24df5a8f5f29c65d966edf00d311da10f42fb728",
+        "checkedAt": "2026-12-05T16:56:08.593Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lipchanskiy/omarchy-zettel",
+        "pluginIds": [
+          "lipchanskiy.zettel"
+        ],
+        "commit": "24df5a8f5f29c65d966edf00d311da10f42fb728",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:56:08.593Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T16:39:59.542Z",
+        "requestEventId": 38328229517,
+        "requestedAt": "2026-12-05T16:46:49Z",
+        "reviewedAt": "2026-12-05T16:56:08.593Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "lipchanskiy.zettel": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
