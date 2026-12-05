@@ -475097,6 +475097,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jannyg/omarchy-netstats",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T12:02:19.531Z",
+      "listingValidatedCommit": "7f332c36303617335a17c3e625e0a119ef20b5f6",
+      "listingValidatedAt": "2026-12-05T12:02:19.531Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jannyg/omarchy-netstats",
+        "pluginIds": [
+          "jannyg.netstats"
+        ],
+        "commit": "7f332c36303617335a17c3e625e0a119ef20b5f6",
+        "checkedAt": "2026-12-05T12:02:19.343Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "jannyg.netstats": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "system",
+            "vpn"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
