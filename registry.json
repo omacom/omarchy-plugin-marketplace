@@ -480810,6 +480810,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Ralfs3glitis/omarchy-hyprimate",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T21:16:14.301Z",
+      "listingValidatedCommit": "67b31ccb56f55390392b57c85987210be253ffa8",
+      "listingValidatedAt": "2026-12-05T21:16:14.301Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ralfs3glitis/omarchy-hyprimate",
+        "pluginIds": [
+          "hyprimate"
+        ],
+        "commit": "67b31ccb56f55390392b57c85987210be253ffa8",
+        "checkedAt": "2026-12-05T21:16:14.121Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ralfs3glitis/omarchy-hyprimate",
+        "pluginIds": [
+          "hyprimate"
+        ],
+        "commit": "67b31ccb56f55390392b57c85987210be253ffa8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T21:16:14.121Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:06:50.221Z",
+        "requestEventId": 38343196649,
+        "requestedAt": "2026-12-05T21:07:44Z",
+        "reviewedAt": "2026-12-05T21:16:14.121Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "hyprimate": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
