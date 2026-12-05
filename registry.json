@@ -476838,6 +476838,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/pphatdev/omac-dock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T16:15:45.308Z",
+      "listingValidatedCommit": "5158e32e6a40a7c415f2b73475d28c7f0f0325c2",
+      "listingValidatedAt": "2026-12-05T16:15:45.308Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pphatdev/omac-dock",
+        "pluginIds": [
+          "pphat.omac-dock"
+        ],
+        "commit": "5158e32e6a40a7c415f2b73475d28c7f0f0325c2",
+        "checkedAt": "2026-12-05T16:15:45.067Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "pphat.omac-dock": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
