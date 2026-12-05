@@ -392932,8 +392932,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-26",
       "listedAt": "2026-10-26T00:46:42.976Z",
-      "listingValidatedCommit": "a683213025d945d5c749bd7e3061461af3abcbba",
-      "listingValidatedAt": "2026-10-27T20:00:59.106Z",
+      "listingValidatedCommit": "36f0c27c6f9e5756a226b3f0037173364e5ca1dc",
+      "listingValidatedAt": "2026-12-05T18:38:10.638Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -392942,8 +392942,8 @@
         "pluginIds": [
           "pixel-buds"
         ],
-        "commit": "a683213025d945d5c749bd7e3061461af3abcbba",
-        "checkedAt": "2026-10-27T20:00:59.106Z",
+        "commit": "36f0c27c6f9e5756a226b3f0037173364e5ca1dc",
+        "checkedAt": "2026-12-05T18:38:10.638Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -392966,28 +392966,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "techmandan/pixel-buds",
-        "pluginIds": [
-          "pixel-buds"
-        ],
-        "commit": "a683213025d945d5c749bd7e3061461af3abcbba",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-27T20:00:59.106Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-27T14:01:58.216Z",
-        "requestEventId": 34405357477,
-        "requestedAt": "2026-10-27T19:40:58Z",
-        "reviewedAt": "2026-10-27T20:00:59.106Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -393034,8 +393012,75 @@
             "reviewedAt": "2026-10-26T00:46:42.813Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "a683213025d945d5c749bd7e3061461af3abcbba",
+          "validatedAt": "2026-10-27T20:00:59.106Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T18:38:10.638Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "techmandan/pixel-buds",
+            "pluginIds": [
+              "pixel-buds"
+            ],
+            "commit": "a683213025d945d5c749bd7e3061461af3abcbba",
+            "checkedAt": "2026-10-27T20:00:59.106Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "techmandan/pixel-buds",
+            "pluginIds": [
+              "pixel-buds"
+            ],
+            "commit": "a683213025d945d5c749bd7e3061461af3abcbba",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-27T20:00:59.106Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-27T14:01:58.216Z",
+            "requestEventId": 34405357477,
+            "requestedAt": "2026-10-27T19:40:58Z",
+            "reviewedAt": "2026-10-27T20:00:59.106Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "techmandan/pixel-buds",
+        "pluginIds": [
+          "pixel-buds"
+        ],
+        "commit": "36f0c27c6f9e5756a226b3f0037173364e5ca1dc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T18:38:10.638Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T18:18:02.369Z",
+        "requestEventId": 38334043737,
+        "requestedAt": "2026-12-05T18:21:32Z",
+        "reviewedAt": "2026-12-05T18:38:10.638Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/jeremiahjohnston/omarchy-tempest",
