@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:19:16.626Z",
+  "generatedAt": "2026-12-05T18:21:29.213Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -395254,14 +395254,14 @@
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
       "verificationCommit": "697112ebcd95d7caab6b7560b0d4fc364da5459d",
-      "verificationCheckedAt": "2026-12-05T16:36:58.830Z",
+      "verificationCheckedAt": "2026-12-05T18:21:29.213Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T00:54:44.140Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/jagritvats/omarchy-dolly.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Productivity",
       "tags": [
         "media",
@@ -395302,7 +395302,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "40afa0e73691c2f56ed26dad385ee592573d51506f43f8b63bb15f223f0fdc9f",
       "versionUpdatedAt": "2026-12-03T03:47:24.560Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "jameydavis.led-hoops",
