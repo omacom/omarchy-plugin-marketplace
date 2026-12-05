@@ -149285,8 +149285,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-04",
       "listedAt": "2026-09-04T21:03:20.560Z",
-      "listingValidatedCommit": "92f55cfcefa11fe9a5dedee75301e7a44b72df2b",
-      "listingValidatedAt": "2026-09-04T21:03:20.560Z",
+      "listingValidatedCommit": "4e1a344fe67cf425073ab59e4b182ed76aa735b1",
+      "listingValidatedAt": "2026-12-05T16:26:01.575Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -149295,12 +149295,14 @@
         "pluginIds": [
           "io.github.this-is-npc.omapass"
         ],
-        "commit": "92f55cfcefa11fe9a5dedee75301e7a44b72df2b",
-        "checkedAt": "2026-09-04T21:03:20.497Z",
-        "outcome": "passed",
+        "commit": "4e1a344fe67cf425073ab59e4b182ed76aa735b1",
+        "checkedAt": "2026-12-05T16:26:01.575Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege"
+        ]
       },
       "plugins": {
         "io.github.this-is-npc.omapass": {
@@ -149312,7 +149314,50 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "this-is-npc/omapass",
+        "pluginIds": [
+          "io.github.this-is-npc.omapass"
+        ],
+        "commit": "4e1a344fe67cf425073ab59e4b182ed76aa735b1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:26:01.575Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:29:42.031Z",
+        "requestEventId": 38326386926,
+        "requestedAt": "2026-12-05T16:11:17Z",
+        "reviewedAt": "2026-12-05T16:26:01.575Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "92f55cfcefa11fe9a5dedee75301e7a44b72df2b",
+          "validatedAt": "2026-09-04T21:03:20.560Z",
+          "branch": "master",
+          "supersededAt": "2026-12-05T16:26:01.575Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "this-is-npc/omapass",
+            "pluginIds": [
+              "io.github.this-is-npc.omapass"
+            ],
+            "commit": "92f55cfcefa11fe9a5dedee75301e7a44b72df2b",
+            "checkedAt": "2026-09-04T21:03:20.497Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/LoupiBe/omarchy-widget-system-monitor",
