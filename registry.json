@@ -440737,8 +440737,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-16",
       "listedAt": "2026-11-16T18:03:25.956Z",
-      "listingValidatedCommit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
-      "listingValidatedAt": "2026-12-05T18:04:11.156Z",
+      "listingValidatedCommit": "582a6ae4ca061b48d7d3b9deea9ab3b389e00c7f",
+      "listingValidatedAt": "2026-12-05T21:55:21.497Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -440747,8 +440747,8 @@
         "pluginIds": [
           "peter.plugin-guard"
         ],
-        "commit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
-        "checkedAt": "2026-12-05T18:04:11.156Z",
+        "commit": "582a6ae4ca061b48d7d3b9deea9ab3b389e00c7f",
+        "checkedAt": "2026-12-05T21:55:21.497Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -440766,27 +440766,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "petervinter/omarchy-plugin-guard",
-        "pluginIds": [
-          "peter.plugin-guard"
-        ],
-        "commit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T18:04:11.156Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T17:46:28.991Z",
-        "requestEventId": 38332027560,
-        "requestedAt": "2026-12-05T17:49:42Z",
-        "reviewedAt": "2026-12-05T18:04:11.156Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -440831,8 +440810,72 @@
             "reviewedAt": "2026-11-16T18:03:25.813Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
+          "validatedAt": "2026-12-05T18:04:11.156Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T21:55:21.497Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "petervinter/omarchy-plugin-guard",
+            "pluginIds": [
+              "peter.plugin-guard"
+            ],
+            "commit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
+            "checkedAt": "2026-12-05T18:04:11.156Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "petervinter/omarchy-plugin-guard",
+            "pluginIds": [
+              "peter.plugin-guard"
+            ],
+            "commit": "25e815d1f2fc539daeb5b3010bfd0f7db2c06607",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T18:04:11.156Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T17:46:28.991Z",
+            "requestEventId": 38332027560,
+            "requestedAt": "2026-12-05T17:49:42Z",
+            "reviewedAt": "2026-12-05T18:04:11.156Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "petervinter/omarchy-plugin-guard",
+        "pluginIds": [
+          "peter.plugin-guard"
+        ],
+        "commit": "582a6ae4ca061b48d7d3b9deea9ab3b389e00c7f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T21:55:21.497Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T21:51:32.211Z",
+        "requestEventId": 38345811286,
+        "requestedAt": "2026-12-05T21:54:48Z",
+        "reviewedAt": "2026-12-05T21:55:21.497Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/goshi0/omarchy-pluto-tv",
