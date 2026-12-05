@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T00:46:13.325Z",
+  "generatedAt": "2026-12-05T00:50:52.985Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -444764,6 +444764,54 @@
       "upstreamValidatedAt": "2026-12-05T00:46:13.325Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "c4ab996a1ce6d8852f8d7491e46af56c152cc13d84e963256dbe9fccc6822b73",
+      "status": "Available"
+    },
+    {
+      "id": "sddamico.lumos",
+      "name": "Lumos",
+      "description": "Adjusts the laptop backlight to the ambient light sensor, dimmer after sunset, and learns from the brightness keys.",
+      "author": "sddamico",
+      "version": "1.0.0",
+      "repo": "https://github.com/sddamico/omarchy-lumos",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "62a5dadc8aff0006dbfe23639f21dfbbe8453eb8",
+      "verificationCheckedAt": "2026-12-05T00:50:51.914Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T00:50:52.117Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/sddamico/omarchy-lumos.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Hardware",
+      "tags": [
+        "system",
+        "power-management"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-05T00:36:16Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "coral",
+      "initials": "L",
+      "kind": "Service",
+      "listingValidatedCommit": "62a5dadc8aff0006dbfe23639f21dfbbe8453eb8",
+      "listingValidatedAt": "2026-12-05T00:50:52.117Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "62a5dadc8aff0006dbfe23639f21dfbbe8453eb8",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-05T00:50:52.985Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "62a5dadc8aff0006dbfe23639f21dfbbe8453eb8",
+      "upstreamValidatedAt": "2026-12-05T00:50:52.985Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "67815cb5a544b3780f0fd72bd869857dd707419fad2663bb1e9af47819b169d2",
       "status": "Available"
     },
     {
