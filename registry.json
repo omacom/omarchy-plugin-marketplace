@@ -476609,6 +476609,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/maxwelhoener/omarchy-voice",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T16:04:04.058Z",
+      "listingValidatedCommit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+      "listingValidatedAt": "2026-12-05T16:04:04.058Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "maxwelhoener/omarchy-voice",
+        "pluginIds": [
+          "io.github.maxwelhoener.omarchy-voice"
+        ],
+        "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+        "checkedAt": "2026-12-05T16:04:03.874Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maxwelhoener/omarchy-voice",
+        "pluginIds": [
+          "io.github.maxwelhoener.omarchy-voice"
+        ],
+        "commit": "ea4944830d76e17b31be58c03373fa8ab6c0c5c1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:04:03.874Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:38:07.308Z",
+        "requestEventId": 38324824535,
+        "requestedAt": "2026-12-05T15:44:25Z",
+        "reviewedAt": "2026-12-05T16:04:03.874Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.maxwelhoener.omarchy-voice": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
