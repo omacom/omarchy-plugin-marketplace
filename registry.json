@@ -472509,8 +472509,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-03",
       "listedAt": "2026-12-03T16:43:28.946Z",
-      "listingValidatedCommit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
-      "listingValidatedAt": "2026-12-04T00:15:45.407Z",
+      "listingValidatedCommit": "d3329a9500cbf1962cf6825959aae291eabc9f49",
+      "listingValidatedAt": "2026-12-05T16:54:20.173Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -472519,8 +472519,8 @@
         "pluginIds": [
           "insomniarox.trance"
         ],
-        "commit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
-        "checkedAt": "2026-12-04T00:15:45.407Z",
+        "commit": "d3329a9500cbf1962cf6825959aae291eabc9f49",
+        "checkedAt": "2026-12-05T16:54:20.173Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -472543,28 +472543,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "insomniarox/omarchy-trance",
-        "pluginIds": [
-          "insomniarox.trance"
-        ],
-        "commit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-04T00:15:45.407Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-03T20:10:57.251Z",
-        "requestEventId": 38156753860,
-        "requestedAt": "2026-12-04T00:14:49Z",
-        "reviewedAt": "2026-12-04T00:15:45.407Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -472611,8 +472589,75 @@
             "reviewedAt": "2026-12-03T16:43:28.740Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
+          "validatedAt": "2026-12-04T00:15:45.407Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T16:54:20.173Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "insomniarox/omarchy-trance",
+            "pluginIds": [
+              "insomniarox.trance"
+            ],
+            "commit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
+            "checkedAt": "2026-12-04T00:15:45.407Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "insomniarox/omarchy-trance",
+            "pluginIds": [
+              "insomniarox.trance"
+            ],
+            "commit": "6798972efda0f9b90bbfcbb990aad2076348d05d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-04T00:15:45.407Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-03T20:10:57.251Z",
+            "requestEventId": 38156753860,
+            "requestedAt": "2026-12-04T00:14:49Z",
+            "reviewedAt": "2026-12-04T00:15:45.407Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "insomniarox/omarchy-trance",
+        "pluginIds": [
+          "insomniarox.trance"
+        ],
+        "commit": "d3329a9500cbf1962cf6825959aae291eabc9f49",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:54:20.173Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:52:31.676Z",
+        "requestEventId": 38328219436,
+        "requestedAt": "2026-12-05T16:46:37Z",
+        "reviewedAt": "2026-12-05T16:54:20.173Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/fdzx816git/omarchy-bluetooth-pairing",
