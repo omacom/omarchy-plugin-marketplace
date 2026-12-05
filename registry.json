@@ -444819,8 +444819,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T01:08:07.618Z",
-      "listingValidatedCommit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
-      "listingValidatedAt": "2026-12-02T07:55:26.534Z",
+      "listingValidatedCommit": "21168e609b5d5e8d3bbff1eec491031eadf57279",
+      "listingValidatedAt": "2026-12-05T17:23:03.756Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -444829,17 +444829,12 @@
         "pluginIds": [
           "aria"
         ],
-        "commit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
-        "checkedAt": "2026-12-02T07:55:26.534Z",
-        "outcome": "review-required",
+        "commit": "21168e609b5d5e8d3bbff1eec491031eadf57279",
+        "checkedAt": "2026-12-05T17:23:03.756Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer",
-          "privilege",
-          "package-manager"
-        ]
+        "capabilities": []
       },
       "plugins": {
         "aria": {
@@ -444855,30 +444850,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "greasydann/aria",
-        "pluginIds": [
-          "aria"
-        ],
-        "commit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-02T07:55:26.534Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-02T07:51:40.506Z",
-        "requestEventId": 37930335804,
-        "requestedAt": "2026-12-02T07:54:54Z",
-        "reviewedAt": "2026-12-02T07:55:26.534Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -444927,6 +444898,55 @@
             "requestEventId": 36719500586,
             "requestedAt": "2026-11-20T01:07:33Z",
             "reviewedAt": "2026-11-20T01:08:07.454Z",
+            "reviewer": "HANCORE-linux"
+          }
+        },
+        {
+          "commit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
+          "validatedAt": "2026-12-02T07:55:26.534Z",
+          "branch": "main",
+          "supersededAt": "2026-12-05T17:23:03.756Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "greasydann/aria",
+            "pluginIds": [
+              "aria"
+            ],
+            "commit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
+            "checkedAt": "2026-12-02T07:55:26.534Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "greasydann/aria",
+            "pluginIds": [
+              "aria"
+            ],
+            "commit": "6d49d82d4a8cbfe994d4f928b6a44308f85e32f5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-02T07:55:26.534Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-02T07:51:40.506Z",
+            "requestEventId": 37930335804,
+            "requestedAt": "2026-12-02T07:54:54Z",
+            "reviewedAt": "2026-12-02T07:55:26.534Z",
             "reviewer": "HANCORE-linux"
           }
         }
