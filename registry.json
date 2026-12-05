@@ -432621,8 +432621,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-13",
       "listedAt": "2026-11-13T22:31:10.256Z",
-      "listingValidatedCommit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
-      "listingValidatedAt": "2026-11-13T22:31:10.256Z",
+      "listingValidatedCommit": "3f1fdf1e8791aa7e7ef9c9045ed45f896a294e87",
+      "listingValidatedAt": "2026-12-05T16:09:28.841Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -432631,8 +432631,8 @@
         "pluginIds": [
           "flugheim.futo-notes"
         ],
-        "commit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
-        "checkedAt": "2026-11-13T22:31:10.055Z",
+        "commit": "3f1fdf1e8791aa7e7ef9c9045ed45f896a294e87",
+        "checkedAt": "2026-12-05T16:09:28.841Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -432640,28 +432640,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "flugheim/omarchy-futo-notes-plugin",
-        "pluginIds": [
-          "flugheim.futo-notes"
-        ],
-        "commit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-13T22:31:10.055Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-13T21:22:37.557Z",
-        "requestEventId": 36079986252,
-        "requestedAt": "2026-11-13T22:23:13Z",
-        "reviewedAt": "2026-11-13T22:31:10.055Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "flugheim.futo-notes": {
@@ -432677,7 +432655,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "flugheim/omarchy-futo-notes-plugin",
+        "pluginIds": [
+          "flugheim.futo-notes"
+        ],
+        "commit": "3f1fdf1e8791aa7e7ef9c9045ed45f896a294e87",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T16:09:28.841Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T15:24:08.379Z",
+        "requestEventId": 38325334931,
+        "requestedAt": "2026-12-05T15:53:16Z",
+        "reviewedAt": "2026-12-05T16:09:28.841Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
+          "validatedAt": "2026-11-13T22:31:10.256Z",
+          "branch": "master",
+          "supersededAt": "2026-12-05T16:09:28.841Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "flugheim/omarchy-futo-notes-plugin",
+            "pluginIds": [
+              "flugheim.futo-notes"
+            ],
+            "commit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
+            "checkedAt": "2026-11-13T22:31:10.055Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "flugheim/omarchy-futo-notes-plugin",
+            "pluginIds": [
+              "flugheim.futo-notes"
+            ],
+            "commit": "2736cf77348400df9ec7d34c507f8afbedbd3f7f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-13T22:31:10.055Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-13T21:22:37.557Z",
+            "requestEventId": 36079986252,
+            "requestedAt": "2026-11-13T22:23:13Z",
+            "reviewedAt": "2026-11-13T22:31:10.055Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/lorenzo-vecchio/omarchy-github-repos",
