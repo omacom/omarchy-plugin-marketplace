@@ -479878,6 +479878,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/xavanish/finarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-05",
+      "listedAt": "2026-12-05T20:06:08.361Z",
+      "listingValidatedCommit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+      "listingValidatedAt": "2026-12-05T20:06:08.361Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xavanish/finarchy",
+        "pluginIds": [
+          "io.github.xavanish.finarchy"
+        ],
+        "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+        "checkedAt": "2026-12-05T20:06:08.190Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xavanish/finarchy",
+        "pluginIds": [
+          "io.github.xavanish.finarchy"
+        ],
+        "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-05T20:06:08.190Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-05T20:04:34.762Z",
+        "requestEventId": 38339790964,
+        "requestedAt": "2026-12-05T20:05:32Z",
+        "reviewedAt": "2026-12-05T20:06:08.190Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xavanish.finarchy": {
+          "category": "Desktop",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
