@@ -483302,6 +483302,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/stovness/holdmic-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T09:58:37.355Z",
+      "listingValidatedCommit": "814cd94f6c45d309a22f2b6ede21b0bf745bbee2",
+      "listingValidatedAt": "2026-12-06T09:58:37.355Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "stovness/holdmic-omarchy",
+        "pluginIds": [
+          "uk.stov.holdmic"
+        ],
+        "commit": "814cd94f6c45d309a22f2b6ede21b0bf745bbee2",
+        "checkedAt": "2026-12-06T09:58:37.167Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "uk.stov.holdmic": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
