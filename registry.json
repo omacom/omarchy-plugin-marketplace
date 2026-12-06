@@ -305960,8 +305960,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T01:25:03.404Z",
-      "listingValidatedCommit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
-      "listingValidatedAt": "2026-10-02T01:25:03.404Z",
+      "listingValidatedCommit": "238c1b15a18f56154e38ac236f08624efcdcbad6",
+      "listingValidatedAt": "2026-12-06T00:57:20.096Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -305970,41 +305970,15 @@
         "pluginIds": [
           "najmalzorqah.video-downloader-ultra"
         ],
-        "commit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
-        "checkedAt": "2026-10-02T01:25:03.292Z",
+        "commit": "238c1b15a18f56154e38ac236f08624efcdcbad6",
+        "checkedAt": "2026-12-06T00:57:20.095Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer",
-          "privilege",
-          "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "najmalzorqah/video-downloader-ultra",
-        "pluginIds": [
-          "najmalzorqah.video-downloader-ultra"
-        ],
-        "commit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T01:25:03.292Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T23:31:22.809Z",
-        "requestEventId": 32300467569,
-        "requestedAt": "2026-10-02T00:57:17Z",
-        "reviewedAt": "2026-10-02T01:25:03.292Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "najmalzorqah.video-downloader-ultra": {
@@ -306020,7 +305994,80 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "najmalzorqah/video-downloader-ultra",
+        "pluginIds": [
+          "najmalzorqah.video-downloader-ultra"
+        ],
+        "commit": "238c1b15a18f56154e38ac236f08624efcdcbad6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T00:57:20.095Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T00:53:36.434Z",
+        "requestEventId": 38355222975,
+        "requestedAt": "2026-12-06T00:55:50Z",
+        "reviewedAt": "2026-12-06T00:57:20.096Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
+          "validatedAt": "2026-10-02T01:25:03.404Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T00:57:20.096Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "najmalzorqah/video-downloader-ultra",
+            "pluginIds": [
+              "najmalzorqah.video-downloader-ultra"
+            ],
+            "commit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
+            "checkedAt": "2026-10-02T01:25:03.292Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "najmalzorqah/video-downloader-ultra",
+            "pluginIds": [
+              "najmalzorqah.video-downloader-ultra"
+            ],
+            "commit": "a48910b5b1998e027bf3e02d5df4b2412866ccf4",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T01:25:03.292Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-01T23:31:22.809Z",
+            "requestEventId": 32300467569,
+            "requestedAt": "2026-10-02T00:57:17Z",
+            "reviewedAt": "2026-10-02T01:25:03.292Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tempest-chaoscreator/omaflow",
