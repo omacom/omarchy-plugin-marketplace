@@ -470251,8 +470251,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-30",
       "listedAt": "2026-11-30T22:12:27.018Z",
-      "listingValidatedCommit": "80851303cda6c08756ddaa060b0a572263dce56b",
-      "listingValidatedAt": "2026-11-30T22:12:27.018Z",
+      "listingValidatedCommit": "1d855244a8e4887ecf33d25f2fb4f438ae1f004c",
+      "listingValidatedAt": "2026-12-06T16:01:45.396Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -470261,8 +470261,8 @@
         "pluginIds": [
           "io.github.gsottnick.omaglobal"
         ],
-        "commit": "80851303cda6c08756ddaa060b0a572263dce56b",
-        "checkedAt": "2026-11-30T22:12:26.850Z",
+        "commit": "1d855244a8e4887ecf33d25f2fb4f438ae1f004c",
+        "checkedAt": "2026-12-06T16:01:45.396Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -470272,30 +470272,6 @@
           "installer",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "gsottnick/omaglobal",
-        "pluginIds": [
-          "io.github.gsottnick.omaglobal"
-        ],
-        "commit": "80851303cda6c08756ddaa060b0a572263dce56b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-30T22:12:26.850Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-08T14:51:50.426Z",
-        "requestEventId": 37756001501,
-        "requestedAt": "2026-11-30T22:07:44Z",
-        "reviewedAt": "2026-11-30T22:12:26.850Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.gsottnick.omaglobal": {
@@ -470310,7 +470286,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gsottnick/omaglobal",
+        "pluginIds": [
+          "io.github.gsottnick.omaglobal"
+        ],
+        "commit": "1d855244a8e4887ecf33d25f2fb4f438ae1f004c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T16:01:45.396Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T14:08:42.076Z",
+        "requestEventId": 38395950441,
+        "requestedAt": "2026-12-06T15:19:54Z",
+        "reviewedAt": "2026-12-06T16:01:45.396Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "80851303cda6c08756ddaa060b0a572263dce56b",
+          "validatedAt": "2026-11-30T22:12:27.018Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T16:01:45.396Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "gsottnick/omaglobal",
+            "pluginIds": [
+              "io.github.gsottnick.omaglobal"
+            ],
+            "commit": "80851303cda6c08756ddaa060b0a572263dce56b",
+            "checkedAt": "2026-11-30T22:12:26.850Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "gsottnick/omaglobal",
+            "pluginIds": [
+              "io.github.gsottnick.omaglobal"
+            ],
+            "commit": "80851303cda6c08756ddaa060b0a572263dce56b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-30T22:12:26.850Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-08T14:51:50.426Z",
+            "requestEventId": 37756001501,
+            "requestedAt": "2026-11-30T22:07:44Z",
+            "reviewedAt": "2026-11-30T22:12:26.850Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sterre-g/omarchy-kumonari-sky",
