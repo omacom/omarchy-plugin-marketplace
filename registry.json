@@ -481865,6 +481865,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/makso-tm/omarchy-stationeye",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T00:22:52.781Z",
+      "listingValidatedCommit": "15672ed33b05db129a2b73e315a92959f02bd4d8",
+      "listingValidatedAt": "2026-12-06T00:22:52.781Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "makso-tm/omarchy-stationeye",
+        "pluginIds": [
+          "io.github.makso-tm.stationeye"
+        ],
+        "commit": "15672ed33b05db129a2b73e315a92959f02bd4d8",
+        "checkedAt": "2026-12-06T00:22:52.546Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.makso-tm.stationeye": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "security",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
