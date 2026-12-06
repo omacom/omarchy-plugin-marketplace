@@ -468929,8 +468929,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-27",
       "listedAt": "2026-11-27T13:45:41.589Z",
-      "listingValidatedCommit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
-      "listingValidatedAt": "2026-11-27T13:45:41.589Z",
+      "listingValidatedCommit": "31e9ccb4d638d6284aba2385319cc9c6ea074dee",
+      "listingValidatedAt": "2026-12-06T19:00:12.087Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -468939,39 +468939,16 @@
         "pluginIds": [
           "ubruckhaus.settings-manager"
         ],
-        "commit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
-        "checkedAt": "2026-11-27T13:45:41.467Z",
+        "commit": "31e9ccb4d638d6284aba2385319cc9c6ea074dee",
+        "checkedAt": "2026-12-06T19:00:12.086Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
-          "package-manager",
-          "service-management"
+          "service-management",
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ubruckhaus/omarchy-settings-manager",
-        "pluginIds": [
-          "ubruckhaus.settings-manager"
-        ],
-        "commit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-27T13:45:41.467Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-27T04:31:39.132Z",
-        "requestEventId": 37475786279,
-        "requestedAt": "2026-11-27T13:45:09Z",
-        "reviewedAt": "2026-11-27T13:45:41.467Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "ubruckhaus.settings-manager": {
@@ -468983,7 +468960,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ubruckhaus/omarchy-settings-manager",
+        "pluginIds": [
+          "ubruckhaus.settings-manager"
+        ],
+        "commit": "31e9ccb4d638d6284aba2385319cc9c6ea074dee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T19:00:12.086Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T18:56:35.138Z",
+        "requestEventId": 38408181850,
+        "requestedAt": "2026-12-06T18:59:33Z",
+        "reviewedAt": "2026-12-06T19:00:12.087Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
+          "validatedAt": "2026-11-27T13:45:41.589Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T19:00:12.087Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ubruckhaus/omarchy-settings-manager",
+            "pluginIds": [
+              "ubruckhaus.settings-manager"
+            ],
+            "commit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
+            "checkedAt": "2026-11-27T13:45:41.467Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ubruckhaus/omarchy-settings-manager",
+            "pluginIds": [
+              "ubruckhaus.settings-manager"
+            ],
+            "commit": "c61661db016816ce145c5cebc5bc3887a9855ad5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-27T13:45:41.467Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-27T04:31:39.132Z",
+            "requestEventId": 37475786279,
+            "requestedAt": "2026-11-27T13:45:09Z",
+            "reviewedAt": "2026-11-27T13:45:41.467Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/MatyasHolba/omarchy-bandwidth-limiter",
