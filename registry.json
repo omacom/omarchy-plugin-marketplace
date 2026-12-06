@@ -453871,7 +453871,11 @@
             "quickshell",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "The wallet runs on monero-wallet-rpc from the Arch monero package, and also needs python, qrencode and wl-clipboard. The plugin never installs packages by itself. Install them once as described in the upstream README, before or after adding the plugin. Until they are installed, the panel shows what is missing."
+          }
         }
       }
     },
