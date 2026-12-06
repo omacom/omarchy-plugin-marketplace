@@ -482676,6 +482676,79 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/heartlandtechforge/omarchy-minispace",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T02:43:48.758Z",
+      "listingValidatedCommit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+      "listingValidatedAt": "2026-12-06T02:43:48.758Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "heartlandtechforge/omarchy-minispace",
+        "pluginIds": [
+          "heartlandtechforge.minispace"
+        ],
+        "commit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+        "checkedAt": "2026-12-06T02:43:48.587Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "heartlandtechforge/omarchy-minispace",
+        "pluginIds": [
+          "heartlandtechforge.minispace"
+        ],
+        "commit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T02:43:48.587Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T02:41:35.820Z",
+        "requestEventId": 38360194156,
+        "requestedAt": "2026-12-06T02:43:15Z",
+        "reviewedAt": "2026-12-06T02:43:48.587Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "heartlandtechforge.minispace": {
+          "category": "Hardware",
+          "tags": [
+            "power-management",
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [

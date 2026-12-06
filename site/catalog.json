@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:11:03.671Z",
+  "generatedAt": "2026-12-06T02:43:49.411Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -447658,6 +447658,65 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "9ac1c8ffb04b96e9b4f4db90d9f2360202d86c82be404f68b5b60350b5c44174",
       "status": "Available"
+    },
+    {
+      "id": "heartlandtechforge.minispace",
+      "name": "MiniSpace",
+      "description": "Power-mode switcher and hardware dashboard, written for the Minisforum V3 tablet as an Omarchy-native alternative to the Windows-only Minisforum Space app - but most of it should work on any AMD or Intel mini PC, not just Minisforum's (see README Portability). Drives any number of user-defined TDP/refresh-rate profiles (profiles.json) via ryzenadj on AMD or RAPL on Intel, plus EPP, and shows live CPU/memory/disk/battery stats and brightness. EC fan control is the one piece that's V3-specific.",
+      "author": "heartlandtechforge",
+      "version": "0.9.9",
+      "repo": "https://github.com/heartlandtechforge/omarchy-minispace",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+      "verificationCheckedAt": "2026-12-06T02:43:48.587Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-06T02:43:48.587Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T02:43:48.758Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "category": "Hardware",
+      "tags": [
+        "power-management",
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-06T02:40:00Z",
+      "repositoryRelease": {
+        "tag": "v0.9.9",
+        "url": "https://github.com/heartlandtechforge/omarchy-minispace/tree/v0.9.9"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "amber",
+      "initials": "M",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+      "listingValidatedAt": "2026-12-06T02:43:48.758Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-06T02:43:49.411Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "67bd97c3b4ed6023095df513be3e4b7d66da1109",
+      "upstreamValidatedAt": "2026-12-06T02:43:49.411Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "3768ea5120bf8684cd7d0653a206a11d125165bbe46f64fe3a8c5c08564c84a6",
+      "status": "Manual setup"
     },
     {
       "id": "omarchy.active-window",
