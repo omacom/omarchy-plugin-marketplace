@@ -35599,8 +35599,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-20",
       "listedAt": "2026-08-20T07:04:09.037Z",
-      "listingValidatedCommit": "25c001606a22537d319341d80be879873d4541a6",
-      "listingValidatedAt": "2026-08-20T07:04:09.037Z",
+      "listingValidatedCommit": "2849117eea6c6f9be21135106b5cad447a54a5e3",
+      "listingValidatedAt": "2026-12-06T14:58:09.889Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -35609,8 +35609,8 @@
         "pluginIds": [
           "nosignal.quattro-command"
         ],
-        "commit": "25c001606a22537d319341d80be879873d4541a6",
-        "checkedAt": "2026-08-24T13:51:54.978Z",
+        "commit": "2849117eea6c6f9be21135106b5cad447a54a5e3",
+        "checkedAt": "2026-12-06T14:58:09.889Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -35677,10 +35677,10 @@
         "pluginIds": [
           "nosignal.quattro-command"
         ],
-        "commit": "25c001606a22537d319341d80be879873d4541a6",
+        "commit": "2849117eea6c6f9be21135106b5cad447a54a5e3",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-24T13:51:54.978Z",
+        "baselineCheckedAt": "2026-12-06T14:58:09.889Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -35688,12 +35688,101 @@
           "package-manager",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-08-24T13:49:40.787Z",
-        "requestEventId": 29916715952,
-        "requestedAt": "2026-08-24T13:50:39Z",
-        "reviewedAt": "2026-08-24T13:51:54.978Z",
+        "reviewedBaselineCheckedAt": "2026-12-06T11:18:34.280Z",
+        "requestEventId": 38388014993,
+        "requestedAt": "2026-12-06T12:48:23Z",
+        "reviewedAt": "2026-12-06T14:58:09.889Z",
         "reviewer": "HANCORE-linux"
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "25c001606a22537d319341d80be879873d4541a6",
+          "validatedAt": "2026-08-20T07:04:09.037Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T14:58:09.889Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "28allday/quattro-command",
+            "pluginIds": [
+              "nosignal.quattro-command"
+            ],
+            "commit": "25c001606a22537d319341d80be879873d4541a6",
+            "checkedAt": "2026-08-24T13:51:54.978Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "28allday/quattro-command",
+            "pluginIds": [
+              "nosignal.quattro-command"
+            ],
+            "commit": "25c001606a22537d319341d80be879873d4541a6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-24T13:51:54.978Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-24T13:49:40.787Z",
+            "requestEventId": 29916715952,
+            "requestedAt": "2026-08-24T13:50:39Z",
+            "reviewedAt": "2026-08-24T13:51:54.978Z",
+            "reviewer": "HANCORE-linux"
+          },
+          "maintainerVerificationReviewHistory": [
+            {
+              "maintainerVerificationReview": {
+                "schemaVersion": 1,
+                "repository": "28allday/quattro-command",
+                "pluginIds": [
+                  "nosignal.quattro-command"
+                ],
+                "commit": "25c001606a22537d319341d80be879873d4541a6",
+                "baselineVersion": "3",
+                "enforcementMode": "selective",
+                "baselineCheckedAt": "2026-08-21T11:21:30.491Z",
+                "baselineOutcome": "review-required",
+                "findings": [],
+                "capabilities": [
+                  "privilege",
+                  "package-manager",
+                  "installer"
+                ],
+                "reviewedBaselineCheckedAt": "2026-08-21T08:21:49.949Z",
+                "requestEventId": 29801038912,
+                "requestedAt": "2026-08-21T11:18:10Z",
+                "reviewedAt": "2026-08-21T11:21:30.492Z",
+                "reviewer": "HANCORE-linux"
+              },
+              "maintainerVerificationRevocation": {
+                "schemaVersion": 1,
+                "repository": "28allday/quattro-command",
+                "pluginIds": [
+                  "nosignal.quattro-command"
+                ],
+                "commit": "25c001606a22537d319341d80be879873d4541a6",
+                "requestEventId": 29801038912,
+                "revocationEventId": 29801294912,
+                "revokedBy": "HANCORE-linux",
+                "revokedAt": "2026-08-21T11:23:27Z",
+                "reason": "approval-applied-in-error"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "repo": "https://github.com/mich-nduka/spotmarchy",
