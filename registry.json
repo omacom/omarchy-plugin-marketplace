@@ -207044,8 +207044,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T06:37:06.090Z",
-      "listingValidatedCommit": "06776b2c816fbef6df693a66e51281ce1975828c",
-      "listingValidatedAt": "2026-12-05T21:50:23.998Z",
+      "listingValidatedCommit": "ea28a5fca88176ac23a3b15c2440ba7cf44fc5d4",
+      "listingValidatedAt": "2026-12-06T22:00:00.567Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -207054,8 +207054,8 @@
         "pluginIds": [
           "omarctalia.launcher"
         ],
-        "commit": "06776b2c816fbef6df693a66e51281ce1975828c",
-        "checkedAt": "2026-12-05T21:50:23.998Z",
+        "commit": "ea28a5fca88176ac23a3b15c2440ba7cf44fc5d4",
+        "checkedAt": "2026-12-06T22:00:00.567Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -207169,6 +207169,53 @@
             "reviewedAt": "2026-09-30T21:41:12.724Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "06776b2c816fbef6df693a66e51281ce1975828c",
+          "validatedAt": "2026-12-05T21:50:23.998Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T22:00:00.567Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "daphnisduck/omarctalia-launcher",
+            "pluginIds": [
+              "omarctalia.launcher"
+            ],
+            "commit": "06776b2c816fbef6df693a66e51281ce1975828c",
+            "checkedAt": "2026-12-05T21:50:23.998Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "daphnisduck/omarctalia-launcher",
+            "pluginIds": [
+              "omarctalia.launcher"
+            ],
+            "commit": "06776b2c816fbef6df693a66e51281ce1975828c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T21:50:23.998Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T21:42:53.423Z",
+            "requestEventId": 38345273213,
+            "requestedAt": "2026-12-05T21:44:57Z",
+            "reviewedAt": "2026-12-05T21:50:23.998Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -207177,10 +207224,10 @@
         "pluginIds": [
           "omarctalia.launcher"
         ],
-        "commit": "06776b2c816fbef6df693a66e51281ce1975828c",
+        "commit": "ea28a5fca88176ac23a3b15c2440ba7cf44fc5d4",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T21:50:23.998Z",
+        "baselineCheckedAt": "2026-12-06T22:00:00.567Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -207188,10 +207235,10 @@
           "installer",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-05T21:42:53.423Z",
-        "requestEventId": 38345273213,
-        "requestedAt": "2026-12-05T21:44:57Z",
-        "reviewedAt": "2026-12-05T21:50:23.998Z",
+        "reviewedBaselineCheckedAt": "2026-12-06T21:57:04.632Z",
+        "requestEventId": 38418037083,
+        "requestedAt": "2026-12-06T21:59:25Z",
+        "reviewedAt": "2026-12-06T22:00:00.567Z",
         "reviewer": "HANCORE-linux"
       }
     },
