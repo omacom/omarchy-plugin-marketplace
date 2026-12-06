@@ -60214,8 +60214,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-23",
       "listedAt": "2026-08-23T10:06:54.427Z",
-      "listingValidatedCommit": "162b2e71236d1206a1b2641bee407c9232579d5c",
-      "listingValidatedAt": "2026-08-23T10:06:54.427Z",
+      "listingValidatedCommit": "d07d167be63859e70df6020f10d3a33305ab25ab",
+      "listingValidatedAt": "2026-12-06T15:21:16.060Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -60224,8 +60224,8 @@
         "pluginIds": [
           "nosignal.quattroids"
         ],
-        "commit": "162b2e71236d1206a1b2641bee407c9232579d5c",
-        "checkedAt": "2026-08-23T10:06:54.402Z",
+        "commit": "d07d167be63859e70df6020f10d3a33305ab25ab",
+        "checkedAt": "2026-12-06T15:21:16.060Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -60234,29 +60234,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "28allday/quattroids",
-        "pluginIds": [
-          "nosignal.quattroids"
-        ],
-        "commit": "162b2e71236d1206a1b2641bee407c9232579d5c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-23T10:06:54.402Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-23T07:28:47.574Z",
-        "requestEventId": 29868686924,
-        "requestedAt": "2026-08-23T09:55:36Z",
-        "reviewedAt": "2026-08-23T10:06:54.402Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "nosignal.quattroids": {
@@ -60268,7 +60245,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "28allday/quattroids",
+        "pluginIds": [
+          "nosignal.quattroids"
+        ],
+        "commit": "d07d167be63859e70df6020f10d3a33305ab25ab",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T15:21:16.060Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T11:21:05.070Z",
+        "requestEventId": 38395095976,
+        "requestedAt": "2026-12-06T15:04:08Z",
+        "reviewedAt": "2026-12-06T15:21:16.060Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "162b2e71236d1206a1b2641bee407c9232579d5c",
+          "validatedAt": "2026-08-23T10:06:54.427Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T15:21:16.060Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "28allday/quattroids",
+            "pluginIds": [
+              "nosignal.quattroids"
+            ],
+            "commit": "162b2e71236d1206a1b2641bee407c9232579d5c",
+            "checkedAt": "2026-08-23T10:06:54.402Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "28allday/quattroids",
+            "pluginIds": [
+              "nosignal.quattroids"
+            ],
+            "commit": "162b2e71236d1206a1b2641bee407c9232579d5c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-23T10:06:54.402Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-23T07:28:47.574Z",
+            "requestEventId": 29868686924,
+            "requestedAt": "2026-08-23T09:55:36Z",
+            "reviewedAt": "2026-08-23T10:06:54.402Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/DonovanSB/omarchy-aura",
