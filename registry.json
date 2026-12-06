@@ -482410,6 +482410,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/niklas-heer/omarchy-keywink",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T01:45:21.649Z",
+      "listingValidatedCommit": "186d13703a1dd1fe2a42a02c8875a5ebdc6811a1",
+      "listingValidatedAt": "2026-12-06T01:45:21.649Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "niklas-heer/omarchy-keywink",
+        "pluginIds": [
+          "io.github.niklas-heer.keywink"
+        ],
+        "commit": "186d13703a1dd1fe2a42a02c8875a5ebdc6811a1",
+        "checkedAt": "2026-12-06T01:45:21.476Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "niklas-heer/omarchy-keywink",
+        "pluginIds": [
+          "io.github.niklas-heer.keywink"
+        ],
+        "commit": "186d13703a1dd1fe2a42a02c8875a5ebdc6811a1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T01:45:21.476Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T01:42:31.213Z",
+        "requestEventId": 38357501181,
+        "requestedAt": "2026-12-06T01:44:48Z",
+        "reviewedAt": "2026-12-06T01:45:21.476Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.niklas-heer.keywink": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
