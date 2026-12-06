@@ -369029,8 +369029,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-16",
       "listedAt": "2026-10-16T12:59:24.896Z",
-      "listingValidatedCommit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
-      "listingValidatedAt": "2026-10-16T12:59:24.896Z",
+      "listingValidatedCommit": "1534983eb4f317ac353b34cd7aab3de3c291492b",
+      "listingValidatedAt": "2026-12-06T12:05:14.315Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -369039,35 +369039,14 @@
         "pluginIds": [
           "io.github.jeremydixon22.screensafe"
         ],
-        "commit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
-        "checkedAt": "2026-10-16T12:59:24.804Z",
+        "commit": "1534983eb4f317ac353b34cd7aab3de3c291492b",
+        "checkedAt": "2026-12-06T12:05:14.315Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "bundled-executable-binary"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jeremydixon22/omarchy-screensafe",
-        "pluginIds": [
-          "io.github.jeremydixon22.screensafe"
-        ],
-        "commit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-16T12:59:24.804Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-16T12:56:27.071Z",
-        "requestEventId": 33446575192,
-        "requestedAt": "2026-10-16T12:58:43Z",
-        "reviewedAt": "2026-10-16T12:59:24.804Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.jeremydixon22.screensafe": {
@@ -369079,7 +369058,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeremydixon22/omarchy-screensafe",
+        "pluginIds": [
+          "io.github.jeremydixon22.screensafe"
+        ],
+        "commit": "1534983eb4f317ac353b34cd7aab3de3c291492b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T12:05:14.315Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T10:20:18.409Z",
+        "requestEventId": 38381677385,
+        "requestedAt": "2026-12-06T10:32:36Z",
+        "reviewedAt": "2026-12-06T12:05:14.315Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
+          "validatedAt": "2026-10-16T12:59:24.896Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T12:05:14.315Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jeremydixon22/omarchy-screensafe",
+            "pluginIds": [
+              "io.github.jeremydixon22.screensafe"
+            ],
+            "commit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
+            "checkedAt": "2026-10-16T12:59:24.804Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jeremydixon22/omarchy-screensafe",
+            "pluginIds": [
+              "io.github.jeremydixon22.screensafe"
+            ],
+            "commit": "420eaa89d0878ddaef6e8163be6e73ed6e8e1dd3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-16T12:59:24.804Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-16T12:56:27.071Z",
+            "requestEventId": 33446575192,
+            "requestedAt": "2026-10-16T12:58:43Z",
+            "reviewedAt": "2026-10-16T12:59:24.804Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/PavelLizunov/omarchy-teratts-plugin",
