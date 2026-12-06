@@ -226293,8 +226293,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-19",
       "listedAt": "2026-09-19T13:01:53.709Z",
-      "listingValidatedCommit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
-      "listingValidatedAt": "2026-10-09T06:42:12.514Z",
+      "listingValidatedCommit": "599ced6a2164b0aae1185d0f37a879c8cd728e8a",
+      "listingValidatedAt": "2026-12-06T20:27:41.773Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -226303,8 +226303,8 @@
         "pluginIds": [
           "taylorburke.sudo-watch"
         ],
-        "commit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
-        "checkedAt": "2026-10-09T06:42:12.514Z",
+        "commit": "599ced6a2164b0aae1185d0f37a879c8cd728e8a",
+        "checkedAt": "2026-12-06T20:27:41.773Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -226427,6 +226427,57 @@
             "reviewedAt": "2026-10-02T14:13:14.393Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
+          "validatedAt": "2026-10-09T06:42:12.514Z",
+          "branch": "master",
+          "supersededAt": "2026-12-06T20:27:41.773Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "taylorburke/sudo-watch",
+            "pluginIds": [
+              "taylorburke.sudo-watch"
+            ],
+            "commit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
+            "checkedAt": "2026-10-09T06:42:12.514Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "taylorburke/sudo-watch",
+            "pluginIds": [
+              "taylorburke.sudo-watch"
+            ],
+            "commit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-09T06:42:12.514Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-09T06:28:56.622Z",
+            "requestEventId": 32852341317,
+            "requestedAt": "2026-10-09T06:40:43Z",
+            "reviewedAt": "2026-10-09T06:42:12.514Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -226435,10 +226486,10 @@
         "pluginIds": [
           "taylorburke.sudo-watch"
         ],
-        "commit": "c7347fd394041101aa2eea14d8b62a5023f63b43",
+        "commit": "599ced6a2164b0aae1185d0f37a879c8cd728e8a",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-09T06:42:12.514Z",
+        "baselineCheckedAt": "2026-12-06T20:27:41.773Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -226448,10 +226499,10 @@
           "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-09T06:28:56.622Z",
-        "requestEventId": 32852341317,
-        "requestedAt": "2026-10-09T06:40:43Z",
-        "reviewedAt": "2026-10-09T06:42:12.514Z",
+        "reviewedBaselineCheckedAt": "2026-12-06T20:24:22.233Z",
+        "requestEventId": 38413007580,
+        "requestedAt": "2026-12-06T20:27:09Z",
+        "reviewedAt": "2026-12-06T20:27:41.773Z",
         "reviewer": "HANCORE-linux"
       }
     },
