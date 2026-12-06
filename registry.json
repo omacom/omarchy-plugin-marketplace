@@ -482526,6 +482526,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/augustobr1to/omascale",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T01:54:38.966Z",
+      "listingValidatedCommit": "18a804a77ab7eada7b1630e92a5df555b47c9202",
+      "listingValidatedAt": "2026-12-06T01:54:38.966Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "augustobr1to/omascale",
+        "pluginIds": [
+          "augustobr1to.omascale"
+        ],
+        "commit": "18a804a77ab7eada7b1630e92a5df555b47c9202",
+        "checkedAt": "2026-12-06T01:54:38.787Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "augustobr1to/omascale",
+        "pluginIds": [
+          "augustobr1to.omascale"
+        ],
+        "commit": "18a804a77ab7eada7b1630e92a5df555b47c9202",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T01:54:38.787Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T01:50:46.988Z",
+        "requestEventId": 38357860029,
+        "requestedAt": "2026-12-06T01:52:28Z",
+        "reviewedAt": "2026-12-06T01:54:38.787Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "augustobr1to.omascale": {
+          "category": "Widgets",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
