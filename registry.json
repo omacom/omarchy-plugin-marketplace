@@ -265335,8 +265335,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-25",
       "listedAt": "2026-09-25T21:51:11.813Z",
-      "listingValidatedCommit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
-      "listingValidatedAt": "2026-12-06T10:41:04.414Z",
+      "listingValidatedCommit": "92550ac594acb3aa4ba72bf809b3a29e73804996",
+      "listingValidatedAt": "2026-12-06T18:56:05.240Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -265345,8 +265345,8 @@
         "pluginIds": [
           "io.github.07dcolem.meeting-clipboard"
         ],
-        "commit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
-        "checkedAt": "2026-12-06T10:41:04.414Z",
+        "commit": "92550ac594acb3aa4ba72bf809b3a29e73804996",
+        "checkedAt": "2026-12-06T18:56:05.240Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -265366,27 +265366,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "07dcolem/omarchy-meeting-clipboard",
-        "pluginIds": [
-          "io.github.07dcolem.meeting-clipboard"
-        ],
-        "commit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T10:41:04.414Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T03:17:23.470Z",
-        "requestEventId": 38381219396,
-        "requestedAt": "2026-12-06T10:22:10Z",
-        "reviewedAt": "2026-12-06T10:41:04.414Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -265408,8 +265387,72 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
+          "validatedAt": "2026-12-06T10:41:04.414Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T18:56:05.240Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "07dcolem/omarchy-meeting-clipboard",
+            "pluginIds": [
+              "io.github.07dcolem.meeting-clipboard"
+            ],
+            "commit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
+            "checkedAt": "2026-12-06T10:41:04.414Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "07dcolem/omarchy-meeting-clipboard",
+            "pluginIds": [
+              "io.github.07dcolem.meeting-clipboard"
+            ],
+            "commit": "d042d0c9e6ddfdb0230c7a15fff4fe91091d41ca",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T10:41:04.414Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T03:17:23.470Z",
+            "requestEventId": 38381219396,
+            "requestedAt": "2026-12-06T10:22:10Z",
+            "reviewedAt": "2026-12-06T10:41:04.414Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "07dcolem/omarchy-meeting-clipboard",
+        "pluginIds": [
+          "io.github.07dcolem.meeting-clipboard"
+        ],
+        "commit": "92550ac594acb3aa4ba72bf809b3a29e73804996",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T18:56:05.240Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T18:53:20.349Z",
+        "requestEventId": 38407951713,
+        "requestedAt": "2026-12-06T18:55:21Z",
+        "reviewedAt": "2026-12-06T18:56:05.240Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/v3moreno/omarchy-minimized",
