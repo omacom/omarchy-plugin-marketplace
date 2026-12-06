@@ -482842,6 +482842,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dumpsteredition/omarchy-lens",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T04:17:10.303Z",
+      "listingValidatedCommit": "60ff5502e03d42c8fb8035face00af16c01577c1",
+      "listingValidatedAt": "2026-12-06T04:17:10.303Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dumpsteredition/omarchy-lens",
+        "pluginIds": [
+          "io.github.dumpsteredition.omarchy-lens"
+        ],
+        "commit": "60ff5502e03d42c8fb8035face00af16c01577c1",
+        "checkedAt": "2026-12-06T04:17:10.123Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.dumpsteredition.omarchy-lens": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
