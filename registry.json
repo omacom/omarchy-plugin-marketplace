@@ -447593,8 +447593,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T00:21:03.671Z",
-      "listingValidatedCommit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
-      "listingValidatedAt": "2026-12-03T15:12:41.688Z",
+      "listingValidatedCommit": "de4f9d5d670de02fb6ca90bfe480b9d493637bde",
+      "listingValidatedAt": "2026-12-06T11:17:34.863Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -447603,8 +447603,8 @@
         "pluginIds": [
           "tiedeyez.omalvl"
         ],
-        "commit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
-        "checkedAt": "2026-12-03T15:12:41.688Z",
+        "commit": "de4f9d5d670de02fb6ca90bfe480b9d493637bde",
+        "checkedAt": "2026-12-06T11:17:34.863Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -447624,29 +447624,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tiedeyez/omalvl",
-        "pluginIds": [
-          "tiedeyez.omalvl"
-        ],
-        "commit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-03T15:12:41.688Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-28T02:16:57.008Z",
-        "requestEventId": 38100530267,
-        "requestedAt": "2026-12-03T14:49:15Z",
-        "reviewedAt": "2026-12-03T15:12:41.688Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -447695,8 +447672,78 @@
             "reviewedAt": "2026-11-20T00:21:03.544Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
+          "validatedAt": "2026-12-03T15:12:41.688Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T11:17:34.863Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tiedeyez/omalvl",
+            "pluginIds": [
+              "tiedeyez.omalvl"
+            ],
+            "commit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
+            "checkedAt": "2026-12-03T15:12:41.688Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "tiedeyez/omalvl",
+            "pluginIds": [
+              "tiedeyez.omalvl"
+            ],
+            "commit": "42fb2973d45fa079a7b1479940eb2ff8c6fdf76b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-03T15:12:41.688Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-28T02:16:57.008Z",
+            "requestEventId": 38100530267,
+            "requestedAt": "2026-12-03T14:49:15Z",
+            "reviewedAt": "2026-12-03T15:12:41.688Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tiedeyez/omalvl",
+        "pluginIds": [
+          "tiedeyez.omalvl"
+        ],
+        "commit": "de4f9d5d670de02fb6ca90bfe480b9d493637bde",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T11:17:34.863Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T02:58:48.863Z",
+        "requestEventId": 38381396453,
+        "requestedAt": "2026-12-06T10:26:10Z",
+        "reviewedAt": "2026-12-06T11:17:34.863Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/douglas/netdeck",
