@@ -36453,8 +36453,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-20",
       "listedAt": "2026-08-20T18:10:06.361Z",
-      "listingValidatedCommit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
-      "listingValidatedAt": "2026-08-20T18:10:06.361Z",
+      "listingValidatedCommit": "4b56f6eb716515d6c68565c6ad3f4eef9adef964",
+      "listingValidatedAt": "2026-12-06T15:43:10.019Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -36463,8 +36463,8 @@
         "pluginIds": [
           "nosignal.quattro-gp"
         ],
-        "commit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
-        "checkedAt": "2026-08-26T22:40:40.757Z",
+        "commit": "4b56f6eb716515d6c68565c6ad3f4eef9adef964",
+        "checkedAt": "2026-12-06T15:43:10.019Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -36489,21 +36489,66 @@
         "pluginIds": [
           "nosignal.quattro-gp"
         ],
-        "commit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
+        "commit": "4b56f6eb716515d6c68565c6ad3f4eef9adef964",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-26T22:40:40.757Z",
+        "baselineCheckedAt": "2026-12-06T15:43:10.019Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-08-23T07:06:46.419Z",
-        "requestEventId": 30068643793,
-        "requestedAt": "2026-08-26T21:08:55Z",
-        "reviewedAt": "2026-08-26T22:40:40.758Z",
+        "reviewedBaselineCheckedAt": "2026-12-06T11:22:04.258Z",
+        "requestEventId": 38395745704,
+        "requestedAt": "2026-12-06T15:16:14Z",
+        "reviewedAt": "2026-12-06T15:43:10.019Z",
         "reviewer": "HANCORE-linux"
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
+          "validatedAt": "2026-08-20T18:10:06.361Z",
+          "branch": "master",
+          "supersededAt": "2026-12-06T15:43:10.019Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "28allday/quattro-gp-omarchy",
+            "pluginIds": [
+              "nosignal.quattro-gp"
+            ],
+            "commit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
+            "checkedAt": "2026-08-26T22:40:40.757Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "28allday/quattro-gp-omarchy",
+            "pluginIds": [
+              "nosignal.quattro-gp"
+            ],
+            "commit": "4f144ce7ac4fde961f4e38218086fd8c115a6aab",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-26T22:40:40.757Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-23T07:06:46.419Z",
+            "requestEventId": 30068643793,
+            "requestedAt": "2026-08-26T21:08:55Z",
+            "reviewedAt": "2026-08-26T22:40:40.758Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/harel/omarchy-vital-signs",
