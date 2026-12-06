@@ -487248,6 +487248,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/daodeqing/omarchy-work-flow",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T23:33:49.768Z",
+      "listingValidatedCommit": "cf35a1ada2011ba551df0c03549b218bffc3cbb0",
+      "listingValidatedAt": "2026-12-06T23:33:49.768Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "daodeqing/omarchy-work-flow",
+        "pluginIds": [
+          "daodeqing.work-flow"
+        ],
+        "commit": "cf35a1ada2011ba551df0c03549b218bffc3cbb0",
+        "checkedAt": "2026-12-06T23:33:49.508Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "daodeqing/omarchy-work-flow",
+        "pluginIds": [
+          "daodeqing.work-flow"
+        ],
+        "commit": "cf35a1ada2011ba551df0c03549b218bffc3cbb0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T23:33:49.508Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T17:29:41.750Z",
+        "requestEventId": 38423101601,
+        "requestedAt": "2026-12-06T23:33:19Z",
+        "reviewedAt": "2026-12-06T23:33:49.508Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "daodeqing.work-flow": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
