@@ -439881,8 +439881,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-15",
       "listedAt": "2026-11-15T21:01:06.580Z",
-      "listingValidatedCommit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
-      "listingValidatedAt": "2026-11-15T21:01:06.580Z",
+      "listingValidatedCommit": "cfa43aebdb387700bd4efcbd91fef56eedb00469",
+      "listingValidatedAt": "2026-12-06T01:03:32.595Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -439891,35 +439891,12 @@
         "pluginIds": [
           "seaglenet.tminus"
         ],
-        "commit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
-        "checkedAt": "2026-11-15T21:01:06.423Z",
-        "outcome": "review-required",
+        "commit": "cfa43aebdb387700bd4efcbd91fef56eedb00469",
+        "checkedAt": "2026-12-06T01:03:32.595Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "seaglenet/omarchy-tminus",
-        "pluginIds": [
-          "seaglenet.tminus"
-        ],
-        "commit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-15T21:01:06.423Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-14T21:31:36.733Z",
-        "requestEventId": 36214266457,
-        "requestedAt": "2026-11-15T21:00:31Z",
-        "reviewedAt": "2026-11-15T21:01:06.423Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "seaglenet.tminus": {
@@ -439934,7 +439911,52 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
+          "validatedAt": "2026-11-15T21:01:06.580Z",
+          "branch": "master",
+          "supersededAt": "2026-12-06T01:03:32.595Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "seaglenet/omarchy-tminus",
+            "pluginIds": [
+              "seaglenet.tminus"
+            ],
+            "commit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
+            "checkedAt": "2026-11-15T21:01:06.423Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "seaglenet/omarchy-tminus",
+            "pluginIds": [
+              "seaglenet.tminus"
+            ],
+            "commit": "ab81f9bf202e3a3187bb8eb89864398c3eead263",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-15T21:01:06.423Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-14T21:31:36.733Z",
+            "requestEventId": 36214266457,
+            "requestedAt": "2026-11-15T21:00:31Z",
+            "reviewedAt": "2026-11-15T21:01:06.423Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Z1Z0R/YAPM",
