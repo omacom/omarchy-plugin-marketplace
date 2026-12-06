@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T20:27:42.562Z",
+  "generatedAt": "2026-12-06T20:31:27.523Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -428318,14 +428318,14 @@
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
       "verificationCommit": "1d502fb0088be51d9c9d37e428e91319cadab8d3",
-      "verificationCheckedAt": "2026-12-06T18:11:06.466Z",
+      "verificationCheckedAt": "2026-12-06T20:31:27.523Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-11-27",
       "listedAt": "2026-11-27T05:57:30.808Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Widgets",
       "tags": [
         "bar",
@@ -428360,7 +428360,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "8141d0d74748b3391870b5ec7035bdcd556b0a10095cc7f5f28a2772a3847c7a",
       "versionUpdatedAt": "2026-12-06T15:00:12.239Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "com.t4t5.spaces",
