@@ -483004,8 +483004,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-05",
       "listedAt": "2026-12-05T19:12:51.246Z",
-      "listingValidatedCommit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
-      "listingValidatedAt": "2026-12-05T20:53:51.325Z",
+      "listingValidatedCommit": "e54d2533d9903a33b1b3fed4c4b16f3f75423f8e",
+      "listingValidatedAt": "2026-12-06T17:00:57.966Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -483014,8 +483014,8 @@
         "pluginIds": [
           "io.github.zylona.omarchy-cast"
         ],
-        "commit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
-        "checkedAt": "2026-12-05T20:53:51.325Z",
+        "commit": "e54d2533d9903a33b1b3fed4c4b16f3f75423f8e",
+        "checkedAt": "2026-12-06T17:00:57.965Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -483040,30 +483040,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "zylona/omarchy-cast",
-        "pluginIds": [
-          "io.github.zylona.omarchy-cast"
-        ],
-        "commit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T20:53:51.325Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build",
-          "installer",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T20:07:04.808Z",
-        "requestEventId": 38341798193,
-        "requestedAt": "2026-12-05T20:41:45Z",
-        "reviewedAt": "2026-12-05T20:53:51.325Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -483114,8 +483090,81 @@
             "reviewedAt": "2026-12-05T19:12:51.088Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
+          "validatedAt": "2026-12-05T20:53:51.325Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T17:00:57.966Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "zylona/omarchy-cast",
+            "pluginIds": [
+              "io.github.zylona.omarchy-cast"
+            ],
+            "commit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
+            "checkedAt": "2026-12-05T20:53:51.325Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "zylona/omarchy-cast",
+            "pluginIds": [
+              "io.github.zylona.omarchy-cast"
+            ],
+            "commit": "7524b292a580d083d2e85f3d32eb5677e8c2dbf7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T20:53:51.325Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T20:07:04.808Z",
+            "requestEventId": 38341798193,
+            "requestedAt": "2026-12-05T20:41:45Z",
+            "reviewedAt": "2026-12-05T20:53:51.325Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "zylona/omarchy-cast",
+        "pluginIds": [
+          "io.github.zylona.omarchy-cast"
+        ],
+        "commit": "e54d2533d9903a33b1b3fed4c4b16f3f75423f8e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T17:00:57.965Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T14:47:23.046Z",
+        "requestEventId": 38397241563,
+        "requestedAt": "2026-12-06T15:43:16Z",
+        "reviewedAt": "2026-12-06T17:00:57.966Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/neshath/omarchy-edgefx",
