@@ -463220,8 +463220,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-25",
       "listedAt": "2026-11-25T17:07:35.140Z",
-      "listingValidatedCommit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
-      "listingValidatedAt": "2026-11-25T17:07:35.140Z",
+      "listingValidatedCommit": "a4ac341816b559f2330ccae2249a290777955889",
+      "listingValidatedAt": "2026-12-06T18:02:07.065Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -463230,35 +463230,14 @@
         "pluginIds": [
           "io.github.cempack.nextdns"
         ],
-        "commit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
-        "checkedAt": "2026-11-25T17:07:34.932Z",
+        "commit": "a4ac341816b559f2330ccae2249a290777955889",
+        "checkedAt": "2026-12-06T18:02:07.065Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "cempack/omarchy-nextdns",
-        "pluginIds": [
-          "io.github.cempack.nextdns"
-        ],
-        "commit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-25T17:07:34.932Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-25T10:45:31.924Z",
-        "requestEventId": 37278014211,
-        "requestedAt": "2026-11-25T17:07:00Z",
-        "reviewedAt": "2026-11-25T17:07:34.932Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.cempack.nextdns": {
@@ -463274,7 +463253,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cempack/omarchy-nextdns",
+        "pluginIds": [
+          "io.github.cempack.nextdns"
+        ],
+        "commit": "a4ac341816b559f2330ccae2249a290777955889",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T18:02:07.065Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T14:52:04.432Z",
+        "requestEventId": 38402560899,
+        "requestedAt": "2026-12-06T17:18:01Z",
+        "reviewedAt": "2026-12-06T18:02:07.065Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
+          "validatedAt": "2026-11-25T17:07:35.140Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T18:02:07.065Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "cempack/omarchy-nextdns",
+            "pluginIds": [
+              "io.github.cempack.nextdns"
+            ],
+            "commit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
+            "checkedAt": "2026-11-25T17:07:34.932Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "cempack/omarchy-nextdns",
+            "pluginIds": [
+              "io.github.cempack.nextdns"
+            ],
+            "commit": "1c15929f0a4c3b8c04f23eb4c51de51f4862a561",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-25T17:07:34.932Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-25T10:45:31.924Z",
+            "requestEventId": 37278014211,
+            "requestedAt": "2026-11-25T17:07:00Z",
+            "reviewedAt": "2026-11-25T17:07:34.932Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/NobleDoodle/letitsnow",
