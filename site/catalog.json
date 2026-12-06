@@ -406984,9 +406984,9 @@
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T13:12:47.529Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/sette7blo/omanero.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "The wallet runs on monero-wallet-rpc from the Arch monero package, and also needs python, qrencode and wl-clipboard. The plugin never installs packages by itself. Install them once as described in the upstream README, before or after adding the plugin. Until they are installed, the panel shows what is missing.",
       "category": "Other",
       "tags": [
         "quickshell",
@@ -407024,9 +407024,9 @@
       "upstreamValidatedCommit": "629681b91ddd542e59f8cb543ff5246ee635cc32",
       "upstreamValidatedAt": "2026-12-05T13:18:39.689Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "276707d571a1176b3dc6995ae2756e9b560c4a1f11c3162cc023bdf7cd19fe12",
+      "upstreamSourceFingerprint": "0dd9a818bd3840d7197a869d686e6a3f621a1e9c8dc685b220ec693049f57bed",
       "versionUpdatedAt": "2026-11-30T15:24:05.780Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.frestina.cronward",
