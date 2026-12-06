@@ -362651,8 +362651,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-13",
       "listedAt": "2026-10-13T16:27:23.005Z",
-      "listingValidatedCommit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
-      "listingValidatedAt": "2026-10-13T16:27:23.005Z",
+      "listingValidatedCommit": "dca59ae3904b75d63905695bd9370b5f8016eed4",
+      "listingValidatedAt": "2026-12-06T18:23:55.390Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -362661,8 +362661,8 @@
         "pluginIds": [
           "com.eldtechnologies.unifi-protect"
         ],
-        "commit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
-        "checkedAt": "2026-10-13T16:27:22.868Z",
+        "commit": "dca59ae3904b75d63905695bd9370b5f8016eed4",
+        "checkedAt": "2026-12-06T18:23:55.390Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -362671,29 +362671,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "eldtechnologies/omarchy-plugin-unifi-protect",
-        "pluginIds": [
-          "com.eldtechnologies.unifi-protect"
-        ],
-        "commit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-13T16:27:22.868Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-13T07:02:40.741Z",
-        "requestEventId": 33151948219,
-        "requestedAt": "2026-10-13T16:26:51Z",
-        "reviewedAt": "2026-10-13T16:27:22.868Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "com.eldtechnologies.unifi-protect": {
@@ -362705,7 +362682,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "eldtechnologies/omarchy-plugin-unifi-protect",
+        "pluginIds": [
+          "com.eldtechnologies.unifi-protect"
+        ],
+        "commit": "dca59ae3904b75d63905695bd9370b5f8016eed4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T18:23:55.390Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T17:11:52.966Z",
+        "requestEventId": 38405352651,
+        "requestedAt": "2026-12-06T18:09:01Z",
+        "reviewedAt": "2026-12-06T18:23:55.390Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
+          "validatedAt": "2026-10-13T16:27:23.005Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T18:23:55.390Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "eldtechnologies/omarchy-plugin-unifi-protect",
+            "pluginIds": [
+              "com.eldtechnologies.unifi-protect"
+            ],
+            "commit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
+            "checkedAt": "2026-10-13T16:27:22.868Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "eldtechnologies/omarchy-plugin-unifi-protect",
+            "pluginIds": [
+              "com.eldtechnologies.unifi-protect"
+            ],
+            "commit": "200bac5f7bc014577fe745ae5072fe80260ce95c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-13T16:27:22.868Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-13T07:02:40.741Z",
+            "requestEventId": 33151948219,
+            "requestedAt": "2026-10-13T16:26:51Z",
+            "reviewedAt": "2026-10-13T16:27:22.868Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/RadoslavMuntag/sporetify",
