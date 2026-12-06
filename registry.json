@@ -455164,8 +455164,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T02:42:13.235Z",
-      "listingValidatedCommit": "33eea723712ea941558823c751110130e487d409",
-      "listingValidatedAt": "2026-11-23T02:42:13.235Z",
+      "listingValidatedCommit": "e48cd73fc008efc12e62016ba10242819214584f",
+      "listingValidatedAt": "2026-12-06T18:45:43.405Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -455174,39 +455174,16 @@
         "pluginIds": [
           "blueview.read-aloud"
         ],
-        "commit": "33eea723712ea941558823c751110130e487d409",
-        "checkedAt": "2026-11-23T02:42:13.089Z",
+        "commit": "e48cd73fc008efc12e62016ba10242819214584f",
+        "checkedAt": "2026-12-06T18:45:43.405Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "installer",
           "privilege",
-          "package-manager",
-          "installer"
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "frank-blueview-ai/bvos-read-aloud-omarchy",
-        "pluginIds": [
-          "blueview.read-aloud"
-        ],
-        "commit": "33eea723712ea941558823c751110130e487d409",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T02:42:13.089Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T02:28:04.486Z",
-        "requestEventId": 36964094971,
-        "requestedAt": "2026-11-23T02:41:38Z",
-        "reviewedAt": "2026-11-23T02:42:13.089Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "blueview.read-aloud": {
@@ -455222,7 +455199,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "frank-blueview-ai/bvos-read-aloud-omarchy",
+        "pluginIds": [
+          "blueview.read-aloud"
+        ],
+        "commit": "e48cd73fc008efc12e62016ba10242819214584f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T18:45:43.405Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T18:38:34.076Z",
+        "requestEventId": 38407382046,
+        "requestedAt": "2026-12-06T18:45:04Z",
+        "reviewedAt": "2026-12-06T18:45:43.405Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "33eea723712ea941558823c751110130e487d409",
+          "validatedAt": "2026-11-23T02:42:13.235Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T18:45:43.405Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "frank-blueview-ai/bvos-read-aloud-omarchy",
+            "pluginIds": [
+              "blueview.read-aloud"
+            ],
+            "commit": "33eea723712ea941558823c751110130e487d409",
+            "checkedAt": "2026-11-23T02:42:13.089Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "frank-blueview-ai/bvos-read-aloud-omarchy",
+            "pluginIds": [
+              "blueview.read-aloud"
+            ],
+            "commit": "33eea723712ea941558823c751110130e487d409",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T02:42:13.089Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T02:28:04.486Z",
+            "requestEventId": 36964094971,
+            "requestedAt": "2026-11-23T02:41:38Z",
+            "reviewedAt": "2026-11-23T02:42:13.089Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/cwilliams5/omarchy-legato",
