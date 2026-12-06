@@ -483208,6 +483208,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/klausleopold/omWeather",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T08:39:57.324Z",
+      "listingValidatedCommit": "4a54c72de9eaab2853cdbda288034f4c31297c6c",
+      "listingValidatedAt": "2026-12-06T08:39:57.324Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "klausleopold/omweather",
+        "pluginIds": [
+          "klausleopold.omweather"
+        ],
+        "commit": "4a54c72de9eaab2853cdbda288034f4c31297c6c",
+        "checkedAt": "2026-12-06T08:39:57.145Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "klausleopold/omweather",
+        "pluginIds": [
+          "klausleopold.omweather"
+        ],
+        "commit": "4a54c72de9eaab2853cdbda288034f4c31297c6c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T08:39:57.145Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T08:37:56.199Z",
+        "requestEventId": 38376347965,
+        "requestedAt": "2026-12-06T08:39:26Z",
+        "reviewedAt": "2026-12-06T08:39:57.145Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "klausleopold.omweather": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
