@@ -115181,8 +115181,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-30",
       "listedAt": "2026-08-30T10:27:58.460Z",
-      "listingValidatedCommit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
-      "listingValidatedAt": "2026-08-30T10:27:58.460Z",
+      "listingValidatedCommit": "a5cf16c37d980e1eb504015cf72b9bcb6b156867",
+      "listingValidatedAt": "2026-12-06T14:02:23.790Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -115191,35 +115191,14 @@
         "pluginIds": [
           "io.github.erscheinung.todoist-today"
         ],
-        "commit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
-        "checkedAt": "2026-08-30T10:27:58.410Z",
+        "commit": "a5cf16c37d980e1eb504015cf72b9bcb6b156867",
+        "checkedAt": "2026-12-06T14:02:23.790Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "erscheinung/omarchy-todoist-today",
-        "pluginIds": [
-          "io.github.erscheinung.todoist-today"
-        ],
-        "commit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-30T10:27:58.410Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-30T10:16:05.394Z",
-        "requestEventId": 30233521277,
-        "requestedAt": "2026-08-30T10:27:26Z",
-        "reviewedAt": "2026-08-30T10:27:58.410Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.erscheinung.todoist-today": {
@@ -115230,7 +115209,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "erscheinung/omarchy-todoist-today",
+        "pluginIds": [
+          "io.github.erscheinung.todoist-today"
+        ],
+        "commit": "a5cf16c37d980e1eb504015cf72b9bcb6b156867",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T14:02:23.790Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T10:43:48.179Z",
+        "requestEventId": 38383033811,
+        "requestedAt": "2026-12-06T11:02:55Z",
+        "reviewedAt": "2026-12-06T14:02:23.790Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
+          "validatedAt": "2026-08-30T10:27:58.460Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T14:02:23.790Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "erscheinung/omarchy-todoist-today",
+            "pluginIds": [
+              "io.github.erscheinung.todoist-today"
+            ],
+            "commit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
+            "checkedAt": "2026-08-30T10:27:58.410Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "erscheinung/omarchy-todoist-today",
+            "pluginIds": [
+              "io.github.erscheinung.todoist-today"
+            ],
+            "commit": "d81b0b60bc42dff6220a6dc2e8bd73a52ec70db1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-30T10:27:58.410Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-30T10:16:05.394Z",
+            "requestEventId": 30233521277,
+            "requestedAt": "2026-08-30T10:27:26Z",
+            "reviewedAt": "2026-08-30T10:27:58.410Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/thepeterkovacs/omarchy-thermals",
