@@ -359005,8 +359005,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-12",
       "listedAt": "2026-10-12T03:31:45.339Z",
-      "listingValidatedCommit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
-      "listingValidatedAt": "2026-10-12T03:31:45.339Z",
+      "listingValidatedCommit": "6cc9979a0d596748e7249e02d9ee99c26d8225c5",
+      "listingValidatedAt": "2026-12-06T17:49:01.695Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -359015,8 +359015,8 @@
         "pluginIds": [
           "jpdoesdev.magnifier"
         ],
-        "commit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
-        "checkedAt": "2026-10-12T03:31:45.220Z",
+        "commit": "6cc9979a0d596748e7249e02d9ee99c26d8225c5",
+        "checkedAt": "2026-12-06T17:49:01.695Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -359024,28 +359024,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jpdoesdev/omarchy-magnifier",
-        "pluginIds": [
-          "jpdoesdev.magnifier"
-        ],
-        "commit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-12T03:31:45.220Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-12T03:11:01.344Z",
-        "requestEventId": 33016684885,
-        "requestedAt": "2026-10-12T03:30:22Z",
-        "reviewedAt": "2026-10-12T03:31:45.220Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "jpdoesdev.magnifier": {
@@ -359061,7 +359039,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jpdoesdev/omarchy-magnifier",
+        "pluginIds": [
+          "jpdoesdev.magnifier"
+        ],
+        "commit": "6cc9979a0d596748e7249e02d9ee99c26d8225c5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T17:49:01.695Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T16:54:52.178Z",
+        "requestEventId": 38401777683,
+        "requestedAt": "2026-12-06T17:04:02Z",
+        "reviewedAt": "2026-12-06T17:49:01.695Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
+          "validatedAt": "2026-10-12T03:31:45.339Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T17:49:01.695Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jpdoesdev/omarchy-magnifier",
+            "pluginIds": [
+              "jpdoesdev.magnifier"
+            ],
+            "commit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
+            "checkedAt": "2026-10-12T03:31:45.220Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jpdoesdev/omarchy-magnifier",
+            "pluginIds": [
+              "jpdoesdev.magnifier"
+            ],
+            "commit": "fddba5a11de7af869eb61cb68b39ca1d6c9e320d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-12T03:31:45.220Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-12T03:11:01.344Z",
+            "requestEventId": 33016684885,
+            "requestedAt": "2026-10-12T03:30:22Z",
+            "reviewedAt": "2026-10-12T03:31:45.220Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/stewartjarod/omarchy-audible",
