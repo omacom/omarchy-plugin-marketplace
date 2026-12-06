@@ -483264,6 +483264,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/myusernameisze/sungrow-desk",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T09:33:00.972Z",
+      "listingValidatedCommit": "d815cb7125c6d1014890095d59fef32ea8897345",
+      "listingValidatedAt": "2026-12-06T09:33:00.972Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "myusernameisze/sungrow-desk",
+        "pluginIds": [
+          "sungrow.desk"
+        ],
+        "commit": "d815cb7125c6d1014890095d59fef32ea8897345",
+        "checkedAt": "2026-12-06T09:33:00.786Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "sungrow.desk": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "power-management",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
