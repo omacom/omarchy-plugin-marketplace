@@ -48220,8 +48220,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-21",
       "listedAt": "2026-08-21T15:12:24.801Z",
-      "listingValidatedCommit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
-      "listingValidatedAt": "2026-08-21T15:12:24.801Z",
+      "listingValidatedCommit": "85155e7c33c08bb931a0cd8949b98aa4f3dcf089",
+      "listingValidatedAt": "2026-12-06T18:05:25.010Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -48230,8 +48230,8 @@
         "pluginIds": [
           "kshatriya-abhay.nbfc"
         ],
-        "commit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
-        "checkedAt": "2026-08-21T15:12:24.774Z",
+        "commit": "85155e7c33c08bb931a0cd8949b98aa4f3dcf089",
+        "checkedAt": "2026-12-06T18:05:25.010Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -48240,29 +48240,6 @@
           "privilege",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kshatriya-abhay/omarchy-nbfc-linux-plugin",
-        "pluginIds": [
-          "kshatriya-abhay.nbfc"
-        ],
-        "commit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-21T15:12:24.774Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-21T12:38:25.120Z",
-        "requestEventId": 29812546347,
-        "requestedAt": "2026-08-21T15:11:14Z",
-        "reviewedAt": "2026-08-21T15:12:24.774Z",
-        "reviewer": "ryanrhughes"
       },
       "plugins": {
         "kshatriya-abhay.nbfc": {
@@ -48277,7 +48254,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kshatriya-abhay/omarchy-nbfc-linux-plugin",
+        "pluginIds": [
+          "kshatriya-abhay.nbfc"
+        ],
+        "commit": "85155e7c33c08bb931a0cd8949b98aa4f3dcf089",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T18:05:25.010Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T14:51:36.701Z",
+        "requestEventId": 38404564935,
+        "requestedAt": "2026-12-06T17:55:44Z",
+        "reviewedAt": "2026-12-06T18:05:25.010Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
+          "validatedAt": "2026-08-21T15:12:24.801Z",
+          "branch": "master",
+          "supersededAt": "2026-12-06T18:05:25.010Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kshatriya-abhay/omarchy-nbfc-linux-plugin",
+            "pluginIds": [
+              "kshatriya-abhay.nbfc"
+            ],
+            "commit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
+            "checkedAt": "2026-08-21T15:12:24.774Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kshatriya-abhay/omarchy-nbfc-linux-plugin",
+            "pluginIds": [
+              "kshatriya-abhay.nbfc"
+            ],
+            "commit": "c7eda38e62e8773dec4cdf9b4c2fa15dc21c1870",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-21T15:12:24.774Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-21T12:38:25.120Z",
+            "requestEventId": 29812546347,
+            "requestedAt": "2026-08-21T15:11:14Z",
+            "reviewedAt": "2026-08-21T15:12:24.774Z",
+            "reviewer": "ryanrhughes"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/victorlcampos/omarchy-slop-games",
