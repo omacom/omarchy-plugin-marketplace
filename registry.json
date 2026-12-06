@@ -374764,8 +374764,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-16",
       "listedAt": "2026-10-16T21:36:30.718Z",
-      "listingValidatedCommit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
-      "listingValidatedAt": "2026-10-29T12:51:52.901Z",
+      "listingValidatedCommit": "f9e4f29d9feda42da11e94759dbbf1fae87eb18c",
+      "listingValidatedAt": "2026-12-06T21:03:49.850Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -374774,14 +374774,14 @@
         "pluginIds": [
           "io.github.simonschubert.omalauncher"
         ],
-        "commit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
-        "checkedAt": "2026-10-29T12:51:52.901Z",
+        "commit": "f9e4f29d9feda42da11e94759dbbf1fae87eb18c",
+        "checkedAt": "2026-12-06T21:03:49.850Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "privilege",
+          "package-manager",
           "remote-build"
         ]
       },
@@ -374795,29 +374795,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "simonschubert/omalauncher-omarchy-plugin",
-        "pluginIds": [
-          "io.github.simonschubert.omalauncher"
-        ],
-        "commit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-29T12:51:52.901Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-29T12:42:35.840Z",
-        "requestEventId": 34585849468,
-        "requestedAt": "2026-10-29T12:51:23Z",
-        "reviewedAt": "2026-10-29T12:51:52.901Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -374866,8 +374843,78 @@
             "reviewedAt": "2026-10-16T21:36:30.582Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
+          "validatedAt": "2026-10-29T12:51:52.901Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T21:03:49.850Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "simonschubert/omalauncher-omarchy-plugin",
+            "pluginIds": [
+              "io.github.simonschubert.omalauncher"
+            ],
+            "commit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
+            "checkedAt": "2026-10-29T12:51:52.901Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "simonschubert/omalauncher-omarchy-plugin",
+            "pluginIds": [
+              "io.github.simonschubert.omalauncher"
+            ],
+            "commit": "8be142ae9325011801f5eb715cd07f1ce1008b2b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-29T12:51:52.901Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-29T12:42:35.840Z",
+            "requestEventId": 34585849468,
+            "requestedAt": "2026-10-29T12:51:23Z",
+            "reviewedAt": "2026-10-29T12:51:52.901Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "simonschubert/omalauncher-omarchy-plugin",
+        "pluginIds": [
+          "io.github.simonschubert.omalauncher"
+        ],
+        "commit": "f9e4f29d9feda42da11e94759dbbf1fae87eb18c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T21:03:49.850Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T21:01:13.694Z",
+        "requestEventId": 38414900424,
+        "requestedAt": "2026-12-06T21:02:59Z",
+        "reviewedAt": "2026-12-06T21:03:49.850Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Andrewx82/omarchy-crashbar",
