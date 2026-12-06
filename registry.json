@@ -462791,8 +462791,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-24",
       "listedAt": "2026-11-24T20:05:11.633Z",
-      "listingValidatedCommit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
-      "listingValidatedAt": "2026-12-05T16:11:16.683Z",
+      "listingValidatedCommit": "fb201dad49da5c4e25c96db5e15f5b82f2ccfb8c",
+      "listingValidatedAt": "2026-12-06T19:05:34.132Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -462801,8 +462801,8 @@
         "pluginIds": [
           "scorchedegg.tidalplayer"
         ],
-        "commit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
-        "checkedAt": "2026-12-05T16:11:16.683Z",
+        "commit": "fb201dad49da5c4e25c96db5e15f5b82f2ccfb8c",
+        "checkedAt": "2026-12-06T19:05:34.132Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -462820,29 +462820,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "scorchedegg/omarchy-tidalplayer",
-        "pluginIds": [
-          "scorchedegg.tidalplayer"
-        ],
-        "commit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T16:11:16.683Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T15:23:18.836Z",
-        "requestEventId": 38325450137,
-        "requestedAt": "2026-12-05T15:55:17Z",
-        "reviewedAt": "2026-12-05T16:11:16.683Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -462891,8 +462868,78 @@
             "reviewedAt": "2026-11-24T20:05:11.471Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
+          "validatedAt": "2026-12-05T16:11:16.683Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T19:05:34.132Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "scorchedegg/omarchy-tidalplayer",
+            "pluginIds": [
+              "scorchedegg.tidalplayer"
+            ],
+            "commit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
+            "checkedAt": "2026-12-05T16:11:16.683Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "scorchedegg/omarchy-tidalplayer",
+            "pluginIds": [
+              "scorchedegg.tidalplayer"
+            ],
+            "commit": "72516c84f0dcc0df41e376a6d3eefcd1a680f2d3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T16:11:16.683Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T15:23:18.836Z",
+            "requestEventId": 38325450137,
+            "requestedAt": "2026-12-05T15:55:17Z",
+            "reviewedAt": "2026-12-05T16:11:16.683Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "scorchedegg/omarchy-tidalplayer",
+        "pluginIds": [
+          "scorchedegg.tidalplayer"
+        ],
+        "commit": "fb201dad49da5c4e25c96db5e15f5b82f2ccfb8c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T19:05:34.132Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T19:02:51.629Z",
+        "requestEventId": 38408489647,
+        "requestedAt": "2026-12-06T19:05:02Z",
+        "reviewedAt": "2026-12-06T19:05:34.132Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/kkaattssuu/omarchy-connectivity",
