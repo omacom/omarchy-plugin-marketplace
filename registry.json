@@ -290614,8 +290614,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-29",
       "listedAt": "2026-09-29T05:43:26.315Z",
-      "listingValidatedCommit": "4b9afdc0f14aa3cd97a24db12512106bc87fa3cb",
-      "listingValidatedAt": "2026-10-26T19:40:45.741Z",
+      "listingValidatedCommit": "f0456df26828d4ea79124737d7c15604a904e53c",
+      "listingValidatedAt": "2026-12-06T12:42:15.893Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -290624,12 +290624,14 @@
         "pluginIds": [
           "io.github.lexeko.tilelane"
         ],
-        "commit": "4b9afdc0f14aa3cd97a24db12512106bc87fa3cb",
-        "checkedAt": "2026-10-26T19:40:45.741Z",
-        "outcome": "passed",
+        "commit": "f0456df26828d4ea79124737d7c15604a904e53c",
+        "checkedAt": "2026-12-06T12:42:15.893Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege"
+        ]
       },
       "plugins": {
         "io.github.lexeko.tilelane": {
@@ -290702,8 +290704,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "4b9afdc0f14aa3cd97a24db12512106bc87fa3cb",
+          "validatedAt": "2026-10-26T19:40:45.741Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T12:42:15.893Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lexeko/tilelane",
+            "pluginIds": [
+              "io.github.lexeko.tilelane"
+            ],
+            "commit": "4b9afdc0f14aa3cd97a24db12512106bc87fa3cb",
+            "checkedAt": "2026-10-26T19:40:45.741Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lexeko/tilelane",
+        "pluginIds": [
+          "io.github.lexeko.tilelane"
+        ],
+        "commit": "f0456df26828d4ea79124737d7c15604a904e53c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T12:42:15.893Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T05:57:55.986Z",
+        "requestEventId": 38381686365,
+        "requestedAt": "2026-12-06T10:32:47Z",
+        "reviewedAt": "2026-12-06T12:42:15.893Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/AbdulazizAlwabel/omarchy-hyprforge",
