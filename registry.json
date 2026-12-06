@@ -241721,8 +241721,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T04:29:10.971Z",
-      "listingValidatedCommit": "dbac460694814418f3e3c17d663588ae3a390cf6",
-      "listingValidatedAt": "2026-10-28T11:32:03.304Z",
+      "listingValidatedCommit": "5ff430b020878d7aa5519c9f478e4bbaca809ce7",
+      "listingValidatedAt": "2026-12-06T19:35:14.721Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -241731,12 +241731,14 @@
         "pluginIds": [
           "meviusisback.botty"
         ],
-        "commit": "dbac460694814418f3e3c17d663588ae3a390cf6",
-        "checkedAt": "2026-10-28T11:32:03.304Z",
-        "outcome": "passed",
+        "commit": "5ff430b020878d7aa5519c9f478e4bbaca809ce7",
+        "checkedAt": "2026-12-06T19:35:14.721Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "service-management"
+        ]
       },
       "plugins": {
         "meviusisback.botty": {
@@ -241773,8 +241775,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "dbac460694814418f3e3c17d663588ae3a390cf6",
+          "validatedAt": "2026-10-28T11:32:03.304Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T19:35:14.721Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "meviusisback/botty",
+            "pluginIds": [
+              "meviusisback.botty"
+            ],
+            "commit": "dbac460694814418f3e3c17d663588ae3a390cf6",
+            "checkedAt": "2026-10-28T11:32:03.304Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "meviusisback/botty",
+        "pluginIds": [
+          "meviusisback.botty"
+        ],
+        "commit": "5ff430b020878d7aa5519c9f478e4bbaca809ce7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T19:35:14.721Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T19:33:15.622Z",
+        "requestEventId": 38410118723,
+        "requestedAt": "2026-12-06T19:34:37Z",
+        "reviewedAt": "2026-12-06T19:35:14.721Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/hisnameismarco/OLauncher",
