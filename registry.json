@@ -487601,6 +487601,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jpo/omarchy-icloud-sync",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T23:58:08.539Z",
+      "listingValidatedCommit": "1234465b2ee540da1650c1a909a4ac672f099033",
+      "listingValidatedAt": "2026-12-06T23:58:08.539Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jpo/omarchy-icloud-sync",
+        "pluginIds": [
+          "io.github.jpo.icloud-sync"
+        ],
+        "commit": "1234465b2ee540da1650c1a909a4ac672f099033",
+        "checkedAt": "2026-12-06T23:58:08.401Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jpo/omarchy-icloud-sync",
+        "pluginIds": [
+          "io.github.jpo.icloud-sync"
+        ],
+        "commit": "1234465b2ee540da1650c1a909a4ac672f099033",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T23:58:08.401Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T23:56:45.837Z",
+        "requestEventId": 38424385807,
+        "requestedAt": "2026-12-06T23:57:38Z",
+        "reviewedAt": "2026-12-06T23:58:08.401Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.jpo.icloud-sync": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
