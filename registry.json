@@ -482473,8 +482473,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-05",
       "listedAt": "2026-12-05T20:06:08.361Z",
-      "listingValidatedCommit": "17549c828eb0716765e2f94d65f74e8c4557b114",
-      "listingValidatedAt": "2026-12-05T20:06:08.361Z",
+      "listingValidatedCommit": "27b192e8a4e50940d98e30730094d5cce6f020f3",
+      "listingValidatedAt": "2026-12-06T14:55:36.187Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -482483,8 +482483,8 @@
         "pluginIds": [
           "io.github.xavanish.finarchy"
         ],
-        "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
-        "checkedAt": "2026-12-05T20:06:08.190Z",
+        "commit": "27b192e8a4e50940d98e30730094d5cce6f020f3",
+        "checkedAt": "2026-12-06T14:55:36.187Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -482492,28 +482492,6 @@
           "bundled-executable-binary",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "xavanish/finarchy",
-        "pluginIds": [
-          "io.github.xavanish.finarchy"
-        ],
-        "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T20:06:08.190Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T20:04:34.762Z",
-        "requestEventId": 38339790964,
-        "requestedAt": "2026-12-05T20:05:32Z",
-        "reviewedAt": "2026-12-05T20:06:08.190Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.xavanish.finarchy": {
@@ -482525,7 +482503,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xavanish/finarchy",
+        "pluginIds": [
+          "io.github.xavanish.finarchy"
+        ],
+        "commit": "27b192e8a4e50940d98e30730094d5cce6f020f3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T14:55:36.187Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T08:01:51.026Z",
+        "requestEventId": 38386717053,
+        "requestedAt": "2026-12-06T12:20:55Z",
+        "reviewedAt": "2026-12-06T14:55:36.187Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+          "validatedAt": "2026-12-05T20:06:08.361Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T14:55:36.187Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "xavanish/finarchy",
+            "pluginIds": [
+              "io.github.xavanish.finarchy"
+            ],
+            "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+            "checkedAt": "2026-12-05T20:06:08.190Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "xavanish/finarchy",
+            "pluginIds": [
+              "io.github.xavanish.finarchy"
+            ],
+            "commit": "17549c828eb0716765e2f94d65f74e8c4557b114",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T20:06:08.190Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T20:04:34.762Z",
+            "requestEventId": 38339790964,
+            "requestedAt": "2026-12-05T20:05:32Z",
+            "reviewedAt": "2026-12-05T20:06:08.190Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Dielerorn/omarchy-orthodox-study-bible",
