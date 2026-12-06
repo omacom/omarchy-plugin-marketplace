@@ -466273,8 +466273,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-26",
       "listedAt": "2026-11-26T02:11:10.353Z",
-      "listingValidatedCommit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
-      "listingValidatedAt": "2026-11-26T02:11:10.353Z",
+      "listingValidatedCommit": "dd9d1e8481342f93fbb7a477f0206c02381ff16e",
+      "listingValidatedAt": "2026-12-06T22:51:10.704Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -466283,8 +466283,8 @@
         "pluginIds": [
           "io.github.vadim82.panora"
         ],
-        "commit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
-        "checkedAt": "2026-11-26T02:11:10.151Z",
+        "commit": "dd9d1e8481342f93fbb7a477f0206c02381ff16e",
+        "checkedAt": "2026-12-06T22:51:10.704Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -466294,30 +466294,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "vadim82/panora",
-        "pluginIds": [
-          "io.github.vadim82.panora"
-        ],
-        "commit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-26T02:11:10.151Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-26T01:56:52.405Z",
-        "requestEventId": 37320837066,
-        "requestedAt": "2026-11-26T02:10:37Z",
-        "reviewedAt": "2026-11-26T02:11:10.151Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.vadim82.panora": {
@@ -466333,7 +466309,82 @@
             "note": "Use the guide at https://vadim82.github.io/panora/ to add Panora's signed package repository. Update Omarchy, install the Panora package, then open Panora from the launcher. On Omarchy 4.5, the bar widget appears on first launch."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vadim82/panora",
+        "pluginIds": [
+          "io.github.vadim82.panora"
+        ],
+        "commit": "dd9d1e8481342f93fbb7a477f0206c02381ff16e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T22:51:10.704Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T22:46:40.144Z",
+        "requestEventId": 38420812473,
+        "requestedAt": "2026-12-06T22:50:35Z",
+        "reviewedAt": "2026-12-06T22:51:10.704Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
+          "validatedAt": "2026-11-26T02:11:10.353Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T22:51:10.704Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "vadim82/panora",
+            "pluginIds": [
+              "io.github.vadim82.panora"
+            ],
+            "commit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
+            "checkedAt": "2026-11-26T02:11:10.151Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "vadim82/panora",
+            "pluginIds": [
+              "io.github.vadim82.panora"
+            ],
+            "commit": "5af2dfc3324b7721659b52ab80d9e849ceb2f45d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-26T02:11:10.151Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-26T01:56:52.405Z",
+            "requestEventId": 37320837066,
+            "requestedAt": "2026-11-26T02:10:37Z",
+            "reviewedAt": "2026-11-26T02:11:10.151Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/supergeoffofohio/omajellymusic",
