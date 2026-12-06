@@ -482114,6 +482114,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dxbh0517/omarchy-evolution-mail",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T00:53:19.524Z",
+      "listingValidatedCommit": "5ec1ac6dd501d3b4bc13993b207de2517f62948d",
+      "listingValidatedAt": "2026-12-06T00:53:19.524Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dxbh0517/omarchy-evolution-mail",
+        "pluginIds": [
+          "io.github.dxbh0517.evolution-mail"
+        ],
+        "commit": "5ec1ac6dd501d3b4bc13993b207de2517f62948d",
+        "checkedAt": "2026-12-06T00:53:19.385Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dxbh0517/omarchy-evolution-mail",
+        "pluginIds": [
+          "io.github.dxbh0517.evolution-mail"
+        ],
+        "commit": "5ec1ac6dd501d3b4bc13993b207de2517f62948d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T00:53:19.385Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T00:51:16.358Z",
+        "requestEventId": 38355061960,
+        "requestedAt": "2026-12-06T00:52:37Z",
+        "reviewedAt": "2026-12-06T00:53:19.385Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dxbh0517.evolution-mail": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
