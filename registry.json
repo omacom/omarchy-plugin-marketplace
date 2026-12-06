@@ -275258,8 +275258,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:15:17.959Z",
-      "listingValidatedCommit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
-      "listingValidatedAt": "2026-12-05T18:41:53.217Z",
+      "listingValidatedCommit": "8e746eaa3d8c6331922176d10168927580b57bf7",
+      "listingValidatedAt": "2026-12-06T00:28:33.797Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -275268,8 +275268,8 @@
         "pluginIds": [
           "foamy.lock"
         ],
-        "commit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
-        "checkedAt": "2026-12-05T18:41:53.217Z",
+        "commit": "8e746eaa3d8c6331922176d10168927580b57bf7",
+        "checkedAt": "2026-12-06T00:28:33.797Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -275438,6 +275438,51 @@
             "reviewedAt": "2026-12-03T21:17:31.596Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
+          "validatedAt": "2026-12-05T18:41:53.217Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T00:28:33.797Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-lock",
+            "pluginIds": [
+              "foamy.lock"
+            ],
+            "commit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
+            "checkedAt": "2026-12-05T18:41:53.217Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foamrider/foamy-lock",
+            "pluginIds": [
+              "foamy.lock"
+            ],
+            "commit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T18:41:53.217Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T18:31:01.259Z",
+            "requestEventId": 38334822439,
+            "requestedAt": "2026-12-05T18:33:38Z",
+            "reviewedAt": "2026-12-05T18:41:53.217Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -275446,20 +275491,20 @@
         "pluginIds": [
           "foamy.lock"
         ],
-        "commit": "85fcc6ca35bade0ebf5fbdf5b34f49b945f75b27",
+        "commit": "8e746eaa3d8c6331922176d10168927580b57bf7",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T18:41:53.217Z",
+        "baselineCheckedAt": "2026-12-06T00:28:33.797Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "bundled-executable-binary",
           "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-05T18:31:01.259Z",
-        "requestEventId": 38334822439,
-        "requestedAt": "2026-12-05T18:33:38Z",
-        "reviewedAt": "2026-12-05T18:41:53.217Z",
+        "reviewedBaselineCheckedAt": "2026-12-05T23:58:29.061Z",
+        "requestEventId": 38353342236,
+        "requestedAt": "2026-12-06T00:18:42Z",
+        "reviewedAt": "2026-12-06T00:28:33.797Z",
         "reviewer": "HANCORE-linux"
       }
     },
