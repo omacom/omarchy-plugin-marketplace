@@ -483092,6 +483092,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mollymillions2035/omarchy-secure-boot-monitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T08:16:09.907Z",
+      "listingValidatedCommit": "5469c0202d764830898e71ee4fa22ad2802b1712",
+      "listingValidatedAt": "2026-12-06T08:16:09.907Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mollymillions2035/omarchy-secure-boot-monitor",
+        "pluginIds": [
+          "io.github.mollymillions2035.secure-boot-monitor"
+        ],
+        "commit": "5469c0202d764830898e71ee4fa22ad2802b1712",
+        "checkedAt": "2026-12-06T08:16:09.667Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mollymillions2035/omarchy-secure-boot-monitor",
+        "pluginIds": [
+          "io.github.mollymillions2035.secure-boot-monitor"
+        ],
+        "commit": "5469c0202d764830898e71ee4fa22ad2802b1712",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T08:16:09.667Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T08:13:03.632Z",
+        "requestEventId": 38375274813,
+        "requestedAt": "2026-12-06T08:14:40Z",
+        "reviewedAt": "2026-12-06T08:16:09.667Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.mollymillions2035.secure-boot-monitor": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "security",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
