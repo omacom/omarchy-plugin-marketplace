@@ -285014,8 +285014,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-28",
       "listedAt": "2026-09-28T06:32:18.321Z",
-      "listingValidatedCommit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
-      "listingValidatedAt": "2026-09-28T06:32:18.321Z",
+      "listingValidatedCommit": "03259d0576a4b80c9253f5df0d38b7643ccce7a3",
+      "listingValidatedAt": "2026-12-06T17:56:53.230Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -285024,8 +285024,8 @@
         "pluginIds": [
           "nomdelasociete.dsmn"
         ],
-        "commit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
-        "checkedAt": "2026-09-28T06:32:18.214Z",
+        "commit": "03259d0576a4b80c9253f5df0d38b7643ccce7a3",
+        "checkedAt": "2026-12-06T17:56:53.230Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -285033,28 +285033,6 @@
           "privilege",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "nomdelasociete/omarchy-dsmn",
-        "pluginIds": [
-          "nomdelasociete.dsmn"
-        ],
-        "commit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-28T06:32:18.214Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-28T06:18:22.523Z",
-        "requestEventId": 31968317033,
-        "requestedAt": "2026-09-28T06:25:20Z",
-        "reviewedAt": "2026-09-28T06:32:18.214Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "nomdelasociete.dsmn": {
@@ -285066,7 +285044,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nomdelasociete/omarchy-dsmn",
+        "pluginIds": [
+          "nomdelasociete.dsmn"
+        ],
+        "commit": "03259d0576a4b80c9253f5df0d38b7643ccce7a3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T17:56:53.230Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T14:51:38.291Z",
+        "requestEventId": 38402089948,
+        "requestedAt": "2026-12-06T17:09:31Z",
+        "reviewedAt": "2026-12-06T17:56:53.230Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
+          "validatedAt": "2026-09-28T06:32:18.321Z",
+          "branch": "main",
+          "supersededAt": "2026-12-06T17:56:53.230Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "nomdelasociete/omarchy-dsmn",
+            "pluginIds": [
+              "nomdelasociete.dsmn"
+            ],
+            "commit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
+            "checkedAt": "2026-09-28T06:32:18.214Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "nomdelasociete/omarchy-dsmn",
+            "pluginIds": [
+              "nomdelasociete.dsmn"
+            ],
+            "commit": "9db50f9441864b9bfb4a863adbc7d18c1f2b0b1e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-28T06:32:18.214Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-28T06:18:22.523Z",
+            "requestEventId": 31968317033,
+            "requestedAt": "2026-09-28T06:25:20Z",
+            "reviewedAt": "2026-09-28T06:32:18.214Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/0xApotheosis/omarchy-omato",
