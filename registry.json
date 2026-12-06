@@ -487102,6 +487102,62 @@
           }
         }
       ]
+    },
+    {
+      "repo": "https://github.com/yamz8/newmarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T23:13:53.671Z",
+      "listingValidatedCommit": "01daf8c083fe3e20b7af2b94862e310ddb16ee09",
+      "listingValidatedAt": "2026-12-06T23:13:53.671Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yamz8/newmarchy",
+        "pluginIds": [
+          "yamz8.newmarchy"
+        ],
+        "commit": "01daf8c083fe3e20b7af2b94862e310ddb16ee09",
+        "checkedAt": "2026-12-06T23:13:53.492Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yamz8/newmarchy",
+        "pluginIds": [
+          "yamz8.newmarchy"
+        ],
+        "commit": "01daf8c083fe3e20b7af2b94862e310ddb16ee09",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-06T23:13:53.492Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T23:12:31.922Z",
+        "requestEventId": 38422070550,
+        "requestedAt": "2026-12-06T23:13:22Z",
+        "reviewedAt": "2026-12-06T23:13:53.492Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "yamz8.newmarchy": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
