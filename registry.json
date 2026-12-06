@@ -482467,6 +482467,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Inaolol/omarchy-songrec",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T01:49:23.622Z",
+      "listingValidatedCommit": "109ed3daeee1578c5c6ff2d7695d13323aae1356",
+      "listingValidatedAt": "2026-12-06T01:49:23.622Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "inaolol/omarchy-songrec",
+        "pluginIds": [
+          "inaolol.songrec"
+        ],
+        "commit": "109ed3daeee1578c5c6ff2d7695d13323aae1356",
+        "checkedAt": "2026-12-06T01:49:23.443Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "inaolol.songrec": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
