@@ -490103,6 +490103,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/GrzeskoByte/startup-impact",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T12:04:28.288Z",
+      "listingValidatedCommit": "49ae10ed76ec05c91f245c27c97a4fb447694db0",
+      "listingValidatedAt": "2026-12-07T12:04:28.288Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "grzeskobyte/startup-impact",
+        "pluginIds": [
+          "io.github.grzeskobyte.omastart"
+        ],
+        "commit": "49ae10ed76ec05c91f245c27c97a4fb447694db0",
+        "checkedAt": "2026-12-07T12:04:28.053Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "grzeskobyte/startup-impact",
+        "pluginIds": [
+          "io.github.grzeskobyte.omastart"
+        ],
+        "commit": "49ae10ed76ec05c91f245c27c97a4fb447694db0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T12:04:28.053Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T11:56:13.164Z",
+        "requestEventId": 38480389927,
+        "requestedAt": "2026-12-07T12:01:31Z",
+        "reviewedAt": "2026-12-07T12:04:28.053Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.grzeskobyte.omastart": {
+          "category": "System",
+          "tags": [
+            "system",
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
