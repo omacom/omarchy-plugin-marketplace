@@ -194107,8 +194107,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-13",
       "listedAt": "2026-09-13T12:18:06.447Z",
-      "listingValidatedCommit": "dfd3b2974a695015080aecbeea3732bd973065a1",
-      "listingValidatedAt": "2026-09-13T12:18:06.447Z",
+      "listingValidatedCommit": "5e7687e734ae25589626ff60da39e657df8b99d2",
+      "listingValidatedAt": "2026-12-07T08:30:45.170Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -194117,8 +194117,8 @@
         "pluginIds": [
           "eduard.sony-wh-ch720n"
         ],
-        "commit": "dfd3b2974a695015080aecbeea3732bd973065a1",
-        "checkedAt": "2026-09-13T12:18:06.360Z",
+        "commit": "5e7687e734ae25589626ff60da39e657df8b99d2",
+        "checkedAt": "2026-12-07T08:30:45.170Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -194126,28 +194126,6 @@
           "remote-build",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "eddygarcas/omarchy-sony-wh-ch720n",
-        "pluginIds": [
-          "eduard.sony-wh-ch720n"
-        ],
-        "commit": "dfd3b2974a695015080aecbeea3732bd973065a1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-13T12:18:06.360Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-12T19:43:55.774Z",
-        "requestEventId": 31051714347,
-        "requestedAt": "2026-09-13T12:16:43Z",
-        "reviewedAt": "2026-09-13T12:18:06.360Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "eduard.sony-wh-ch720n": {
@@ -194159,7 +194137,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "eddygarcas/omarchy-sony-wh-ch720n",
+        "pluginIds": [
+          "eduard.sony-wh-ch720n"
+        ],
+        "commit": "5e7687e734ae25589626ff60da39e657df8b99d2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:30:45.170Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T08:14:38.108Z",
+        "requestEventId": 38458214090,
+        "requestedAt": "2026-12-07T08:17:17Z",
+        "reviewedAt": "2026-12-07T08:30:45.170Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "dfd3b2974a695015080aecbeea3732bd973065a1",
+          "validatedAt": "2026-09-13T12:18:06.447Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T08:30:45.170Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "eddygarcas/omarchy-sony-wh-ch720n",
+            "pluginIds": [
+              "eduard.sony-wh-ch720n"
+            ],
+            "commit": "dfd3b2974a695015080aecbeea3732bd973065a1",
+            "checkedAt": "2026-09-13T12:18:06.360Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "eddygarcas/omarchy-sony-wh-ch720n",
+            "pluginIds": [
+              "eduard.sony-wh-ch720n"
+            ],
+            "commit": "dfd3b2974a695015080aecbeea3732bd973065a1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-13T12:18:06.360Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-12T19:43:55.774Z",
+            "requestEventId": 31051714347,
+            "requestedAt": "2026-09-13T12:16:43Z",
+            "reviewedAt": "2026-09-13T12:18:06.360Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/L0nE-F0x/omarchy-ferret",
