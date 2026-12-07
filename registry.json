@@ -491491,6 +491491,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/7ang0n1n3/omacell",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T14:35:15.325Z",
+      "listingValidatedCommit": "ef48d58edc014b4f4d2c217b7d94c4b49d4e18fa",
+      "listingValidatedAt": "2026-12-07T14:35:15.325Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "7ang0n1n3/omacell",
+        "pluginIds": [
+          "io.github.7ang0n1n3.omacell"
+        ],
+        "commit": "ef48d58edc014b4f4d2c217b7d94c4b49d4e18fa",
+        "checkedAt": "2026-12-07T14:35:15.112Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.7ang0n1n3.omacell": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
