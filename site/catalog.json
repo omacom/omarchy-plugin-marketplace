@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:51:47.585Z",
+  "generatedAt": "2026-12-07T10:54:10.245Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -155524,17 +155524,17 @@
       "name": "Cooler Control",
       "description": "Real-time CPU temperature graph and fan speed gauge, with slider-driven fan curves for every pwm-capable CPU/case fan the system exposes. Expand for one card per fan: live duty/RPM, speed graph, and the curve with its thresholds.",
       "author": "Eduard G. Castelló",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "repo": "https://github.com/eddygarcas/omarchy-cooler-control",
       "sourceType": "community",
-      "verificationStatus": "unverified",
+      "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
-      "verificationCoverage": "update-unverified",
+      "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "bb290807319bdfcb7c83918f4e8376fc40d2becc",
-      "verificationCheckedAt": "2026-10-01T08:13:25.636Z",
+      "verificationCommit": "4625c49979a859c5f6fad502c47b64a6d691c561",
+      "verificationCheckedAt": "2026-12-07T10:54:09.556Z",
       "verificationMethod": "maintainer-reviewed",
-      "verificationReviewedAt": "2026-10-01T08:13:25.636Z",
+      "verificationReviewedAt": "2026-12-07T10:54:09.556Z",
       "verificationReviewedBy": "HANCORE-linux",
       "manifestPath": "manifest.json",
       "addedAt": "2026-09-08",
@@ -155551,7 +155551,10 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "repositoryUpdatedAt": "2026-11-08T09:31:55Z",
+      "repositoryUpdatedAt": "2026-12-07T08:20:56Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
       "accent": "cyan",
       "initials": "CC",
       "kind": "Bar widget",
@@ -155563,25 +155566,19 @@
       "previewThumbnailHeight": 720,
       "previewSourceWidth": 844,
       "previewSourceHeight": 956,
-      "listingValidatedCommit": "bb290807319bdfcb7c83918f4e8376fc40d2becc",
-      "listingValidatedAt": "2026-10-01T08:13:25.636Z",
+      "listingValidatedCommit": "4625c49979a859c5f6fad502c47b64a6d691c561",
+      "listingValidatedAt": "2026-12-07T10:54:09.556Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "39f5224a76f4a22592803a68d616044afc28a229",
+      "upstreamObservedCommit": "4625c49979a859c5f6fad502c47b64a6d691c561",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-06T15:00:12.239Z",
+      "upstreamCheckedAt": "2026-12-07T10:54:10.245Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "39f5224a76f4a22592803a68d616044afc28a229",
-      "upstreamValidatedAt": "2026-11-08T11:16:01.486Z",
+      "upstreamValidatedCommit": "4625c49979a859c5f6fad502c47b64a6d691c561",
+      "upstreamValidatedAt": "2026-12-07T10:54:10.245Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "0733574aa3fb468bc46ebcf281283d3a4750fbe4e1ad91eaae876676f973ae09",
-      "versionUpdatedAt": "2026-11-08T11:16:01.486Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "fdd0d0cde524f32bdf4a8454b6d30010ccf888dc45aa6705f79fbd0959e1930a",
+      "versionUpdatedAt": "2026-12-07T10:54:10.245Z",
+      "status": "Available"
     },
     {
       "id": "io.github.austindixson.touchbar",
