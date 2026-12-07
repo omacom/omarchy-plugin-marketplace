@@ -494045,6 +494045,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/douglas/lemonitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T21:51:26.521Z",
+      "listingValidatedCommit": "975ed1f3ec60558631c45fd596af18878de08d47",
+      "listingValidatedAt": "2026-12-07T21:51:26.521Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "douglas/lemonitor",
+        "pluginIds": [
+          "io.github.douglas.lemonitor"
+        ],
+        "commit": "975ed1f3ec60558631c45fd596af18878de08d47",
+        "checkedAt": "2026-12-07T21:51:26.333Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.douglas.lemonitor": {
+          "category": "System",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
