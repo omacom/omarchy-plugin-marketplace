@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T11:07:23.614Z",
+  "generatedAt": "2026-12-07T11:09:36.472Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -449678,6 +449678,54 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "483ea089de4b4130a87eb1987a58b75a392163e12225d0dd889c52e415d0ea74",
       "status": "Manual setup"
+    },
+    {
+      "id": "shwetankg07.caelestia-osd",
+      "name": "Caelestia OSD",
+      "description": "Caelestia's volume and brightness slide-out on the right edge, in place of Omarchy's on-screen display. Drag the volume slider past 100% (up to 150%) and the boost shows in amber.",
+      "author": "shwetankg07",
+      "version": "1.0.0",
+      "repo": "https://github.com/shwetankg07/caelestia-osd",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "c0d7f7758cb3df03ed463ffcd137f74e935e86e4",
+      "verificationCheckedAt": "2026-12-07T11:09:35.299Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T11:09:35.481Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/shwetankg07/caelestia-osd.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Appearance",
+      "tags": [
+        "quickshell",
+        "media"
+      ],
+      "license": "GPL-3.0-only",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-07T10:01:29Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "amber",
+      "initials": "CO",
+      "kind": "Panel",
+      "listingValidatedCommit": "c0d7f7758cb3df03ed463ffcd137f74e935e86e4",
+      "listingValidatedAt": "2026-12-07T11:09:35.481Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "c0d7f7758cb3df03ed463ffcd137f74e935e86e4",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-07T11:09:36.472Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "c0d7f7758cb3df03ed463ffcd137f74e935e86e4",
+      "upstreamValidatedAt": "2026-12-07T11:09:36.472Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "1582c9a026381c51e2698078c7feaab53cad434b69e16362dc7c083124f96218",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
