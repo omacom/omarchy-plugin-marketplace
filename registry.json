@@ -487888,6 +487888,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/murilocb/omachy-capsule",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T01:38:46.464Z",
+      "listingValidatedCommit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+      "listingValidatedAt": "2026-12-07T01:38:46.464Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "murilocb/omachy-capsule",
+        "pluginIds": [
+          "io.github.murilocb.capsule"
+        ],
+        "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+        "checkedAt": "2026-12-07T01:38:46.281Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "murilocb/omachy-capsule",
+        "pluginIds": [
+          "io.github.murilocb.capsule"
+        ],
+        "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T01:38:46.281Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T01:37:12.324Z",
+        "requestEventId": 38430452476,
+        "requestedAt": "2026-12-07T01:38:01Z",
+        "reviewedAt": "2026-12-07T01:38:46.281Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.murilocb.capsule": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "launcher",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
