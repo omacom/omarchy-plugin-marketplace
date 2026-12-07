@@ -236505,8 +236505,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-21",
       "listedAt": "2026-09-21T18:17:13.939Z",
-      "listingValidatedCommit": "e94233c0710a719384356b660f4573300d202f24",
-      "listingValidatedAt": "2026-10-16T19:53:11.843Z",
+      "listingValidatedCommit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+      "listingValidatedAt": "2026-12-07T16:56:33.750Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -236515,12 +236515,15 @@
         "pluginIds": [
           "ozdil.omastudio"
         ],
-        "commit": "e94233c0710a719384356b660f4573300d202f24",
-        "checkedAt": "2026-10-16T19:53:11.843Z",
-        "outcome": "passed",
+        "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+        "checkedAt": "2026-12-07T16:56:33.750Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
       },
       "plugins": {
         "ozdil.omastudio": {
@@ -236553,8 +236556,50 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "e94233c0710a719384356b660f4573300d202f24",
+          "validatedAt": "2026-10-16T19:53:11.843Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T16:56:33.750Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ozdil/omarchy-omastudio",
+            "pluginIds": [
+              "ozdil.omastudio"
+            ],
+            "commit": "e94233c0710a719384356b660f4573300d202f24",
+            "checkedAt": "2026-10-16T19:53:11.843Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ozdil/omarchy-omastudio",
+        "pluginIds": [
+          "ozdil.omastudio"
+        ],
+        "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T16:56:33.750Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T16:50:37.744Z",
+        "requestEventId": 38513240867,
+        "requestedAt": "2026-12-07T16:53:27Z",
+        "reviewedAt": "2026-12-07T16:56:33.750Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Marobotic/omarchy-discord-vc",
