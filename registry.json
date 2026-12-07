@@ -488025,8 +488025,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-07",
       "listedAt": "2026-12-07T01:38:46.464Z",
-      "listingValidatedCommit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
-      "listingValidatedAt": "2026-12-07T01:38:46.464Z",
+      "listingValidatedCommit": "cc3adc214df7e3b56ce145ce7eaa46ef8233e798",
+      "listingValidatedAt": "2026-12-07T08:10:53.728Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -488035,37 +488035,14 @@
         "pluginIds": [
           "io.github.murilocb.capsule"
         ],
-        "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
-        "checkedAt": "2026-12-07T01:38:46.281Z",
+        "commit": "cc3adc214df7e3b56ce145ce7eaa46ef8233e798",
+        "checkedAt": "2026-12-07T08:10:53.728Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "murilocb/omachy-capsule",
-        "pluginIds": [
-          "io.github.murilocb.capsule"
-        ],
-        "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T01:38:46.281Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-07T01:37:12.324Z",
-        "requestEventId": 38430452476,
-        "requestedAt": "2026-12-07T01:38:01Z",
-        "reviewedAt": "2026-12-07T01:38:46.281Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.murilocb.capsule": {
@@ -488081,7 +488058,75 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "murilocb/omachy-capsule",
+        "pluginIds": [
+          "io.github.murilocb.capsule"
+        ],
+        "commit": "cc3adc214df7e3b56ce145ce7eaa46ef8233e798",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:10:53.728Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T02:20:08.250Z",
+        "requestEventId": 38456780569,
+        "requestedAt": "2026-12-07T08:02:05Z",
+        "reviewedAt": "2026-12-07T08:10:53.728Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+          "validatedAt": "2026-12-07T01:38:46.464Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T08:10:53.728Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "murilocb/omachy-capsule",
+            "pluginIds": [
+              "io.github.murilocb.capsule"
+            ],
+            "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+            "checkedAt": "2026-12-07T01:38:46.281Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "murilocb/omachy-capsule",
+            "pluginIds": [
+              "io.github.murilocb.capsule"
+            ],
+            "commit": "e8fc3815b4d780a1534409deb5fe8ed10ec6e395",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T01:38:46.281Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T01:37:12.324Z",
+            "requestEventId": 38430452476,
+            "requestedAt": "2026-12-07T01:38:01Z",
+            "reviewedAt": "2026-12-07T01:38:46.281Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     }
   ],
   "builtInSources": [
