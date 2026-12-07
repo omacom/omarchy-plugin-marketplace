@@ -451958,8 +451958,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T01:58:08.902Z",
-      "listingValidatedCommit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
-      "listingValidatedAt": "2026-11-20T01:58:08.902Z",
+      "listingValidatedCommit": "6f4cd167b9a5acfbf8fd0cd934ff93ea81ab5f9d",
+      "listingValidatedAt": "2026-12-07T11:05:24.978Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -451968,8 +451968,8 @@
         "pluginIds": [
           "riisager.windaase"
         ],
-        "commit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
-        "checkedAt": "2026-11-20T01:58:08.753Z",
+        "commit": "6f4cd167b9a5acfbf8fd0cd934ff93ea81ab5f9d",
+        "checkedAt": "2026-12-07T11:05:24.978Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -451977,28 +451977,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "riisager/omarchy-windaase",
-        "pluginIds": [
-          "riisager.windaase"
-        ],
-        "commit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-20T01:58:08.753Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-19T22:07:13.952Z",
-        "requestEventId": 36722741580,
-        "requestedAt": "2026-11-20T01:57:24Z",
-        "reviewedAt": "2026-11-20T01:58:08.753Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "riisager.windaase": {
@@ -452010,7 +451988,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "riisager/omarchy-windaase",
+        "pluginIds": [
+          "riisager.windaase"
+        ],
+        "commit": "6f4cd167b9a5acfbf8fd0cd934ff93ea81ab5f9d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:05:24.978Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T09:11:38.969Z",
+        "requestEventId": 38472685495,
+        "requestedAt": "2026-12-07T10:43:55Z",
+        "reviewedAt": "2026-12-07T11:05:24.978Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
+          "validatedAt": "2026-11-20T01:58:08.902Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T11:05:24.978Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "riisager/omarchy-windaase",
+            "pluginIds": [
+              "riisager.windaase"
+            ],
+            "commit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
+            "checkedAt": "2026-11-20T01:58:08.753Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "riisager/omarchy-windaase",
+            "pluginIds": [
+              "riisager.windaase"
+            ],
+            "commit": "8884eceb9992f4ecfba3d83f7d29af174f5dd0ed",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-20T01:58:08.753Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-19T22:07:13.952Z",
+            "requestEventId": 36722741580,
+            "requestedAt": "2026-11-20T01:57:24Z",
+            "reviewedAt": "2026-11-20T01:58:08.753Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/rogertobler/omarchy-ballroom",
