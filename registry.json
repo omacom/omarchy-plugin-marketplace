@@ -360729,8 +360729,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-12",
       "listedAt": "2026-10-12T02:04:02.214Z",
-      "listingValidatedCommit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
-      "listingValidatedAt": "2026-10-12T02:04:02.214Z",
+      "listingValidatedCommit": "a57089d4e3299e7ec1049b8335ee3b8b4c155959",
+      "listingValidatedAt": "2026-12-07T12:56:16.217Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -360739,8 +360739,8 @@
         "pluginIds": [
           "io.github.dankestrick.omacanon"
         ],
-        "commit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
-        "checkedAt": "2026-10-12T02:04:02.071Z",
+        "commit": "a57089d4e3299e7ec1049b8335ee3b8b4c155959",
+        "checkedAt": "2026-12-07T12:56:16.217Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -360748,28 +360748,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dankestrick/omacanon",
-        "pluginIds": [
-          "io.github.dankestrick.omacanon"
-        ],
-        "commit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-12T02:04:02.071Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-12T01:58:44.059Z",
-        "requestEventId": 33013626282,
-        "requestedAt": "2026-10-12T02:03:32Z",
-        "reviewedAt": "2026-10-12T02:04:02.071Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.dankestrick.omacanon": {
@@ -360784,7 +360762,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dankestrick/omacanon",
+        "pluginIds": [
+          "io.github.dankestrick.omacanon"
+        ],
+        "commit": "a57089d4e3299e7ec1049b8335ee3b8b4c155959",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T12:56:16.217Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T12:40:05.922Z",
+        "requestEventId": 38485117921,
+        "requestedAt": "2026-12-07T12:48:08Z",
+        "reviewedAt": "2026-12-07T12:56:16.217Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
+          "validatedAt": "2026-10-12T02:04:02.214Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T12:56:16.217Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dankestrick/omacanon",
+            "pluginIds": [
+              "io.github.dankestrick.omacanon"
+            ],
+            "commit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
+            "checkedAt": "2026-10-12T02:04:02.071Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dankestrick/omacanon",
+            "pluginIds": [
+              "io.github.dankestrick.omacanon"
+            ],
+            "commit": "f9156fd20856fe633b9dea34a5f228457be14ee5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-12T02:04:02.071Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-12T01:58:44.059Z",
+            "requestEventId": 33013626282,
+            "requestedAt": "2026-10-12T02:03:32Z",
+            "reviewedAt": "2026-10-12T02:04:02.071Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/buschbrian/omarchy-night-sky",
