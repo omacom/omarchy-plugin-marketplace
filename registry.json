@@ -462807,8 +462807,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-24",
       "listedAt": "2026-11-24T13:22:20.516Z",
-      "listingValidatedCommit": "2cf4267e77165de6cf0635b9545770d3723d812a",
-      "listingValidatedAt": "2026-12-03T11:49:33.106Z",
+      "listingValidatedCommit": "6384dd7ffe8f9651efdd63dffc9f90c3bcca1e84",
+      "listingValidatedAt": "2026-12-07T08:28:28.768Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -462817,8 +462817,8 @@
         "pluginIds": [
           "bjl.yogurt"
         ],
-        "commit": "2cf4267e77165de6cf0635b9545770d3723d812a",
-        "checkedAt": "2026-12-03T11:49:33.106Z",
+        "commit": "6384dd7ffe8f9651efdd63dffc9f90c3bcca1e84",
+        "checkedAt": "2026-12-07T08:28:28.768Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -462841,27 +462841,6 @@
           }
         }
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "benlewies/omarchy-yogurt",
-        "pluginIds": [
-          "bjl.yogurt"
-        ],
-        "commit": "2cf4267e77165de6cf0635b9545770d3723d812a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-03T11:49:33.106Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-30T14:07:08.675Z",
-        "requestEventId": 38079395518,
-        "requestedAt": "2026-12-03T11:24:22Z",
-        "reviewedAt": "2026-12-03T11:49:33.106Z",
-        "reviewer": "HANCORE-linux"
-      },
       "listingValidationHistory": [
         {
           "commit": "e6d4bb5a8adb6c5fe33be705438e0c4d66120ba4",
@@ -462882,8 +462861,72 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "2cf4267e77165de6cf0635b9545770d3723d812a",
+          "validatedAt": "2026-12-03T11:49:33.106Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T08:28:28.768Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "benlewies/omarchy-yogurt",
+            "pluginIds": [
+              "bjl.yogurt"
+            ],
+            "commit": "2cf4267e77165de6cf0635b9545770d3723d812a",
+            "checkedAt": "2026-12-03T11:49:33.106Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "benlewies/omarchy-yogurt",
+            "pluginIds": [
+              "bjl.yogurt"
+            ],
+            "commit": "2cf4267e77165de6cf0635b9545770d3723d812a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-03T11:49:33.106Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-30T14:07:08.675Z",
+            "requestEventId": 38079395518,
+            "requestedAt": "2026-12-03T11:24:22Z",
+            "reviewedAt": "2026-12-03T11:49:33.106Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "benlewies/omarchy-yogurt",
+        "pluginIds": [
+          "bjl.yogurt"
+        ],
+        "commit": "6384dd7ffe8f9651efdd63dffc9f90c3bcca1e84",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:28:28.768Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T07:46:57.774Z",
+        "requestEventId": 38457875400,
+        "requestedAt": "2026-12-07T08:13:37Z",
+        "reviewedAt": "2026-12-07T08:28:28.768Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/ExeQue/omarchy-window-snap",
