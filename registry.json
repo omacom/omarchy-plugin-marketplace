@@ -491529,6 +491529,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/EchoGrav/eportfolio",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T14:38:46.469Z",
+      "listingValidatedCommit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+      "listingValidatedAt": "2026-12-07T14:38:46.469Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "echograv/eportfolio",
+        "pluginIds": [
+          "io.github.echograv.eportfolio"
+        ],
+        "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+        "checkedAt": "2026-12-07T14:38:46.271Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "echograv/eportfolio",
+        "pluginIds": [
+          "io.github.echograv.eportfolio"
+        ],
+        "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T14:38:46.271Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T14:36:54.139Z",
+        "requestEventId": 38497230141,
+        "requestedAt": "2026-12-07T14:38:03Z",
+        "reviewedAt": "2026-12-07T14:38:46.271Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.echograv.eportfolio": {
+          "category": "Productivity",
+          "tags": [
+            "media",
+            "kids",
+            "education"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
