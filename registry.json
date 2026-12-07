@@ -390937,8 +390937,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-21",
       "listedAt": "2026-10-21T14:40:05.837Z",
-      "listingValidatedCommit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
-      "listingValidatedAt": "2026-10-21T14:40:05.837Z",
+      "listingValidatedCommit": "67a70b971eab7d777745862c558441c9043ecfa5",
+      "listingValidatedAt": "2026-12-07T11:00:31.268Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -390947,43 +390947,19 @@
         "pluginIds": [
           "othmane-wadi.autocpufreq"
         ],
-        "commit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
-        "checkedAt": "2026-10-21T14:40:05.648Z",
+        "commit": "67a70b971eab7d777745862c558441c9043ecfa5",
+        "checkedAt": "2026-12-07T11:00:31.268Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "sudoers-modification",
+          "remote-build",
           "privilege",
+          "sudoers-modification",
           "service-management",
-          "installer",
-          "package-manager"
+          "package-manager",
+          "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "wixisse/omarchy-auto-cpufreq",
-        "pluginIds": [
-          "othmane-wadi.autocpufreq"
-        ],
-        "commit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T14:40:05.648Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "sudoers-modification",
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-12T10:40:00.340Z",
-        "requestEventId": 33856444012,
-        "requestedAt": "2026-10-21T14:39:31Z",
-        "reviewedAt": "2026-10-21T14:40:05.648Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "othmane-wadi.autocpufreq": {
@@ -390999,7 +390975,86 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "wixisse/omarchy-auto-cpufreq",
+        "pluginIds": [
+          "othmane-wadi.autocpufreq"
+        ],
+        "commit": "67a70b971eab7d777745862c558441c9043ecfa5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:00:31.268Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "sudoers-modification",
+          "service-management",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T09:37:43.955Z",
+        "requestEventId": 38472620491,
+        "requestedAt": "2026-12-07T10:43:16Z",
+        "reviewedAt": "2026-12-07T11:00:31.268Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
+          "validatedAt": "2026-10-21T14:40:05.837Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T11:00:31.268Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "wixisse/omarchy-auto-cpufreq",
+            "pluginIds": [
+              "othmane-wadi.autocpufreq"
+            ],
+            "commit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
+            "checkedAt": "2026-10-21T14:40:05.648Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "sudoers-modification",
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "wixisse/omarchy-auto-cpufreq",
+            "pluginIds": [
+              "othmane-wadi.autocpufreq"
+            ],
+            "commit": "ce77bc7b01e24bfe886fb0dcfbec469bcac8eeb1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-21T14:40:05.648Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "sudoers-modification",
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-12T10:40:00.340Z",
+            "requestEventId": 33856444012,
+            "requestedAt": "2026-10-21T14:39:31Z",
+            "reviewedAt": "2026-10-21T14:40:05.648Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/berrimi/omacursor",
