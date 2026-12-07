@@ -489518,8 +489518,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T09:58:37.355Z",
-      "listingValidatedCommit": "d21dc74a41b1c60679e5bd55c2fb31ee32d6cd05",
-      "listingValidatedAt": "2026-12-06T15:49:32.941Z",
+      "listingValidatedCommit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+      "listingValidatedAt": "2026-12-07T16:14:07.876Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -489528,12 +489528,17 @@
         "pluginIds": [
           "uk.stov.holdmic"
         ],
-        "commit": "d21dc74a41b1c60679e5bd55c2fb31ee32d6cd05",
-        "checkedAt": "2026-12-06T15:49:32.940Z",
-        "outcome": "passed",
+        "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+        "checkedAt": "2026-12-07T16:14:07.876Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "installer",
+          "service-management",
+          "privilege",
+          "package-manager"
+        ]
       },
       "plugins": {
         "uk.stov.holdmic": {
@@ -489569,8 +489574,52 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "d21dc74a41b1c60679e5bd55c2fb31ee32d6cd05",
+          "validatedAt": "2026-12-06T15:49:32.941Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T16:14:07.876Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "stovness/holdmic-omarchy",
+            "pluginIds": [
+              "uk.stov.holdmic"
+            ],
+            "commit": "d21dc74a41b1c60679e5bd55c2fb31ee32d6cd05",
+            "checkedAt": "2026-12-06T15:49:32.940Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "stovness/holdmic-omarchy",
+        "pluginIds": [
+          "uk.stov.holdmic"
+        ],
+        "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T16:14:07.876Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T16:09:57.329Z",
+        "requestEventId": 38508303346,
+        "requestedAt": "2026-12-07T16:11:11Z",
+        "reviewedAt": "2026-12-07T16:14:07.876Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/yamz8/newmarchy",
