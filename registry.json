@@ -242428,8 +242428,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T05:00:29.197Z",
-      "listingValidatedCommit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
-      "listingValidatedAt": "2026-09-22T05:00:29.197Z",
+      "listingValidatedCommit": "f675fa6061122f0d6cd3d3aa88682fa424fa8ed5",
+      "listingValidatedAt": "2026-12-07T08:07:21.610Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -242438,8 +242438,8 @@
         "pluginIds": [
           "bradenr402.mymind"
         ],
-        "commit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
-        "checkedAt": "2026-09-22T05:00:29.101Z",
+        "commit": "f675fa6061122f0d6cd3d3aa88682fa424fa8ed5",
+        "checkedAt": "2026-12-07T08:07:21.610Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -242448,29 +242448,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bradenr402/omarchy-mymind",
-        "pluginIds": [
-          "bradenr402.mymind"
-        ],
-        "commit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-22T05:00:29.101Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-22T04:52:09.302Z",
-        "requestEventId": 31576125128,
-        "requestedAt": "2026-09-22T04:58:50Z",
-        "reviewedAt": "2026-09-22T05:00:29.101Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "bradenr402.mymind": {
@@ -242481,7 +242458,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bradenr402/omarchy-mymind",
+        "pluginIds": [
+          "bradenr402.mymind"
+        ],
+        "commit": "f675fa6061122f0d6cd3d3aa88682fa424fa8ed5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:07:21.610Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T04:19:58.581Z",
+        "requestEventId": 38456710651,
+        "requestedAt": "2026-12-07T08:01:19Z",
+        "reviewedAt": "2026-12-07T08:07:21.610Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
+          "validatedAt": "2026-09-22T05:00:29.197Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T08:07:21.610Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bradenr402/omarchy-mymind",
+            "pluginIds": [
+              "bradenr402.mymind"
+            ],
+            "commit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
+            "checkedAt": "2026-09-22T05:00:29.101Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bradenr402/omarchy-mymind",
+            "pluginIds": [
+              "bradenr402.mymind"
+            ],
+            "commit": "b5ecb8ab19f50551a36b8cf8ee8a6b5cd8a49a0d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-22T05:00:29.101Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-22T04:52:09.302Z",
+            "requestEventId": 31576125128,
+            "requestedAt": "2026-09-22T04:58:50Z",
+            "reviewedAt": "2026-09-22T05:00:29.101Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/leakim34/omarchy-betterpower",
