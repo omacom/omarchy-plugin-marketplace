@@ -492788,6 +492788,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/maq-miguel-quinteros/maq-google-drive-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T17:17:34.585Z",
+      "listingValidatedCommit": "967d1b29df0e5a496e5463c29a4e91273222e311",
+      "listingValidatedAt": "2026-12-07T17:17:34.585Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "maq-miguel-quinteros/maq-google-drive-plugin",
+        "pluginIds": [
+          "io.github.maq-miguel-quinteros.maq-google-drive-plugin"
+        ],
+        "commit": "967d1b29df0e5a496e5463c29a4e91273222e311",
+        "checkedAt": "2026-12-07T17:17:34.442Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.maq-miguel-quinteros.maq-google-drive-plugin": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
