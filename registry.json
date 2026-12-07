@@ -494235,6 +494235,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/imurashka/omarchy-nordvpn",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T23:19:48.894Z",
+      "listingValidatedCommit": "0e12e43fb92a1eea7e96b26a2ea339e9df054b5e",
+      "listingValidatedAt": "2026-12-07T23:19:48.894Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "imurashka/omarchy-nordvpn",
+        "pluginIds": [
+          "imurashka.nordvpn"
+        ],
+        "commit": "0e12e43fb92a1eea7e96b26a2ea339e9df054b5e",
+        "checkedAt": "2026-12-07T23:19:48.671Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "imurashka.nordvpn": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "security",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
