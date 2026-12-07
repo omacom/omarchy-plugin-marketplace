@@ -489490,6 +489490,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jarohull-ai/omarchy-astra-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T11:21:51.899Z",
+      "listingValidatedCommit": "2255054e324b9e515b78ff40db9830f6ebb8f99b",
+      "listingValidatedAt": "2026-12-07T11:21:51.899Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jarohull-ai/omarchy-astra-plugin",
+        "pluginIds": [
+          "jarohull.astra"
+        ],
+        "commit": "2255054e324b9e515b78ff40db9830f6ebb8f99b",
+        "checkedAt": "2026-12-07T11:21:51.718Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jarohull-ai/omarchy-astra-plugin",
+        "pluginIds": [
+          "jarohull.astra"
+        ],
+        "commit": "2255054e324b9e515b78ff40db9830f6ebb8f99b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:21:51.718Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T07:03:58.134Z",
+        "requestEventId": 38474449577,
+        "requestedAt": "2026-12-07T11:01:25Z",
+        "reviewedAt": "2026-12-07T11:21:51.718Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jarohull.astra": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
