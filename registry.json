@@ -283406,8 +283406,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T21:46:40.360Z",
-      "listingValidatedCommit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
-      "listingValidatedAt": "2026-09-27T21:46:40.360Z",
+      "listingValidatedCommit": "90fd24353af071bc8525323149cbf45f53bc0806",
+      "listingValidatedAt": "2026-12-07T20:22:50.732Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -283416,8 +283416,8 @@
         "pluginIds": [
           "io.github.tug-benson.omarchy-kvm"
         ],
-        "commit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
-        "checkedAt": "2026-09-27T21:46:40.254Z",
+        "commit": "90fd24353af071bc8525323149cbf45f53bc0806",
+        "checkedAt": "2026-12-07T20:22:50.732Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -283427,30 +283427,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tug-benson/omarchy-kvm",
-        "pluginIds": [
-          "io.github.tug-benson.omarchy-kvm"
-        ],
-        "commit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-27T21:46:40.254Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-27T20:51:12.249Z",
-        "requestEventId": 31948615582,
-        "requestedAt": "2026-09-27T21:40:57Z",
-        "reviewedAt": "2026-09-27T21:46:40.254Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.tug-benson.omarchy-kvm": {
@@ -283465,7 +283441,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tug-benson/omarchy-kvm",
+        "pluginIds": [
+          "io.github.tug-benson.omarchy-kvm"
+        ],
+        "commit": "90fd24353af071bc8525323149cbf45f53bc0806",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T20:22:50.732Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T20:17:38.408Z",
+        "requestEventId": 38534988410,
+        "requestedAt": "2026-12-07T20:22:09Z",
+        "reviewedAt": "2026-12-07T20:22:50.732Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
+          "validatedAt": "2026-09-27T21:46:40.360Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T20:22:50.732Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tug-benson/omarchy-kvm",
+            "pluginIds": [
+              "io.github.tug-benson.omarchy-kvm"
+            ],
+            "commit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
+            "checkedAt": "2026-09-27T21:46:40.254Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "tug-benson/omarchy-kvm",
+            "pluginIds": [
+              "io.github.tug-benson.omarchy-kvm"
+            ],
+            "commit": "ad9c19a2ae33f3523fbf9e12d4ae4a19cb1ded50",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-27T21:46:40.254Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-27T20:51:12.249Z",
+            "requestEventId": 31948615582,
+            "requestedAt": "2026-09-27T21:40:57Z",
+            "reviewedAt": "2026-09-27T21:46:40.254Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tug-benson/omarchy-power-managment",
