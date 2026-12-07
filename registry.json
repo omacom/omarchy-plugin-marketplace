@@ -225867,7 +225867,11 @@
             "system",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Omdrop requires a radio driver or backend package (such as brcmfmac-awdl-dkms on Apple Silicon) plus a UFW firewall rule when UFW is enabled. Follow the upstream README for full installation and setup instructions."
+          }
         }
       },
       "maintainerVerificationReview": {

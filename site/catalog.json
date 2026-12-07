@@ -207524,9 +207524,9 @@
       "addedAt": "2026-09-19",
       "listedAt": "2026-09-19T10:54:14.529Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/netmojo-systems/omdrop-plugin.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Omdrop requires a radio driver or backend package (such as brcmfmac-awdl-dkms on Apple Silicon) plus a UFW firewall rule when UFW is enabled. Follow the upstream README for full installation and setup instructions.",
       "category": "System",
       "tags": [
         "system",
@@ -207566,7 +207566,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "e4ed21d1cf0890fc7845994686430d011e695766acbb82840bdefe1fc48907de",
       "versionUpdatedAt": "2026-12-01T22:35:51.884Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "seigliva.ha-watch",
