@@ -405443,8 +405443,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T02:10:29.893Z",
-      "listingValidatedCommit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
-      "listingValidatedAt": "2026-10-28T02:10:29.893Z",
+      "listingValidatedCommit": "f0a53201ad9e43030aa0beb9bddb3186c674983f",
+      "listingValidatedAt": "2026-12-07T12:58:31.882Z",
       "listingValidatedBranch": "dev",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -405453,8 +405453,8 @@
         "pluginIds": [
           "io.github.dankestrick.omaiphone"
         ],
-        "commit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
-        "checkedAt": "2026-10-28T02:10:29.782Z",
+        "commit": "f0a53201ad9e43030aa0beb9bddb3186c674983f",
+        "checkedAt": "2026-12-07T12:58:31.882Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -405462,28 +405462,6 @@
           "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dankestrick/omaiphone",
-        "pluginIds": [
-          "io.github.dankestrick.omaiphone"
-        ],
-        "commit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T02:10:29.782Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-27T03:10:18.578Z",
-        "requestEventId": 34431657865,
-        "requestedAt": "2026-10-28T02:09:51Z",
-        "reviewedAt": "2026-10-28T02:10:29.782Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.dankestrick.omaiphone": {
@@ -405499,7 +405477,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dankestrick/omaiphone",
+        "pluginIds": [
+          "io.github.dankestrick.omaiphone"
+        ],
+        "commit": "f0a53201ad9e43030aa0beb9bddb3186c674983f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T12:58:31.882Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T12:40:01.707Z",
+        "requestEventId": 38485234548,
+        "requestedAt": "2026-12-07T12:49:15Z",
+        "reviewedAt": "2026-12-07T12:58:31.882Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
+          "validatedAt": "2026-10-28T02:10:29.893Z",
+          "branch": "dev",
+          "supersededAt": "2026-12-07T12:58:31.882Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dankestrick/omaiphone",
+            "pluginIds": [
+              "io.github.dankestrick.omaiphone"
+            ],
+            "commit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
+            "checkedAt": "2026-10-28T02:10:29.782Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dankestrick/omaiphone",
+            "pluginIds": [
+              "io.github.dankestrick.omaiphone"
+            ],
+            "commit": "9865b67f217eb672d7db8342b0a4a571ccc668d8",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T02:10:29.782Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-27T03:10:18.578Z",
+            "requestEventId": 34431657865,
+            "requestedAt": "2026-10-28T02:09:51Z",
+            "reviewedAt": "2026-10-28T02:10:29.782Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Billy-79/omarchy-auratrace",
