@@ -487826,6 +487826,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jonkristjan/omarchy-onedrive",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T00:28:11.105Z",
+      "listingValidatedCommit": "12cb4277da907c04a0953e89dfed4e6321d97ee8",
+      "listingValidatedAt": "2026-12-07T00:28:11.105Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jonkristjan/omarchy-onedrive",
+        "pluginIds": [
+          "jonkristjan.onedrive"
+        ],
+        "commit": "12cb4277da907c04a0953e89dfed4e6321d97ee8",
+        "checkedAt": "2026-12-07T00:28:10.876Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jonkristjan/omarchy-onedrive",
+        "pluginIds": [
+          "jonkristjan.onedrive"
+        ],
+        "commit": "12cb4277da907c04a0953e89dfed4e6321d97ee8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T00:28:10.876Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T00:26:07.975Z",
+        "requestEventId": 38426251604,
+        "requestedAt": "2026-12-07T00:27:37Z",
+        "reviewedAt": "2026-12-07T00:28:10.876Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jonkristjan.onedrive": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
