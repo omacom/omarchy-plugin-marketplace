@@ -151396,8 +151396,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-04",
       "listedAt": "2026-09-04T21:48:55.835Z",
-      "listingValidatedCommit": "92ff8fcc07f9c772856989cbb89f08cda56c7fd1",
-      "listingValidatedAt": "2026-10-29T14:49:16.558Z",
+      "listingValidatedCommit": "a3a7c8ec804c565c59dd4b79c8d9ff104379220c",
+      "listingValidatedAt": "2026-12-07T12:08:13.295Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -151406,12 +151406,14 @@
         "pluginIds": [
           "samara-hub-ro.quick-apps"
         ],
-        "commit": "92ff8fcc07f9c772856989cbb89f08cda56c7fd1",
-        "checkedAt": "2026-10-29T14:49:16.558Z",
-        "outcome": "passed",
+        "commit": "a3a7c8ec804c565c59dd4b79c8d9ff104379220c",
+        "checkedAt": "2026-12-07T12:08:13.295Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "service-management"
+        ]
       },
       "plugins": {
         "samara-hub-ro.quick-apps": {
@@ -151444,8 +151446,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "92ff8fcc07f9c772856989cbb89f08cda56c7fd1",
+          "validatedAt": "2026-10-29T14:49:16.558Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T12:08:13.295Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "samara-hub-ro/samara-quick-apps",
+            "pluginIds": [
+              "samara-hub-ro.quick-apps"
+            ],
+            "commit": "92ff8fcc07f9c772856989cbb89f08cda56c7fd1",
+            "checkedAt": "2026-10-29T14:49:16.558Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "samara-hub-ro/samara-quick-apps",
+        "pluginIds": [
+          "samara-hub-ro.quick-apps"
+        ],
+        "commit": "a3a7c8ec804c565c59dd4b79c8d9ff104379220c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T12:08:13.295Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T12:01:24.980Z",
+        "requestEventId": 38480540057,
+        "requestedAt": "2026-12-07T12:03:03Z",
+        "reviewedAt": "2026-12-07T12:08:13.295Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/iamfitsum/omarchy-proton-vpn",
