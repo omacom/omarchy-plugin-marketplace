@@ -489551,6 +489551,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/easternvikings/fogg",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T11:24:03.481Z",
+      "listingValidatedCommit": "14a9ba13af70c9df3a132c2191630e7849cfee91",
+      "listingValidatedAt": "2026-12-07T11:24:03.481Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "easternvikings/fogg",
+        "pluginIds": [
+          "easternvikings.fogg"
+        ],
+        "commit": "14a9ba13af70c9df3a132c2191630e7849cfee91",
+        "checkedAt": "2026-12-07T11:24:03.318Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "easternvikings/fogg",
+        "pluginIds": [
+          "easternvikings.fogg"
+        ],
+        "commit": "14a9ba13af70c9df3a132c2191630e7849cfee91",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:24:03.318Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T10:57:02.024Z",
+        "requestEventId": 38474696781,
+        "requestedAt": "2026-12-07T11:03:47Z",
+        "reviewedAt": "2026-12-07T11:24:03.318Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "easternvikings.fogg": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
