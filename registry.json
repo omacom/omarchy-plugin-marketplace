@@ -421008,8 +421008,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-02",
       "listedAt": "2026-11-02T15:35:55.546Z",
-      "listingValidatedCommit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
-      "listingValidatedAt": "2026-11-18T08:41:30.411Z",
+      "listingValidatedCommit": "c5b82ba595f9c6535f0dfd4f2534a6c2ce75c2fa",
+      "listingValidatedAt": "2026-12-07T15:31:22.102Z",
       "listingValidatedBranch": "new-release",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -421018,12 +421018,13 @@
         "pluginIds": [
           "dragos.hyprdrive"
         ],
-        "commit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
-        "checkedAt": "2026-11-18T08:41:30.410Z",
+        "commit": "c5b82ba595f9c6535f0dfd4f2534a6c2ce75c2fa",
+        "checkedAt": "2026-12-07T15:31:22.102Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "service-management",
           "remote-build",
           "installer"
         ]
@@ -421231,6 +421232,51 @@
             "reviewedAt": "2026-11-17T15:26:44.852Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
+          "validatedAt": "2026-11-18T08:41:30.411Z",
+          "branch": "new-release",
+          "supersededAt": "2026-12-07T15:31:22.102Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dragosol/hyprdrive-omarchy",
+            "pluginIds": [
+              "dragos.hyprdrive"
+            ],
+            "commit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
+            "checkedAt": "2026-11-18T08:41:30.410Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dragosol/hyprdrive-omarchy",
+            "pluginIds": [
+              "dragos.hyprdrive"
+            ],
+            "commit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-18T08:41:30.410Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-17T16:22:40.113Z",
+            "requestEventId": 36504900784,
+            "requestedAt": "2026-11-18T08:40:58Z",
+            "reviewedAt": "2026-11-18T08:41:30.411Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -421239,20 +421285,21 @@
         "pluginIds": [
           "dragos.hyprdrive"
         ],
-        "commit": "3f02c270e2eabe66da367067ce0c0ab2a06f546e",
+        "commit": "c5b82ba595f9c6535f0dfd4f2534a6c2ce75c2fa",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-18T08:41:30.410Z",
+        "baselineCheckedAt": "2026-12-07T15:31:22.102Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
+          "service-management",
           "remote-build",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-17T16:22:40.113Z",
-        "requestEventId": 36504900784,
-        "requestedAt": "2026-11-18T08:40:58Z",
-        "reviewedAt": "2026-11-18T08:41:30.411Z",
+        "reviewedBaselineCheckedAt": "2026-12-07T15:14:45.451Z",
+        "requestEventId": 38501814253,
+        "requestedAt": "2026-12-07T15:16:34Z",
+        "reviewedAt": "2026-12-07T15:31:22.102Z",
         "reviewer": "HANCORE-linux"
       }
     },
