@@ -357381,8 +357381,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-11",
       "listedAt": "2026-10-11T02:33:40.365Z",
-      "listingValidatedCommit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
-      "listingValidatedAt": "2026-10-11T02:33:40.365Z",
+      "listingValidatedCommit": "18a1361fd29614e4d636873874a49a925670ab38",
+      "listingValidatedAt": "2026-12-07T14:28:57.954Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -357391,35 +357391,16 @@
         "pluginIds": [
           "io.github.dankestrick.omart100"
         ],
-        "commit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
-        "checkedAt": "2026-10-11T02:33:40.274Z",
+        "commit": "18a1361fd29614e4d636873874a49a925670ab38",
+        "checkedAt": "2026-12-07T14:28:57.954Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege"
+          "privilege",
+          "package-manager",
+          "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dankestrick/omart100",
-        "pluginIds": [
-          "io.github.dankestrick.omart100"
-        ],
-        "commit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-11T02:33:40.274Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-11T02:25:17.430Z",
-        "requestEventId": 32967850212,
-        "requestedAt": "2026-10-11T02:33:09Z",
-        "reviewedAt": "2026-10-11T02:33:40.274Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.dankestrick.omart100": {
@@ -357434,7 +357415,75 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dankestrick/omart100",
+        "pluginIds": [
+          "io.github.dankestrick.omart100"
+        ],
+        "commit": "18a1361fd29614e4d636873874a49a925670ab38",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T14:28:57.954Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T14:22:11.488Z",
+        "requestEventId": 38495693703,
+        "requestedAt": "2026-12-07T14:24:50Z",
+        "reviewedAt": "2026-12-07T14:28:57.954Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
+          "validatedAt": "2026-10-11T02:33:40.365Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T14:28:57.954Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dankestrick/omart100",
+            "pluginIds": [
+              "io.github.dankestrick.omart100"
+            ],
+            "commit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
+            "checkedAt": "2026-10-11T02:33:40.274Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dankestrick/omart100",
+            "pluginIds": [
+              "io.github.dankestrick.omart100"
+            ],
+            "commit": "9ae61847e4dbeff8bd951d128420e2a778bd6837",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-11T02:33:40.274Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-11T02:25:17.430Z",
+            "requestEventId": 32967850212,
+            "requestedAt": "2026-10-11T02:33:09Z",
+            "reviewedAt": "2026-10-11T02:33:40.274Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/drewdunne/omarchy-global-workspaces",
