@@ -491131,6 +491131,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jvdp11/omarchy-wharf",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T14:09:47.632Z",
+      "listingValidatedCommit": "497dacf1d6ae4c18209844054cf76130a59131cd",
+      "listingValidatedAt": "2026-12-07T14:09:47.632Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jvdp11/omarchy-wharf",
+        "pluginIds": [
+          "jvdp.wharf"
+        ],
+        "commit": "497dacf1d6ae4c18209844054cf76130a59131cd",
+        "checkedAt": "2026-12-07T14:09:47.416Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jvdp11/omarchy-wharf",
+        "pluginIds": [
+          "jvdp.wharf"
+        ],
+        "commit": "497dacf1d6ae4c18209844054cf76130a59131cd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T14:09:47.416Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T14:05:22.408Z",
+        "requestEventId": 38493744245,
+        "requestedAt": "2026-12-07T14:08:04Z",
+        "reviewedAt": "2026-12-07T14:09:47.416Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jvdp.wharf": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
