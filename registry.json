@@ -493518,6 +493518,42 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/ikk1g/omak4rd",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T20:01:43.111Z",
+      "listingValidatedCommit": "92143f6a401bd8a715c0fd519f6630a46c41e0a6",
+      "listingValidatedAt": "2026-12-07T20:01:43.111Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ikk1g/omak4rd",
+        "pluginIds": [
+          "io.github.ikk1g.omak4rd"
+        ],
+        "commit": "92143f6a401bd8a715c0fd519f6630a46c41e0a6",
+        "checkedAt": "2026-12-07T20:01:42.896Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.ikk1g.omak4rd": {
+          "category": "Appearance",
+          "tags": [
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
