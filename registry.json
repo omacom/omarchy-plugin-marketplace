@@ -453242,8 +453242,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T15:50:58.739Z",
-      "listingValidatedCommit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
-      "listingValidatedAt": "2026-11-20T15:50:58.739Z",
+      "listingValidatedCommit": "3ee775ba326a60a88d08854b9e99bacb4b0008f1",
+      "listingValidatedAt": "2026-12-07T11:51:12.217Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -453252,8 +453252,8 @@
         "pluginIds": [
           "samara-hub-ro.proximity-lock"
         ],
-        "commit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
-        "checkedAt": "2026-11-20T15:50:58.582Z",
+        "commit": "3ee775ba326a60a88d08854b9e99bacb4b0008f1",
+        "checkedAt": "2026-12-07T11:51:12.217Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -453262,29 +453262,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "samara-hub-ro/samara-proximity-lock",
-        "pluginIds": [
-          "samara-hub-ro.proximity-lock"
-        ],
-        "commit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-20T15:50:58.582Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-20T15:12:36.049Z",
-        "requestEventId": 36785991257,
-        "requestedAt": "2026-11-20T15:49:09Z",
-        "reviewedAt": "2026-11-20T15:50:58.582Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "samara-hub-ro.proximity-lock": {
@@ -453296,7 +453273,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "samara-hub-ro/samara-proximity-lock",
+        "pluginIds": [
+          "samara-hub-ro.proximity-lock"
+        ],
+        "commit": "3ee775ba326a60a88d08854b9e99bacb4b0008f1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:51:12.217Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T11:45:19.808Z",
+        "requestEventId": 38479181869,
+        "requestedAt": "2026-12-07T11:48:58Z",
+        "reviewedAt": "2026-12-07T11:51:12.217Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
+          "validatedAt": "2026-11-20T15:50:58.739Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T11:51:12.217Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "samara-hub-ro/samara-proximity-lock",
+            "pluginIds": [
+              "samara-hub-ro.proximity-lock"
+            ],
+            "commit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
+            "checkedAt": "2026-11-20T15:50:58.582Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "samara-hub-ro/samara-proximity-lock",
+            "pluginIds": [
+              "samara-hub-ro.proximity-lock"
+            ],
+            "commit": "b53ad1489f48c2efea7acb385c5fa97b4ae84e5a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-20T15:50:58.582Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-20T15:12:36.049Z",
+            "requestEventId": 36785991257,
+            "requestedAt": "2026-11-20T15:49:09Z",
+            "reviewedAt": "2026-11-20T15:50:58.582Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tomkenner/omarchy-spruchband",
