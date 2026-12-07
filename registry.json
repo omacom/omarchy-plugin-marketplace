@@ -490264,6 +490264,68 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/xpmaekr/omarchy-floating-titlebars",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T12:23:37.289Z",
+      "listingValidatedCommit": "ea0806c76ec96781ebf2b0379d66dcaa71d5981a",
+      "listingValidatedAt": "2026-12-07T12:23:37.289Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xpmaekr/omarchy-floating-titlebars",
+        "pluginIds": [
+          "io.github.xpmaekr.floating-titlebars"
+        ],
+        "commit": "ea0806c76ec96781ebf2b0379d66dcaa71d5981a",
+        "checkedAt": "2026-12-07T12:23:37.038Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xpmaekr/omarchy-floating-titlebars",
+        "pluginIds": [
+          "io.github.xpmaekr.floating-titlebars"
+        ],
+        "commit": "ea0806c76ec96781ebf2b0379d66dcaa71d5981a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T12:23:37.038Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T12:21:30.867Z",
+        "requestEventId": 38482598075,
+        "requestedAt": "2026-12-07T12:23:00Z",
+        "reviewedAt": "2026-12-07T12:23:37.038Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xpmaekr.floating-titlebars": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
