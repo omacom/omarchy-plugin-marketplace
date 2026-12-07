@@ -217983,8 +217983,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-17",
       "listedAt": "2026-09-17T14:21:09.699Z",
-      "listingValidatedCommit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
-      "listingValidatedAt": "2026-09-17T14:21:09.699Z",
+      "listingValidatedCommit": "a3bf76db7901f30958acb750b98adf8a48d116a7",
+      "listingValidatedAt": "2026-12-07T15:43:06.165Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -217993,8 +217993,8 @@
         "pluginIds": [
           "thebenwalther.apple-music"
         ],
-        "commit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
-        "checkedAt": "2026-09-17T14:21:09.605Z",
+        "commit": "a3bf76db7901f30958acb750b98adf8a48d116a7",
+        "checkedAt": "2026-12-07T15:43:06.165Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -218002,28 +218002,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "thebenwalther/omarchy-apple-music",
-        "pluginIds": [
-          "thebenwalther.apple-music"
-        ],
-        "commit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-17T14:21:09.605Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-13T19:20:02.378Z",
-        "requestEventId": 31326318059,
-        "requestedAt": "2026-09-17T14:18:57Z",
-        "reviewedAt": "2026-09-17T14:21:09.605Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "thebenwalther.apple-music": {
@@ -218039,7 +218017,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thebenwalther/omarchy-apple-music",
+        "pluginIds": [
+          "thebenwalther.apple-music"
+        ],
+        "commit": "a3bf76db7901f30958acb750b98adf8a48d116a7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T15:43:06.165Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T15:41:14.927Z",
+        "requestEventId": 38504905869,
+        "requestedAt": "2026-12-07T15:42:27Z",
+        "reviewedAt": "2026-12-07T15:43:06.165Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
+          "validatedAt": "2026-09-17T14:21:09.699Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T15:43:06.165Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "thebenwalther/omarchy-apple-music",
+            "pluginIds": [
+              "thebenwalther.apple-music"
+            ],
+            "commit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
+            "checkedAt": "2026-09-17T14:21:09.605Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "thebenwalther/omarchy-apple-music",
+            "pluginIds": [
+              "thebenwalther.apple-music"
+            ],
+            "commit": "bcafe7dda457fdcf4c6a2da74e70c630c463cb2f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-17T14:21:09.605Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-13T19:20:02.378Z",
+            "requestEventId": 31326318059,
+            "requestedAt": "2026-09-17T14:18:57Z",
+            "reviewedAt": "2026-09-17T14:21:09.605Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/shivam-g10/omarchy-google-calendar",
