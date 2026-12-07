@@ -494117,6 +494117,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/douglas/omarchy-spaces",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T22:49:29.735Z",
+      "listingValidatedCommit": "fee0d9478171ab1b782ca28360f87dc9ca1e4a1d",
+      "listingValidatedAt": "2026-12-07T22:49:29.735Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "douglas/omarchy-spaces",
+        "pluginIds": [
+          "io.github.douglas.spaces"
+        ],
+        "commit": "fee0d9478171ab1b782ca28360f87dc9ca1e4a1d",
+        "checkedAt": "2026-12-07T22:49:29.498Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.douglas.spaces": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
