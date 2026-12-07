@@ -451027,8 +451027,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T15:23:02.993Z",
-      "listingValidatedCommit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
-      "listingValidatedAt": "2026-11-19T15:23:02.993Z",
+      "listingValidatedCommit": "46fb3fc1e14b5648de48e5e9513ad2aa8e93d059",
+      "listingValidatedAt": "2026-12-07T11:38:38.416Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -451037,37 +451037,16 @@
         "pluginIds": [
           "io.github.rsd.msi-mux"
         ],
-        "commit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
-        "checkedAt": "2026-11-19T15:23:02.796Z",
+        "commit": "46fb3fc1e14b5648de48e5e9513ad2aa8e93d059",
+        "checkedAt": "2026-12-07T11:38:38.416Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
+          "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rsd/omarchy-msi-mux-plugin",
-        "pluginIds": [
-          "io.github.rsd.msi-mux"
-        ],
-        "commit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-19T15:23:02.796Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-19T15:17:04.742Z",
-        "requestEventId": 36666533632,
-        "requestedAt": "2026-11-19T15:22:20Z",
-        "reviewedAt": "2026-11-19T15:23:02.796Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.rsd.msi-mux": {
@@ -451083,7 +451062,77 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rsd/omarchy-msi-mux-plugin",
+        "pluginIds": [
+          "io.github.rsd.msi-mux"
+        ],
+        "commit": "46fb3fc1e14b5648de48e5e9513ad2aa8e93d059",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:38:38.416Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T11:32:04.623Z",
+        "requestEventId": 38478146680,
+        "requestedAt": "2026-12-07T11:37:56Z",
+        "reviewedAt": "2026-12-07T11:38:38.416Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
+          "validatedAt": "2026-11-19T15:23:02.993Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T11:38:38.416Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rsd/omarchy-msi-mux-plugin",
+            "pluginIds": [
+              "io.github.rsd.msi-mux"
+            ],
+            "commit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
+            "checkedAt": "2026-11-19T15:23:02.796Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rsd/omarchy-msi-mux-plugin",
+            "pluginIds": [
+              "io.github.rsd.msi-mux"
+            ],
+            "commit": "eec71bbe751ad4e9fb074b440cd1c60f2e8a3137",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-19T15:23:02.796Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-19T15:17:04.742Z",
+            "requestEventId": 36666533632,
+            "requestedAt": "2026-11-19T15:22:20Z",
+            "reviewedAt": "2026-11-19T15:23:02.796Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/gelzinn/omarclip",
