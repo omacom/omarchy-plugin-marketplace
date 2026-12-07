@@ -251545,7 +251545,11 @@
             "system",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "The core boot-target action needs root-owned helpers and a Polkit policy installed by following the README's setup section."
+          }
         }
       },
       "listingValidationHistory": [

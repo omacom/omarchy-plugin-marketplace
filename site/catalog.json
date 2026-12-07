@@ -231040,9 +231040,9 @@
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T17:30:02.175Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/07dcolem/omarchy-target-boot.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "The core boot-target action needs root-owned helpers and a Polkit policy installed by following the README's setup section.",
       "category": "System",
       "tags": [
         "bar",
@@ -231076,9 +231076,9 @@
       "upstreamValidatedCommit": "1011ea21a31c56ac88e0e159d9bccde47f6a7308",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "85db8bdd51dd4a0025fea12de816810692374cefa97cb8b7c2145b2aa86f9f2a",
+      "upstreamSourceFingerprint": "7170e415a573245ac12de647e9f390d0f4ee99ad12d523a8da14d45ba7d4ac7d",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.dragosol.pear-passwords",
