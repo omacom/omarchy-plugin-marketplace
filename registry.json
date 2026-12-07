@@ -461882,8 +461882,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T23:17:53.665Z",
-      "listingValidatedCommit": "6cc77a412d63f00c911a948890346c04213e6404",
-      "listingValidatedAt": "2026-11-23T23:17:53.665Z",
+      "listingValidatedCommit": "0849d0bff70b6585307d24aa995dbd7cee3e31b8",
+      "listingValidatedAt": "2026-12-07T19:54:23.260Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -461892,8 +461892,8 @@
         "pluginIds": [
           "io.github.danmacdonald.fleetpods"
         ],
-        "commit": "6cc77a412d63f00c911a948890346c04213e6404",
-        "checkedAt": "2026-11-23T23:17:53.493Z",
+        "commit": "0849d0bff70b6585307d24aa995dbd7cee3e31b8",
+        "checkedAt": "2026-12-07T19:54:23.260Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -461902,29 +461902,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "danmacdonald/fleetpods",
-        "pluginIds": [
-          "io.github.danmacdonald.fleetpods"
-        ],
-        "commit": "6cc77a412d63f00c911a948890346c04213e6404",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T23:17:53.493Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T22:41:59.034Z",
-        "requestEventId": 37069061220,
-        "requestedAt": "2026-11-23T23:14:00Z",
-        "reviewedAt": "2026-11-23T23:17:53.493Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.danmacdonald.fleetpods": {
@@ -461939,7 +461916,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "danmacdonald/fleetpods",
+        "pluginIds": [
+          "io.github.danmacdonald.fleetpods"
+        ],
+        "commit": "0849d0bff70b6585307d24aa995dbd7cee3e31b8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T19:54:23.260Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T19:45:03.764Z",
+        "requestEventId": 38531632485,
+        "requestedAt": "2026-12-07T19:48:21Z",
+        "reviewedAt": "2026-12-07T19:54:23.260Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6cc77a412d63f00c911a948890346c04213e6404",
+          "validatedAt": "2026-11-23T23:17:53.665Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T19:54:23.260Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "danmacdonald/fleetpods",
+            "pluginIds": [
+              "io.github.danmacdonald.fleetpods"
+            ],
+            "commit": "6cc77a412d63f00c911a948890346c04213e6404",
+            "checkedAt": "2026-11-23T23:17:53.493Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "danmacdonald/fleetpods",
+            "pluginIds": [
+              "io.github.danmacdonald.fleetpods"
+            ],
+            "commit": "6cc77a412d63f00c911a948890346c04213e6404",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T23:17:53.493Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T22:41:59.034Z",
+            "requestEventId": 37069061220,
+            "requestedAt": "2026-11-23T23:14:00Z",
+            "reviewedAt": "2026-11-23T23:17:53.493Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/fleveque/omarchy-quantic",
