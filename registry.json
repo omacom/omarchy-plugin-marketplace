@@ -95359,8 +95359,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-27",
       "listedAt": "2026-08-27T14:55:02.354Z",
-      "listingValidatedCommit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
-      "listingValidatedAt": "2026-08-27T14:55:02.354Z",
+      "listingValidatedCommit": "3dc6e145660eed422ed3a7a6e24d0652981ec1c7",
+      "listingValidatedAt": "2026-12-07T11:52:43.429Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -95369,35 +95369,14 @@
         "pluginIds": [
           "io.github.majkelll.omarchy-keymaps"
         ],
-        "commit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
-        "checkedAt": "2026-08-27T14:55:02.320Z",
+        "commit": "3dc6e145660eed422ed3a7a6e24d0652981ec1c7",
+        "checkedAt": "2026-12-07T11:52:43.429Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "majkelll/omarchy-keymaps",
-        "pluginIds": [
-          "io.github.majkelll.omarchy-keymaps"
-        ],
-        "commit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-27T14:55:02.320Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-27T14:43:55.563Z",
-        "requestEventId": 30111820898,
-        "requestedAt": "2026-08-27T14:54:13Z",
-        "reviewedAt": "2026-08-27T14:55:02.320Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.majkelll.omarchy-keymaps": {
@@ -95409,7 +95388,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "majkelll/omarchy-keymaps",
+        "pluginIds": [
+          "io.github.majkelll.omarchy-keymaps"
+        ],
+        "commit": "3dc6e145660eed422ed3a7a6e24d0652981ec1c7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:52:43.429Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T11:48:37.110Z",
+        "requestEventId": 38479344942,
+        "requestedAt": "2026-12-07T11:50:43Z",
+        "reviewedAt": "2026-12-07T11:52:43.429Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
+          "validatedAt": "2026-08-27T14:55:02.354Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T11:52:43.429Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "majkelll/omarchy-keymaps",
+            "pluginIds": [
+              "io.github.majkelll.omarchy-keymaps"
+            ],
+            "commit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
+            "checkedAt": "2026-08-27T14:55:02.320Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "majkelll/omarchy-keymaps",
+            "pluginIds": [
+              "io.github.majkelll.omarchy-keymaps"
+            ],
+            "commit": "60aafa304cbf58a01e4e5b106d83c0a5e78d77b6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-27T14:55:02.320Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-27T14:43:55.563Z",
+            "requestEventId": 30111820898,
+            "requestedAt": "2026-08-27T14:54:13Z",
+            "reviewedAt": "2026-08-27T14:55:02.320Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/oliwier-xiao/opencode-config-manager",
