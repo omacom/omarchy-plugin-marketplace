@@ -487668,6 +487668,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/sametcn99/repotruck-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-06",
+      "listedAt": "2026-12-06T23:59:58.375Z",
+      "listingValidatedCommit": "9296afa9737dd77d073d0b00e5dd2db2ac180d96",
+      "listingValidatedAt": "2026-12-06T23:59:58.375Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sametcn99/repotruck-omarchy",
+        "pluginIds": [
+          "io.github.sametcn99.repotruck"
+        ],
+        "commit": "9296afa9737dd77d073d0b00e5dd2db2ac180d96",
+        "checkedAt": "2026-12-06T23:59:58.210Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.sametcn99.repotruck": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
