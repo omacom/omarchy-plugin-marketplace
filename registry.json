@@ -329873,8 +329873,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-04",
       "listedAt": "2026-10-04T18:20:30.003Z",
-      "listingValidatedCommit": "e662b78082c918808ff60d3cf77b85973d83da1b",
-      "listingValidatedAt": "2026-10-04T18:20:30.003Z",
+      "listingValidatedCommit": "a985dae675ddae20ad80b1581d5834d5c01fd414",
+      "listingValidatedAt": "2026-12-07T18:57:01.912Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -329883,35 +329883,12 @@
         "pluginIds": [
           "sauron"
         ],
-        "commit": "e662b78082c918808ff60d3cf77b85973d83da1b",
-        "checkedAt": "2026-10-04T18:20:29.919Z",
-        "outcome": "review-required",
+        "commit": "a985dae675ddae20ad80b1581d5834d5c01fd414",
+        "checkedAt": "2026-12-07T18:57:01.912Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hassox/omarchy-sauron-protect",
-        "pluginIds": [
-          "sauron"
-        ],
-        "commit": "e662b78082c918808ff60d3cf77b85973d83da1b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-04T18:20:29.919Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-04T18:12:22.489Z",
-        "requestEventId": 32455487392,
-        "requestedAt": "2026-10-04T18:14:42Z",
-        "reviewedAt": "2026-10-04T18:20:29.919Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "sauron": {
@@ -329926,7 +329903,52 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e662b78082c918808ff60d3cf77b85973d83da1b",
+          "validatedAt": "2026-10-04T18:20:30.003Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T18:57:01.912Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "hassox/omarchy-sauron-protect",
+            "pluginIds": [
+              "sauron"
+            ],
+            "commit": "e662b78082c918808ff60d3cf77b85973d83da1b",
+            "checkedAt": "2026-10-04T18:20:29.919Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "hassox/omarchy-sauron-protect",
+            "pluginIds": [
+              "sauron"
+            ],
+            "commit": "e662b78082c918808ff60d3cf77b85973d83da1b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-04T18:20:29.919Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-04T18:12:22.489Z",
+            "requestEventId": 32455487392,
+            "requestedAt": "2026-10-04T18:14:42Z",
+            "reviewedAt": "2026-10-04T18:20:29.919Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/pretodev/quick-paste",
