@@ -489300,6 +489300,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Fedora-Man/omarchy-globalprotect-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T11:13:35.344Z",
+      "listingValidatedCommit": "1256d7250d97bb2e899667be89b6c12d980258f2",
+      "listingValidatedAt": "2026-12-07T11:13:35.344Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fedora-man/omarchy-globalprotect-plugin",
+        "pluginIds": [
+          "fedoraman.globalprotect"
+        ],
+        "commit": "1256d7250d97bb2e899667be89b6c12d980258f2",
+        "checkedAt": "2026-12-07T11:13:35.097Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fedora-man/omarchy-globalprotect-plugin",
+        "pluginIds": [
+          "fedoraman.globalprotect"
+        ],
+        "commit": "1256d7250d97bb2e899667be89b6c12d980258f2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T11:13:35.097Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T03:07:16.524Z",
+        "requestEventId": 38473724349,
+        "requestedAt": "2026-12-07T10:54:03Z",
+        "reviewedAt": "2026-12-07T11:13:35.097Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "fedoraman.globalprotect": {
+          "category": "Widgets",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
