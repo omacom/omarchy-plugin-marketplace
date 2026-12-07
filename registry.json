@@ -342397,8 +342397,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T11:22:01.974Z",
-      "listingValidatedCommit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
-      "listingValidatedAt": "2026-12-05T06:48:27.949Z",
+      "listingValidatedCommit": "ae038a40cba2d66578caeb5f46b0262499f0e062",
+      "listingValidatedAt": "2026-12-07T08:22:31.188Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -342407,8 +342407,8 @@
         "pluginIds": [
           "ram.adguard"
         ],
-        "commit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
-        "checkedAt": "2026-12-05T06:48:27.949Z",
+        "commit": "ae038a40cba2d66578caeb5f46b0262499f0e062",
+        "checkedAt": "2026-12-07T08:22:31.188Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -342430,27 +342430,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ram-arrowebs/omarchy-adguard",
-        "pluginIds": [
-          "ram.adguard"
-        ],
-        "commit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T06:48:27.949Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T06:38:52.886Z",
-        "requestEventId": 38297695801,
-        "requestedAt": "2026-12-05T06:45:34Z",
-        "reviewedAt": "2026-12-05T06:48:27.949Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -342495,8 +342474,72 @@
             "reviewedAt": "2026-10-07T11:22:01.845Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
+          "validatedAt": "2026-12-05T06:48:27.949Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T08:22:31.188Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ram-arrowebs/omarchy-adguard",
+            "pluginIds": [
+              "ram.adguard"
+            ],
+            "commit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
+            "checkedAt": "2026-12-05T06:48:27.949Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ram-arrowebs/omarchy-adguard",
+            "pluginIds": [
+              "ram.adguard"
+            ],
+            "commit": "50ea339d42bd3cb9fb6e30c50d488f09d9183ede",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T06:48:27.949Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T06:38:52.886Z",
+            "requestEventId": 38297695801,
+            "requestedAt": "2026-12-05T06:45:34Z",
+            "reviewedAt": "2026-12-05T06:48:27.949Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ram-arrowebs/omarchy-adguard",
+        "pluginIds": [
+          "ram.adguard"
+        ],
+        "commit": "ae038a40cba2d66578caeb5f46b0262499f0e062",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:22:31.188Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T06:37:23.000Z",
+        "requestEventId": 38457261848,
+        "requestedAt": "2026-12-07T08:07:05Z",
+        "reviewedAt": "2026-12-07T08:22:31.188Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/HcDuller/omarchy-vpn",
