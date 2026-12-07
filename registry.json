@@ -490771,6 +490771,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/vornashev/OmaTranslate",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T13:12:43.690Z",
+      "listingValidatedCommit": "91c81b032d54cf81557d6ef9f174ece060bc129d",
+      "listingValidatedAt": "2026-12-07T13:12:43.690Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vornashev/omatranslate",
+        "pluginIds": [
+          "vornashev.omatranslate"
+        ],
+        "commit": "91c81b032d54cf81557d6ef9f174ece060bc129d",
+        "checkedAt": "2026-12-07T13:12:43.464Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vornashev/omatranslate",
+        "pluginIds": [
+          "vornashev.omatranslate"
+        ],
+        "commit": "91c81b032d54cf81557d6ef9f174ece060bc129d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T13:12:43.464Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T13:10:55.985Z",
+        "requestEventId": 38487629361,
+        "requestedAt": "2026-12-07T13:11:56Z",
+        "reviewedAt": "2026-12-07T13:12:43.464Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "vornashev.omatranslate": {
+          "category": "Productivity",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
