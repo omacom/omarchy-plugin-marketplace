@@ -489682,8 +489682,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T23:15:56.178Z",
-      "listingValidatedCommit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
-      "listingValidatedAt": "2026-12-06T23:15:56.178Z",
+      "listingValidatedCommit": "aeb59562e2a8d7a8b7d329d5f59117230fdedb3a",
+      "listingValidatedAt": "2026-12-07T16:19:16.636Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -489692,35 +489692,14 @@
         "pluginIds": [
           "io.github.lrm7.cubby"
         ],
-        "commit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
-        "checkedAt": "2026-12-06T23:15:56.003Z",
+        "commit": "aeb59562e2a8d7a8b7d329d5f59117230fdedb3a",
+        "checkedAt": "2026-12-07T16:19:16.636Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lrm7/omarchy-cubby",
-        "pluginIds": [
-          "io.github.lrm7.cubby"
-        ],
-        "commit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T23:15:56.003Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T23:14:33.531Z",
-        "requestEventId": 38422172134,
-        "requestedAt": "2026-12-06T23:15:20Z",
-        "reviewedAt": "2026-12-06T23:15:56.003Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.lrm7.cubby": {
@@ -489732,7 +489711,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lrm7/omarchy-cubby",
+        "pluginIds": [
+          "io.github.lrm7.cubby"
+        ],
+        "commit": "aeb59562e2a8d7a8b7d329d5f59117230fdedb3a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T16:19:16.636Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T16:13:38.364Z",
+        "requestEventId": 38508860579,
+        "requestedAt": "2026-12-07T16:15:57Z",
+        "reviewedAt": "2026-12-07T16:19:16.636Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
+          "validatedAt": "2026-12-06T23:15:56.178Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T16:19:16.636Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lrm7/omarchy-cubby",
+            "pluginIds": [
+              "io.github.lrm7.cubby"
+            ],
+            "commit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
+            "checkedAt": "2026-12-06T23:15:56.003Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lrm7/omarchy-cubby",
+            "pluginIds": [
+              "io.github.lrm7.cubby"
+            ],
+            "commit": "067a41af0f18690a7863f74f5300bf6c25afcf01",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T23:15:56.003Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T23:14:33.531Z",
+            "requestEventId": 38422172134,
+            "requestedAt": "2026-12-06T23:15:20Z",
+            "reviewedAt": "2026-12-06T23:15:56.003Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/dealenx/omarchy-activate-windows-banner",
