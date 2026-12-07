@@ -299704,8 +299704,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-01",
       "listedAt": "2026-10-01T02:26:08.973Z",
-      "listingValidatedCommit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
-      "listingValidatedAt": "2026-10-04T02:10:10.656Z",
+      "listingValidatedCommit": "9191db0a07575bf39d356dbac168497868e9bd61",
+      "listingValidatedAt": "2026-12-07T17:00:45.359Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -299714,8 +299714,8 @@
         "pluginIds": [
           "community.buzz"
         ],
-        "commit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
-        "checkedAt": "2026-10-04T02:10:10.656Z",
+        "commit": "9191db0a07575bf39d356dbac168497868e9bd61",
+        "checkedAt": "2026-12-07T17:00:45.359Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -299740,31 +299740,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "randymy/omarchy-buzz",
-        "pluginIds": [
-          "community.buzz"
-        ],
-        "commit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-04T02:10:10.656Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "service-management",
-          "installer",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-04T02:08:00.947Z",
-        "requestEventId": 32424383155,
-        "requestedAt": "2026-10-04T02:09:39Z",
-        "reviewedAt": "2026-10-04T02:10:10.656Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -299817,8 +299792,84 @@
             "reviewedAt": "2026-10-01T02:26:08.867Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
+          "validatedAt": "2026-10-04T02:10:10.656Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T17:00:45.359Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "randymy/omarchy-buzz",
+            "pluginIds": [
+              "community.buzz"
+            ],
+            "commit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
+            "checkedAt": "2026-10-04T02:10:10.656Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "randymy/omarchy-buzz",
+            "pluginIds": [
+              "community.buzz"
+            ],
+            "commit": "e4109042bb63d45b1a0422546a307a3de00a7aaa",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-04T02:10:10.656Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management",
+              "installer",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-04T02:08:00.947Z",
+            "requestEventId": 32424383155,
+            "requestedAt": "2026-10-04T02:09:39Z",
+            "reviewedAt": "2026-10-04T02:10:10.656Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "randymy/omarchy-buzz",
+        "pluginIds": [
+          "community.buzz"
+        ],
+        "commit": "9191db0a07575bf39d356dbac168497868e9bd61",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T17:00:45.359Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T16:54:34.708Z",
+        "requestEventId": 38513568405,
+        "requestedAt": "2026-12-07T16:56:24Z",
+        "reviewedAt": "2026-12-07T17:00:45.359Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/komagata/line",
