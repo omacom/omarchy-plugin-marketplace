@@ -487705,6 +487705,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Juanpa0128j/dev-digest",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T00:01:29.194Z",
+      "listingValidatedCommit": "d262be682cef9e235b19ff226b6836156b30db26",
+      "listingValidatedAt": "2026-12-07T00:01:29.194Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "juanpa0128j/dev-digest",
+        "pluginIds": [
+          "io.github.juanpa0128j.dev-digest"
+        ],
+        "commit": "d262be682cef9e235b19ff226b6836156b30db26",
+        "checkedAt": "2026-12-07T00:01:29.008Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "juanpa0128j/dev-digest",
+        "pluginIds": [
+          "io.github.juanpa0128j.dev-digest"
+        ],
+        "commit": "d262be682cef9e235b19ff226b6836156b30db26",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T00:01:29.008Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-06T23:57:27.193Z",
+        "requestEventId": 38424420141,
+        "requestedAt": "2026-12-06T23:58:17Z",
+        "reviewedAt": "2026-12-07T00:01:29.008Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.juanpa0128j.dev-digest": {
+          "category": "Developer Tools",
+          "tags": [
+            "education",
+            "bar",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
