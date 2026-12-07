@@ -488852,6 +488852,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/abhijitramesh/omarchy-inzone",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T10:47:19.191Z",
+      "listingValidatedCommit": "113a8502d09267980a6e3e35621f0360214bd73e",
+      "listingValidatedAt": "2026-12-07T10:47:19.191Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "abhijitramesh/omarchy-inzone",
+        "pluginIds": [
+          "abhijit.inzone"
+        ],
+        "commit": "113a8502d09267980a6e3e35621f0360214bd73e",
+        "checkedAt": "2026-12-07T10:47:19.016Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "abhijitramesh/omarchy-inzone",
+        "pluginIds": [
+          "abhijit.inzone"
+        ],
+        "commit": "113a8502d09267980a6e3e35621f0360214bd73e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T10:47:19.016Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T05:00:40.588Z",
+        "requestEventId": 38471952389,
+        "requestedAt": "2026-12-07T10:36:28Z",
+        "reviewedAt": "2026-12-07T10:47:19.016Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "abhijit.inzone": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
