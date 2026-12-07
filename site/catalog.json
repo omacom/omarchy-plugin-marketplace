@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:42:23.428Z",
+  "generatedAt": "2026-12-07T16:54:06.267Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -451440,6 +451440,66 @@
       "upstreamValidatedAt": "2026-12-07T16:09:41.721Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "d6c943a83b60573760ac67e873b2cafc39bafdeae384c714bb76f4a2fe1688bc",
+      "status": "Available"
+    },
+    {
+      "id": "lacuna.gametime",
+      "name": "GameTime",
+      "description": "When your team plays next, the live score during the game, and the last result, in the Omarchy bar: NFL, NBA, MLB, NHL, college football and men's college basketball. Checks ESPN's public schedule every 30 minutes, and every minute during a game; turn auto refresh off to check only on click.",
+      "author": "Lacuna Research",
+      "version": "1.4.1",
+      "repo": "https://github.com/Lacuna-Research/gametime",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "3efd72cf41e7f9902e7bbba84b52b63971172d24",
+      "verificationCheckedAt": "2026-12-07T16:54:05.069Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T16:54:05.303Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/Lacuna-Research/gametime.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-07T16:49:56Z",
+      "repositoryRelease": {
+        "tag": "v1.4.1",
+        "url": "https://github.com/Lacuna-Research/gametime/releases/tag/v1.4.1",
+        "publishedAt": "2026-12-07T16:49:57Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "cyan",
+      "initials": "G",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/15-lacuna-research-gametime-detail.webp",
+      "previewWidth": 392,
+      "previewHeight": 488,
+      "previewThumbnail": "assets/img/plugins/15-lacuna-research-gametime-card.webp",
+      "previewThumbnailWidth": 392,
+      "previewThumbnailHeight": 488,
+      "previewSourceWidth": 392,
+      "previewSourceHeight": 488,
+      "listingValidatedCommit": "3efd72cf41e7f9902e7bbba84b52b63971172d24",
+      "listingValidatedAt": "2026-12-07T16:54:05.303Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "3efd72cf41e7f9902e7bbba84b52b63971172d24",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-07T16:54:06.267Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "3efd72cf41e7f9902e7bbba84b52b63971172d24",
+      "upstreamValidatedAt": "2026-12-07T16:54:06.267Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "e1bc43a1452a27e71e1a8d356c9e0d4ca0a06f06d5ca7c3204ae02f16eb80b16",
       "status": "Available"
     },
     {
