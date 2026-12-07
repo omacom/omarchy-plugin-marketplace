@@ -144105,8 +144105,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-04",
       "listedAt": "2026-09-04T15:58:46.179Z",
-      "listingValidatedCommit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
-      "listingValidatedAt": "2026-10-02T17:43:14.474Z",
+      "listingValidatedCommit": "d23aa0c1f351ecce96b18107cc04ccef10e489ff",
+      "listingValidatedAt": "2026-12-07T08:35:37.487Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -144115,8 +144115,8 @@
         "pluginIds": [
           "smartalb.autostart"
         ],
-        "commit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
-        "checkedAt": "2026-10-02T17:43:14.474Z",
+        "commit": "d23aa0c1f351ecce96b18107cc04ccef10e489ff",
+        "checkedAt": "2026-12-07T08:35:37.487Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -144135,28 +144135,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "smartalb/omarchy-autostart-editor",
-        "pluginIds": [
-          "smartalb.autostart"
-        ],
-        "commit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T17:43:14.474Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T12:58:46.905Z",
-        "requestEventId": 32351602034,
-        "requestedAt": "2026-10-02T17:07:05Z",
-        "reviewedAt": "2026-10-02T17:43:14.474Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -144203,8 +144181,75 @@
             "reviewedAt": "2026-09-04T15:58:46.122Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
+          "validatedAt": "2026-10-02T17:43:14.474Z",
+          "branch": "master",
+          "supersededAt": "2026-12-07T08:35:37.487Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "smartalb/omarchy-autostart-editor",
+            "pluginIds": [
+              "smartalb.autostart"
+            ],
+            "commit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
+            "checkedAt": "2026-10-02T17:43:14.474Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "smartalb/omarchy-autostart-editor",
+            "pluginIds": [
+              "smartalb.autostart"
+            ],
+            "commit": "dc4d4a5aa116b5a6c17d62bcc22df62ab8a3360b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T17:43:14.474Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T12:58:46.905Z",
+            "requestEventId": 32351602034,
+            "requestedAt": "2026-10-02T17:07:05Z",
+            "reviewedAt": "2026-10-02T17:43:14.474Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "smartalb/omarchy-autostart-editor",
+        "pluginIds": [
+          "smartalb.autostart"
+        ],
+        "commit": "d23aa0c1f351ecce96b18107cc04ccef10e489ff",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T08:35:37.487Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T05:03:50.883Z",
+        "requestEventId": 38458764314,
+        "requestedAt": "2026-12-07T08:23:09Z",
+        "reviewedAt": "2026-12-07T08:35:37.487Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/flathack/omarchy-OmaJD-Remote",
