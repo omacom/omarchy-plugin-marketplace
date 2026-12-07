@@ -222800,8 +222800,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T17:58:55.218Z",
-      "listingValidatedCommit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
-      "listingValidatedAt": "2026-09-18T17:58:55.218Z",
+      "listingValidatedCommit": "f94482bb8c5b360f4c6bfa87f088b21d5492f98e",
+      "listingValidatedAt": "2026-12-07T20:18:22.373Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -222810,35 +222810,14 @@
         "pluginIds": [
           "io.github.tug-benson.remmina"
         ],
-        "commit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
-        "checkedAt": "2026-09-18T17:58:55.156Z",
+        "commit": "f94482bb8c5b360f4c6bfa87f088b21d5492f98e",
+        "checkedAt": "2026-12-07T20:18:22.373Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tug-benson/omarchy-remmina",
-        "pluginIds": [
-          "io.github.tug-benson.remmina"
-        ],
-        "commit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-18T17:58:55.156Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-18T17:49:13.667Z",
-        "requestEventId": 31408003444,
-        "requestedAt": "2026-09-18T17:57:28Z",
-        "reviewedAt": "2026-09-18T17:58:55.156Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.tug-benson.remmina": {
@@ -222854,7 +222833,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tug-benson/omarchy-remmina",
+        "pluginIds": [
+          "io.github.tug-benson.remmina"
+        ],
+        "commit": "f94482bb8c5b360f4c6bfa87f088b21d5492f98e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T20:18:22.373Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T20:14:41.027Z",
+        "requestEventId": 38534549627,
+        "requestedAt": "2026-12-07T20:17:45Z",
+        "reviewedAt": "2026-12-07T20:18:22.373Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
+          "validatedAt": "2026-09-18T17:58:55.218Z",
+          "branch": "main",
+          "supersededAt": "2026-12-07T20:18:22.373Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tug-benson/omarchy-remmina",
+            "pluginIds": [
+              "io.github.tug-benson.remmina"
+            ],
+            "commit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
+            "checkedAt": "2026-09-18T17:58:55.156Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "tug-benson/omarchy-remmina",
+            "pluginIds": [
+              "io.github.tug-benson.remmina"
+            ],
+            "commit": "eaf89d9999a6bc4896cd7f22c5d7fabe815b5ccc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-18T17:58:55.156Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-18T17:49:13.667Z",
+            "requestEventId": 31408003444,
+            "requestedAt": "2026-09-18T17:57:28Z",
+            "reviewedAt": "2026-09-18T17:58:55.156Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/ywenhao/omarchy-mouse-touchpad-toggle",
