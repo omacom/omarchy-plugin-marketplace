@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:18:09.502Z",
+  "generatedAt": "2026-12-07T13:29:32.884Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -450948,6 +450948,54 @@
       "upstreamValidatedAt": "2026-12-07T13:12:44.718Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "3869a567aa642ac2168f1a6851af3e8e44aadfbd735da0a3448630d054f45fca",
+      "status": "Available"
+    },
+    {
+      "id": "shwetankg07.caelestia-lock",
+      "name": "Caelestia Lock",
+      "description": "Caelestia's lock screen on Omarchy's own lock: the same password and fingerprint PAM flows, with Caelestia's clock, weather, media, system and notification cards. Falls back to Omarchy's lock view if Caelestia's fails to load.",
+      "author": "shwetankg07",
+      "version": "1.1.0",
+      "repo": "https://github.com/shwetankg07/caelestia-lock",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "0c49be826191c522a0806f1b581802c6a1696678",
+      "verificationCheckedAt": "2026-12-07T13:29:31.930Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T13:29:32.109Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/shwetankg07/caelestia-lock.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Appearance",
+      "tags": [
+        "quickshell",
+        "system"
+      ],
+      "license": "GPL-3.0-only",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-07T13:27:36Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "coral",
+      "initials": "CL",
+      "kind": "Service",
+      "listingValidatedCommit": "0c49be826191c522a0806f1b581802c6a1696678",
+      "listingValidatedAt": "2026-12-07T13:29:32.109Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "0c49be826191c522a0806f1b581802c6a1696678",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-07T13:29:32.884Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "0c49be826191c522a0806f1b581802c6a1696678",
+      "upstreamValidatedAt": "2026-12-07T13:29:32.884Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "00090646af95d135364283e8d373499a0db868634581fdaa19987944a5d92d20",
       "status": "Available"
     },
     {
