@@ -493153,6 +493153,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cbeaujoin/omikomorebi",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T18:44:52.834Z",
+      "listingValidatedCommit": "3ee84689953545d149076df39ec7627213b69f2c",
+      "listingValidatedAt": "2026-12-07T18:44:52.834Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cbeaujoin/omikomorebi",
+        "pluginIds": [
+          "io.github.cbeaujoin.omikomorebi"
+        ],
+        "commit": "3ee84689953545d149076df39ec7627213b69f2c",
+        "checkedAt": "2026-12-07T18:44:52.614Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cbeaujoin/omikomorebi",
+        "pluginIds": [
+          "io.github.cbeaujoin.omikomorebi"
+        ],
+        "commit": "3ee84689953545d149076df39ec7627213b69f2c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-07T18:44:52.614Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T18:42:31.950Z",
+        "requestEventId": 38525483613,
+        "requestedAt": "2026-12-07T18:43:56Z",
+        "reviewedAt": "2026-12-07T18:44:52.614Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.cbeaujoin.omikomorebi": {
+          "category": "Desktop",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
