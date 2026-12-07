@@ -489361,6 +489361,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/iamMrBass/BassSnap",
+      "type": "plugin-source",
+      "addedAt": "2026-12-07",
+      "listedAt": "2026-12-07T11:15:51.611Z",
+      "listingValidatedCommit": "2a43e7dd23ff11558c5bbbedb1623f6e10f4853d",
+      "listingValidatedAt": "2026-12-07T11:15:51.611Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "iammrbass/basssnap",
+        "pluginIds": [
+          "mrbass.bassnap"
+        ],
+        "commit": "2a43e7dd23ff11558c5bbbedb1623f6e10f4853d",
+        "checkedAt": "2026-12-07T11:15:51.395Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "mrbass.bassnap": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
