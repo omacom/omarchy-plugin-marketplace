@@ -260653,7 +260653,11 @@
             "launcher",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "AppImages needs the fuse2 and squashfs-tools packages (and Python) installed before use. See the README."
+          }
         }
       },
       "listingValidationHistory": [
