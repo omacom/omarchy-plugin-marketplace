@@ -476922,8 +476922,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-30",
       "listedAt": "2026-11-30T21:11:24.441Z",
-      "listingValidatedCommit": "d316f040006709adf22990614c9984f3b4817247",
-      "listingValidatedAt": "2026-11-30T21:11:24.441Z",
+      "listingValidatedCommit": "cd06d41c19e812898982dca29c0e353a86295bb4",
+      "listingValidatedAt": "2026-12-08T18:40:47.773Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -476932,8 +476932,8 @@
         "pluginIds": [
           "stewartjarod.gato"
         ],
-        "commit": "d316f040006709adf22990614c9984f3b4817247",
-        "checkedAt": "2026-11-30T21:11:24.207Z",
+        "commit": "cd06d41c19e812898982dca29c0e353a86295bb4",
+        "checkedAt": "2026-12-08T18:40:47.773Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -476943,30 +476943,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "stewartjarod/gato",
-        "pluginIds": [
-          "stewartjarod.gato"
-        ],
-        "commit": "d316f040006709adf22990614c9984f3b4817247",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-30T21:11:24.207Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-30T21:09:04.250Z",
-        "requestEventId": 37750778746,
-        "requestedAt": "2026-11-30T21:10:44Z",
-        "reviewedAt": "2026-11-30T21:11:24.207Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "stewartjarod.gato": {
@@ -476982,7 +476958,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "stewartjarod/gato",
+        "pluginIds": [
+          "stewartjarod.gato"
+        ],
+        "commit": "cd06d41c19e812898982dca29c0e353a86295bb4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T18:40:47.773Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T18:37:25.629Z",
+        "requestEventId": 38660018530,
+        "requestedAt": "2026-12-08T18:39:50Z",
+        "reviewedAt": "2026-12-08T18:40:47.773Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d316f040006709adf22990614c9984f3b4817247",
+          "validatedAt": "2026-11-30T21:11:24.441Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T18:40:47.773Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "stewartjarod/gato",
+            "pluginIds": [
+              "stewartjarod.gato"
+            ],
+            "commit": "d316f040006709adf22990614c9984f3b4817247",
+            "checkedAt": "2026-11-30T21:11:24.207Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "stewartjarod/gato",
+            "pluginIds": [
+              "stewartjarod.gato"
+            ],
+            "commit": "d316f040006709adf22990614c9984f3b4817247",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-30T21:11:24.207Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-30T21:09:04.250Z",
+            "requestEventId": 37750778746,
+            "requestedAt": "2026-11-30T21:10:44Z",
+            "reviewedAt": "2026-11-30T21:11:24.207Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/ivancorrea/omarchy-hardware-monitor",
