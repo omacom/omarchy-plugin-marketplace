@@ -483778,8 +483778,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-03",
       "listedAt": "2026-12-03T12:41:38.538Z",
-      "listingValidatedCommit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
-      "listingValidatedAt": "2026-12-08T19:42:49.071Z",
+      "listingValidatedCommit": "4d5fe6d45066fca8f875deda3f4f2df877b56a0f",
+      "listingValidatedAt": "2026-12-08T20:14:54.009Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -483788,8 +483788,8 @@
         "pluginIds": [
           "meviusisback.kill-procs"
         ],
-        "commit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
-        "checkedAt": "2026-12-08T19:42:49.071Z",
+        "commit": "4d5fe6d45066fca8f875deda3f4f2df877b56a0f",
+        "checkedAt": "2026-12-08T20:14:54.009Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -483808,28 +483808,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "meviusisback/omarchy-kill-processes",
-        "pluginIds": [
-          "meviusisback.kill-procs"
-        ],
-        "commit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T19:42:49.071Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-08T19:35:37.601Z",
-        "requestEventId": 38666336090,
-        "requestedAt": "2026-12-08T19:39:33Z",
-        "reviewedAt": "2026-12-08T19:42:49.071Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -483876,8 +483854,75 @@
             "reviewedAt": "2026-12-03T12:41:38.370Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
+          "validatedAt": "2026-12-08T19:42:49.071Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T20:14:54.009Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "meviusisback/omarchy-kill-processes",
+            "pluginIds": [
+              "meviusisback.kill-procs"
+            ],
+            "commit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
+            "checkedAt": "2026-12-08T19:42:49.071Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "meviusisback/omarchy-kill-processes",
+            "pluginIds": [
+              "meviusisback.kill-procs"
+            ],
+            "commit": "046fd85b457e04d4bb2a52f87e5071e292257a8c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T19:42:49.071Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T19:35:37.601Z",
+            "requestEventId": 38666336090,
+            "requestedAt": "2026-12-08T19:39:33Z",
+            "reviewedAt": "2026-12-08T19:42:49.071Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "meviusisback/omarchy-kill-processes",
+        "pluginIds": [
+          "meviusisback.kill-procs"
+        ],
+        "commit": "4d5fe6d45066fca8f875deda3f4f2df877b56a0f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T20:14:54.009Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T20:12:03.816Z",
+        "requestEventId": 38669808607,
+        "requestedAt": "2026-12-08T20:13:58Z",
+        "reviewedAt": "2026-12-08T20:14:54.009Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/linuxfruitsaladai/OMX-Lukspage",
