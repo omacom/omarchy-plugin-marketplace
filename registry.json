@@ -492516,8 +492516,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T23:50:10.277Z",
-      "listingValidatedCommit": "11b53f1836983c144ff2e89662ac48924927d4c6",
-      "listingValidatedAt": "2026-12-06T23:50:10.277Z",
+      "listingValidatedCommit": "020de8a95745fead9c48cc735b03811cd225873e",
+      "listingValidatedAt": "2026-12-08T13:45:00.639Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -492526,8 +492526,8 @@
         "pluginIds": [
           "io.github.finalboss.player"
         ],
-        "commit": "11b53f1836983c144ff2e89662ac48924927d4c6",
-        "checkedAt": "2026-12-06T23:50:10.057Z",
+        "commit": "020de8a95745fead9c48cc735b03811cd225873e",
+        "checkedAt": "2026-12-08T13:45:00.639Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -492536,29 +492536,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "wieisdebaas/final-boss-player",
-        "pluginIds": [
-          "io.github.finalboss.player"
-        ],
-        "commit": "11b53f1836983c144ff2e89662ac48924927d4c6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T23:50:10.057Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T23:43:42.236Z",
-        "requestEventId": 38423833627,
-        "requestedAt": "2026-12-06T23:47:21Z",
-        "reviewedAt": "2026-12-06T23:50:10.057Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.finalboss.player": {
@@ -492574,7 +492551,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "wieisdebaas/final-boss-player",
+        "pluginIds": [
+          "io.github.finalboss.player"
+        ],
+        "commit": "020de8a95745fead9c48cc735b03811cd225873e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T13:45:00.639Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T13:42:15.514Z",
+        "requestEventId": 38626171260,
+        "requestedAt": "2026-12-08T13:43:59Z",
+        "reviewedAt": "2026-12-08T13:45:00.639Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "11b53f1836983c144ff2e89662ac48924927d4c6",
+          "validatedAt": "2026-12-06T23:50:10.277Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T13:45:00.639Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "wieisdebaas/final-boss-player",
+            "pluginIds": [
+              "io.github.finalboss.player"
+            ],
+            "commit": "11b53f1836983c144ff2e89662ac48924927d4c6",
+            "checkedAt": "2026-12-06T23:50:10.057Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "wieisdebaas/final-boss-player",
+            "pluginIds": [
+              "io.github.finalboss.player"
+            ],
+            "commit": "11b53f1836983c144ff2e89662ac48924927d4c6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T23:50:10.057Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T23:43:42.236Z",
+            "requestEventId": 38423833627,
+            "requestedAt": "2026-12-06T23:47:21Z",
+            "reviewedAt": "2026-12-06T23:50:10.057Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/jpo/omarchy-icloud-sync",
