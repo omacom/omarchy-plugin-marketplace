@@ -498206,6 +498206,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Daankrol/omarchy-hide-my-email",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T20:57:19.489Z",
+      "listingValidatedCommit": "edf4a0390712e560d6ca0a86abbd952f6431cfc4",
+      "listingValidatedAt": "2026-12-08T20:57:19.489Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "daankrol/omarchy-hide-my-email",
+        "pluginIds": [
+          "daankrol.hidemyemail"
+        ],
+        "commit": "edf4a0390712e560d6ca0a86abbd952f6431cfc4",
+        "checkedAt": "2026-12-08T20:57:19.253Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "daankrol/omarchy-hide-my-email",
+        "pluginIds": [
+          "daankrol.hidemyemail"
+        ],
+        "commit": "edf4a0390712e560d6ca0a86abbd952f6431cfc4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T20:57:19.253Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T20:54:51.030Z",
+        "requestEventId": 38673988807,
+        "requestedAt": "2026-12-08T20:56:43Z",
+        "reviewedAt": "2026-12-08T20:57:19.253Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "daankrol.hidemyemail": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
