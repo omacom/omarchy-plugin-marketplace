@@ -441648,7 +441648,11 @@
             "system",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Full Remove requires a separately installed root-owned helper and Polkit policy for Pacman and system package removal. Follow the upstream README instructions to complete setup."
+          }
         }
       }
     },
