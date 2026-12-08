@@ -321970,8 +321970,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-03",
       "listedAt": "2026-10-03T09:08:03.687Z",
-      "listingValidatedCommit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
-      "listingValidatedAt": "2026-10-03T09:08:03.687Z",
+      "listingValidatedCommit": "2d0f2d40a2a6cb40f40ff9d0c4f25f83c92b9d54",
+      "listingValidatedAt": "2026-12-08T14:38:52.725Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -321980,35 +321980,14 @@
         "pluginIds": [
           "io.github.anat0lius.nanoleaf"
         ],
-        "commit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
-        "checkedAt": "2026-10-03T09:08:03.586Z",
+        "commit": "2d0f2d40a2a6cb40f40ff9d0c4f25f83c92b9d54",
+        "checkedAt": "2026-12-08T14:38:52.725Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "anat0lius/nanoleaf-ctl",
-        "pluginIds": [
-          "io.github.anat0lius.nanoleaf"
-        ],
-        "commit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-03T09:08:03.586Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-03T08:57:48.464Z",
-        "requestEventId": 32389111412,
-        "requestedAt": "2026-10-03T08:59:40Z",
-        "reviewedAt": "2026-10-03T09:08:03.586Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.anat0lius.nanoleaf": {
@@ -322019,7 +321998,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "anat0lius/nanoleaf-ctl",
+        "pluginIds": [
+          "io.github.anat0lius.nanoleaf"
+        ],
+        "commit": "2d0f2d40a2a6cb40f40ff9d0c4f25f83c92b9d54",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T14:38:52.725Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T14:35:35.115Z",
+        "requestEventId": 38632485523,
+        "requestedAt": "2026-12-08T14:37:42Z",
+        "reviewedAt": "2026-12-08T14:38:52.725Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
+          "validatedAt": "2026-10-03T09:08:03.687Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T14:38:52.725Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "anat0lius/nanoleaf-ctl",
+            "pluginIds": [
+              "io.github.anat0lius.nanoleaf"
+            ],
+            "commit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
+            "checkedAt": "2026-10-03T09:08:03.586Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "anat0lius/nanoleaf-ctl",
+            "pluginIds": [
+              "io.github.anat0lius.nanoleaf"
+            ],
+            "commit": "228b421a2c69adf54ca9d45e8d848d2db9ce9388",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-03T09:08:03.586Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-03T08:57:48.464Z",
+            "requestEventId": 32389111412,
+            "requestedAt": "2026-10-03T08:59:40Z",
+            "reviewedAt": "2026-10-03T09:08:03.586Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/unicadesign/omarchy-sexy-screenshot",
