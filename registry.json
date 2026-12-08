@@ -62592,8 +62592,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-23",
       "listedAt": "2026-08-23T11:00:25.071Z",
-      "listingValidatedCommit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
-      "listingValidatedAt": "2026-12-06T23:11:05.547Z",
+      "listingValidatedCommit": "1bf28755d596593fdbd2673cd26e1541b5e98eb2",
+      "listingValidatedAt": "2026-12-08T18:50:46.076Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -62602,8 +62602,8 @@
         "pluginIds": [
           "priard.before-sunset"
         ],
-        "commit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
-        "checkedAt": "2026-12-06T23:11:05.547Z",
+        "commit": "1bf28755d596593fdbd2673cd26e1541b5e98eb2",
+        "checkedAt": "2026-12-08T18:50:46.076Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -62758,6 +62758,51 @@
             "reviewedAt": "2026-10-21T19:28:47.265Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
+          "validatedAt": "2026-12-06T23:11:05.547Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T18:50:46.076Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "priard/omarchy-before-sunset",
+            "pluginIds": [
+              "priard.before-sunset"
+            ],
+            "commit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
+            "checkedAt": "2026-12-06T23:11:05.547Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "sudoers-modification",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "priard/omarchy-before-sunset",
+            "pluginIds": [
+              "priard.before-sunset"
+            ],
+            "commit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T23:11:05.547Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "sudoers-modification",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-06T13:44:57.385Z",
+            "requestEventId": 38421734525,
+            "requestedAt": "2026-12-06T23:07:19Z",
+            "reviewedAt": "2026-12-06T23:11:05.547Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -62766,20 +62811,20 @@
         "pluginIds": [
           "priard.before-sunset"
         ],
-        "commit": "9f74188e8b7531514e4fad70c9794d5267fe37ea",
+        "commit": "1bf28755d596593fdbd2673cd26e1541b5e98eb2",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T23:11:05.547Z",
+        "baselineCheckedAt": "2026-12-08T18:50:46.076Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "sudoers-modification",
           "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-06T13:44:57.385Z",
-        "requestEventId": 38421734525,
-        "requestedAt": "2026-12-06T23:07:19Z",
-        "reviewedAt": "2026-12-06T23:11:05.547Z",
+        "reviewedBaselineCheckedAt": "2026-12-08T18:47:25.517Z",
+        "requestEventId": 38661085862,
+        "requestedAt": "2026-12-08T18:50:09Z",
+        "reviewedAt": "2026-12-08T18:50:46.076Z",
         "reviewer": "HANCORE-linux"
       }
     },
