@@ -496133,6 +496133,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/damiaojr/omarchy-tunnelbear",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T13:14:50.304Z",
+      "listingValidatedCommit": "4d3c8da21b565c76bb593a2ea2f69bc5aa9ca898",
+      "listingValidatedAt": "2026-12-08T13:14:50.304Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "damiaojr/omarchy-tunnelbear",
+        "pluginIds": [
+          "io.github.damiaojr.tunnelbear"
+        ],
+        "commit": "4d3c8da21b565c76bb593a2ea2f69bc5aa9ca898",
+        "checkedAt": "2026-12-08T13:14:50.123Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.damiaojr.tunnelbear": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "vpn",
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
