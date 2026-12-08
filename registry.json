@@ -497275,8 +497275,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-08",
       "listedAt": "2026-12-08T15:53:33.504Z",
-      "listingValidatedCommit": "07021d840c3b35faea2107811a0e2ae520aba86e",
-      "listingValidatedAt": "2026-12-08T17:59:54.887Z",
+      "listingValidatedCommit": "046b7897dc2b25463a644a0c22f7e6eeed515c54",
+      "listingValidatedAt": "2026-12-08T19:11:30.418Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -497285,8 +497285,8 @@
         "pluginIds": [
           "io.github.basko23.asus-power"
         ],
-        "commit": "07021d840c3b35faea2107811a0e2ae520aba86e",
-        "checkedAt": "2026-12-08T17:59:54.887Z",
+        "commit": "046b7897dc2b25463a644a0c22f7e6eeed515c54",
+        "checkedAt": "2026-12-08T19:11:30.418Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -497311,30 +497311,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "basko23/asus-power-omarchy",
-        "pluginIds": [
-          "io.github.basko23.asus-power"
-        ],
-        "commit": "07021d840c3b35faea2107811a0e2ae520aba86e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T17:59:54.887Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-08T17:54:14.570Z",
-        "requestEventId": 38655806218,
-        "requestedAt": "2026-12-08T17:58:49Z",
-        "reviewedAt": "2026-12-08T17:59:54.887Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -497385,8 +497361,81 @@
             "reviewedAt": "2026-12-08T15:53:33.271Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "07021d840c3b35faea2107811a0e2ae520aba86e",
+          "validatedAt": "2026-12-08T17:59:54.887Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T19:11:30.418Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "basko23/asus-power-omarchy",
+            "pluginIds": [
+              "io.github.basko23.asus-power"
+            ],
+            "commit": "07021d840c3b35faea2107811a0e2ae520aba86e",
+            "checkedAt": "2026-12-08T17:59:54.887Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "basko23/asus-power-omarchy",
+            "pluginIds": [
+              "io.github.basko23.asus-power"
+            ],
+            "commit": "07021d840c3b35faea2107811a0e2ae520aba86e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T17:59:54.887Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T17:54:14.570Z",
+            "requestEventId": 38655806218,
+            "requestedAt": "2026-12-08T17:58:49Z",
+            "reviewedAt": "2026-12-08T17:59:54.887Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "basko23/asus-power-omarchy",
+        "pluginIds": [
+          "io.github.basko23.asus-power"
+        ],
+        "commit": "046b7897dc2b25463a644a0c22f7e6eeed515c54",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T19:11:30.418Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T19:06:26.119Z",
+        "requestEventId": 38663329261,
+        "requestedAt": "2026-12-08T19:10:32Z",
+        "reviewedAt": "2026-12-08T19:11:30.418Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/elwoodradley/omarchy-omaglyph",
