@@ -212983,8 +212983,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T16:29:50.861Z",
-      "listingValidatedCommit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
-      "listingValidatedAt": "2026-09-16T16:29:50.861Z",
+      "listingValidatedCommit": "3393f40a83024b5e002515f827e7235369bbb45b",
+      "listingValidatedAt": "2026-12-08T23:09:06.896Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -212993,37 +212993,12 @@
         "pluginIds": [
           "skal.bar"
         ],
-        "commit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
-        "checkedAt": "2026-09-16T16:29:50.775Z",
-        "outcome": "review-required",
+        "commit": "3393f40a83024b5e002515f827e7235369bbb45b",
+        "checkedAt": "2026-12-08T23:09:06.896Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "outcrop-labs/skal-bar",
-        "pluginIds": [
-          "skal.bar"
-        ],
-        "commit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-16T16:29:50.775Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-16T14:47:06.472Z",
-        "requestEventId": 31259332915,
-        "requestedAt": "2026-09-16T16:14:04Z",
-        "reviewedAt": "2026-09-16T16:29:50.775Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "skal.bar": {
@@ -213035,7 +213010,54 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
+          "validatedAt": "2026-09-16T16:29:50.861Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T23:09:06.896Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "outcrop-labs/skal-bar",
+            "pluginIds": [
+              "skal.bar"
+            ],
+            "commit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
+            "checkedAt": "2026-09-16T16:29:50.775Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "outcrop-labs/skal-bar",
+            "pluginIds": [
+              "skal.bar"
+            ],
+            "commit": "21b19079565714a7bbeb6a6fbed844395cb0d36d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-16T16:29:50.775Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-16T14:47:06.472Z",
+            "requestEventId": 31259332915,
+            "requestedAt": "2026-09-16T16:14:04Z",
+            "reviewedAt": "2026-09-16T16:29:50.775Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/jvlianodorneles/telestream",
