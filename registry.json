@@ -408111,8 +408111,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T00:10:56.248Z",
-      "listingValidatedCommit": "39d4174be38a30123de3a47e824a5c348dfac066",
-      "listingValidatedAt": "2026-10-28T14:09:09.142Z",
+      "listingValidatedCommit": "5bc3e7c4e6876fa4cf7bc35659870b1f21614f5f",
+      "listingValidatedAt": "2026-12-08T23:05:58.280Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -408121,8 +408121,8 @@
         "pluginIds": [
           "lbssousa.omapin"
         ],
-        "commit": "39d4174be38a30123de3a47e824a5c348dfac066",
-        "checkedAt": "2026-10-28T14:09:09.142Z",
+        "commit": "5bc3e7c4e6876fa4cf7bc35659870b1f21614f5f",
+        "checkedAt": "2026-12-08T23:05:58.280Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -408144,28 +408144,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lbssousa/omapin",
-        "pluginIds": [
-          "lbssousa.omapin"
-        ],
-        "commit": "39d4174be38a30123de3a47e824a5c348dfac066",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T14:09:09.142Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T09:22:03.700Z",
-        "requestEventId": 34482404821,
-        "requestedAt": "2026-10-28T14:08:38Z",
-        "reviewedAt": "2026-10-28T14:09:09.142Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -408212,8 +408190,75 @@
             "reviewedAt": "2026-10-28T00:10:56.110Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "39d4174be38a30123de3a47e824a5c348dfac066",
+          "validatedAt": "2026-10-28T14:09:09.142Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T23:05:58.280Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lbssousa/omapin",
+            "pluginIds": [
+              "lbssousa.omapin"
+            ],
+            "commit": "39d4174be38a30123de3a47e824a5c348dfac066",
+            "checkedAt": "2026-10-28T14:09:09.142Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lbssousa/omapin",
+            "pluginIds": [
+              "lbssousa.omapin"
+            ],
+            "commit": "39d4174be38a30123de3a47e824a5c348dfac066",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T14:09:09.142Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T09:22:03.700Z",
+            "requestEventId": 34482404821,
+            "requestedAt": "2026-10-28T14:08:38Z",
+            "reviewedAt": "2026-10-28T14:09:09.142Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lbssousa/omapin",
+        "pluginIds": [
+          "lbssousa.omapin"
+        ],
+        "commit": "5bc3e7c4e6876fa4cf7bc35659870b1f21614f5f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T23:05:58.280Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-04T12:40:46.925Z",
+        "requestEventId": 38684422234,
+        "requestedAt": "2026-12-08T22:48:08Z",
+        "reviewedAt": "2026-12-08T23:05:58.280Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/lbssousa/omaskpass",
