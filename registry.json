@@ -491994,8 +491994,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T09:58:37.355Z",
-      "listingValidatedCommit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
-      "listingValidatedAt": "2026-12-07T16:14:07.876Z",
+      "listingValidatedCommit": "42320d55776772bba6c31896446c0153c511f674",
+      "listingValidatedAt": "2026-12-08T14:18:21.510Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -492004,8 +492004,8 @@
         "pluginIds": [
           "uk.stov.holdmic"
         ],
-        "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
-        "checkedAt": "2026-12-07T16:14:07.876Z",
+        "commit": "42320d55776772bba6c31896446c0153c511f674",
+        "checkedAt": "2026-12-08T14:18:21.510Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -492070,6 +492070,55 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+          "validatedAt": "2026-12-07T16:14:07.876Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T14:18:21.510Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "stovness/holdmic-omarchy",
+            "pluginIds": [
+              "uk.stov.holdmic"
+            ],
+            "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+            "checkedAt": "2026-12-07T16:14:07.876Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "stovness/holdmic-omarchy",
+            "pluginIds": [
+              "uk.stov.holdmic"
+            ],
+            "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T16:14:07.876Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T16:09:57.329Z",
+            "requestEventId": 38508303346,
+            "requestedAt": "2026-12-07T16:11:11Z",
+            "reviewedAt": "2026-12-07T16:14:07.876Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -492078,10 +492127,10 @@
         "pluginIds": [
           "uk.stov.holdmic"
         ],
-        "commit": "f2ee11e84b3f2b8b94a6ad0b8537b8219e77af5b",
+        "commit": "42320d55776772bba6c31896446c0153c511f674",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T16:14:07.876Z",
+        "baselineCheckedAt": "2026-12-08T14:18:21.510Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -492090,10 +492139,10 @@
           "privilege",
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-07T16:09:57.329Z",
-        "requestEventId": 38508303346,
-        "requestedAt": "2026-12-07T16:11:11Z",
-        "reviewedAt": "2026-12-07T16:14:07.876Z",
+        "reviewedBaselineCheckedAt": "2026-12-08T14:13:20.262Z",
+        "requestEventId": 38629887349,
+        "requestedAt": "2026-12-08T14:16:20Z",
+        "reviewedAt": "2026-12-08T14:18:21.510Z",
         "reviewer": "HANCORE-linux"
       }
     },
