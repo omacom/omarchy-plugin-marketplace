@@ -347453,8 +347453,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-08",
       "listedAt": "2026-10-08T05:48:25.768Z",
-      "listingValidatedCommit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
-      "listingValidatedAt": "2026-10-08T05:48:25.768Z",
+      "listingValidatedCommit": "87d5cd1bf4386d974d571946866f1d6ceca472a1",
+      "listingValidatedAt": "2026-12-08T09:25:02.592Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -347463,39 +347463,16 @@
         "pluginIds": [
           "io.github.e2goon.omasweep"
         ],
-        "commit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
-        "checkedAt": "2026-10-08T05:48:25.639Z",
+        "commit": "87d5cd1bf4386d974d571946866f1d6ceca472a1",
+        "checkedAt": "2026-12-08T09:25:02.592Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
           "remote-build",
-          "package-manager"
+          "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "e2goon/omasweep",
-        "pluginIds": [
-          "io.github.e2goon.omasweep"
-        ],
-        "commit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-08T05:48:25.639Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-08T05:36:34.910Z",
-        "requestEventId": 32752718193,
-        "requestedAt": "2026-10-08T05:47:44Z",
-        "reviewedAt": "2026-10-08T05:48:25.639Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.e2goon.omasweep": {
@@ -347506,7 +347483,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "e2goon/omasweep",
+        "pluginIds": [
+          "io.github.e2goon.omasweep"
+        ],
+        "commit": "87d5cd1bf4386d974d571946866f1d6ceca472a1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T09:25:02.592Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T09:21:04.210Z",
+        "requestEventId": 38599239341,
+        "requestedAt": "2026-12-08T09:24:01Z",
+        "reviewedAt": "2026-12-08T09:25:02.592Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
+          "validatedAt": "2026-10-08T05:48:25.768Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T09:25:02.592Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "e2goon/omasweep",
+            "pluginIds": [
+              "io.github.e2goon.omasweep"
+            ],
+            "commit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
+            "checkedAt": "2026-10-08T05:48:25.639Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "e2goon/omasweep",
+            "pluginIds": [
+              "io.github.e2goon.omasweep"
+            ],
+            "commit": "4b0c2d52dc056effd010cc0fab88dcb3327325df",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-08T05:48:25.639Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-08T05:36:34.910Z",
+            "requestEventId": 32752718193,
+            "requestedAt": "2026-10-08T05:47:44Z",
+            "reviewedAt": "2026-10-08T05:48:25.639Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/TheOlympusCloud/omarchy-moonraker",
