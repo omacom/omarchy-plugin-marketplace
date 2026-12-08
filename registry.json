@@ -496654,6 +496654,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cjdotson12/omarchy-preflight",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T15:43:53.810Z",
+      "listingValidatedCommit": "1bc8ab2630d4476d6bff34df7cba4c548c3b9f59",
+      "listingValidatedAt": "2026-12-08T15:43:53.810Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cjdotson12/omarchy-preflight",
+        "pluginIds": [
+          "io.github.cjdotson12.preflight"
+        ],
+        "commit": "1bc8ab2630d4476d6bff34df7cba4c548c3b9f59",
+        "checkedAt": "2026-12-08T15:43:53.568Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cjdotson12/omarchy-preflight",
+        "pluginIds": [
+          "io.github.cjdotson12.preflight"
+        ],
+        "commit": "1bc8ab2630d4476d6bff34df7cba4c548c3b9f59",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T15:43:53.568Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T15:39:59.855Z",
+        "requestEventId": 38640168839,
+        "requestedAt": "2026-12-08T15:41:32Z",
+        "reviewedAt": "2026-12-08T15:43:53.568Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.cjdotson12.preflight": {
+          "category": "System",
+          "tags": [
+            "system",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
