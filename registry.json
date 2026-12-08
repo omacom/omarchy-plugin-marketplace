@@ -443795,8 +443795,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T04:24:05.355Z",
-      "listingValidatedCommit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
-      "listingValidatedAt": "2026-12-07T20:58:26.447Z",
+      "listingValidatedCommit": "cf2eedb938bf6d3fa877054ed7bd320db6385c46",
+      "listingValidatedAt": "2026-12-08T14:56:10.452Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -443805,8 +443805,8 @@
         "pluginIds": [
           "pxsean.lumen"
         ],
-        "commit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
-        "checkedAt": "2026-12-07T20:58:26.447Z",
+        "commit": "cf2eedb938bf6d3fa877054ed7bd320db6385c46",
+        "checkedAt": "2026-12-08T14:56:10.451Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -443830,30 +443830,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "pxsean/omarchy-lumen",
-        "pluginIds": [
-          "pxsean.lumen"
-        ],
-        "commit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T20:58:26.447Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "package-manager",
-          "privilege",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-07T20:37:32.912Z",
-        "requestEventId": 38538432582,
-        "requestedAt": "2026-12-07T20:56:58Z",
-        "reviewedAt": "2026-12-07T20:58:26.447Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -443904,8 +443880,81 @@
             "reviewedAt": "2026-11-14T04:24:05.233Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
+          "validatedAt": "2026-12-07T20:58:26.447Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T14:56:10.452Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pxsean/omarchy-lumen",
+            "pluginIds": [
+              "pxsean.lumen"
+            ],
+            "commit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
+            "checkedAt": "2026-12-07T20:58:26.447Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pxsean/omarchy-lumen",
+            "pluginIds": [
+              "pxsean.lumen"
+            ],
+            "commit": "aaae04ae0da8e2a1d0ffbac004042fc1b3a9d724",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T20:58:26.447Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T20:37:32.912Z",
+            "requestEventId": 38538432582,
+            "requestedAt": "2026-12-07T20:56:58Z",
+            "reviewedAt": "2026-12-07T20:58:26.447Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pxsean/omarchy-lumen",
+        "pluginIds": [
+          "pxsean.lumen"
+        ],
+        "commit": "cf2eedb938bf6d3fa877054ed7bd320db6385c46",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T14:56:10.451Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "privilege",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T14:52:36.119Z",
+        "requestEventId": 38634626052,
+        "requestedAt": "2026-12-08T14:55:22Z",
+        "reviewedAt": "2026-12-08T14:56:10.452Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/itsmoorgrove/omarchy-snow",
