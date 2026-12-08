@@ -463834,8 +463834,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-24",
       "listedAt": "2026-11-24T02:26:36.348Z",
-      "listingValidatedCommit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
-      "listingValidatedAt": "2026-12-08T10:33:41.902Z",
+      "listingValidatedCommit": "f830e7116200af0ad6177a7569ab8829f76ded3d",
+      "listingValidatedAt": "2026-12-08T10:40:04.094Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -463844,14 +463844,12 @@
         "pluginIds": [
           "oma.wheel"
         ],
-        "commit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
-        "checkedAt": "2026-12-08T10:33:41.902Z",
-        "outcome": "review-required",
+        "commit": "f830e7116200af0ad6177a7569ab8829f76ded3d",
+        "checkedAt": "2026-12-08T10:40:04.094Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
+        "capabilities": []
       },
       "plugins": {
         "oma.wheel": {
@@ -463992,29 +463990,51 @@
             "reviewedAt": "2026-12-06T21:14:48.845Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
+          "validatedAt": "2026-12-08T10:33:41.902Z",
+          "branch": "master",
+          "supersededAt": "2026-12-08T10:40:04.094Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "compourri/omawheel",
+            "pluginIds": [
+              "oma.wheel"
+            ],
+            "commit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
+            "checkedAt": "2026-12-08T10:33:41.902Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "compourri/omawheel",
+            "pluginIds": [
+              "oma.wheel"
+            ],
+            "commit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T10:33:41.902Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T10:26:17.660Z",
+            "requestEventId": 38606159785,
+            "requestedAt": "2026-12-08T10:31:07Z",
+            "reviewedAt": "2026-12-08T10:33:41.902Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "compourri/omawheel",
-        "pluginIds": [
-          "oma.wheel"
-        ],
-        "commit": "8e0bedbc4f94cdbcb1b40f1f88508592e533b13f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T10:33:41.902Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-08T10:26:17.660Z",
-        "requestEventId": 38606159785,
-        "requestedAt": "2026-12-08T10:31:07Z",
-        "reviewedAt": "2026-12-08T10:33:41.902Z",
-        "reviewer": "HANCORE-linux"
-      }
+      ]
     },
     {
       "repo": "https://github.com/makehasteslowly/omarchy-elementa-spaces",
