@@ -494307,6 +494307,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/keithven/omarchy-key-lookup",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T00:19:48.524Z",
+      "listingValidatedCommit": "c94d9d5375e81bb267c3d0d42b36de930884164c",
+      "listingValidatedAt": "2026-12-08T00:19:48.524Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "keithven/omarchy-key-lookup",
+        "pluginIds": [
+          "io.github.keithven.key-lookup"
+        ],
+        "commit": "c94d9d5375e81bb267c3d0d42b36de930884164c",
+        "checkedAt": "2026-12-08T00:19:48.350Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.keithven.key-lookup": {
+          "category": "Productivity",
+          "tags": [
+            "hyprland",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
