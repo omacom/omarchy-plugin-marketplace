@@ -378412,8 +378412,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-16",
       "listedAt": "2026-10-16T19:49:06.600Z",
-      "listingValidatedCommit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
-      "listingValidatedAt": "2026-11-01T11:03:25.315Z",
+      "listingValidatedCommit": "509f475b286602fbe5855e5a37f85aaab7105995",
+      "listingValidatedAt": "2026-12-08T23:30:58.166Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -378422,8 +378422,8 @@
         "pluginIds": [
           "atlastimed.promarchy"
         ],
-        "commit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
-        "checkedAt": "2026-11-01T11:03:25.315Z",
+        "commit": "509f475b286602fbe5855e5a37f85aaab7105995",
+        "checkedAt": "2026-12-08T23:30:58.166Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -378444,27 +378444,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "atlastimed/promarchy",
-        "pluginIds": [
-          "atlastimed.promarchy"
-        ],
-        "commit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-01T11:03:25.315Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-01T10:27:47.378Z",
-        "requestEventId": 34827169682,
-        "requestedAt": "2026-11-01T10:59:38Z",
-        "reviewedAt": "2026-11-01T11:03:25.315Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -378509,8 +378488,72 @@
             "reviewedAt": "2026-10-16T19:49:06.455Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
+          "validatedAt": "2026-11-01T11:03:25.315Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T23:30:58.166Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "atlastimed/promarchy",
+            "pluginIds": [
+              "atlastimed.promarchy"
+            ],
+            "commit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
+            "checkedAt": "2026-11-01T11:03:25.315Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "atlastimed/promarchy",
+            "pluginIds": [
+              "atlastimed.promarchy"
+            ],
+            "commit": "5bb8aca9d39ec2b9dfd16692bb79be9921dcc3d3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-01T11:03:25.315Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-01T10:27:47.378Z",
+            "requestEventId": 34827169682,
+            "requestedAt": "2026-11-01T10:59:38Z",
+            "reviewedAt": "2026-11-01T11:03:25.315Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "atlastimed/promarchy",
+        "pluginIds": [
+          "atlastimed.promarchy"
+        ],
+        "commit": "509f475b286602fbe5855e5a37f85aaab7105995",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T23:30:58.166Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-21T14:22:05.263Z",
+        "requestEventId": 38686395634,
+        "requestedAt": "2026-12-08T23:11:29Z",
+        "reviewedAt": "2026-12-08T23:30:58.166Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/JeoCrypto/omarchy-snap-layouts",
