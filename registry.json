@@ -499236,6 +499236,68 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/YassineSawahi/omarchy-gliff-door",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T22:37:30.511Z",
+      "listingValidatedCommit": "7ebb7be49e7ad660a3c5ddb2a3c13efe414c7e9c",
+      "listingValidatedAt": "2026-12-08T22:37:30.511Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yassinesawahi/omarchy-gliff-door",
+        "pluginIds": [
+          "io.github.yassinesawahi.gliff-door"
+        ],
+        "commit": "7ebb7be49e7ad660a3c5ddb2a3c13efe414c7e9c",
+        "checkedAt": "2026-12-08T22:37:30.327Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yassinesawahi/omarchy-gliff-door",
+        "pluginIds": [
+          "io.github.yassinesawahi.gliff-door"
+        ],
+        "commit": "7ebb7be49e7ad660a3c5ddb2a3c13efe414c7e9c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T22:37:30.327Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T22:04:43.982Z",
+        "requestEventId": 38681435786,
+        "requestedAt": "2026-12-08T22:15:02Z",
+        "reviewedAt": "2026-12-08T22:37:30.327Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.yassinesawahi.gliff-door": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
