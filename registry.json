@@ -446954,8 +446954,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T07:48:35.254Z",
-      "listingValidatedCommit": "17807e0687d0b377e3572f811432d0218ec03dd2",
-      "listingValidatedAt": "2026-11-14T07:48:35.254Z",
+      "listingValidatedCommit": "cb5d85f58525e608aaf6efebd1b470513f5ebd2f",
+      "listingValidatedAt": "2026-12-08T23:21:44.070Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -446964,12 +446964,14 @@
         "pluginIds": [
           "io.github.jeesondk.herdr"
         ],
-        "commit": "17807e0687d0b377e3572f811432d0218ec03dd2",
-        "checkedAt": "2026-11-14T07:48:35.121Z",
-        "outcome": "passed",
+        "commit": "cb5d85f58525e608aaf6efebd1b470513f5ebd2f",
+        "checkedAt": "2026-12-08T23:21:44.070Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege"
+        ]
       },
       "plugins": {
         "io.github.jeesondk.herdr": {
@@ -446981,7 +446983,50 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeesondk/omarchy-herdr",
+        "pluginIds": [
+          "io.github.jeesondk.herdr"
+        ],
+        "commit": "cb5d85f58525e608aaf6efebd1b470513f5ebd2f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T23:21:44.070Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-17T18:47:52.272Z",
+        "requestEventId": 38685699463,
+        "requestedAt": "2026-12-08T23:03:10Z",
+        "reviewedAt": "2026-12-08T23:21:44.070Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "17807e0687d0b377e3572f811432d0218ec03dd2",
+          "validatedAt": "2026-11-14T07:48:35.254Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T23:21:44.070Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jeesondk/omarchy-herdr",
+            "pluginIds": [
+              "io.github.jeesondk.herdr"
+            ],
+            "commit": "17807e0687d0b377e3572f811432d0218ec03dd2",
+            "checkedAt": "2026-11-14T07:48:35.121Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/artshore/omapersian-datetime",
