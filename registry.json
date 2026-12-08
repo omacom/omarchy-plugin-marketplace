@@ -495471,6 +495471,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/tkabalin/omarchy-claude-sessions",
+      "type": "plugin-source",
+      "addedAt": "2026-12-08",
+      "listedAt": "2026-12-08T09:30:55.140Z",
+      "listingValidatedCommit": "a509a8eabb2da4cd6c201dc1e208b724ea6da513",
+      "listingValidatedAt": "2026-12-08T09:30:55.140Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tkabalin/omarchy-claude-sessions",
+        "pluginIds": [
+          "tkabalin.claude-sessions"
+        ],
+        "commit": "a509a8eabb2da4cd6c201dc1e208b724ea6da513",
+        "checkedAt": "2026-12-08T09:30:54.951Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "tkabalin.claude-sessions": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
