@@ -207584,8 +207584,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T01:01:04.832Z",
-      "listingValidatedCommit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
-      "listingValidatedAt": "2026-10-28T09:00:00.954Z",
+      "listingValidatedCommit": "34ad91e6ae2b452d50c42b4c2bf1fa9da2ccf4be",
+      "listingValidatedAt": "2026-12-08T22:50:32.413Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -207594,8 +207594,8 @@
         "pluginIds": [
           "brenoperucchi.omasession"
         ],
-        "commit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
-        "checkedAt": "2026-10-28T09:00:00.954Z",
+        "commit": "34ad91e6ae2b452d50c42b4c2bf1fa9da2ccf4be",
+        "checkedAt": "2026-12-08T22:50:32.413Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -207615,29 +207615,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "brenoperucchi/omasession",
-        "pluginIds": [
-          "brenoperucchi.omasession"
-        ],
-        "commit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T09:00:00.954Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-27T16:45:57.605Z",
-        "requestEventId": 34455736319,
-        "requestedAt": "2026-10-28T08:59:28Z",
-        "reviewedAt": "2026-10-28T09:00:00.954Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -207686,8 +207663,78 @@
             "reviewedAt": "2026-09-16T01:01:04.747Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
+          "validatedAt": "2026-10-28T09:00:00.954Z",
+          "branch": "main",
+          "supersededAt": "2026-12-08T22:50:32.413Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "brenoperucchi/omasession",
+            "pluginIds": [
+              "brenoperucchi.omasession"
+            ],
+            "commit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
+            "checkedAt": "2026-10-28T09:00:00.954Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "brenoperucchi/omasession",
+            "pluginIds": [
+              "brenoperucchi.omasession"
+            ],
+            "commit": "04ca2658f23a02739b6aad5e3a893ee33f0b5178",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T09:00:00.954Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-27T16:45:57.605Z",
+            "requestEventId": 34455736319,
+            "requestedAt": "2026-10-28T08:59:28Z",
+            "reviewedAt": "2026-10-28T09:00:00.954Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "brenoperucchi/omasession",
+        "pluginIds": [
+          "brenoperucchi.omasession"
+        ],
+        "commit": "34ad91e6ae2b452d50c42b4c2bf1fa9da2ccf4be",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T22:50:32.413Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-01T01:37:14.331Z",
+        "requestEventId": 38683344205,
+        "requestedAt": "2026-12-08T22:35:53Z",
+        "reviewedAt": "2026-12-08T22:50:32.413Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/irhop/omarchy-github-monitor",
