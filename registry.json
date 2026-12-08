@@ -93360,8 +93360,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-26",
       "listedAt": "2026-08-26T23:33:54.969Z",
-      "listingValidatedCommit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
-      "listingValidatedAt": "2026-08-26T23:33:54.969Z",
+      "listingValidatedCommit": "58ce0b3a6466104b0c627ba62a9a2da0ffdbdef9",
+      "listingValidatedAt": "2026-12-08T22:47:01.693Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -93370,35 +93370,14 @@
         "pluginIds": [
           "pym.volta"
         ],
-        "commit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
-        "checkedAt": "2026-08-26T23:33:54.929Z",
+        "commit": "58ce0b3a6466104b0c627ba62a9a2da0ffdbdef9",
+        "checkedAt": "2026-12-08T22:47:01.693Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege"
+          "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "mateuspim/omarchy-volta",
-        "pluginIds": [
-          "pym.volta"
-        ],
-        "commit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-26T23:33:54.929Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-26T22:43:53.479Z",
-        "requestEventId": 30073673110,
-        "requestedAt": "2026-08-26T23:33:29Z",
-        "reviewedAt": "2026-08-26T23:33:54.929Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "pym.volta": {
@@ -93410,7 +93389,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mateuspim/omarchy-volta",
+        "pluginIds": [
+          "pym.volta"
+        ],
+        "commit": "58ce0b3a6466104b0c627ba62a9a2da0ffdbdef9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-08T22:47:01.693Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-03T23:38:54.515Z",
+        "requestEventId": 38683087563,
+        "requestedAt": "2026-12-08T22:33:07Z",
+        "reviewedAt": "2026-12-08T22:47:01.693Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
+          "validatedAt": "2026-08-26T23:33:54.969Z",
+          "branch": "master",
+          "supersededAt": "2026-12-08T22:47:01.693Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "mateuspim/omarchy-volta",
+            "pluginIds": [
+              "pym.volta"
+            ],
+            "commit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
+            "checkedAt": "2026-08-26T23:33:54.929Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "mateuspim/omarchy-volta",
+            "pluginIds": [
+              "pym.volta"
+            ],
+            "commit": "7d3aeeed032af8a7b2da358f0ed762a9ca827496",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-26T23:33:54.929Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-26T22:43:53.479Z",
+            "requestEventId": 30073673110,
+            "requestedAt": "2026-08-26T23:33:29Z",
+            "reviewedAt": "2026-08-26T23:33:54.929Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/PatrickFanella/omarchy-plugin-shelfish",
