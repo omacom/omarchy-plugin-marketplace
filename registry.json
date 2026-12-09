@@ -504752,6 +504752,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Caistro-Labs/omarchy-poros",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T18:29:29.804Z",
+      "listingValidatedCommit": "561578909d5ee884a4dcb324e1af551dbf0cd5fc",
+      "listingValidatedAt": "2026-12-09T18:29:29.804Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "caistro-labs/omarchy-poros",
+        "pluginIds": [
+          "caistro.poros"
+        ],
+        "commit": "561578909d5ee884a4dcb324e1af551dbf0cd5fc",
+        "checkedAt": "2026-12-09T18:29:29.608Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "caistro.poros": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
