@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20261201-02";
-import { repositoryPublisher } from "./search.js?v=20261204-02";
+import { repositoryPublisher } from "./search.js?v=20261209-01";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -285,6 +285,16 @@ function tooltipBounds(host, tooltipWidth, viewportWidth) {
     const bounds = { left: Math.max(viewport.left, rect.left), right: Math.min(viewport.right, rect.right) };
     return bounds.right - bounds.left >= tooltipWidth ? bounds : viewport;
   }
+  const card = host.closest?.(".plugin-card");
+  if (card) {
+    const rect = card.getBoundingClientRect();
+    const inset = 8;
+    const cardBounds = {
+      left: Math.max(viewport.left, rect.left + inset),
+      right: Math.min(viewport.right, rect.right - inset),
+    };
+    if (cardBounds.right - cardBounds.left >= tooltipWidth) return cardBounds;
+  }
   return viewport;
 }
 
@@ -327,6 +337,13 @@ export function setupControlTooltips(root) {
   if (!controlTooltipRoots.has(root)) {
     controlTooltipRoots.add(root);
     root.ownerDocument.defaultView?.addEventListener("resize", () => {
+      root.querySelectorAll(".has-control-tooltip").forEach((host) => {
+        if (host.matches(":hover, :focus-within")) return;
+        const tooltip = host.querySelector(":scope > .control-tooltip");
+        if (!tooltip) return;
+        tooltip.style.left = "";
+        tooltip.style.right = "";
+      });
       root.querySelectorAll(".has-control-tooltip:hover, .has-control-tooltip:focus-within")
         .forEach(positionControlTooltip);
     });

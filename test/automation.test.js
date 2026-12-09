@@ -1495,15 +1495,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261204-02");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261204-02");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261204-02");
+  assert.equal(keys[0], "20261209-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261209-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261209-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261204-03");
+  assert.equal(styleKeys[0], "20261209-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1866,8 +1866,22 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(files.style, /\.landed-row::/);
   assert.doesNotMatch(files.style, /is-install-rate|card-install-meter/);
   assert.match(files.app, /event\?\.pointerType === "mouse"/);
+  assert.match(files.app, /function setupPreviewFlip\(root\)[\s\S]*closest\?\.\("\.plugin-card"\)[\s\S]*querySelector\("\.plugin-preview-flip"\)[\s\S]*getBoundingClientRect\(\)/);
+  assert.match(files.app, /function activityBadge\(plugin[\s\S]*card-activity-state is-updated has-control-tooltip[\s\S]*card-activity-state is-new has-control-tooltip/);
+  assert.match(files.app, /function cardTaxonomyTooltip\(label, plugin\)[\s\S]*tag has-control-tooltip[\s\S]*tag-label/);
+  assert.match(files.app, /card-rank-badge has-control-tooltip[\s\S]*data-card-rank-value/);
+  assert.match(files.style, /\.card-rank-badge \{ display: inline-block; pointer-events: auto; cursor: default; \}/);
+  assert.match(files.style, /\.plugin-card-bottom \.plugin-tags:has\(\.has-control-tooltip:hover\)[\s\S]*clip-path: inset\(-160px -320px 0 -320px\);/);
+  assert.doesNotMatch(files.style, /\.market-plugin-grid \.plugin-card:has\([\s\S]*content-visibility: visible;/);
+  assert.match(files.style, /\.plugin-card \.control-tooltip \{ max-width: min\(268px, calc\(100vw - 56px\)\); \}/);
+  assert.match(files.style, /\.catalog-discover-view \.catalog-controls,[\s\S]*\.catalog-discover-view \.category-bar \{ display: none; \}/);
+  assert.match(files.style, /\.discover-toolbar:has\(\.has-control-tooltip:hover\),[\s\S]*overflow: visible;/);
+  assert.match(files.index, /id="discover-ask-input"[\s\S]*id="discover-topics"[\s\S]*id="discover-sort"[\s\S]*id="discover-compat"[\s\S]*id="discover-pool-note"/);
+  assert.match(files.app, /discoverCompatOnly:\s*false/);
+  assert.match(files.app, /class="discover-topic has-control-tooltip"[\s\S]*class="control-tooltip"/);
+  assert.match(files.app, /const discoverSortOptions = \[[\s\S]*\["stars", "Most starred"\]/);
   assert.match(files.app, /function renderCardGridChunked\(plugins\)[\s\S]*bindCardActions\(grid\);\s*setupPreviewFlip\(grid\);[\s\S]*renderCardGridChunked\(pagePlugins\);/);
-  assert.match(files.app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true \}\);/);
+  assert.match(files.app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true, previewBack: cardPreviewBack\(plugin\) \}\);\s*bindCardActions\(splitCard\);\s*setupPreviewFlip\(splitCard\);/);
   assert.match(files.style, /\.button\.publish-primary:hover \{\s*border-color: color-mix\(in srgb, var\(--accent\) 82%, var\(--text\)\);/);
   assert.doesNotMatch(files.style, /#ff795b/);
   assert.match(files.publish, /<span>5 min read<\/span>/);
@@ -2343,7 +2357,7 @@ test("split view keeps the original card and adds tiles with an overall rank", a
   assert.match(html, /id="catalog-split" class="catalog-split" hidden>[\s\S]*id="split-grid"[\s\S]*id="split-card" class="plugin-grid market-plugin-grid split-card"[\s\S]*id="split-stats-body"/);
   assert.match(app, /function pageSize\(\) \{\s*return splitView\(\) \? splitViewPageSize\(splitGrid\.clientWidth, \{ rows: splitViewRows \}\) : pluginsPerPage;/);
   assert.match(app, /const pageState = paginationState\(visible\.length, state\.page, pageSize\(\)\)/);
-  assert.match(app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true \}\);\s*bindCardActions\(splitCard\)/);
+  assert.match(app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true, previewBack: cardPreviewBack\(plugin\) \}\);\s*bindCardActions\(splitCard\);\s*setupPreviewFlip\(splitCard\)/);
   assert.match(app, /function rankedPlugins\(\) \{\s*return state\.plugins\.filter\(\(plugin\) => \(plugin\.sourceType \|\| "community"\) === "community"\);/);
   assert.match(app, /function catalogRanks\(\) \{\s*const key = `\$\{state\.plugins\.length\}:\$\{engagementVersion\}`;[\s\S]*engagementRanks\(rankedPlugins\(\), state\.engagement\)/);
   assert.doesNotMatch(app, /engagementRanks\(state\.plugins|engagementRanks\(sourcePlugins/);
@@ -2390,8 +2404,11 @@ test("split view keeps the original card and adds tiles with an overall rank", a
   assert.match(app, /if \(event\.ctrlKey \|\| event\.metaKey \|\| event\.shiftKey \|\| event\.button !== 0\) \{\s*selectTile\(tile\);\s*return;\s*\}\s*event\.preventDefault\(\);\s*selectTile\(tile, \{ focus: true \}\);/);
   assert.doesNotMatch(app, /window\.open\(|openPluginDetail/);
   assert.match(app, /setCatalogView\(readCatalogView\(\)\)/);
-  assert.match(html, /<button id="split-top-rank" class="split-top-rank" type="button" aria-pressed="false" hidden>Top rank<\/button>/);
-  assert.match(app, /splitTopRank\.hidden = !state\.engagementEnabled;\s*splitTopRank\.setAttribute\("aria-pressed", String\(state\.sort === "rank"\)\)/);
+  assert.match(html, /<div class="source-bar">[\s\S]*<button id="split-top-rank" class="split-top-rank has-control-tooltip" type="button" aria-pressed="false" hidden>[\s\S]*Top rank[\s\S]*class="control-tooltip"/);
+  assert.match(html, /<button id="split-clear-filters" class="split-clear-filters" type="button" hidden>Reset<\/button>\s*<span id="split-panel-count"><\/span>/);
+  assert.match(app, /splitTopRank\.hidden = !splitView\(\) \|\| !state\.engagementEnabled \|\| state\.source !== "community";\s*splitTopRank\.setAttribute\("aria-pressed", String\(state\.sort === "rank"\)\)/);
+  assert.match(app, /rangeStart === rangeEnd[\s\S]*`\$\{rangeStart\}–\$\{rangeEnd\} of \$\{totalCount\}`/);
+  assert.match(app, /splitMetricTooltips = new Map\([\s\S]*transform:translateX\(-\$\{percent\}%\)/);
   assert.match(app, /state\.sort = state\.sort === "rank" \? sourceDefaultSort\(\) : "rank";/);
   assert.match(app, /if \(splitView\(\) && !engagementSorts\.has\(state\.sort\)\) render\(\{ historyMode: "none" \}\)/);
   assert.match(styles, /\.catalog-split \{ display: grid; grid-template-columns: minmax\(0, 1fr\) 352px;/);

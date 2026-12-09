@@ -14,21 +14,31 @@ const stopWords = new Set([
   "something", "anything", "thing", "things", "stuff", "way", "ways", "one", "ones",
   "laptop", "computer", "pc", "machine", "device", "normal", "individual", "change", "configure",
   "like", "with", "without", "into", "from", "about", "around", "under", "over", "between",
-  "want", "wants", "wanted", "need", "needs", "looking", "ooking", "look", "find", "get", "use", "using",
+  "want", "wants", "wanted", "need", "needs", "looking", "ooking", "look", "find", "get", "gets", "getting", "use", "using",
+  "allow", "allows", "allowed", "allowing", "let", "lets", "letting", "enable", "enables", "enabled", "enabling",
+  "go", "goes", "going", "put", "puts", "putting", "give", "gives", "giving", "exist", "exists", "possible", "able",
+  "directly", "easily", "simply", "theres", "there's",
   "make", "makes", "add", "adds", "little", "bit", "space", "if", "but", "really", "only",
   "just", "very", "also", "too", "here", "there", "out", "up", "down", "so", "than", "then",
   "annoying", "please", "thanks", "thank", "help", "maybe", "kind", "sort", "actually",
 ]);
 
 const synonymGroups = {
-  minimiz: ["minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
-  minimis: ["minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
-  dock: ["dock", "taskbar", "minimiz", "launcher", "panel", "tray"],
-  taskbar: ["taskbar", "dock", "minimiz", "window", "switcher"],
-  page: ["window", "app", "tab", "workspac"],
-  window: ["window", "hyprland", "tile", "float", "switcher", "dock", "minimiz", "layout"],
-  float: ["float", "tiling", "tile", "window", "workspac", "layout"],
-  workspac: ["workspac", "float", "tiling", "window", "hyprland", "layout"],
+  minimize: ["minimize", "minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
+  minimiz: ["minimize", "minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
+  minimise: ["minimize", "minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
+  minimis: ["minimize", "minimiz", "dock", "taskbar", "scratchpad", "tray", "restor", "hid", "window"],
+  dock: ["dock", "taskbar", "minimize", "minimiz", "launcher", "panel", "tray"],
+  taskbar: ["taskbar", "dock", "minimize", "minimiz", "window", "switcher"],
+  page: ["window", "app", "tab", "workspace", "workspac"],
+  pag: ["window", "app", "tab", "workspace", "workspac"],
+  window: ["window", "hyprland", "tile", "float", "switcher", "dock", "minimize", "minimiz", "layout"],
+  float: ["float", "floater", "unfloat"],
+  click: ["click", "toggle", "button", "switch", "instant"],
+  toggle: ["toggle", "switch", "click", "button", "mode"],
+  switch: ["switch", "toggle", "click", "switcher", "mode"],
+  workspace: ["workspace", "workspac", "tiling", "window", "hyprland", "layout"],
+  workspac: ["workspace", "workspac", "tiling", "window", "hyprland", "layout"],
   icon: ["icon", "pack", "theme", "appearance", "cursor", "font"],
   pack: ["pack", "icon", "theme", "set"],
   futuristic: ["futuristic", "cyberpunk", "neon", "matrix", "hud", "sci", "theme", "visual", "glow"],
@@ -120,6 +130,7 @@ const prettySynonymLabel = {
   temperatur: "temperature",
   charg: "charging",
   tailscal: "tailscale",
+  til: "tiling",
 };
 
 export function buildIntentIndex(plugins) {
@@ -180,8 +191,10 @@ export function rankPluginsByIntent(query, index, {
     queryBigrams.push([groups[i].root, groups[i + 1].root]);
   }
   const hasFloating = groups.some((g) => g.root === "float");
-  const hasWorkspace = groups.some((g) => g.root === "workspac");
-  if (hasFloating && hasWorkspace) queryBigrams.push(["float", "workspac"]);
+  const hasWorkspace = groups.some((g) => g.root === "workspac" || g.root === "workspace");
+  if (hasFloating && hasWorkspace) {
+    queryBigrams.push(["float", "workspac"], ["float", "workspace"]);
+  }
   const wantsAppearance = /\b(look|theme|themes|icon|icons|futuristic|cyberpunk|aesthetic|wallpaper|neon|matrix|style|visual)\b/i.test(query);
   const results = [];
 
@@ -206,11 +219,11 @@ export function rankPluginsByIntent(query, index, {
         const w = isExact ? group.weight : Math.min(group.weight, idf(term));
         const displayHit = isExact ? group.raw : (prettySynonymLabel[term] || term);
         if (nameTokens.has(term)) {
-          const v = 3.3 * mult * w;
+          const v = 4.2 * mult * w;
           if (v > best) { best = v; hitLabel = displayHit; isHitExact = isExact; }
         }
         if (tagTokens.has(term)) {
-          const v = 2.7 * mult * w;
+          const v = 2.9 * mult * w;
           if (v > best) { best = v; hitLabel = displayHit; isHitExact = isExact; }
         }
         if (kindTokens.has(term)) {
@@ -225,7 +238,7 @@ export function rankPluginsByIntent(query, index, {
 
       if (best > 0) {
         score += best;
-        coveredWeight += group.weight;
+        coveredWeight += isHitExact ? group.weight : group.weight * 0.85;
         if (isHitExact) exactHits += 1;
         if (hitLabel && !matchedLabels.includes(hitLabel)) matchedLabels.push(hitLabel);
       }
