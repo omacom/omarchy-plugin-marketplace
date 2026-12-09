@@ -503526,6 +503526,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/fldc/omarchy-smhi-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T13:22:17.213Z",
+      "listingValidatedCommit": "7ec9cb2a1d97ef88a971270040dae2954c770022",
+      "listingValidatedAt": "2026-12-09T13:22:17.213Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fldc/omarchy-smhi-plugin",
+        "pluginIds": [
+          "fldc.smhi-weather"
+        ],
+        "commit": "7ec9cb2a1d97ef88a971270040dae2954c770022",
+        "checkedAt": "2026-12-09T13:22:17.041Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "fldc.smhi-weather": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
