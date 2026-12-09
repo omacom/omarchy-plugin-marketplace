@@ -412859,8 +412859,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T22:17:26.708Z",
-      "listingValidatedCommit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
-      "listingValidatedAt": "2026-10-28T22:17:26.708Z",
+      "listingValidatedCommit": "d8edd2697227f870030952770e9032e247795f33",
+      "listingValidatedAt": "2026-12-09T01:55:11.707Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -412869,35 +412869,14 @@
         "pluginIds": [
           "jgarza.hlsovpp"
         ],
-        "commit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
-        "checkedAt": "2026-10-28T22:17:26.514Z",
+        "commit": "d8edd2697227f870030952770e9032e247795f33",
+        "checkedAt": "2026-12-09T01:55:11.707Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jgarza9788/hlsovpp",
-        "pluginIds": [
-          "jgarza.hlsovpp"
-        ],
-        "commit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T22:17:26.514Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T21:43:20.636Z",
-        "requestEventId": 34526091593,
-        "requestedAt": "2026-10-28T22:16:56Z",
-        "reviewedAt": "2026-10-28T22:17:26.514Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "jgarza.hlsovpp": {
@@ -412912,7 +412891,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jgarza9788/hlsovpp",
+        "pluginIds": [
+          "jgarza.hlsovpp"
+        ],
+        "commit": "d8edd2697227f870030952770e9032e247795f33",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T01:55:11.707Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T01:49:37.713Z",
+        "requestEventId": 38698580368,
+        "requestedAt": "2026-12-09T01:54:28Z",
+        "reviewedAt": "2026-12-09T01:55:11.707Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
+          "validatedAt": "2026-10-28T22:17:26.708Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T01:55:11.707Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jgarza9788/hlsovpp",
+            "pluginIds": [
+              "jgarza.hlsovpp"
+            ],
+            "commit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
+            "checkedAt": "2026-10-28T22:17:26.514Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jgarza9788/hlsovpp",
+            "pluginIds": [
+              "jgarza.hlsovpp"
+            ],
+            "commit": "f304a137abb40e1b5dd79a92b356c71b525aa003",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T22:17:26.514Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T21:43:20.636Z",
+            "requestEventId": 34526091593,
+            "requestedAt": "2026-10-28T22:16:56Z",
+            "reviewedAt": "2026-10-28T22:17:26.514Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/jgarza9788/clinic",
