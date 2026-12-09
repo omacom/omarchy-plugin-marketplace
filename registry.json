@@ -500358,6 +500358,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ntwest/omarchy-cheatsheet",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T00:00:46.956Z",
+      "listingValidatedCommit": "91ba21aac74457fae2344646e414c30fcd658c6f",
+      "listingValidatedAt": "2026-12-09T00:00:46.956Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ntwest/omarchy-cheatsheet",
+        "pluginIds": [
+          "ntw.cheatsheet"
+        ],
+        "commit": "91ba21aac74457fae2344646e414c30fcd658c6f",
+        "checkedAt": "2026-12-09T00:00:46.817Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ntwest/omarchy-cheatsheet",
+        "pluginIds": [
+          "ntw.cheatsheet"
+        ],
+        "commit": "91ba21aac74457fae2344646e414c30fcd658c6f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T00:00:46.817Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T23:36:12.236Z",
+        "requestEventId": 38688548519,
+        "requestedAt": "2026-12-08T23:38:48Z",
+        "reviewedAt": "2026-12-09T00:00:46.817Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ntw.cheatsheet": {
+          "category": "Productivity",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
