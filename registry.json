@@ -503790,8 +503790,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T14:24:27.816Z",
-      "listingValidatedCommit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
-      "listingValidatedAt": "2026-12-09T14:24:27.816Z",
+      "listingValidatedCommit": "8f4a8ce60422d33999627181cb46aa4f4d495d35",
+      "listingValidatedAt": "2026-12-09T15:27:08.023Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -503800,35 +503800,15 @@
         "pluginIds": [
           "com.terruyu.tapo"
         ],
-        "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
-        "checkedAt": "2026-12-09T14:24:27.663Z",
+        "commit": "8f4a8ce60422d33999627181cb46aa4f4d495d35",
+        "checkedAt": "2026-12-09T15:27:08.023Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "bundled-executable-binary",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "terruyu/omarchy-plugin-tapo",
-        "pluginIds": [
-          "com.terruyu.tapo"
-        ],
-        "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T14:24:27.663Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T14:22:55.264Z",
-        "requestEventId": 38764230511,
-        "requestedAt": "2026-12-09T14:23:45Z",
-        "reviewedAt": "2026-12-09T14:24:27.663Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "com.terruyu.tapo": {
@@ -503844,7 +503824,74 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "terruyu/omarchy-plugin-tapo",
+        "pluginIds": [
+          "com.terruyu.tapo"
+        ],
+        "commit": "8f4a8ce60422d33999627181cb46aa4f4d495d35",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T15:27:08.023Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T15:15:33.988Z",
+        "requestEventId": 38772010854,
+        "requestedAt": "2026-12-09T15:26:10Z",
+        "reviewedAt": "2026-12-09T15:27:08.023Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+          "validatedAt": "2026-12-09T14:24:27.816Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T15:27:08.023Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "terruyu/omarchy-plugin-tapo",
+            "pluginIds": [
+              "com.terruyu.tapo"
+            ],
+            "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+            "checkedAt": "2026-12-09T14:24:27.663Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "terruyu/omarchy-plugin-tapo",
+            "pluginIds": [
+              "com.terruyu.tapo"
+            ],
+            "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T14:24:27.663Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T14:22:55.264Z",
+            "requestEventId": 38764230511,
+            "requestedAt": "2026-12-09T14:23:45Z",
+            "reviewedAt": "2026-12-09T14:24:27.663Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/coryabarnes/omarchy-time-weather",
