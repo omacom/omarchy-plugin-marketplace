@@ -324818,8 +324818,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-03",
       "listedAt": "2026-10-03T11:29:25.151Z",
-      "listingValidatedCommit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
-      "listingValidatedAt": "2026-10-03T11:29:25.151Z",
+      "listingValidatedCommit": "fc3690f5731d09907715dd542e398b7b9fe17e2c",
+      "listingValidatedAt": "2026-12-09T07:45:52.702Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -324828,8 +324828,8 @@
         "pluginIds": [
           "saigkill.bluesky"
         ],
-        "commit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
-        "checkedAt": "2026-10-03T11:29:25.071Z",
+        "commit": "fc3690f5731d09907715dd542e398b7b9fe17e2c",
+        "checkedAt": "2026-12-09T07:45:52.702Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -324839,29 +324839,6 @@
           "package-manager"
         ]
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "saigkill/omarchy-bluesky",
-        "pluginIds": [
-          "saigkill.bluesky"
-        ],
-        "commit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-03T11:29:25.071Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-03T11:22:05.068Z",
-        "requestEventId": 32394420454,
-        "requestedAt": "2026-10-03T11:23:45Z",
-        "reviewedAt": "2026-10-03T11:29:25.071Z",
-        "reviewer": "HANCORE-linux"
-      },
       "plugins": {
         "saigkill.bluesky": {
           "category": "Productivity",
@@ -324870,7 +324847,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "saigkill/omarchy-bluesky",
+        "pluginIds": [
+          "saigkill.bluesky"
+        ],
+        "commit": "fc3690f5731d09907715dd542e398b7b9fe17e2c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T07:45:52.702Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T07:43:00.301Z",
+        "requestEventId": 38723857113,
+        "requestedAt": "2026-12-09T07:45:09Z",
+        "reviewedAt": "2026-12-09T07:45:52.702Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
+          "validatedAt": "2026-10-03T11:29:25.151Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T07:45:52.702Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "saigkill/omarchy-bluesky",
+            "pluginIds": [
+              "saigkill.bluesky"
+            ],
+            "commit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
+            "checkedAt": "2026-10-03T11:29:25.071Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "saigkill/omarchy-bluesky",
+            "pluginIds": [
+              "saigkill.bluesky"
+            ],
+            "commit": "6ee236ea9a2749482a4a02b59238051e63f7b383",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-03T11:29:25.071Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-03T11:22:05.068Z",
+            "requestEventId": 32394420454,
+            "requestedAt": "2026-10-03T11:23:45Z",
+            "reviewedAt": "2026-10-03T11:29:25.071Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/qempexe/omarchy-multi-docks",
