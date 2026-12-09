@@ -449959,8 +449959,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T14:41:08.082Z",
-      "listingValidatedCommit": "cfac0e9062fea4186539a20596cd85abc83f692f",
-      "listingValidatedAt": "2026-11-14T14:41:08.082Z",
+      "listingValidatedCommit": "9738b08ee9f78cc46d74d9127ad0e7b1a256bd19",
+      "listingValidatedAt": "2026-12-09T21:03:07.234Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -449969,8 +449969,8 @@
         "pluginIds": [
           "io.github.sgatter.omatinuity"
         ],
-        "commit": "cfac0e9062fea4186539a20596cd85abc83f692f",
-        "checkedAt": "2026-11-14T14:41:07.924Z",
+        "commit": "9738b08ee9f78cc46d74d9127ad0e7b1a256bd19",
+        "checkedAt": "2026-12-09T21:03:07.234Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -449980,30 +449980,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sgatter/omatinuity",
-        "pluginIds": [
-          "io.github.sgatter.omatinuity"
-        ],
-        "commit": "cfac0e9062fea4186539a20596cd85abc83f692f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-14T14:41:07.924Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-14T14:35:53.203Z",
-        "requestEventId": 36129695936,
-        "requestedAt": "2026-11-14T14:40:28Z",
-        "reviewedAt": "2026-11-14T14:41:07.924Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.sgatter.omatinuity": {
@@ -450018,7 +449994,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sgatter/omatinuity",
+        "pluginIds": [
+          "io.github.sgatter.omatinuity"
+        ],
+        "commit": "9738b08ee9f78cc46d74d9127ad0e7b1a256bd19",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T21:03:07.234Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T20:57:25.569Z",
+        "requestEventId": 38808816679,
+        "requestedAt": "2026-12-09T21:02:15Z",
+        "reviewedAt": "2026-12-09T21:03:07.234Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "cfac0e9062fea4186539a20596cd85abc83f692f",
+          "validatedAt": "2026-11-14T14:41:08.082Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T21:03:07.234Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sgatter/omatinuity",
+            "pluginIds": [
+              "io.github.sgatter.omatinuity"
+            ],
+            "commit": "cfac0e9062fea4186539a20596cd85abc83f692f",
+            "checkedAt": "2026-11-14T14:41:07.924Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sgatter/omatinuity",
+            "pluginIds": [
+              "io.github.sgatter.omatinuity"
+            ],
+            "commit": "cfac0e9062fea4186539a20596cd85abc83f692f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-14T14:41:07.924Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-14T14:35:53.203Z",
+            "requestEventId": 36129695936,
+            "requestedAt": "2026-11-14T14:40:28Z",
+            "reviewedAt": "2026-11-14T14:41:07.924Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Gleasonmt/omarchy-meetups",
