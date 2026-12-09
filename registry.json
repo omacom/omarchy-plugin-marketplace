@@ -113244,8 +113244,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-30",
       "listedAt": "2026-08-30T06:54:30.924Z",
-      "listingValidatedCommit": "8ff77301c009790882ba658b4261400fd463e104",
-      "listingValidatedAt": "2026-09-11T06:37:23.767Z",
+      "listingValidatedCommit": "1336fb962c50eecfba275b939d8dc7c839f38235",
+      "listingValidatedAt": "2026-12-09T02:23:12.949Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -113254,8 +113254,8 @@
         "pluginIds": [
           "io.github.joshferrara.quick-emoji"
         ],
-        "commit": "8ff77301c009790882ba658b4261400fd463e104",
-        "checkedAt": "2026-09-11T06:37:23.767Z",
+        "commit": "1336fb962c50eecfba275b939d8dc7c839f38235",
+        "checkedAt": "2026-12-09T02:23:12.949Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -113274,29 +113274,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "joshferrara/quick-emoji",
-        "pluginIds": [
-          "io.github.joshferrara.quick-emoji"
-        ],
-        "commit": "8ff77301c009790882ba658b4261400fd463e104",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-11T06:37:23.767Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-08T03:21:23.988Z",
-        "requestEventId": 30953465925,
-        "requestedAt": "2026-09-11T06:33:05Z",
-        "reviewedAt": "2026-09-11T06:37:23.767Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -113345,8 +113322,78 @@
             "reviewedAt": "2026-08-30T06:54:30.872Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8ff77301c009790882ba658b4261400fd463e104",
+          "validatedAt": "2026-09-11T06:37:23.767Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T02:23:12.949Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "joshferrara/quick-emoji",
+            "pluginIds": [
+              "io.github.joshferrara.quick-emoji"
+            ],
+            "commit": "8ff77301c009790882ba658b4261400fd463e104",
+            "checkedAt": "2026-09-11T06:37:23.767Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "joshferrara/quick-emoji",
+            "pluginIds": [
+              "io.github.joshferrara.quick-emoji"
+            ],
+            "commit": "8ff77301c009790882ba658b4261400fd463e104",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-11T06:37:23.767Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-08T03:21:23.988Z",
+            "requestEventId": 30953465925,
+            "requestedAt": "2026-09-11T06:33:05Z",
+            "reviewedAt": "2026-09-11T06:37:23.767Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "joshferrara/quick-emoji",
+        "pluginIds": [
+          "io.github.joshferrara.quick-emoji"
+        ],
+        "commit": "1336fb962c50eecfba275b939d8dc7c839f38235",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T02:23:12.949Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T02:21:01.367Z",
+        "requestEventId": 38700581088,
+        "requestedAt": "2026-12-09T02:22:39Z",
+        "reviewedAt": "2026-12-09T02:23:12.949Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/bnrobinson93/omarchy-idle-ladder",
