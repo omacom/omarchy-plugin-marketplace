@@ -130001,8 +130001,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-31",
       "listedAt": "2026-08-31T23:16:28.573Z",
-      "listingValidatedCommit": "2919c098eae36a91a5238f41201f515780d2b79f",
-      "listingValidatedAt": "2026-08-31T23:16:28.573Z",
+      "listingValidatedCommit": "efe105042d4b306acd20315c256b800a21602aa0",
+      "listingValidatedAt": "2026-12-09T04:03:00.811Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -130011,35 +130011,14 @@
         "pluginIds": [
           "io.github.jondkinney.bazecor-lens"
         ],
-        "commit": "2919c098eae36a91a5238f41201f515780d2b79f",
-        "checkedAt": "2026-08-31T23:16:28.517Z",
+        "commit": "efe105042d4b306acd20315c256b800a21602aa0",
+        "checkedAt": "2026-12-09T04:03:00.811Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jondkinney/omarchy-bazecor-lens",
-        "pluginIds": [
-          "io.github.jondkinney.bazecor-lens"
-        ],
-        "commit": "2919c098eae36a91a5238f41201f515780d2b79f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-31T23:16:28.517Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-29T02:20:15.829Z",
-        "requestEventId": 30311087471,
-        "requestedAt": "2026-08-31T23:15:40Z",
-        "reviewedAt": "2026-08-31T23:16:28.517Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.jondkinney.bazecor-lens": {
@@ -130054,7 +130033,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jondkinney/omarchy-bazecor-lens",
+        "pluginIds": [
+          "io.github.jondkinney.bazecor-lens"
+        ],
+        "commit": "efe105042d4b306acd20315c256b800a21602aa0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T04:03:00.811Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T03:56:49.071Z",
+        "requestEventId": 38707498191,
+        "requestedAt": "2026-12-09T04:02:10Z",
+        "reviewedAt": "2026-12-09T04:03:00.811Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2919c098eae36a91a5238f41201f515780d2b79f",
+          "validatedAt": "2026-08-31T23:16:28.573Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T04:03:00.811Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jondkinney/omarchy-bazecor-lens",
+            "pluginIds": [
+              "io.github.jondkinney.bazecor-lens"
+            ],
+            "commit": "2919c098eae36a91a5238f41201f515780d2b79f",
+            "checkedAt": "2026-08-31T23:16:28.517Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jondkinney/omarchy-bazecor-lens",
+            "pluginIds": [
+              "io.github.jondkinney.bazecor-lens"
+            ],
+            "commit": "2919c098eae36a91a5238f41201f515780d2b79f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-31T23:16:28.517Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-29T02:20:15.829Z",
+            "requestEventId": 30311087471,
+            "requestedAt": "2026-08-31T23:15:40Z",
+            "reviewedAt": "2026-08-31T23:16:28.517Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/jondkinney/hyprcorrect",
