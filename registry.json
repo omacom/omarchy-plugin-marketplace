@@ -501905,6 +501905,72 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/ferdousbhai/cloud-mail",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T06:35:18.280Z",
+      "listingValidatedCommit": "eb2d72619b95645a9a849535c5669b0a79bce226",
+      "listingValidatedAt": "2026-12-09T06:35:18.280Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ferdousbhai/cloud-mail",
+        "pluginIds": [
+          "ferdousbhai.cloudmail"
+        ],
+        "commit": "eb2d72619b95645a9a849535c5669b0a79bce226",
+        "checkedAt": "2026-12-09T06:35:18.140Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ferdousbhai/cloud-mail",
+        "pluginIds": [
+          "ferdousbhai.cloudmail"
+        ],
+        "commit": "eb2d72619b95645a9a849535c5669b0a79bce226",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T06:35:18.140Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T06:33:06.646Z",
+        "requestEventId": 38718159212,
+        "requestedAt": "2026-12-09T06:34:40Z",
+        "reviewedAt": "2026-12-09T06:35:18.140Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ferdousbhai.cloudmail": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
