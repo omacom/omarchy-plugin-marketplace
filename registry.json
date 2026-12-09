@@ -501849,8 +501849,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T02:36:44.540Z",
-      "listingValidatedCommit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
-      "listingValidatedAt": "2026-12-09T02:36:44.540Z",
+      "listingValidatedCommit": "038dea396439df7733e64ebfbf79813f9cbbea02",
+      "listingValidatedAt": "2026-12-09T08:43:04.617Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -501859,8 +501859,8 @@
         "pluginIds": [
           "io.github.nitfolio.active-window-keybindings"
         ],
-        "commit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
-        "checkedAt": "2026-12-09T02:36:44.341Z",
+        "commit": "038dea396439df7733e64ebfbf79813f9cbbea02",
+        "checkedAt": "2026-12-09T08:43:04.617Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -501869,29 +501869,6 @@
           "remote-build",
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "nitfolio/active-window-keybindings",
-        "pluginIds": [
-          "io.github.nitfolio.active-window-keybindings"
-        ],
-        "commit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T02:36:44.341Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "remote-build",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T02:34:42.753Z",
-        "requestEventId": 38701564649,
-        "requestedAt": "2026-12-09T02:35:50Z",
-        "reviewedAt": "2026-12-09T02:36:44.341Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.nitfolio.active-window-keybindings": {
@@ -501906,7 +501883,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nitfolio/active-window-keybindings",
+        "pluginIds": [
+          "io.github.nitfolio.active-window-keybindings"
+        ],
+        "commit": "038dea396439df7733e64ebfbf79813f9cbbea02",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T08:43:04.617Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "remote-build",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T08:35:47.257Z",
+        "requestEventId": 38729094025,
+        "requestedAt": "2026-12-09T08:42:28Z",
+        "reviewedAt": "2026-12-09T08:43:04.617Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
+          "validatedAt": "2026-12-09T02:36:44.540Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T08:43:04.617Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "nitfolio/active-window-keybindings",
+            "pluginIds": [
+              "io.github.nitfolio.active-window-keybindings"
+            ],
+            "commit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
+            "checkedAt": "2026-12-09T02:36:44.341Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "remote-build",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "nitfolio/active-window-keybindings",
+            "pluginIds": [
+              "io.github.nitfolio.active-window-keybindings"
+            ],
+            "commit": "bb83a04b8d4e870d72e76e99e6218fce47869bd3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T02:36:44.341Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "remote-build",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T02:34:42.753Z",
+            "requestEventId": 38701564649,
+            "requestedAt": "2026-12-09T02:35:50Z",
+            "reviewedAt": "2026-12-09T02:36:44.341Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/grichard99/omalumo",
