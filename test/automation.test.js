@@ -1879,6 +1879,9 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.index, /id="discover-ask-input"[\s\S]*id="discover-topics"[\s\S]*id="discover-sort"[\s\S]*id="discover-compat"[\s\S]*id="discover-pool-note"/);
   assert.match(files.app, /discoverCompatOnly:\s*false/);
   assert.match(files.app, /class="discover-topic has-control-tooltip"[\s\S]*class="control-tooltip"/);
+  assert.match(files.style, /\.plugin-card-bottom \.tag\.has-control-tooltip \{\s*display: inline-flex; overflow: visible;\s*\}/);
+  assert.match(files.style, /\.plugin-card-bottom \.tag\.has-control-tooltip \.tag-label \{\s*display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\s*\}/);
+  assert.match(files.app, /isCuratedGems = gems\.length > 0;[\s\S]*no Hidden Gems matched criteria/);
   assert.match(files.app, /const discoverSortOptions = \[[\s\S]*\["stars", "Most starred"\]/);
   assert.match(files.app, /function renderCardGridChunked\(plugins\)[\s\S]*bindCardActions\(grid\);\s*setupPreviewFlip\(grid\);[\s\S]*renderCardGridChunked\(pagePlugins\);/);
   assert.match(files.app, /splitCard\.innerHTML = pluginCard\(plugin, \{ showNew: true, previewBack: cardPreviewBack\(plugin\) \}\);\s*bindCardActions\(splitCard\);\s*setupPreviewFlip\(splitCard\);/);

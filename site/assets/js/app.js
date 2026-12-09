@@ -2229,6 +2229,7 @@ function discoverPool() {
       plugins: saved,
       totalInTopic: saved.length,
       note: `Saved locally · ${saved.length} plugin${saved.length === 1 ? "" : "s"}`,
+      isCuratedGems: false,
     };
     discoverPoolCache = { key, value };
     return value;
@@ -2246,6 +2247,7 @@ function discoverPool() {
       note: list.length
         ? `Smart match · ${list.length} closest (up to 60${state.discoverCompatOnly ? ", compatible only" : ""})`
         : "Smart match · 0 results",
+      isCuratedGems: false,
     };
     discoverPoolCache = { key, value };
     return value;
@@ -2260,19 +2262,31 @@ function discoverPool() {
   const totalInTopic = candidates.length;
   const sortLabel = availableDiscoverSortOptions().find(([value]) => value === state.discoverSort)?.[1] || "Default";
   let note = "";
+  let isCuratedGems = false;
 
   if (topic.mode === "gems") {
     if (state.engagementEnabled && state.engagementLoaded) {
       const gems = selectHiddenGems(candidates, state.engagement, { limit: 60 });
-      candidates = gems.length ? gems : [...candidates].sort((a, b) => comparePluginInstallRate(a, b, state.engagement));
-      if (state.discoverSeed) {
+      isCuratedGems = gems.length > 0;
+      candidates = isCuratedGems ? gems : [...candidates].sort((a, b) => comparePluginInstallRate(a, b, state.engagement));
+      if (isCuratedGems) {
+        if (state.discoverSeed) {
+          candidates.sort((a, b) => discoverHash(a.id, state.discoverSeed) - discoverHash(b.id, state.discoverSeed));
+          note = `Shuffled · ${candidates.length} curated Hidden Gems (of ${totalInTopic})`;
+        } else if (state.discoverSort !== "default") {
+          sortDiscoverCandidates(candidates, state.discoverSort);
+          note = `${candidates.length} curated Hidden Gems (of ${totalInTopic}) · ${sortLabel}`;
+        } else {
+          note = `Curated ${candidates.length} of ${totalInTopic} · high install rate, fewer views (up to 60)`;
+        }
+      } else if (state.discoverSeed) {
         candidates.sort((a, b) => discoverHash(a.id, state.discoverSeed) - discoverHash(b.id, state.discoverSeed));
-        note = `Shuffled · ${candidates.length} curated Hidden Gems (of ${totalInTopic})`;
+        note = `Shuffled · all ${candidates.length} plugins (no Hidden Gems matched criteria)`;
       } else if (state.discoverSort !== "default") {
         sortDiscoverCandidates(candidates, state.discoverSort);
-        note = `${candidates.length} curated Hidden Gems (of ${totalInTopic}) · ${sortLabel}`;
+        note = `All ${candidates.length} plugins · ${sortLabel} (no Hidden Gems matched criteria)`;
       } else {
-        note = `Curated ${candidates.length} of ${totalInTopic} · high install rate, fewer views (up to 60)`;
+        note = `All ${candidates.length} plugins · sorted by install rate (no Hidden Gems matched criteria)`;
       }
     } else {
       if (state.discoverSeed) {
@@ -2280,7 +2294,7 @@ function discoverPool() {
         note = `Shuffled · all ${candidates.length} plugins (engagement stats unavailable)`;
       } else if (state.discoverSort !== "default") {
         sortDiscoverCandidates(candidates, state.discoverSort);
-        note = `All ${candidates.length} plugins · ${sortLabel}`;
+        note = `All ${candidates.length} plugins · ${sortLabel} (engagement stats unavailable)`;
       } else {
         candidates.sort((a, b) => (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name || "", b.name || ""));
         note = `All ${candidates.length} plugins · sorted by stars (engagement stats unavailable)`;
@@ -2314,7 +2328,7 @@ function discoverPool() {
     });
     note = `All ${candidates.length} ${state.discoverCompatOnly ? "compatible " : ""}plugins · ranked (previews first)`;
   }
-  const value = { plugins: candidates, totalInTopic, note };
+  const value = { plugins: candidates, totalInTopic, note, isCuratedGems };
   discoverPoolCache = { key, value };
   return value;
 }
@@ -2358,6 +2372,8 @@ function renderDiscoverView({ focusTarget = "", resolvedPool = null } = {}) {
     button.setAttribute("aria-pressed", String(active));
   });
   renderDiscoverSortOptions();
+  const resolved = resolvedPool || discoverPool();
+  const pool = resolved.plugins;
   if (discoverSortSelect) {
     const sortDisabled = state.discoverSavedOnly || hasAskQuery;
     discoverSortSelect.disabled = sortDisabled;
@@ -2365,7 +2381,7 @@ function renderDiscoverView({ focusTarget = "", resolvedPool = null } = {}) {
     sortWrap?.classList.toggle("is-disabled", sortDisabled);
     const sortTip = sortWrap?.querySelector("[data-discover-sort-tooltip]");
     if (sortTip) {
-      const inCuratedGems = state.discoverTopic === "gems" && state.engagementEnabled && state.engagementLoaded;
+      const inCuratedGems = Boolean(resolved.isCuratedGems);
       sortTip.textContent = state.discoverSavedOnly
         ? "Sort is unavailable in Saved view"
         : hasAskQuery
@@ -2408,8 +2424,6 @@ function renderDiscoverView({ focusTarget = "", resolvedPool = null } = {}) {
   }
   setupControlTooltips(discoverRoot);
 
-  const resolved = resolvedPool || discoverPool();
-  const pool = resolved.plugins;
   const shuffleUnavailable = pool.length <= 1 || state.discoverSavedOnly || hasAskQuery;
   if (discoverShuffle) {
     discoverShuffle.classList.toggle("active", Boolean(state.discoverSeed) && !shuffleUnavailable);
@@ -2684,9 +2698,8 @@ function render({
     catalogTitle.textContent = "discover plugins";
     const resolvedPool = discoverPool();
     const pool = resolvedPool.plugins;
-    const isCuratedSubset = !state.discoverSavedOnly && !state.discoverQuery.trim()
-      && state.discoverTopic === "gems" && pool.length < resolvedPool.totalInTopic;
-    count.textContent = isCuratedSubset
+    const isCuratedSubset = Boolean(resolvedPool.isCuratedGems);
+    count.textContent = isCuratedSubset && pool.length < resolvedPool.totalInTopic
       ? `${pool.length} of ${resolvedPool.totalInTopic}`
       : String(pool.length);
     countLabel.textContent = state.discoverSavedOnly
