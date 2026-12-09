@@ -433631,8 +433631,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-06",
       "listedAt": "2026-11-06T04:58:03.448Z",
-      "listingValidatedCommit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
-      "listingValidatedAt": "2026-11-06T04:58:03.448Z",
+      "listingValidatedCommit": "d7a982de710dd68696f4052689308a2a85e33b22",
+      "listingValidatedAt": "2026-12-09T13:51:47.473Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -433641,8 +433641,8 @@
         "pluginIds": [
           "io.github.thestandardissue.fbdl"
         ],
-        "commit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
-        "checkedAt": "2026-11-06T04:58:03.259Z",
+        "commit": "d7a982de710dd68696f4052689308a2a85e33b22",
+        "checkedAt": "2026-12-09T13:51:47.473Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -433650,28 +433650,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "thestandardissue/omarchy-fbdl",
-        "pluginIds": [
-          "io.github.thestandardissue.fbdl"
-        ],
-        "commit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-06T04:58:03.259Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-06T04:38:33.823Z",
-        "requestEventId": 35315114557,
-        "requestedAt": "2026-11-06T04:42:31Z",
-        "reviewedAt": "2026-11-06T04:58:03.259Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.thestandardissue.fbdl": {
@@ -433682,7 +433660,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thestandardissue/omarchy-fbdl",
+        "pluginIds": [
+          "io.github.thestandardissue.fbdl"
+        ],
+        "commit": "d7a982de710dd68696f4052689308a2a85e33b22",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T13:51:47.473Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T13:47:53.350Z",
+        "requestEventId": 38760440314,
+        "requestedAt": "2026-12-09T13:51:10Z",
+        "reviewedAt": "2026-12-09T13:51:47.473Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
+          "validatedAt": "2026-11-06T04:58:03.448Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T13:51:47.473Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "thestandardissue/omarchy-fbdl",
+            "pluginIds": [
+              "io.github.thestandardissue.fbdl"
+            ],
+            "commit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
+            "checkedAt": "2026-11-06T04:58:03.259Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "thestandardissue/omarchy-fbdl",
+            "pluginIds": [
+              "io.github.thestandardissue.fbdl"
+            ],
+            "commit": "3cbb3fb4e6226363a2be9656ee0262a2bb499dce",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-06T04:58:03.259Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-06T04:38:33.823Z",
+            "requestEventId": 35315114557,
+            "requestedAt": "2026-11-06T04:42:31Z",
+            "reviewedAt": "2026-11-06T04:58:03.259Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/LorandMarton/jabra-evolve75-omarchy",
