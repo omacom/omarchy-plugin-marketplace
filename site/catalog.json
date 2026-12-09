@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:54:50.648Z",
+  "generatedAt": "2026-12-09T18:21:15.413Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -456355,6 +456355,55 @@
       "upstreamValidatedAt": "2026-12-09T17:09:08.456Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "134cc56a6e79c0ef4e01aa94ca0f5aaea37b205029e0492b75e259a1db0fe17d",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.arielhernandezmusa.bar-autohide",
+      "name": "Dock-style Bar Auto-hide",
+      "description": "Auto-hides the Omarchy bar the way the dock does: out on an empty workspace, hidden once there is a window, and back when the pointer reaches its edge. Floats over windows, so they never move.",
+      "author": "arielhernandezmusa",
+      "version": "1.0.1",
+      "repo": "https://github.com/arielhernandezmusa/omarchy-bar-autohide",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "d35fb22b13b5eb1772600c7853905e5e077535fa",
+      "verificationCheckedAt": "2026-12-09T18:21:14.493Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T18:21:14.669Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/arielhernandezmusa/omarchy-bar-autohide.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Appearance",
+      "tags": [
+        "bar",
+        "hyprland",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-09T18:18:14Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "violet",
+      "initials": "DS",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "d35fb22b13b5eb1772600c7853905e5e077535fa",
+      "listingValidatedAt": "2026-12-09T18:21:14.669Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "d35fb22b13b5eb1772600c7853905e5e077535fa",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-09T18:21:15.413Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "d35fb22b13b5eb1772600c7853905e5e077535fa",
+      "upstreamValidatedAt": "2026-12-09T18:21:15.413Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "f1cc3c308d1db96cb5c2eee7e203dda7bc3de3156d9a13f899c83f1a4d97e956",
       "status": "Available"
     },
     {
