@@ -502072,6 +502072,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Daankrol/omarchy-parcels",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T06:48:31.331Z",
+      "listingValidatedCommit": "1fc0a0b7895559fa9f7dc8a7635774b15cedc722",
+      "listingValidatedAt": "2026-12-09T06:48:31.331Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "daankrol/omarchy-parcels",
+        "pluginIds": [
+          "daankrol.parcels"
+        ],
+        "commit": "1fc0a0b7895559fa9f7dc8a7635774b15cedc722",
+        "checkedAt": "2026-12-09T06:48:31.146Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "daankrol/omarchy-parcels",
+        "pluginIds": [
+          "daankrol.parcels"
+        ],
+        "commit": "1fc0a0b7895559fa9f7dc8a7635774b15cedc722",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T06:48:31.146Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T06:46:30.540Z",
+        "requestEventId": 38719145899,
+        "requestedAt": "2026-12-09T06:47:49Z",
+        "reviewedAt": "2026-12-09T06:48:31.146Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "daankrol.parcels": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
