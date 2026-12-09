@@ -504020,8 +504020,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T14:31:26.830Z",
-      "listingValidatedCommit": "fda28ce716c29560a102a24c17c25d45a20b7177",
-      "listingValidatedAt": "2026-12-09T14:31:26.830Z",
+      "listingValidatedCommit": "aee95f9468d79f99241a1761761f0f6a412b54b2",
+      "listingValidatedAt": "2026-12-09T16:15:20.747Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -504030,35 +504030,14 @@
         "pluginIds": [
           "io.github.kevixx.who-let-the-dock-bar"
         ],
-        "commit": "fda28ce716c29560a102a24c17c25d45a20b7177",
-        "checkedAt": "2026-12-09T14:31:26.675Z",
+        "commit": "aee95f9468d79f99241a1761761f0f6a412b54b2",
+        "checkedAt": "2026-12-09T16:15:20.747Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kevixx/who-let-the-dock-bar",
-        "pluginIds": [
-          "io.github.kevixx.who-let-the-dock-bar"
-        ],
-        "commit": "fda28ce716c29560a102a24c17c25d45a20b7177",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T14:31:26.675Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T14:28:31.118Z",
-        "requestEventId": 38764911282,
-        "requestedAt": "2026-12-09T14:29:30Z",
-        "reviewedAt": "2026-12-09T14:31:26.675Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.kevixx.who-let-the-dock-bar": {
@@ -504068,7 +504047,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kevixx/who-let-the-dock-bar",
+        "pluginIds": [
+          "io.github.kevixx.who-let-the-dock-bar"
+        ],
+        "commit": "aee95f9468d79f99241a1761761f0f6a412b54b2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T16:15:20.747Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T16:04:57.987Z",
+        "requestEventId": 38778043052,
+        "requestedAt": "2026-12-09T16:14:13Z",
+        "reviewedAt": "2026-12-09T16:15:20.747Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "fda28ce716c29560a102a24c17c25d45a20b7177",
+          "validatedAt": "2026-12-09T14:31:26.830Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T16:15:20.747Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kevixx/who-let-the-dock-bar",
+            "pluginIds": [
+              "io.github.kevixx.who-let-the-dock-bar"
+            ],
+            "commit": "fda28ce716c29560a102a24c17c25d45a20b7177",
+            "checkedAt": "2026-12-09T14:31:26.675Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kevixx/who-let-the-dock-bar",
+            "pluginIds": [
+              "io.github.kevixx.who-let-the-dock-bar"
+            ],
+            "commit": "fda28ce716c29560a102a24c17c25d45a20b7177",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T14:31:26.675Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T14:28:31.118Z",
+            "requestEventId": 38764911282,
+            "requestedAt": "2026-12-09T14:29:30Z",
+            "reviewedAt": "2026-12-09T14:31:26.675Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/silvioscs/omarchy-columns",
