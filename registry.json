@@ -464396,8 +464396,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-22",
       "listedAt": "2026-11-22T21:21:16.913Z",
-      "listingValidatedCommit": "1374a4bc77077f9dc26875051037afa588646890",
-      "listingValidatedAt": "2026-11-22T21:21:16.913Z",
+      "listingValidatedCommit": "b9503aa2ecca422db3ff3bef4a959aed5470bc86",
+      "listingValidatedAt": "2026-12-09T16:40:01.989Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -464406,41 +464406,16 @@
         "pluginIds": [
           "io.github.micro23.micro-pandora"
         ],
-        "commit": "1374a4bc77077f9dc26875051037afa588646890",
-        "checkedAt": "2026-11-22T21:21:16.706Z",
+        "commit": "b9503aa2ecca422db3ff3bef4a959aed5470bc86",
+        "checkedAt": "2026-12-09T16:40:01.989Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "remote-build",
           "installer",
           "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "micro23/micro-pandora",
-        "pluginIds": [
-          "io.github.micro23.micro-pandora"
-        ],
-        "commit": "1374a4bc77077f9dc26875051037afa588646890",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-22T21:21:16.706Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-22T21:06:07.494Z",
-        "requestEventId": 36948410162,
-        "requestedAt": "2026-11-22T21:20:31Z",
-        "reviewedAt": "2026-11-22T21:21:16.706Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.micro23.micro-pandora": {
@@ -464456,7 +464431,81 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "micro23/micro-pandora",
+        "pluginIds": [
+          "io.github.micro23.micro-pandora"
+        ],
+        "commit": "b9503aa2ecca422db3ff3bef4a959aed5470bc86",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T16:40:01.989Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T16:33:39.817Z",
+        "requestEventId": 38781156133,
+        "requestedAt": "2026-12-09T16:39:13Z",
+        "reviewedAt": "2026-12-09T16:40:01.989Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1374a4bc77077f9dc26875051037afa588646890",
+          "validatedAt": "2026-11-22T21:21:16.913Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T16:40:01.989Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "micro23/micro-pandora",
+            "pluginIds": [
+              "io.github.micro23.micro-pandora"
+            ],
+            "commit": "1374a4bc77077f9dc26875051037afa588646890",
+            "checkedAt": "2026-11-22T21:21:16.706Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "micro23/micro-pandora",
+            "pluginIds": [
+              "io.github.micro23.micro-pandora"
+            ],
+            "commit": "1374a4bc77077f9dc26875051037afa588646890",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-22T21:21:16.706Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-22T21:06:07.494Z",
+            "requestEventId": 36948410162,
+            "requestedAt": "2026-11-22T21:20:31Z",
+            "reviewedAt": "2026-11-22T21:21:16.706Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/douglas/gamedeals",
