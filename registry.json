@@ -281718,8 +281718,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T15:36:36.138Z",
-      "listingValidatedCommit": "e869cd5cae1c8505ac01d9e190979331e444534d",
-      "listingValidatedAt": "2026-12-05T21:08:40.160Z",
+      "listingValidatedCommit": "8c75a7d50a4dee9c960250578dbc9901d9320a6f",
+      "listingValidatedAt": "2026-12-09T08:30:28.288Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -281728,14 +281728,13 @@
         "pluginIds": [
           "foamy.notification-center"
         ],
-        "commit": "e869cd5cae1c8505ac01d9e190979331e444534d",
-        "checkedAt": "2026-12-05T21:08:40.160Z",
+        "commit": "8c75a7d50a4dee9c960250578dbc9901d9320a6f",
+        "checkedAt": "2026-12-09T08:30:28.288Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "bundled-executable-binary",
-          "privilege"
+          "bundled-executable-binary"
         ]
       },
       "plugins": {
@@ -282021,6 +282020,51 @@
             "reviewedAt": "2026-12-05T18:36:19.047Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "e869cd5cae1c8505ac01d9e190979331e444534d",
+          "validatedAt": "2026-12-05T21:08:40.160Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T08:30:28.288Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-notification-center",
+            "pluginIds": [
+              "foamy.notification-center"
+            ],
+            "commit": "e869cd5cae1c8505ac01d9e190979331e444534d",
+            "checkedAt": "2026-12-05T21:08:40.160Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foamrider/foamy-notification-center",
+            "pluginIds": [
+              "foamy.notification-center"
+            ],
+            "commit": "e869cd5cae1c8505ac01d9e190979331e444534d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T21:08:40.160Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T20:53:32.587Z",
+            "requestEventId": 38342607264,
+            "requestedAt": "2026-12-05T20:56:52Z",
+            "reviewedAt": "2026-12-05T21:08:40.160Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -282029,20 +282073,19 @@
         "pluginIds": [
           "foamy.notification-center"
         ],
-        "commit": "e869cd5cae1c8505ac01d9e190979331e444534d",
+        "commit": "8c75a7d50a4dee9c960250578dbc9901d9320a6f",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T21:08:40.160Z",
+        "baselineCheckedAt": "2026-12-09T08:30:28.288Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "bundled-executable-binary",
-          "privilege"
+          "bundled-executable-binary"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-05T20:53:32.587Z",
-        "requestEventId": 38342607264,
-        "requestedAt": "2026-12-05T20:56:52Z",
-        "reviewedAt": "2026-12-05T21:08:40.160Z",
+        "reviewedBaselineCheckedAt": "2026-12-09T06:48:24.760Z",
+        "requestEventId": 38727721653,
+        "requestedAt": "2026-12-09T08:27:36Z",
+        "reviewedAt": "2026-12-09T08:30:28.288Z",
         "reviewer": "HANCORE-linux"
       }
     },
