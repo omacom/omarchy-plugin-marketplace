@@ -501431,8 +501431,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T02:43:19.506Z",
-      "listingValidatedCommit": "8527e7142c56e1dab40222548e5c788f84903630",
-      "listingValidatedAt": "2026-12-09T03:38:52.959Z",
+      "listingValidatedCommit": "c8a5a844994784c0298133a228ec551bf0652052",
+      "listingValidatedAt": "2026-12-09T03:58:09.291Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -501441,8 +501441,8 @@
         "pluginIds": [
           "io.github.grichard99.omalumo"
         ],
-        "commit": "8527e7142c56e1dab40222548e5c788f84903630",
-        "checkedAt": "2026-12-09T03:38:52.959Z",
+        "commit": "c8a5a844994784c0298133a228ec551bf0652052",
+        "checkedAt": "2026-12-09T03:58:09.291Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -501466,29 +501466,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "grichard99/omalumo",
-        "pluginIds": [
-          "io.github.grichard99.omalumo"
-        ],
-        "commit": "8527e7142c56e1dab40222548e5c788f84903630",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T03:38:52.959Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T03:35:20.238Z",
-        "requestEventId": 38705909319,
-        "requestedAt": "2026-12-09T03:37:52Z",
-        "reviewedAt": "2026-12-09T03:38:52.959Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -501537,8 +501514,78 @@
             "reviewedAt": "2026-12-09T02:43:19.271Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8527e7142c56e1dab40222548e5c788f84903630",
+          "validatedAt": "2026-12-09T03:38:52.959Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T03:58:09.291Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "grichard99/omalumo",
+            "pluginIds": [
+              "io.github.grichard99.omalumo"
+            ],
+            "commit": "8527e7142c56e1dab40222548e5c788f84903630",
+            "checkedAt": "2026-12-09T03:38:52.959Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "grichard99/omalumo",
+            "pluginIds": [
+              "io.github.grichard99.omalumo"
+            ],
+            "commit": "8527e7142c56e1dab40222548e5c788f84903630",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T03:38:52.959Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T03:35:20.238Z",
+            "requestEventId": 38705909319,
+            "requestedAt": "2026-12-09T03:37:52Z",
+            "reviewedAt": "2026-12-09T03:38:52.959Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "grichard99/omalumo",
+        "pluginIds": [
+          "io.github.grichard99.omalumo"
+        ],
+        "commit": "c8a5a844994784c0298133a228ec551bf0652052",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T03:58:09.291Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T03:55:03.067Z",
+        "requestEventId": 38707178424,
+        "requestedAt": "2026-12-09T03:57:19Z",
+        "reviewedAt": "2026-12-09T03:58:09.291Z",
+        "reviewer": "HANCORE-linux"
+      }
     }
   ],
   "builtInSources": [
