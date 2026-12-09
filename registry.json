@@ -433930,8 +433930,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-06",
       "listedAt": "2026-11-06T07:43:29.859Z",
-      "listingValidatedCommit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
-      "listingValidatedAt": "2026-11-06T07:43:29.859Z",
+      "listingValidatedCommit": "590724e359a3b8dd095a10edc4ba14944637abc6",
+      "listingValidatedAt": "2026-12-09T10:31:39.704Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -433940,35 +433940,12 @@
         "pluginIds": [
           "io.github.rodrigogbhs.omaopacity"
         ],
-        "commit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
-        "checkedAt": "2026-11-06T07:43:29.670Z",
-        "outcome": "review-required",
+        "commit": "590724e359a3b8dd095a10edc4ba14944637abc6",
+        "checkedAt": "2026-12-09T10:31:39.704Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rodrigogbhs/omaopacity",
-        "pluginIds": [
-          "io.github.rodrigogbhs.omaopacity"
-        ],
-        "commit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-06T07:43:29.670Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-05T22:29:47.045Z",
-        "requestEventId": 35325714730,
-        "requestedAt": "2026-11-06T07:42:56Z",
-        "reviewedAt": "2026-11-06T07:43:29.670Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "io.github.rodrigogbhs.omaopacity": {
@@ -433980,7 +433957,52 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
+          "validatedAt": "2026-11-06T07:43:29.859Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T10:31:39.704Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rodrigogbhs/omaopacity",
+            "pluginIds": [
+              "io.github.rodrigogbhs.omaopacity"
+            ],
+            "commit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
+            "checkedAt": "2026-11-06T07:43:29.670Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rodrigogbhs/omaopacity",
+            "pluginIds": [
+              "io.github.rodrigogbhs.omaopacity"
+            ],
+            "commit": "02d06d0c5fafc4d9220e0aba674ede1479daf6c2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-06T07:43:29.670Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-05T22:29:47.045Z",
+            "requestEventId": 35325714730,
+            "requestedAt": "2026-11-06T07:42:56Z",
+            "reviewedAt": "2026-11-06T07:43:29.670Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/0PeterAdel/omarchy-extintion",
