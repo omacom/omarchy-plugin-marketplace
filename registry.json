@@ -290656,8 +290656,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-28",
       "listedAt": "2026-09-28T09:41:04.652Z",
-      "listingValidatedCommit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
-      "listingValidatedAt": "2026-10-03T08:53:07.596Z",
+      "listingValidatedCommit": "b7ef69dadd43afa1bb6e111a7d32cdb9eba6ecfe",
+      "listingValidatedAt": "2026-12-09T07:56:41.049Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -290666,8 +290666,8 @@
         "pluginIds": [
           "saigkill.mastodon"
         ],
-        "commit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
-        "checkedAt": "2026-10-03T08:53:07.596Z",
+        "commit": "b7ef69dadd43afa1bb6e111a7d32cdb9eba6ecfe",
+        "checkedAt": "2026-12-09T07:56:41.049Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -290683,27 +290683,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "saigkill/omarchy-mastodon",
-        "pluginIds": [
-          "saigkill.mastodon"
-        ],
-        "commit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-03T08:53:07.596Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-03T08:00:26.324Z",
-        "requestEventId": 32388735851,
-        "requestedAt": "2026-10-03T08:47:56Z",
-        "reviewedAt": "2026-10-03T08:53:07.596Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -290748,8 +290727,72 @@
             "reviewedAt": "2026-09-28T09:41:04.553Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
+          "validatedAt": "2026-10-03T08:53:07.596Z",
+          "branch": "master",
+          "supersededAt": "2026-12-09T07:56:41.049Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "saigkill/omarchy-mastodon",
+            "pluginIds": [
+              "saigkill.mastodon"
+            ],
+            "commit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
+            "checkedAt": "2026-10-03T08:53:07.596Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "saigkill/omarchy-mastodon",
+            "pluginIds": [
+              "saigkill.mastodon"
+            ],
+            "commit": "ff7b4d1bc6db1e6c41ee9346e2d626fa4ee68653",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-03T08:53:07.596Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-03T08:00:26.324Z",
+            "requestEventId": 32388735851,
+            "requestedAt": "2026-10-03T08:47:56Z",
+            "reviewedAt": "2026-10-03T08:53:07.596Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "saigkill/omarchy-mastodon",
+        "pluginIds": [
+          "saigkill.mastodon"
+        ],
+        "commit": "b7ef69dadd43afa1bb6e111a7d32cdb9eba6ecfe",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T07:56:41.049Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T07:53:13.027Z",
+        "requestEventId": 38724790110,
+        "requestedAt": "2026-12-09T07:55:47Z",
+        "reviewedAt": "2026-12-09T07:56:41.049Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/M44F4/omagate",
