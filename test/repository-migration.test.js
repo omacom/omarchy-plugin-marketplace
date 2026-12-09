@@ -214,9 +214,9 @@ test("current registry and catalog contain complete active or retired repository
   );
   assert.deepEqual(
     identifiedSources.find((source) => (
-      source.repo === "https://github.com/omarchy-QOL/syncshell"
+      source.repo === "https://github.com/syncshell/syncshell"
     )).repositoryIdentity.previousRepositories,
-    ["ilyaZar/omarchy-syncthing", "ilyaZar/syncshell"],
+    ["ilyaZar/omarchy-syncthing", "ilyaZar/syncshell", "omarchy-QOL/syncshell"],
   );
 });
 
