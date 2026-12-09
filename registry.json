@@ -502036,6 +502036,42 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/erhank/omarchy-adsb-local",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T06:42:16.018Z",
+      "listingValidatedCommit": "9ca3f2e3bf5ffb7e76adb79ce4d5aa7157fbdf28",
+      "listingValidatedAt": "2026-12-09T06:42:16.018Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "erhank/omarchy-adsb-local",
+        "pluginIds": [
+          "io.github.erhank.adsb-local"
+        ],
+        "commit": "9ca3f2e3bf5ffb7e76adb79ce4d5aa7157fbdf28",
+        "checkedAt": "2026-12-09T06:42:15.776Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.erhank.adsb-local": {
+          "category": "Other",
+          "tags": [
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
