@@ -500584,6 +500584,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mhalpert/omarchy-ambient",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T00:16:59.951Z",
+      "listingValidatedCommit": "abab0596d0398f5ecce9f9ee76d3f269634cb744",
+      "listingValidatedAt": "2026-12-09T00:16:59.951Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mhalpert/omarchy-ambient",
+        "pluginIds": [
+          "io.github.mhalpert.ambient"
+        ],
+        "commit": "abab0596d0398f5ecce9f9ee76d3f269634cb744",
+        "checkedAt": "2026-12-09T00:16:59.756Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.mhalpert.ambient": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "power-management"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
