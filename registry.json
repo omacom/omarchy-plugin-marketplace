@@ -427120,8 +427120,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-03",
       "listedAt": "2026-11-03T08:23:50.288Z",
-      "listingValidatedCommit": "32b283810893aed9344809621a826349b1078d32",
-      "listingValidatedAt": "2026-11-03T08:23:50.288Z",
+      "listingValidatedCommit": "7bd2ad8c63f1dc9b415d89e3df3e1c0e92590de2",
+      "listingValidatedAt": "2026-12-09T02:03:13.906Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -427130,8 +427130,8 @@
         "pluginIds": [
           "jgarza.mounts"
         ],
-        "commit": "32b283810893aed9344809621a826349b1078d32",
-        "checkedAt": "2026-11-03T08:23:50.106Z",
+        "commit": "7bd2ad8c63f1dc9b415d89e3df3e1c0e92590de2",
+        "checkedAt": "2026-12-09T02:03:13.906Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -427142,31 +427142,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jgarza9788/mounts",
-        "pluginIds": [
-          "jgarza.mounts"
-        ],
-        "commit": "32b283810893aed9344809621a826349b1078d32",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T08:23:50.106Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary",
-          "privilege",
-          "package-manager",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-03T08:15:18.333Z",
-        "requestEventId": 34997009077,
-        "requestedAt": "2026-11-03T08:20:01Z",
-        "reviewedAt": "2026-11-03T08:23:50.106Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "jgarza.mounts": {
@@ -427182,7 +427157,85 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jgarza9788/mounts",
+        "pluginIds": [
+          "jgarza.mounts"
+        ],
+        "commit": "7bd2ad8c63f1dc9b415d89e3df3e1c0e92590de2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T02:03:13.906Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T01:49:44.792Z",
+        "requestEventId": 38698902120,
+        "requestedAt": "2026-12-09T01:59:03Z",
+        "reviewedAt": "2026-12-09T02:03:13.906Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "32b283810893aed9344809621a826349b1078d32",
+          "validatedAt": "2026-11-03T08:23:50.288Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T02:03:13.906Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jgarza9788/mounts",
+            "pluginIds": [
+              "jgarza.mounts"
+            ],
+            "commit": "32b283810893aed9344809621a826349b1078d32",
+            "checkedAt": "2026-11-03T08:23:50.106Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "package-manager",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jgarza9788/mounts",
+            "pluginIds": [
+              "jgarza.mounts"
+            ],
+            "commit": "32b283810893aed9344809621a826349b1078d32",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T08:23:50.106Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "package-manager",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-03T08:15:18.333Z",
+            "requestEventId": 34997009077,
+            "requestedAt": "2026-11-03T08:20:01Z",
+            "reviewedAt": "2026-11-03T08:23:50.106Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/makehasteslowly/omarchy-heliolune",
