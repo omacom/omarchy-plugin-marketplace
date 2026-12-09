@@ -455715,8 +455715,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T10:09:55.633Z",
-      "listingValidatedCommit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
-      "listingValidatedAt": "2026-11-19T10:09:55.633Z",
+      "listingValidatedCommit": "d4f1e7bf42acc88aa31974d2d46ecae900ca47f2",
+      "listingValidatedAt": "2026-12-09T14:43:58.242Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -455725,35 +455725,14 @@
         "pluginIds": [
           "anky.dwm-bar"
         ],
-        "commit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
-        "checkedAt": "2026-11-19T10:09:55.434Z",
+        "commit": "d4f1e7bf42acc88aa31974d2d46ecae900ca47f2",
+        "checkedAt": "2026-12-09T14:43:58.242Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "anky209e/omarchy-dwm-bar",
-        "pluginIds": [
-          "anky.dwm-bar"
-        ],
-        "commit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-19T10:09:55.434Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-19T09:48:37.213Z",
-        "requestEventId": 36635322052,
-        "requestedAt": "2026-11-19T10:04:50Z",
-        "reviewedAt": "2026-11-19T10:09:55.434Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "anky.dwm-bar": {
@@ -455763,7 +455742,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "anky209e/omarchy-dwm-bar",
+        "pluginIds": [
+          "anky.dwm-bar"
+        ],
+        "commit": "d4f1e7bf42acc88aa31974d2d46ecae900ca47f2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T14:43:58.242Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T12:57:48.416Z",
+        "requestEventId": 38765585599,
+        "requestedAt": "2026-12-09T14:35:12Z",
+        "reviewedAt": "2026-12-09T14:43:58.242Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
+          "validatedAt": "2026-11-19T10:09:55.633Z",
+          "branch": "main",
+          "supersededAt": "2026-12-09T14:43:58.242Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "anky209e/omarchy-dwm-bar",
+            "pluginIds": [
+              "anky.dwm-bar"
+            ],
+            "commit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
+            "checkedAt": "2026-11-19T10:09:55.434Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "anky209e/omarchy-dwm-bar",
+            "pluginIds": [
+              "anky.dwm-bar"
+            ],
+            "commit": "faf97f2ea3470fd6605c6009798468f077ad5b98",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-19T10:09:55.434Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-19T09:48:37.213Z",
+            "requestEventId": 36635322052,
+            "requestedAt": "2026-11-19T10:04:50Z",
+            "reviewedAt": "2026-11-19T10:09:55.434Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/chrisstroud/jobhunt-omarchy",
