@@ -500855,6 +500855,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/leandrooricchio/omarchy-docker",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T01:53:05.754Z",
+      "listingValidatedCommit": "a51624abc66d05504d8bcfa828126b9e2b804717",
+      "listingValidatedAt": "2026-12-09T01:53:05.754Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "leandrooricchio/omarchy-docker",
+        "pluginIds": [
+          "io.github.leandrooricchio.docker"
+        ],
+        "commit": "a51624abc66d05504d8bcfa828126b9e2b804717",
+        "checkedAt": "2026-12-09T01:53:05.566Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.leandrooricchio.docker": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
