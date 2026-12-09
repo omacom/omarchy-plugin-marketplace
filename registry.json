@@ -503437,6 +503437,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/fran-dv/bch-crypto-panel-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T12:35:59.391Z",
+      "listingValidatedCommit": "ca68fde67d45550d8c5a62ea62bd606dc1914da8",
+      "listingValidatedAt": "2026-12-09T12:35:59.391Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fran-dv/bch-crypto-panel-omarchy",
+        "pluginIds": [
+          "bch-crypto-panel"
+        ],
+        "commit": "ca68fde67d45550d8c5a62ea62bd606dc1914da8",
+        "checkedAt": "2026-12-09T12:35:59.174Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "bch-crypto-panel": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "finance"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
