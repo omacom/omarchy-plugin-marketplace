@@ -503628,6 +503628,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Terruyu/omarchy-plugin-tapo",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T14:24:27.816Z",
+      "listingValidatedCommit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+      "listingValidatedAt": "2026-12-09T14:24:27.816Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "terruyu/omarchy-plugin-tapo",
+        "pluginIds": [
+          "com.terruyu.tapo"
+        ],
+        "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+        "checkedAt": "2026-12-09T14:24:27.663Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "terruyu/omarchy-plugin-tapo",
+        "pluginIds": [
+          "com.terruyu.tapo"
+        ],
+        "commit": "668728c70a803a72f4ab34c8be8fdd922e1908ba",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T14:24:27.663Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T14:22:55.264Z",
+        "requestEventId": 38764230511,
+        "requestedAt": "2026-12-09T14:23:45Z",
+        "reviewedAt": "2026-12-09T14:24:27.663Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "com.terruyu.tapo": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
