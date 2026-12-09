@@ -505474,6 +505474,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/fbnmtz/omaservices",
+      "type": "plugin-source",
+      "addedAt": "2026-12-09",
+      "listedAt": "2026-12-09T22:59:09.447Z",
+      "listingValidatedCommit": "43c00fe8dbe7b751d77c1268847d3ea602bdcbf5",
+      "listingValidatedAt": "2026-12-09T22:59:09.447Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fbnmtz/omaservices",
+        "pluginIds": [
+          "omaservices"
+        ],
+        "commit": "43c00fe8dbe7b751d77c1268847d3ea602bdcbf5",
+        "checkedAt": "2026-12-09T22:59:09.219Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fbnmtz/omaservices",
+        "pluginIds": [
+          "omaservices"
+        ],
+        "commit": "43c00fe8dbe7b751d77c1268847d3ea602bdcbf5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-09T22:59:09.219Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-09T22:56:43.775Z",
+        "requestEventId": 38819835782,
+        "requestedAt": "2026-12-09T22:58:14Z",
+        "reviewedAt": "2026-12-09T22:59:09.220Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "omaservices": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
