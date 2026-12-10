@@ -506329,6 +506329,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/shignax/omarchy-japan-earthquake-alerts",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T08:55:35.082Z",
+      "listingValidatedCommit": "274276a5eae366d77a115f9acc0352d1f6640f80",
+      "listingValidatedAt": "2026-12-10T08:55:35.082Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "shignax/omarchy-japan-earthquake-alerts",
+        "pluginIds": [
+          "io.github.shignax.japan-eq"
+        ],
+        "commit": "274276a5eae366d77a115f9acc0352d1f6640f80",
+        "checkedAt": "2026-12-10T08:55:34.891Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.shignax.japan-eq": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
