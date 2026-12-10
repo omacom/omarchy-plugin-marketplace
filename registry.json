@@ -216423,8 +216423,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-16",
       "listedAt": "2026-09-16T19:34:53.082Z",
-      "listingValidatedCommit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
-      "listingValidatedAt": "2026-09-16T19:34:53.082Z",
+      "listingValidatedCommit": "ac6b0a2c91e768c3d4796384302cc1a442081720",
+      "listingValidatedAt": "2026-12-10T03:19:23.944Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -216433,8 +216433,8 @@
         "pluginIds": [
           "jmthomas00.uplink"
         ],
-        "commit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
-        "checkedAt": "2026-09-16T19:34:52.998Z",
+        "commit": "ac6b0a2c91e768c3d4796384302cc1a442081720",
+        "checkedAt": "2026-12-10T03:19:23.944Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -216443,29 +216443,6 @@
           "package-manager",
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jmthomas00/omarchy-uplink",
-        "pluginIds": [
-          "jmthomas00.uplink"
-        ],
-        "commit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-16T19:34:52.998Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-16T17:34:37.648Z",
-        "requestEventId": 31269670017,
-        "requestedAt": "2026-09-16T19:06:27Z",
-        "reviewedAt": "2026-09-16T19:34:52.998Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "jmthomas00.uplink": {
@@ -216477,7 +216454,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jmthomas00/omarchy-uplink",
+        "pluginIds": [
+          "jmthomas00.uplink"
+        ],
+        "commit": "ac6b0a2c91e768c3d4796384302cc1a442081720",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T03:19:23.944Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T03:17:09.037Z",
+        "requestEventId": 38838834575,
+        "requestedAt": "2026-12-10T03:18:52Z",
+        "reviewedAt": "2026-12-10T03:19:23.944Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
+          "validatedAt": "2026-09-16T19:34:53.082Z",
+          "branch": "main",
+          "supersededAt": "2026-12-10T03:19:23.944Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jmthomas00/omarchy-uplink",
+            "pluginIds": [
+              "jmthomas00.uplink"
+            ],
+            "commit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
+            "checkedAt": "2026-09-16T19:34:52.998Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jmthomas00/omarchy-uplink",
+            "pluginIds": [
+              "jmthomas00.uplink"
+            ],
+            "commit": "d3286a2c9652a82891af1cd8f3a7db2b77ddb5f3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-16T19:34:52.998Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-16T17:34:37.648Z",
+            "requestEventId": 31269670017,
+            "requestedAt": "2026-09-16T19:06:27Z",
+            "reviewedAt": "2026-09-16T19:34:52.998Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sergiudanstan/omarchy-hardware",
