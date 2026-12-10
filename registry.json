@@ -488737,8 +488737,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-03",
       "listedAt": "2026-12-03T13:45:03.259Z",
-      "listingValidatedCommit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
-      "listingValidatedAt": "2026-12-08T20:49:05.696Z",
+      "listingValidatedCommit": "5e0800eff9d3ce67aa9d6e2592414820c0bf383c",
+      "listingValidatedAt": "2026-12-10T11:48:43.575Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -488747,12 +488747,13 @@
         "pluginIds": [
           "linuxfruitsaladai.omx-base-bg"
         ],
-        "commit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
-        "checkedAt": "2026-12-08T20:49:05.696Z",
+        "commit": "5e0800eff9d3ce67aa9d6e2592414820c0bf383c",
+        "checkedAt": "2026-12-10T11:48:43.575Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "privilege",
           "remote-build",
           "installer"
         ]
@@ -488767,28 +488768,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "linuxfruitsaladai/omx-base-theme",
-        "pluginIds": [
-          "linuxfruitsaladai.omx-base-bg"
-        ],
-        "commit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T20:49:05.696Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-08T20:47:15.682Z",
-        "requestEventId": 38673170823,
-        "requestedAt": "2026-12-08T20:48:20Z",
-        "reviewedAt": "2026-12-08T20:49:05.696Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -488835,8 +488814,76 @@
             "reviewedAt": "2026-12-03T13:45:03.052Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
+          "validatedAt": "2026-12-08T20:49:05.696Z",
+          "branch": "main",
+          "supersededAt": "2026-12-10T11:48:43.575Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "linuxfruitsaladai/omx-base-theme",
+            "pluginIds": [
+              "linuxfruitsaladai.omx-base-bg"
+            ],
+            "commit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
+            "checkedAt": "2026-12-08T20:49:05.696Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "linuxfruitsaladai/omx-base-theme",
+            "pluginIds": [
+              "linuxfruitsaladai.omx-base-bg"
+            ],
+            "commit": "8043f302ecfad662ea69007dff4966fea8fe4b8e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T20:49:05.696Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T20:47:15.682Z",
+            "requestEventId": 38673170823,
+            "requestedAt": "2026-12-08T20:48:20Z",
+            "reviewedAt": "2026-12-08T20:49:05.696Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "linuxfruitsaladai/omx-base-theme",
+        "pluginIds": [
+          "linuxfruitsaladai.omx-base-bg"
+        ],
+        "commit": "5e0800eff9d3ce67aa9d6e2592414820c0bf383c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T11:48:43.575Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T11:45:53.483Z",
+        "requestEventId": 38881742064,
+        "requestedAt": "2026-12-10T11:48:08Z",
+        "reviewedAt": "2026-12-10T11:48:43.575Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/ja-818/omarchy-stayin-alive",
