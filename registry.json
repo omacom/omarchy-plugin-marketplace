@@ -315081,8 +315081,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T03:09:46.779Z",
-      "listingValidatedCommit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
-      "listingValidatedAt": "2026-12-09T01:16:18.334Z",
+      "listingValidatedCommit": "a8d7778b879722ea25abe981de7f3a5ffeaf2361",
+      "listingValidatedAt": "2026-12-10T01:25:12.205Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -315091,8 +315091,8 @@
         "pluginIds": [
           "io.github.leandrooricchio.vivobook"
         ],
-        "commit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
-        "checkedAt": "2026-12-09T01:16:18.334Z",
+        "commit": "a8d7778b879722ea25abe981de7f3a5ffeaf2361",
+        "checkedAt": "2026-12-10T01:25:12.205Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -315275,6 +315275,59 @@
             "reviewedAt": "2026-12-09T00:07:00.448Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
+          "validatedAt": "2026-12-09T01:16:18.334Z",
+          "branch": "main",
+          "supersededAt": "2026-12-10T01:25:12.205Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "leandrooricchio/omarchy-vivobook",
+            "pluginIds": [
+              "io.github.leandrooricchio.vivobook"
+            ],
+            "commit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
+            "checkedAt": "2026-12-09T01:16:18.334Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "remote-build",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "leandrooricchio/omarchy-vivobook",
+            "pluginIds": [
+              "io.github.leandrooricchio.vivobook"
+            ],
+            "commit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T01:16:18.334Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "remote-build",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T01:13:12.038Z",
+            "requestEventId": 38695871543,
+            "requestedAt": "2026-12-09T01:15:16Z",
+            "reviewedAt": "2026-12-09T01:16:18.334Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -315283,10 +315336,10 @@
         "pluginIds": [
           "io.github.leandrooricchio.vivobook"
         ],
-        "commit": "514f8064874a0a27bf10b4dc16d93553bb2833db",
+        "commit": "a8d7778b879722ea25abe981de7f3a5ffeaf2361",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T01:16:18.334Z",
+        "baselineCheckedAt": "2026-12-10T01:25:12.205Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -315297,10 +315350,10 @@
           "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-09T01:13:12.038Z",
-        "requestEventId": 38695871543,
-        "requestedAt": "2026-12-09T01:15:16Z",
-        "reviewedAt": "2026-12-09T01:16:18.334Z",
+        "reviewedBaselineCheckedAt": "2026-12-10T01:23:00.930Z",
+        "requestEventId": 38830881572,
+        "requestedAt": "2026-12-10T01:24:32Z",
+        "reviewedAt": "2026-12-10T01:25:12.205Z",
         "reviewer": "HANCORE-linux"
       }
     },
