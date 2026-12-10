@@ -506293,6 +506293,42 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/nekrasovp/firec",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T08:19:17.118Z",
+      "listingValidatedCommit": "12561771544b66def314dff2f4b068a301737534",
+      "listingValidatedAt": "2026-12-10T08:19:17.118Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nekrasovp/firec",
+        "pluginIds": [
+          "io.github.nekrasovp.firec"
+        ],
+        "commit": "12561771544b66def314dff2f4b068a301737534",
+        "checkedAt": "2026-12-10T08:19:16.874Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.nekrasovp.firec": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
