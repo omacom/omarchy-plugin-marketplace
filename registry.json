@@ -202601,7 +202601,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "OmaFlow requires its native app and systemd user services. Follow the upstream installation instructions to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
@@ -227489,7 +227493,11 @@
             "system",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Omdrop requires a radio driver or backend package (such as brcmfmac-awdl-dkms on Apple Silicon) plus a UFW firewall rule when UFW is enabled. Follow the upstream README for full installation and setup instructions."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -253541,7 +253549,11 @@
             "system",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "The core boot-target action needs root-owned helpers and a Polkit policy installed by following the README's setup section."
+          }
         }
       },
       "listingValidationHistory": [
@@ -262671,7 +262683,11 @@
             "launcher",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "AppImages needs the fuse2 and squashfs-tools packages (and Python) installed before use. See the README."
+          }
         }
       },
       "listingValidationHistory": [
@@ -445497,7 +445513,11 @@
             "system",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Full Remove requires a separately installed root-owned helper and Polkit policy for Pacman and system package removal. Follow the upstream README instructions to complete setup."
+          }
         }
       }
     },
@@ -458155,7 +458175,11 @@
             "quickshell",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "The wallet runs on monero-wallet-rpc from the Arch monero package, and also needs python, qrencode and wl-clipboard. The plugin never installs packages by itself. Install them once as described in the upstream README, before or after adding the plugin. Until they are installed, the panel shows what is missing."
+          }
         }
       }
     },
