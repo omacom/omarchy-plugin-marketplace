@@ -506002,6 +506002,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/a77lic7ion/omarchy-free-games",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T04:20:23.199Z",
+      "listingValidatedCommit": "781fb82cad1a35f2834c9826944c54ac970df579",
+      "listingValidatedAt": "2026-12-10T04:20:23.199Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "a77lic7ion/omarchy-free-games",
+        "pluginIds": [
+          "shaun.free-games"
+        ],
+        "commit": "781fb82cad1a35f2834c9826944c54ac970df579",
+        "checkedAt": "2026-12-10T04:20:22.972Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": []
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "a77lic7ion/omarchy-free-games",
+        "pluginIds": [
+          "shaun.free-games"
+        ],
+        "commit": "781fb82cad1a35f2834c9826944c54ac970df579",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T04:20:22.972Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [],
+        "reviewedBaselineCheckedAt": "2026-12-10T04:18:35.759Z",
+        "requestEventId": 38842878830,
+        "requestedAt": "2026-12-10T04:19:45Z",
+        "reviewedAt": "2026-12-10T04:20:22.972Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "shaun.free-games": {
+          "category": "System",
+          "tags": [
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
