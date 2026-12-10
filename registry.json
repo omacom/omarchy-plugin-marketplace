@@ -504881,8 +504881,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T14:28:20.999Z",
-      "listingValidatedCommit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
-      "listingValidatedAt": "2026-12-09T14:28:20.999Z",
+      "listingValidatedCommit": "41a1f4cdc5ec3e51ef851e327cd2778602c31898",
+      "listingValidatedAt": "2026-12-10T02:55:04.823Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -504891,35 +504891,14 @@
         "pluginIds": [
           "io.github.coryabarnes.time-weather"
         ],
-        "commit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
-        "checkedAt": "2026-12-09T14:28:20.826Z",
+        "commit": "41a1f4cdc5ec3e51ef851e327cd2778602c31898",
+        "checkedAt": "2026-12-10T02:55:04.823Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "coryabarnes/omarchy-time-weather",
-        "pluginIds": [
-          "io.github.coryabarnes.time-weather"
-        ],
-        "commit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T14:28:20.826Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T14:25:37.914Z",
-        "requestEventId": 38764562421,
-        "requestedAt": "2026-12-09T14:26:29Z",
-        "reviewedAt": "2026-12-09T14:28:20.826Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.coryabarnes.time-weather": {
@@ -504934,7 +504913,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "coryabarnes/omarchy-time-weather",
+        "pluginIds": [
+          "io.github.coryabarnes.time-weather"
+        ],
+        "commit": "41a1f4cdc5ec3e51ef851e327cd2778602c31898",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T02:55:04.823Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T02:51:43.659Z",
+        "requestEventId": 38837112189,
+        "requestedAt": "2026-12-10T02:54:10Z",
+        "reviewedAt": "2026-12-10T02:55:04.823Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
+          "validatedAt": "2026-12-09T14:28:20.999Z",
+          "branch": "main",
+          "supersededAt": "2026-12-10T02:55:04.823Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "coryabarnes/omarchy-time-weather",
+            "pluginIds": [
+              "io.github.coryabarnes.time-weather"
+            ],
+            "commit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
+            "checkedAt": "2026-12-09T14:28:20.826Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "coryabarnes/omarchy-time-weather",
+            "pluginIds": [
+              "io.github.coryabarnes.time-weather"
+            ],
+            "commit": "f5fd616c8b1e978296ba84faa1a0247a6aed2b00",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T14:28:20.826Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T14:25:37.914Z",
+            "requestEventId": 38764562421,
+            "requestedAt": "2026-12-09T14:26:29Z",
+            "reviewedAt": "2026-12-09T14:28:20.826Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Kevixx/who-let-the-dock-bar",
