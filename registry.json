@@ -506904,6 +506904,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/thaf-cgn/omarchy-hpr-radio",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T12:30:25.293Z",
+      "listingValidatedCommit": "edaf351583590ed36b009a7f5c0438dda952c2cb",
+      "listingValidatedAt": "2026-12-10T12:30:25.293Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thaf-cgn/omarchy-hpr-radio",
+        "pluginIds": [
+          "io.github.thaf-cgn.hpr-radio"
+        ],
+        "commit": "edaf351583590ed36b009a7f5c0438dda952c2cb",
+        "checkedAt": "2026-12-10T12:30:25.093Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thaf-cgn/omarchy-hpr-radio",
+        "pluginIds": [
+          "io.github.thaf-cgn.hpr-radio"
+        ],
+        "commit": "edaf351583590ed36b009a7f5c0438dda952c2cb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T12:30:25.093Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T12:29:02.444Z",
+        "requestEventId": 38886127195,
+        "requestedAt": "2026-12-10T12:29:43Z",
+        "reviewedAt": "2026-12-10T12:30:25.093Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.thaf-cgn.hpr-radio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
