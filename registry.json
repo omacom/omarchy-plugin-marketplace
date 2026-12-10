@@ -488554,8 +488554,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-03",
       "listedAt": "2026-12-03T13:01:28.474Z",
-      "listingValidatedCommit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
-      "listingValidatedAt": "2026-12-03T13:01:28.474Z",
+      "listingValidatedCommit": "3514ce20afcf57e4efe82b243fe968b662d45e10",
+      "listingValidatedAt": "2026-12-10T11:51:42.993Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -488564,8 +488564,8 @@
         "pluginIds": [
           "linuxfruitsaladai.omx-lukspage"
         ],
-        "commit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
-        "checkedAt": "2026-12-03T13:01:28.241Z",
+        "commit": "3514ce20afcf57e4efe82b243fe968b662d45e10",
+        "checkedAt": "2026-12-10T11:51:42.993Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -488573,28 +488573,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "linuxfruitsaladai/omx-lukspage",
-        "pluginIds": [
-          "linuxfruitsaladai.omx-lukspage"
-        ],
-        "commit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-03T13:01:28.241Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-02T22:53:21.335Z",
-        "requestEventId": 38082312244,
-        "requestedAt": "2026-12-03T11:55:27Z",
-        "reviewedAt": "2026-12-03T13:01:28.241Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "linuxfruitsaladai.omx-lukspage": {
@@ -488610,7 +488588,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "linuxfruitsaladai/omx-lukspage",
+        "pluginIds": [
+          "linuxfruitsaladai.omx-lukspage"
+        ],
+        "commit": "3514ce20afcf57e4efe82b243fe968b662d45e10",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T11:51:42.993Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T11:45:52.817Z",
+        "requestEventId": 38881811787,
+        "requestedAt": "2026-12-10T11:48:51Z",
+        "reviewedAt": "2026-12-10T11:51:42.993Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
+          "validatedAt": "2026-12-03T13:01:28.474Z",
+          "branch": "main",
+          "supersededAt": "2026-12-10T11:51:42.993Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "linuxfruitsaladai/omx-lukspage",
+            "pluginIds": [
+              "linuxfruitsaladai.omx-lukspage"
+            ],
+            "commit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
+            "checkedAt": "2026-12-03T13:01:28.241Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "linuxfruitsaladai/omx-lukspage",
+            "pluginIds": [
+              "linuxfruitsaladai.omx-lukspage"
+            ],
+            "commit": "3a9850f55c40a851ba851ce8f92a7aafe7fbed1b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-03T13:01:28.241Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-02T22:53:21.335Z",
+            "requestEventId": 38082312244,
+            "requestedAt": "2026-12-03T11:55:27Z",
+            "reviewedAt": "2026-12-03T13:01:28.241Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/meviusisback/omarchy-hisense-tv",
