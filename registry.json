@@ -506225,6 +506225,74 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ferdousbhai/omacloud",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T07:25:33.917Z",
+      "listingValidatedCommit": "54f88fdc0d87452512aef196606f4ec13e0c8db9",
+      "listingValidatedAt": "2026-12-10T07:25:33.917Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ferdousbhai/omacloud",
+        "pluginIds": [
+          "ferdousbhai.omacloud"
+        ],
+        "commit": "54f88fdc0d87452512aef196606f4ec13e0c8db9",
+        "checkedAt": "2026-12-10T07:25:33.670Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ferdousbhai/omacloud",
+        "pluginIds": [
+          "ferdousbhai.omacloud"
+        ],
+        "commit": "54f88fdc0d87452512aef196606f4ec13e0c8db9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T07:25:33.670Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T07:23:18.254Z",
+        "requestEventId": 38856267690,
+        "requestedAt": "2026-12-10T07:24:40Z",
+        "reviewedAt": "2026-12-10T07:25:33.670Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ferdousbhai.omacloud": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
