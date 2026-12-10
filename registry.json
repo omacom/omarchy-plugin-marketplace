@@ -506734,6 +506734,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/CallMeBakugo/TokenHistory",
+      "type": "plugin-source",
+      "addedAt": "2026-12-10",
+      "listedAt": "2026-12-10T11:58:13.941Z",
+      "listingValidatedCommit": "f8e614b47c4cd8e6e8cb7973fd43c46340dae5cf",
+      "listingValidatedAt": "2026-12-10T11:58:13.941Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "callmebakugo/tokenhistory",
+        "pluginIds": [
+          "bakugo.token-usage"
+        ],
+        "commit": "f8e614b47c4cd8e6e8cb7973fd43c46340dae5cf",
+        "checkedAt": "2026-12-10T11:58:13.747Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "callmebakugo/tokenhistory",
+        "pluginIds": [
+          "bakugo.token-usage"
+        ],
+        "commit": "f8e614b47c4cd8e6e8cb7973fd43c46340dae5cf",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-10T11:58:13.747Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T11:52:11.902Z",
+        "requestEventId": 38882450923,
+        "requestedAt": "2026-12-10T11:55:21Z",
+        "reviewedAt": "2026-12-10T11:58:13.747Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "bakugo.token-usage": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
