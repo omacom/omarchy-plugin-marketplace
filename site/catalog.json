@@ -185281,9 +185281,9 @@
       "addedAt": "2026-09-15",
       "listedAt": "2026-09-15T00:06:10.803Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/entroit/omaflow.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "OmaFlow requires its native app and systemd user services. Follow the upstream installation instructions to complete setup.",
       "category": "Productivity",
       "tags": [
         "ai",
@@ -185314,9 +185314,9 @@
       "upstreamValidatedCommit": "ab4dbc90ba1a7fb46cd589fe0974c527a18eed73",
       "upstreamValidatedAt": "2026-12-04T05:11:45.050Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "f680f97de927b06240b9900f36d66773bf71db66df3bea58f1449b8b2408c57a",
+      "upstreamSourceFingerprint": "113fc263c95cf8aacb69eea576ed0308dffa4f8ee690ae79925b6eef13a9cf7a",
       "versionUpdatedAt": "2026-12-04T05:11:45.050Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.pantherdev2024.quartermaster",
@@ -207489,9 +207489,9 @@
       "addedAt": "2026-09-19",
       "listedAt": "2026-09-19T10:54:14.529Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/netmojo-systems/omdrop-plugin.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Omdrop requires a radio driver or backend package (such as brcmfmac-awdl-dkms on Apple Silicon) plus a UFW firewall rule when UFW is enabled. Follow the upstream README for full installation and setup instructions.",
       "category": "System",
       "tags": [
         "system",
@@ -207529,9 +207529,9 @@
       "upstreamValidatedCommit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "e4ed21d1cf0890fc7845994686430d011e695766acbb82840bdefe1fc48907de",
+      "upstreamSourceFingerprint": "bc3e3062f9d6e7c4e32b0635c9fb31106d37f947716595d541b92a26f302790c",
       "versionUpdatedAt": "2026-12-01T22:35:51.884Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "seigliva.ha-watch",
@@ -230998,9 +230998,9 @@
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T17:30:02.175Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/07dcolem/omarchy-target-boot.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "The core boot-target action needs root-owned helpers and a Polkit policy installed by following the README's setup section.",
       "category": "System",
       "tags": [
         "bar",
@@ -231034,9 +231034,9 @@
       "upstreamValidatedCommit": "1011ea21a31c56ac88e0e159d9bccde47f6a7308",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "85db8bdd51dd4a0025fea12de816810692374cefa97cb8b7c2145b2aa86f9f2a",
+      "upstreamSourceFingerprint": "7170e415a573245ac12de647e9f390d0f4ee99ad12d523a8da14d45ba7d4ac7d",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.dragosol.pear-passwords",
@@ -239126,9 +239126,9 @@
       "addedAt": "2026-09-23",
       "listedAt": "2026-09-23T20:28:22.500Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/07dcolem/omarchy-appimages.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "AppImages needs the fuse2 and squashfs-tools packages (and Python) installed before use. See the README.",
       "category": "System",
       "tags": [
         "bar",
@@ -239162,9 +239162,9 @@
       "upstreamValidatedCommit": "143ab59d9707869c2ff959142e60869ffb3eda07",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "ad325f44cea68ee74ca1c031515fb3bed7298fb2d37451f43938a89afc145c93",
+      "upstreamSourceFingerprint": "7cc317766c89db744a85548919cded4ad2bca1409b5f44e31e758818ffede1db",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.loedn.workspace-router",
@@ -393407,9 +393407,9 @@
       "addedAt": "2026-11-13",
       "listedAt": "2026-11-13T18:57:56.067Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/Rockeyxx/omarchy-plugin-full-remove.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Full Remove requires a separately installed root-owned helper and Polkit policy for Pacman and system package removal. Follow the upstream README instructions to complete setup.",
       "category": "System",
       "tags": [
         "security",
@@ -393443,8 +393443,8 @@
       "upstreamValidatedCommit": "fe771b680e565bc861ba1819f0585fd95fcd09eb",
       "upstreamValidatedAt": "2026-12-08T15:29:03.244Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "ab399f215802007eb9e8c37d2a39a2232fa423461f7de12f74c2dff349deeb4e",
-      "status": "Available"
+      "upstreamSourceFingerprint": "069897754c3d9ad271c53110e2ca679937bcf3151f1866eb7a993f3031a152e9",
+      "status": "Manual setup"
     },
     {
       "id": "softwave.nowplaying",
@@ -406754,9 +406754,9 @@
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T13:12:47.529Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/sette7blo/omanero.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "The wallet runs on monero-wallet-rpc from the Arch monero package, and also needs python, qrencode and wl-clipboard. The plugin never installs packages by itself. Install them once as described in the upstream README, before or after adding the plugin. Until they are installed, the panel shows what is missing.",
       "category": "Other",
       "tags": [
         "quickshell",
@@ -406794,9 +406794,9 @@
       "upstreamValidatedCommit": "e7ef9b189c2c6353d65329204490826f1e4625d1",
       "upstreamValidatedAt": "2026-12-09T17:54:50.648Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "276707d571a1176b3dc6995ae2756e9b560c4a1f11c3162cc023bdf7cd19fe12",
+      "upstreamSourceFingerprint": "0dd9a818bd3840d7197a869d686e6a3f621a1e9c8dc685b220ec693049f57bed",
       "versionUpdatedAt": "2026-11-30T15:24:05.780Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.frestina.cronward",
