@@ -47,14 +47,14 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261204-02";
+} from "./shared.js?v=20261209-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261204-02";
+} from "./engagement.js?v=20261209-01";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -83,18 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261204-02";
+} from "./search.js?v=20261209-01";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261204-02";
+} from "./taxonomy.js?v=20261209-01";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261204-02";
+} from "./intent-search.js?v=20261209-01";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -115,6 +115,45 @@ const cardCategoryNames = new Map([
   ["Bars", "Bars"],
   ["Developer Tools", "Dev"],
   ["Productivity", "Product"],
+]);
+const categoryTooltipDescriptions = new Map([
+  ["Appearance", "Category: Appearance — themes, wallpapers, and visual styling"],
+  ["Bar widgets", "Category: Bar widgets — status bar widgets and indicators"],
+  ["Bars", "Category: Bars — status bar layouts and widgets"],
+  ["Desktop", "Category: Desktop — windows, docks, and desktop environment"],
+  ["Developer Tools", "Category: Developer Tools — Git, editors, and coding utilities"],
+  ["Hardware", "Category: Hardware — peripherals, displays, audio, and sensors"],
+  ["Kids", "Category: Kids — child-friendly and learning plugins"],
+  ["Menus", "Category: Menus — launcher and action menus"],
+  ["Other", "Category: Other — utilities and miscellaneous plugins"],
+  ["Overlays", "Category: Overlays — screen overlays and HUDs"],
+  ["Panels", "Category: Panels — slide-out and popup panels"],
+  ["Productivity", "Category: Productivity — tasks, notes, timers, and workflows"],
+  ["Services", "Category: Services — background shell services"],
+  ["System", "Category: System — monitoring, network, power, and OS controls"],
+  ["Widgets", "Category: Widgets — bar widgets and quick status indicators"],
+]);
+const tagTooltipDescriptions = new Map([
+  ["ai", "Tag: AI — coding agents, LLMs, and AI assistants"],
+  ["bar", "Tag: Bar — status bar layouts and widgets"],
+  ["bar-widget", "Tag: Bar widget — lives directly in the Omarchy bar"],
+  ["education", "Tag: Education — learning and study tools"],
+  ["finance", "Tag: Finance — markets, crypto, and spending trackers"],
+  ["games", "Tag: Games — mini-games and gaming overlays"],
+  ["hyprland", "Tag: Hyprland — Hyprland window manager integration"],
+  ["kids", "Tag: Kids — child-friendly plugins"],
+  ["launcher", "Tag: Launcher — app launchers, switchers, and quick menus"],
+  ["media", "Tag: Media — music, video, audio, and playback controls"],
+  ["menu", "Tag: Menu — quick launcher or action menu"],
+  ["overlay", "Tag: Overlay — on-screen overlay or HUD"],
+  ["panel", "Tag: Panel — popup or slide-out panel"],
+  ["power-management", "Tag: Power management — battery, charging, and power profiles"],
+  ["quickshell", "Tag: Quickshell — built on Quickshell QML"],
+  ["security", "Tag: Security — vaults, locks, privacy, and auth tools"],
+  ["service", "Tag: Service — background shell service"],
+  ["system", "Tag: System — OS controls and system monitoring"],
+  ["vpn", "Tag: VPN — VPN status, tunnels, and switching"],
+  ["workspaces", "Tag: Workspaces — Hyprland workspace and window layouts"],
 ]);
 function taxonomyKey(value) {
   return String(value || "")
@@ -142,6 +181,24 @@ function cardTaxonomyLabels(plugin) {
     : cardCategoryNames.get(category) || category;
   const labels = [displayCategory, ...specific].filter(Boolean).slice(0, 2);
   return labels.length ? labels : [category || "System"];
+}
+
+function taxonomyTagTooltip(tag) {
+  const normalized = String(tag || "").trim().toLowerCase();
+  return tagTooltipDescriptions.get(normalized) || `Tag: ${displayTaxonomyTag(tag)}`;
+}
+
+function cardTaxonomyTooltip(label, plugin) {
+  const category = String(plugin?.category || "").trim();
+  const displayCategory = category === "Widgets" ? "" : cardCategoryNames.get(category) || category;
+  if (label === displayCategory || label === category) {
+    return categoryTooltipDescriptions.get(category) || `Category: ${category || label}`;
+  }
+  const matchedTag = (plugin?.tags || []).find((tag) => (
+    !hiddenCardTags.has(tag) && displayTaxonomyTag(tag) === label
+  ));
+  if (matchedTag) return taxonomyTagTooltip(matchedTag);
+  return categoryTooltipDescriptions.get(label) || `Tag: ${label}`;
 }
 
 const engagementSorts = new Set(["views", "copies", "hearts", "rank", "installRate"]);
@@ -180,24 +237,52 @@ const sortOptions = {
 };
 
 const discoverTopics = [
-  { id: "top", label: "Top Picks", mode: "top", matches: () => true },
-  { id: "gems", label: "Hidden Gems", mode: "gems", matches: () => true },
-  { id: "fresh", label: "Fresh", mode: "fresh", matches: () => true },
-  { id: "bar", label: "Bar Widgets", matches: (p) => p.category === "Widgets" || p.kind === "Bar widget" },
-  { id: "launchers", label: "Launchers", matches: (p) => (p.tags || []).includes("launcher") || p.kind === "Panel" || p.kind === "Overlay" },
-  { id: "media", label: "Media", matches: (p) => (p.tags || []).includes("media") },
-  { id: "themes", label: "Themes", matches: (p) => p.category === "Appearance" },
-  { id: "ai", label: "AI & Dev", matches: (p) => (p.tags || []).includes("ai") || p.category === "Developer Tools" },
-  { id: "system", label: "System", matches: (p) => p.category === "System" || p.category === "Hardware" },
-  { id: "games", label: "Games", matches: (p) => (p.tags || []).includes("games") },
+  {
+    id: "top",
+    label: "Top Picks",
+    mode: "top",
+    tooltip: "All matching community plugins — previews first, ranked by stars, hearts, install copies & views (use Sort to reorder)",
+    matches: () => true,
+  },
+  {
+    id: "gems",
+    label: "Hidden Gems",
+    mode: "gems",
+    tooltip: "Curated subset (up to 60): verified plugins with a screenshot, high install rate (Wilson score), and fewer views (below 75th percentile)",
+    matches: () => true,
+  },
+  {
+    id: "fresh",
+    label: "Fresh",
+    mode: "fresh",
+    tooltip: "All matching community plugins ordered newest first (previews first on Default sort)",
+    matches: () => true,
+  },
+  { id: "bar", label: "Bar Widgets", tooltip: "All bar widget plugins", matches: (p) => p.category === "Widgets" || p.kind === "Bar widget" },
+  { id: "launchers", label: "Launchers", tooltip: "App launchers, window switchers, overlays, and popup panels", matches: (p) => (p.tags || []).includes("launcher") || p.kind === "Panel" || p.kind === "Overlay" },
+  { id: "media", label: "Media", tooltip: "Music, audio, video, and media player plugins", matches: (p) => (p.tags || []).includes("media") },
+  { id: "themes", label: "Themes", tooltip: "Themes, wallpapers, and visual appearance plugins", matches: (p) => p.category === "Appearance" },
+  { id: "ai", label: "AI & Dev", tooltip: "AI coding agents, LLM tools, and developer utilities", matches: (p) => (p.tags || []).includes("ai") || p.category === "Developer Tools" },
+  { id: "system", label: "System", tooltip: "System monitoring, hardware, and OS control plugins", matches: (p) => p.category === "System" || p.category === "Hardware" },
+  { id: "games", label: "Games", tooltip: "Mini-games and gaming overlays", matches: (p) => (p.tags || []).includes("games") },
+];
+
+const discoverSortOptions = [
+  ["default", "Sort: Default"],
+  ["stars", "Most starred"],
+  ["copies", "Most copied"],
+  ["hearts", "Most hearts"],
+  ["views", "Most viewed"],
+  ["rank", "Top ranked"],
+  ["newest", "Newest"],
 ];
 
 const discoverTopicExamples = {
   top: [
+    ["One-click floating", "toggle floating windows with one click"],
     ["Minimize windows", "properly minimize windows or add a dock under my app bar"],
     ["GitHub repos & agents", "overview of github repos, branches, actions and what I am working on with agents"],
     ["Glassy menu bar", "glassy transparent frosted menu bar"],
-    ["Falling snow", "falling snow particles on top of windows"],
   ],
   gems: [
     ["Glassy menu bar", "glassy transparent frosted menu bar"],
@@ -218,10 +303,10 @@ const discoverTopicExamples = {
     ["Battery & power", "battery power indicator for laptop and wireless devices"],
   ],
   launchers: [
+    ["One-click floating", "toggle floating windows with one click"],
     ["Minimize & dock", "properly minimize windows or add a dock under my app bar"],
     ["Window switcher", "visual window switcher and alt-tab"],
     ["App launcher", "fullscreen app launcher with fuzzy search"],
-    ["Clipboard menu", "clipboard history overlay menu"],
   ],
   media: [
     ["Spotify in bar", "spotify music player controls in bar"],
@@ -320,7 +405,8 @@ const state = {
   selected: "",
   discoverTopic: "top",
   discoverQuery: "",
-  discoverCompatOnly: true,
+  discoverSort: "default",
+  discoverCompatOnly: false,
   discoverSavedOnly: false,
   discoverSeed: 0,
   discoverIndex: 0,
@@ -379,6 +465,7 @@ const splitStatsBody = document.querySelector("#split-stats-body");
 const splitStatsTotal = document.querySelector("#split-stats-total");
 const splitFilters = document.querySelector("#split-filters");
 const splitTopRank = document.querySelector("#split-top-rank");
+const splitClearFilters = document.querySelector("#split-clear-filters");
 const splitPagePrevious = document.querySelector("#split-page-previous");
 const splitPageNext = document.querySelector("#split-page-next");
 const splitPageInput = document.querySelector("#split-page-input");
@@ -388,10 +475,12 @@ const discoverAskInput = document.querySelector("#discover-ask-input");
 const discoverAskClear = document.querySelector("#discover-ask-clear");
 const discoverAskExamples = document.querySelector("#discover-ask-examples");
 const discoverTopicsRoot = document.querySelector("#discover-topics");
+const discoverSortSelect = document.querySelector("#discover-sort");
 const discoverCompatBtn = document.querySelector("#discover-compat");
 const discoverSavedTab = document.querySelector("#discover-saved-tab");
 const discoverSavedCount = document.querySelector("#discover-saved-count");
 const discoverSavedClear = document.querySelector("#discover-saved-clear");
+const discoverPoolNote = document.querySelector("#discover-pool-note");
 const discoverCounter = document.querySelector("#discover-counter");
 const discoverStage = document.querySelector("#discover-stage");
 const discoverPrev = document.querySelector("#discover-prev");
@@ -783,11 +872,17 @@ function updateSearchSuggestions() {
   activeSuggestion = -1;
   search.removeAttribute("aria-activedescendant");
   const resultCount = filteredPlugins().length;
+  const smartCount = resultCount === 0
+    ? smartIntentMatches({ limit: discoverView() ? 60 : 12, allowShort: discoverView() }).length
+    : 0;
   const summaryAction = state.terms.length ? "Narrow by" : "Search for";
+  const summaryCount = resultCount === 0 && smartCount > 0
+    ? `${smartCount} smart match${smartCount === 1 ? "" : "es"}`
+    : `${resultCount} result${resultCount === 1 ? "" : "s"} · Enter`;
   searchSuggestions.innerHTML = `
     <div class="search-query-summary" role="presentation" aria-hidden="true">
       <span>${summaryAction} “${escapeHtml(rawQuery)}”</span>
-      <small>${resultCount} result${resultCount === 1 ? "" : "s"} · Enter</small>
+      <small>${summaryCount}</small>
     </div>
     ${searchCompletions.map((completion, index) => `
       <button id="search-completion-${index}" class="search-suggestion" type="button" role="option"
@@ -1062,14 +1157,33 @@ function closeVerificationTooltips(except = null) {
   });
 }
 
+function activityBadge(plugin, { show = true } = {}) {
+  if (!show) return "";
+  if (isRecentlyUpdated(plugin)) {
+    const age = ageLabel(versionUpdateTime(plugin));
+    const tip = age ? `Updated ${age} · within the last 12 hours` : "Updated within the last 12 hours";
+    return `<span class="card-activity-state is-updated has-control-tooltip" aria-label="${escapeHtml(`Updated. ${tip}`)}">Updated<span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tip)}</span></span>`;
+  }
+  if (isRecentlyAdded(plugin)) {
+    const age = listingAgeLabel(plugin);
+    const tip = age ? `Listed ${age} · within the last 12 hours` : "Listed within the last 12 hours";
+    return `<span class="card-activity-state is-new has-control-tooltip" aria-label="${escapeHtml(`New. ${tip}`)}">New<span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tip)}</span></span>`;
+  }
+  return "";
+}
+
 // Card badges shared by plugin cards and the Just landed rows.
 function cardBadges(plugin) {
+  const unavailableLabel = plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual";
+  const unavailableTooltip = plugin.upstreamCheckStatus === "failed"
+    ? "Automatic install unavailable — latest upstream check failed"
+    : "Manual setup required — open plugin for instructions";
   const installAction = plugin.builtIn
     ? `<a class="card-install builtin-source-action" href="${escapeHtml(plugin.sourceUrl || plugin.repo)}" target="_blank" rel="noreferrer" aria-label="View source for ${escapeHtml(plugin.name)}">View source ↗</a>`
     : plugin.placeholder
-      ? '<span class="card-install unavailable" aria-label="Installation not yet available"><span class="command-glyph" aria-hidden="true"></span> Preview only</span>'
+      ? '<span class="card-install unavailable has-control-tooltip" aria-label="Installation not yet available"><span class="command-glyph" aria-hidden="true"></span> Preview only<span class="control-tooltip" role="tooltip" aria-hidden="true">Preview listing — installation is not available yet</span></span>'
       : !plugin.installAvailable
-        ? `<span class="card-install unavailable" aria-label="Automatic installation unavailable"><span class="command-glyph" aria-hidden="true"></span> ${plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual"}</span>`
+        ? `<span class="card-install unavailable has-control-tooltip" aria-label="Automatic installation unavailable"><span class="command-glyph" aria-hidden="true"></span> ${unavailableLabel}<span class="control-tooltip" role="tooltip" aria-hidden="true">${unavailableTooltip}</span></span>`
         : `<button class="card-install has-control-tooltip" type="button" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}" aria-label="Copy install command for ${escapeHtml(plugin.name)}">
           <span class="command-glyph" aria-hidden="true"></span><span data-copy-label>Copy install</span>
           <span class="copy-icon" aria-hidden="true"></span>
@@ -1085,25 +1199,24 @@ function cardBadges(plugin) {
     : "";
   const rank = cardRankLabel(plugin);
   const rankLine = state.engagementEnabled && !plugin.builtIn
-    ? `<span class="card-rank" data-card-rank="${escapeHtml(plugin.id)}" title="Overall rank from hearts, install copies, views, and repository stars"${rank ? "" : " hidden"}>${escapeHtml(rank)}</span>`
+    ? `<span class="card-rank" data-card-rank="${escapeHtml(plugin.id)}"${rank ? "" : " hidden"}><span class="card-rank-badge has-control-tooltip" aria-label="Overall rank from hearts, install copies, views, and repository stars"><span data-card-rank-value>${escapeHtml(rank)}</span><span class="control-tooltip" role="tooltip" aria-hidden="true">Overall rank from hearts, install copies, views, and repository stars</span></span></span>`
     : "";
   return { installAction, stars, heart, rankLine };
 }
 
 function pluginCard(plugin, { showNew = false, previewBack = "", gemTimes = null } = {}) {
   const tags = cardTaxonomyLabels(plugin)
-    .map((label) => `<span class="tag">${escapeHtml(label)}</span>`)
+    .map((label) => {
+      const tip = cardTaxonomyTooltip(label, plugin);
+      return `<span class="tag has-control-tooltip" aria-label="${escapeHtml(`${label}. ${tip}`)}"><span class="tag-label">${escapeHtml(label)}</span><span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tip)}</span></span>`;
+    })
     .join("");
   const badge = plugin.builtIn
-    ? '<span class="builtin-badge">Built-in</span>'
+    ? '<span class="builtin-badge has-control-tooltip">Built-in<span class="control-tooltip" role="tooltip" aria-hidden="true">Included with Omarchy by default</span></span>'
     : plugin.placeholder
-      ? '<span class="status-badge">Coming soon</span>'
+      ? '<span class="status-badge has-control-tooltip">Coming soon<span class="control-tooltip" role="tooltip" aria-hidden="true">Preview listing — coming soon</span></span>'
       : "";
-  const activityState = showNew && isRecentlyUpdated(plugin)
-    ? '<span class="card-activity-state is-updated">Updated</span>'
-    : showNew && isRecentlyAdded(plugin)
-      ? '<span class="card-activity-state is-new">New</span>'
-      : "";
+  const activityState = activityBadge(plugin, { show: showNew });
   const compatState = compatBadge(plugin);
   const verificationState = verificationBadge(plugin);
   const cardStates = activityState || compatState || verificationState
@@ -1232,6 +1345,7 @@ function bindCardActions(root) {
   root.querySelectorAll("[data-author]").forEach((button) => {
     button.addEventListener("click", () => {
       const publisher = button.dataset.author;
+      if (discoverView()) setCatalogView("cards");
       state.source = "community";
       state.terms = [createSearchTerm("author", publisher)].filter(Boolean);
       state.query = "";
@@ -1298,10 +1412,20 @@ function setupPreviewFlip(root) {
   root.dataset.previewFlipReady = "true";
   let activeFlip = null;
   const sync = (event) => {
-    const nextFlip = event?.pointerType === "mouse"
-      ? event.target?.closest?.(".plugin-preview-flip") || null
-      : null;
-    const validFlip = nextFlip && root.contains(nextFlip) ? nextFlip : null;
+    let validFlip = null;
+    if (event?.pointerType === "mouse") {
+      const card = event.target?.closest?.(".plugin-card");
+      const flip = card && root.contains(card) ? card.querySelector(".plugin-preview-flip") : null;
+      if (flip) {
+        const rect = flip.getBoundingClientRect();
+        if (
+          event.clientX >= rect.left && event.clientX <= rect.right
+          && event.clientY >= rect.top && event.clientY <= rect.bottom
+        ) {
+          validFlip = flip;
+        }
+      }
+    }
     if (activeFlip === validFlip) return;
     activeFlip?.classList.remove("is-flipped");
     activeFlip = validFlip;
@@ -1637,13 +1761,22 @@ function splitTile(plugin, rank) {
     </a>`;
 }
 
+const splitMetricTooltips = new Map([
+  ["hearts", "Hearts — community upvotes on this marketplace"],
+  ["copies", "Install copies — how often the install command was copied"],
+  ["views", "Views — plugin detail page views on this marketplace"],
+  ["stars", "GitHub stars — stars on the plugin repository"],
+]);
+
 function splitStatRow(metric, label, icon, rank, value) {
   const total = rank?.total || 0;
   const position = rank?.[metric] || 0;
+  const tip = splitMetricTooltips.get(metric) || label;
+  const keyMarkup = `<div class="split-stat-key has-control-tooltip"><span class="split-stat-icon">${icon}</span><b>${escapeHtml(formatEngagementCount(value))}</b><span class="sr-only">${label}</span><span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tip)}</span></div>`;
   if (!position) {
     return `
     <div class="split-stat is-unranked" data-split-metric="${metric}">
-      <div class="split-stat-key"><span class="split-stat-icon">${icon}</span><b>${escapeHtml(formatEngagementCount(value))}</b><span class="sr-only">${label}</span></div>
+      ${keyMarkup}
       <div class="split-stat-bar"></div>
       <div class="split-stat-rank">Unranked<small>${total ? `of ${total}` : "no activity yet"}</small></div>
     </div>`;
@@ -1652,20 +1785,39 @@ function splitStatRow(metric, label, icon, rank, value) {
   const top = Math.max(1, Math.round((position / total) * 100));
   return `
     <div class="split-stat" data-split-metric="${metric}">
-      <div class="split-stat-key"><span class="split-stat-icon">${icon}</span><b>${escapeHtml(formatEngagementCount(value))}</b><span class="sr-only">${label}</span></div>
-      <div class="split-stat-bar"><i style="width:${percent}%"></i><em style="left:${percent}%">top ${top}%</em></div>
+      ${keyMarkup}
+      <div class="split-stat-bar"><i style="width:${percent}%"></i><em style="left:${percent}%;transform:translateX(-${percent}%)">top ${top}%</em></div>
       <div class="split-stat-rank">#${position}<small>of ${total}</small></div>
     </div>`;
 }
 
-function renderSplitView(pagePlugins, totalCount = pagePlugins.length) {
+function syncSplitTopRank() {
+  if (!splitTopRank) return;
+  splitTopRank.hidden = !splitView() || !state.engagementEnabled || state.source !== "community";
+  splitTopRank.setAttribute("aria-pressed", String(state.sort === "rank"));
+}
+
+function renderSplitView(pagePlugins, totalCount = pagePlugins.length, pageState = null) {
   const ranks = catalogRanks();
   if (!pagePlugins.some((plugin) => plugin.id === state.selected)) state.selected = pagePlugins[0]?.id || "";
   splitGrid.innerHTML = pagePlugins.map((plugin) => splitTile(plugin, state.engagementLoaded ? ranks.get(plugin.id) : null)).join("");
   splitGrid.classList.toggle("is-full", pagePlugins.length >= pageSize());
-  splitPanelCount.textContent = `${pagePlugins.length} of ${totalCount}`;
-  splitTopRank.hidden = !state.engagementEnabled;
-  splitTopRank.setAttribute("aria-pressed", String(state.sort === "rank"));
+  const rangeStart = pagePlugins.length ? (pageState?.start ?? 0) + 1 : 0;
+  const rangeEnd = pagePlugins.length ? rangeStart + pagePlugins.length - 1 : 0;
+  splitPanelCount.textContent = !pagePlugins.length
+    ? `0 of ${totalCount}`
+    : rangeStart === rangeEnd
+      ? `${rangeStart} of ${totalCount}`
+      : `${rangeStart}–${rangeEnd} of ${totalCount}`;
+  syncSplitTopRank();
+  if (splitClearFilters) {
+    const hasActiveFilter = state.category !== "all"
+      || (state.source === "community" && state.compat === "ready")
+      || state.terms.length > 0
+      || Boolean(state.query.trim())
+      || verificationFilters.has(state.sort);
+    splitClearFilters.hidden = !hasActiveFilter;
+  }
   const tiles = [...splitGrid.querySelectorAll("[data-split-plugin]")];
   const selectTile = (tile, { focus = false, force = false } = {}) => {
     tiles.forEach((other) => {
@@ -1778,7 +1930,8 @@ function refreshCardRanks(root = document) {
   root.querySelectorAll("[data-card-rank]").forEach((element) => {
     const plugin = state.plugins.find((candidate) => candidate.id === element.dataset.cardRank);
     const label = plugin ? cardRankLabel(plugin) : "";
-    element.textContent = label;
+    const valueNode = element.querySelector("[data-card-rank-value]") || element;
+    valueNode.textContent = label;
     element.hidden = !label;
   });
 }
@@ -1802,8 +1955,9 @@ function renderSplitSelection() {
     splitStatsBody.innerHTML = "";
     return;
   }
-  splitCard.innerHTML = pluginCard(plugin, { showNew: true });
+  splitCard.innerHTML = pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) });
   bindCardActions(splitCard);
+  setupPreviewFlip(splitCard);
   renderSplitStats(plugin);
 }
 
@@ -1823,6 +1977,7 @@ function renderSplitStats(plugin) {
       ["views", "views", '<span class="engagement-glyph" aria-hidden="true">\uf441</span>'],
       ["stars", "repository stars", '<svg class="social-glyph star-glyph" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 .5 8.9 4.6l4.6.6-3.35 3.15L11 13 7 10.75 3 13l.85-4.65L.5 5.2l4.6-.6Z"/></svg>'],
       ].map(([metric, label, icon]) => splitStatRow(metric, label, icon, rank, metric === "stars" ? plugin.stars || 0 : stats[metric])).join("");
+  setupControlTooltips(splitStatsBody);
 }
 
 function setCatalogView(view) {
@@ -1835,6 +1990,7 @@ function setCatalogView(view) {
   document.body.classList.toggle("catalog-discover-view", discoverView());
   if (splitView()) splitFilters.append(categoriesRoot);
   else categoryBar.insertBefore(categoriesRoot, clearFilters);
+  syncSplitTopRank();
 }
 
 function placeViewDock() {
@@ -1982,18 +2138,101 @@ function openDiscoverLightbox(src, alt) {
   discoverLightbox.showModal();
 }
 
+function activeNaturalLanguagePhrase() {
+  const draftTerms = parseSearchDraft(state.query);
+  const allTerms = [...state.terms, ...draftTerms];
+  const rawPhrase = allTerms
+    .filter((term) => term.type === "text" || term.type === "fulltext")
+    .map((term) => term.value)
+    .filter(Boolean)
+    .join(" ");
+  const constraintTerms = allTerms.filter((term) => term.type !== "text" && term.type !== "fulltext");
+  return { rawPhrase, constraintTerms };
+}
+
+function smartIntentMatches({ limit = 12, allowShort = false } = {}) {
+  if (state.source !== "community") return [];
+  const { rawPhrase, constraintTerms } = activeNaturalLanguagePhrase();
+  if (!rawPhrase.trim()) return [];
+  if (!allowShort && !isNaturalLanguageQuery(rawPhrase)) return [];
+  const allowedIds = new Set(
+    searchScopePlugins()
+      .filter((plugin) => (
+        !constraintTerms.length
+        || matchesSearchSelection(pluginSearchContext(plugin), { terms: constraintTerms, draftTerms: [] })
+      ))
+      .map((plugin) => plugin.id),
+  );
+  if (!allowedIds.size) return [];
+  return rankPluginsByIntent(rawPhrase, getIntentIndex(), {
+    compatOnly: state.compat === "ready",
+    filter: (plugin) => allowedIds.has(plugin.id),
+    limit,
+  });
+}
+
+function availableDiscoverSortOptions() {
+  return discoverSortOptions.filter(([value]) => (
+    !engagementSorts.has(value) || state.engagementEnabled
+  ));
+}
+
+function renderDiscoverSortOptions() {
+  if (!discoverSortSelect) return;
+  const options = availableDiscoverSortOptions();
+  const key = options.map(([value]) => value).join(",");
+  if (discoverSortSelect.dataset.optionsKey !== key) {
+    discoverSortSelect.dataset.optionsKey = key;
+    discoverSortSelect.innerHTML = options
+      .map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`)
+      .join("");
+  }
+  if (!options.some(([value]) => value === state.discoverSort)) {
+    state.discoverSort = "default";
+  }
+  discoverSortSelect.value = state.discoverSort;
+}
+
+function sortDiscoverCandidates(candidates, sortKey) {
+  if (sortKey === "stars") {
+    return candidates.sort((a, b) => (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name || "", b.name || ""));
+  }
+  if (sortKey === "newest") {
+    return candidates.sort((a, b) => listingTime(b) - listingTime(a) || (b.stars || 0) - (a.stars || 0));
+  }
+  if (sortKey === "views" || sortKey === "copies" || sortKey === "hearts") {
+    return candidates.sort((a, b) => comparePluginEngagement(a, b, state.engagement, sortKey));
+  }
+  if (sortKey === "rank") {
+    const ranks = state.engagementEnabled ? catalogRanks() : new Map();
+    return candidates.sort((a, b) => (
+      (ranks.get(a.id)?.overall || Infinity) - (ranks.get(b.id)?.overall || Infinity)
+      || (b.stars || 0) - (a.stars || 0)
+      || textCollator.compare(a.name || "", b.name || "")
+    ));
+  }
+  return candidates;
+}
+
 function discoverPool() {
   const savedKey = state.discoverSavedOnly ? [...state.savedPlugins].sort().join(",") : "";
   const query = state.discoverQuery.trim();
   const key = JSON.stringify([
-    state.plugins.length, state.discoverTopic, query, state.discoverCompatOnly, state.discoverSavedOnly, savedKey, state.discoverSeed, engagementVersion,
+    state.plugins.length, state.discoverTopic, query, state.discoverSort,
+    state.discoverCompatOnly, state.discoverSavedOnly, savedKey, state.discoverSeed, engagementVersion,
   ]);
   if (discoverPoolCache.key === key) return discoverPoolCache.value;
   discoverMatchMap = new Map();
   if (state.discoverSavedOnly) {
     const saved = state.plugins.filter((plugin) => state.savedPlugins.has(plugin.id));
-    discoverPoolCache = { key, value: saved };
-    return saved;
+    const value = {
+      plugins: saved,
+      totalInTopic: saved.length,
+      note: `Saved locally · ${saved.length} plugin${saved.length === 1 ? "" : "s"}`,
+      isCuratedGems: false,
+    };
+    discoverPoolCache = { key, value };
+    return value;
   }
   if (query) {
     const ranked = rankPluginsByIntent(query, getIntentIndex(), {
@@ -2002,8 +2241,16 @@ function discoverPool() {
     });
     for (const item of ranked) discoverMatchMap.set(item.plugin.id, item.matched);
     const list = ranked.map((item) => item.plugin);
-    discoverPoolCache = { key, value: list };
-    return list;
+    const value = {
+      plugins: list,
+      totalInTopic: list.length,
+      note: list.length
+        ? `Smart match · ${list.length} closest (up to 60${state.discoverCompatOnly ? ", compatible only" : ""})`
+        : "Smart match · 0 results",
+      isCuratedGems: false,
+    };
+    discoverPoolCache = { key, value };
+    return value;
   }
   const topic = discoverTopics.find((item) => item.id === state.discoverTopic) || discoverTopics[0];
   let candidates = state.plugins.filter((plugin) => (
@@ -2012,17 +2259,54 @@ function discoverPool() {
     && topic.matches(plugin)
     && (!state.discoverCompatOnly || plugin.omarchyCompat?.status === "ready")
   ));
-  if (state.discoverSeed) {
+  const totalInTopic = candidates.length;
+  const sortLabel = availableDiscoverSortOptions().find(([value]) => value === state.discoverSort)?.[1] || "Default";
+  let note = "";
+  let isCuratedGems = false;
+
+  if (topic.mode === "gems") {
+    if (state.engagementEnabled && state.engagementLoaded) {
+      const gems = selectHiddenGems(candidates, state.engagement, { limit: 60 });
+      isCuratedGems = gems.length > 0;
+      candidates = isCuratedGems ? gems : [...candidates].sort((a, b) => comparePluginInstallRate(a, b, state.engagement));
+      if (isCuratedGems) {
+        if (state.discoverSeed) {
+          candidates.sort((a, b) => discoverHash(a.id, state.discoverSeed) - discoverHash(b.id, state.discoverSeed));
+          note = `Shuffled · ${candidates.length} curated Hidden Gems (of ${totalInTopic})`;
+        } else if (state.discoverSort !== "default") {
+          sortDiscoverCandidates(candidates, state.discoverSort);
+          note = `${candidates.length} curated Hidden Gems (of ${totalInTopic}) · ${sortLabel}`;
+        } else {
+          note = `Curated ${candidates.length} of ${totalInTopic} · high install rate, fewer views (up to 60)`;
+        }
+      } else if (state.discoverSeed) {
+        candidates.sort((a, b) => discoverHash(a.id, state.discoverSeed) - discoverHash(b.id, state.discoverSeed));
+        note = `Shuffled · all ${candidates.length} plugins (no Hidden Gems matched criteria)`;
+      } else if (state.discoverSort !== "default") {
+        sortDiscoverCandidates(candidates, state.discoverSort);
+        note = `All ${candidates.length} plugins · ${sortLabel} (no Hidden Gems matched criteria)`;
+      } else {
+        note = `All ${candidates.length} plugins · sorted by install rate (no Hidden Gems matched criteria)`;
+      }
+    } else {
+      if (state.discoverSeed) {
+        candidates.sort((a, b) => discoverHash(a.id, state.discoverSeed) - discoverHash(b.id, state.discoverSeed));
+        note = `Shuffled · all ${candidates.length} plugins (engagement stats unavailable)`;
+      } else if (state.discoverSort !== "default") {
+        sortDiscoverCandidates(candidates, state.discoverSort);
+        note = `All ${candidates.length} plugins · ${sortLabel} (engagement stats unavailable)`;
+      } else {
+        candidates.sort((a, b) => (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name || "", b.name || ""));
+        note = `All ${candidates.length} plugins · sorted by stars (engagement stats unavailable)`;
+      }
+    }
+  } else if (state.discoverSeed) {
     const seed = state.discoverSeed;
-    candidates.sort((a, b) => {
-      const tierA = (a.previewImage || a.previewThumbnail) ? 0 : 1;
-      const tierB = (b.previewImage || b.previewThumbnail) ? 0 : 1;
-      if (tierA !== tierB) return tierA - tierB;
-      return discoverHash(a.id, seed) - discoverHash(b.id, seed);
-    });
-  } else if (topic.mode === "gems" && state.engagementEnabled && state.engagementLoaded) {
-    const gems = selectHiddenGems(candidates, state.engagement, { limit: 60 });
-    candidates = gems.length ? gems : candidates.sort((a, b) => comparePluginInstallRate(a, b, state.engagement));
+    candidates.sort((a, b) => discoverHash(a.id, seed) - discoverHash(b.id, seed));
+    note = `Shuffled · all ${candidates.length} ${state.discoverCompatOnly ? "compatible " : ""}plugins in ${topic.label}`;
+  } else if (state.discoverSort !== "default") {
+    sortDiscoverCandidates(candidates, state.discoverSort);
+    note = `All ${candidates.length} ${state.discoverCompatOnly ? "compatible " : ""}plugins · ${sortLabel}`;
   } else if (topic.mode === "fresh") {
     candidates.sort((a, b) => {
       const tierA = (a.previewImage || a.previewThumbnail) ? 0 : 1;
@@ -2030,6 +2314,7 @@ function discoverPool() {
       if (tierA !== tierB) return tierA - tierB;
       return listingTime(b) - listingTime(a) || (b.stars || 0) - (a.stars || 0);
     });
+    note = `All ${candidates.length} ${state.discoverCompatOnly ? "compatible " : ""}plugins · newest first (previews first)`;
   } else {
     const ranks = state.engagementEnabled ? catalogRanks() : new Map();
     candidates.sort((a, b) => {
@@ -2041,9 +2326,11 @@ function discoverPool() {
       if (rankA !== rankB) return rankA - rankB;
       return (b.stars || 0) - (a.stars || 0) || textCollator.compare(a.name || "", b.name || "");
     });
+    note = `All ${candidates.length} ${state.discoverCompatOnly ? "compatible " : ""}plugins · ranked (previews first)`;
   }
-  discoverPoolCache = { key, value: candidates };
-  return candidates;
+  const value = { plugins: candidates, totalInTopic, note, isCuratedGems };
+  discoverPoolCache = { key, value };
+  return value;
 }
 
 function toggleSavedPlugin(pluginId) {
@@ -2064,7 +2351,7 @@ function toggleSavedPlugin(pluginId) {
   return saved;
 }
 
-function renderDiscoverView({ focusTarget = "" } = {}) {
+function renderDiscoverView({ focusTarget = "", resolvedPool = null } = {}) {
   if (!discoverRoot || !discoverStage || !discoverTopicsRoot) return;
   const activeBefore = document.activeElement;
   const hadSaveFocus = Boolean(activeBefore?.matches?.("[data-discover-save]"));
@@ -2076,7 +2363,7 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
   if (discoverAskClear) discoverAskClear.hidden = !state.discoverQuery.trim();
   if (discoverTopicsRoot.children.length !== discoverTopics.length) {
     discoverTopicsRoot.innerHTML = discoverTopics.map((topic) => (
-      `<button class="discover-topic" type="button" data-discover-topic="${escapeHtml(topic.id)}" aria-pressed="false">${escapeHtml(topic.label)}</button>`
+      `<button class="discover-topic has-control-tooltip" type="button" data-discover-topic="${escapeHtml(topic.id)}" aria-pressed="false"><span>${escapeHtml(topic.label)}</span><span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(topic.tooltip)}</span></button>`
     )).join("");
   }
   discoverTopicsRoot.querySelectorAll("[data-discover-topic]").forEach((button) => {
@@ -2084,27 +2371,82 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+  renderDiscoverSortOptions();
+  const resolved = resolvedPool || discoverPool();
+  const pool = resolved.plugins;
+  if (discoverSortSelect) {
+    const sortDisabled = state.discoverSavedOnly || hasAskQuery;
+    discoverSortSelect.disabled = sortDisabled;
+    const sortWrap = discoverSortSelect.closest(".discover-sort-control");
+    sortWrap?.classList.toggle("is-disabled", sortDisabled);
+    const sortTip = sortWrap?.querySelector("[data-discover-sort-tooltip]");
+    if (sortTip) {
+      const inCuratedGems = Boolean(resolved.isCuratedGems);
+      sortTip.textContent = state.discoverSavedOnly
+        ? "Sort is unavailable in Saved view"
+        : hasAskQuery
+          ? "Smart match ranks results by relevance"
+          : inCuratedGems
+            ? (state.discoverSort === "default"
+              ? "Reorder the curated Hidden Gems (choose Stars, Copies, or Newest)"
+              : "Curated Hidden Gems sorted by your selected metric")
+            : state.discoverSort === "default"
+              ? "Sort all matching plugins (choose Stars, Copies, or Newest to disable previews-first ordering)"
+              : "Sorted strictly by your selected metric across all matching plugins";
+    }
+  }
   if (discoverCompatBtn) {
+    const communityAll = state.plugins.filter((plugin) => (
+      (plugin.sourceType || "community") === "community" && !plugin.placeholder
+    ));
+    const readyCount = communityAll.filter((plugin) => plugin.omarchyCompat?.status === "ready").length;
     discoverCompatBtn.classList.toggle("active", state.discoverCompatOnly && !state.discoverSavedOnly);
     discoverCompatBtn.setAttribute("aria-pressed", String(state.discoverCompatOnly && !state.discoverSavedOnly));
     discoverCompatBtn.hidden = false;
-    discoverCompatBtn.disabled = state.discoverSavedOnly;
+    if (state.discoverSavedOnly) discoverCompatBtn.setAttribute("aria-disabled", "true");
+    else discoverCompatBtn.removeAttribute("aria-disabled");
+    const compatTip = discoverCompatBtn.querySelector("[data-discover-compat-tooltip]");
+    if (compatTip) {
+      compatTip.textContent = state.discoverSavedOnly
+        ? "Saved view shows all your saved plugins"
+        : `Show only Omarchy 4.5 / 4.6+ compatible plugins (${readyCount} of ${communityAll.length})`;
+    }
   }
   if (discoverSavedTab && discoverSavedCount) {
     const savedTotal = state.savedPlugins.size;
     discoverSavedTab.hidden = false;
-    discoverSavedTab.disabled = savedTotal === 0 && !state.discoverSavedOnly;
+    if (savedTotal === 0 && !state.discoverSavedOnly) discoverSavedTab.setAttribute("aria-disabled", "true");
+    else discoverSavedTab.removeAttribute("aria-disabled");
     discoverSavedTab.classList.toggle("active", state.discoverSavedOnly);
     discoverSavedTab.setAttribute("aria-pressed", String(state.discoverSavedOnly));
     discoverSavedCount.textContent = String(savedTotal);
     if (discoverSavedClear) discoverSavedClear.hidden = savedTotal === 0;
   }
+  setupControlTooltips(discoverRoot);
+
+  const shuffleUnavailable = pool.length <= 1 || state.discoverSavedOnly || hasAskQuery;
   if (discoverShuffle) {
-    discoverShuffle.classList.toggle("active", Boolean(state.discoverSeed) && !state.discoverSavedOnly && !hasAskQuery);
+    discoverShuffle.classList.toggle("active", Boolean(state.discoverSeed) && !shuffleUnavailable);
+    discoverShuffle.setAttribute("aria-pressed", String(Boolean(state.discoverSeed) && !shuffleUnavailable));
     discoverShuffle.hidden = false;
-    discoverShuffle.disabled = state.discoverSavedOnly || hasAskQuery;
+    if (shuffleUnavailable) discoverShuffle.setAttribute("aria-disabled", "true");
+    else discoverShuffle.removeAttribute("aria-disabled");
+    const shuffleTip = discoverShuffle.querySelector("[data-discover-shuffle-tooltip]");
+    if (shuffleTip) {
+      shuffleTip.textContent = state.discoverSavedOnly
+        ? "Shuffle is unavailable in Saved view"
+        : hasAskQuery
+          ? "Shuffle is unavailable while Smart match ranks by relevance"
+          : pool.length <= 1
+            ? "Need at least 2 plugins to shuffle"
+            : state.discoverSeed
+              ? "Shuffled — click again for a new order, or pick a topic/sort to restore order"
+              : "Randomize the order of this topic (press R)";
+    }
   }
-  const pool = discoverPool();
+  if (discoverPoolNote) {
+    discoverPoolNote.textContent = resolved.note;
+  }
   if (discoverAskExamples) {
     if (hasAskQuery) {
       const refinements = buildDiscoverRefinements(state.discoverQuery, pool);
@@ -2131,7 +2473,7 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
         ? "No close matches for that description"
         : "No plugins match this topic";
     const emptyHint = state.discoverSavedOnly
-      ? "Use Save while browsing to collect plugins you want to try."
+      ? "Use + Save while browsing to collect plugins you want to compare."
       : hasAskQuery && state.discoverCompatOnly
         ? "Try disabling “Compatible” — some matching plugins may just need a quick Qt 6.12 update."
         : "Try simpler keywords or pick one of the topics above.";
@@ -2139,7 +2481,6 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
     discoverStrip.innerHTML = "";
     discoverPrev.disabled = true;
     discoverNext.disabled = true;
-    if (discoverShuffle) discoverShuffle.disabled = true;
     return;
   }
   const total = pool.length;
@@ -2148,7 +2489,6 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
   discoverCounter.textContent = `${state.discoverIndex + 1} / ${total}`;
   discoverPrev.disabled = total <= 1;
   discoverNext.disabled = total <= 1;
-  if (discoverShuffle) discoverShuffle.disabled = total <= 1 || state.discoverSavedOnly || hasAskQuery;
 
   // Preload next 2 images for instant flicker-free browsing
   if (total > 1) preloadDiscoverImage(pool[(state.discoverIndex + 1) % total]);
@@ -2164,11 +2504,7 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
     : `<a class="discover-media" href="${escapeHtml(detailHref)}" aria-label="${escapeHtml(`Open ${plugin.name} details`)}">
          <span class="discover-stage-mark" aria-hidden="true">${escapeHtml(plugin.initials || plugin.name?.slice(0, 2) || "OP")}</span>
        </a>`;
-  const activityState = isRecentlyUpdated(plugin)
-    ? '<span class="card-activity-state is-updated">Updated</span>'
-    : isRecentlyAdded(plugin)
-      ? '<span class="card-activity-state is-new">New</span>'
-      : "";
+  const activityState = activityBadge(plugin, { show: true });
   const compatState = compatBadge(plugin);
   const verificationState = verificationBadge(plugin);
   const cardStates = activityState || compatState || verificationState
@@ -2182,11 +2518,16 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
   const isSaved = state.savedPlugins.has(plugin.id);
   const tags = (plugin.tags || []).slice(0, 5).map((tag) => {
     const label = displayTaxonomyTag(tag);
-    return `<a class="discover-tag" href="index.html?${escapeHtml(new URLSearchParams({ tag }).toString())}#catalog">${escapeHtml(label)}</a>`;
+    const tip = taxonomyTagTooltip(tag);
+    return `<a class="discover-tag has-control-tooltip" href="index.html?${escapeHtml(new URLSearchParams({ tag }).toString())}#catalog" aria-label="${escapeHtml(`Browse ${label} plugins. ${tip}`)}">${escapeHtml(label)}<span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(tip)}</span></a>`;
   }).join("");
+  const unavailableLabel = plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual";
+  const unavailableTip = plugin.upstreamCheckStatus === "failed"
+    ? "Automatic install unavailable — latest upstream check failed"
+    : "Manual setup required — open plugin for instructions";
   const copyAction = plugin.installAvailable && plugin.installCommand
     ? `<button class="button market-secondary discover-copy-btn" type="button" data-discover-copy="${escapeHtml(plugin.id)}" data-copy-command="${escapeHtml(plugin.installCommand)}" data-plugin-id="${escapeHtml(plugin.id)}"><span data-copy-label>Copy install</span></button>`
-    : `<span class="discover-manual-chip">${escapeHtml(plugin.upstreamCheckStatus === "failed" ? "Unavailable" : "Manual")}</span>`;
+    : `<span class="discover-manual-chip has-control-tooltip">${escapeHtml(unavailableLabel)}<span class="control-tooltip" role="tooltip" aria-hidden="true">${escapeHtml(unavailableTip)}</span></span>`;
   const sourceUrl = plugin.sourceUrl || plugin.repo || "";
   const safeSourceUrl = /^https?:\/\//i.test(sourceUrl) ? sourceUrl : "";
   const xShareUrl = pluginShareIntentUrl(plugin);
@@ -2200,6 +2541,10 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
     ? `<div class="discover-match-reason"><span>Matches</span>${matchedTerms.map((term) => `<code>${escapeHtml(term)}</code>`).join("")}</div>`
     : "";
   const ageMeta = listingAgeLabel(plugin);
+  const publisher = publisherLogin(plugin);
+  const discoverAuthor = publisher && !plugin.builtIn
+    ? `<span class="plugin-author">by <button type="button" data-author="${escapeHtml(publisher)}" aria-label="Show all plugins by @${escapeHtml(publisher)}">@${escapeHtml(publisher)}</button></span>`
+    : escapeHtml(plugin.author ? `by ${plugin.author}` : "");
 
   discoverStage.innerHTML = `
     <article class="discover-card" data-card-plugin="${escapeHtml(plugin.id)}" style="--card-accent:${accentColor(plugin.accent)}">
@@ -2210,7 +2555,7 @@ function renderDiscoverView({ focusTarget = "" } = {}) {
           ${socialCluster}
         </div>
         <h3 class="discover-title"><a href="${escapeHtml(detailHref)}">${escapeHtml(plugin.name)}</a></h3>
-        <p class="discover-author">${escapeHtml(plugin.author ? `by @${plugin.author}` : "")}${plugin.kind ? ` · ${escapeHtml(plugin.kind)}` : ""}${ageMeta ? ` · ${escapeHtml(ageMeta)}` : ""}</p>
+        <p class="discover-author">${discoverAuthor}${plugin.kind ? ` · ${escapeHtml(plugin.kind)}` : ""}${ageMeta ? ` · ${escapeHtml(ageMeta)}` : ""}</p>
         ${matchReason}
         <p class="discover-desc">${escapeHtml(plugin.description || "")}</p>
         ${cardStates}
@@ -2351,9 +2696,21 @@ function render({
     showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
     catalogTitle.textContent = "discover plugins";
-    const pool = discoverPool();
-    count.textContent = String(pool.length);
-    countLabel.textContent = state.discoverCompatOnly ? "compatible plugins to explore" : "community plugins to explore";
+    const resolvedPool = discoverPool();
+    const pool = resolvedPool.plugins;
+    const isCuratedSubset = Boolean(resolvedPool.isCuratedGems);
+    count.textContent = isCuratedSubset && pool.length < resolvedPool.totalInTopic
+      ? `${pool.length} of ${resolvedPool.totalInTopic}`
+      : String(pool.length);
+    countLabel.textContent = state.discoverSavedOnly
+      ? `saved plugin${pool.length === 1 ? "" : "s"}`
+      : state.discoverQuery.trim()
+        ? `smart match${pool.length === 1 ? "" : "es"}`
+        : isCuratedSubset
+          ? "hidden gems"
+          : state.discoverCompatOnly
+            ? "compatible plugins to explore"
+            : "community plugins to explore";
     pluginAuthors.hidden = true;
     grid.hidden = true;
     splitRoot.hidden = true;
@@ -2361,7 +2718,7 @@ function render({
     if (intentFallback) intentFallback.hidden = true;
     if (discoverRoot) {
       discoverRoot.hidden = false;
-      renderDiscoverView();
+      renderDiscoverView({ resolvedPool });
     }
     renderPagination(0, pageState);
     placeViewDock();
@@ -2376,7 +2733,7 @@ function render({
     showAllRendered = 0;
     showAllQueryKey = "";
     if (loadSentinel) loadSentinel.hidden = true;
-    renderSplitView(pagePlugins, visible.length);
+    renderSplitView(pagePlugins, visible.length, pageState);
   } else if (state.showAll) {
     const nextKey = showAllStateKey();
     const keepRange = (preserveShowAllRange || showAllQueryKey === nextKey) && showAllRendered > 0;
@@ -2410,40 +2767,16 @@ function render({
   splitRoot.hidden = visible.length === 0 || !splitView();
   let showingIntentFallback = false;
   if (visible.length === 0 && state.source === "community" && intentFallback && intentFallbackGrid) {
-    const draftTerms = parseSearchDraft(state.query);
-    const allTerms = [...state.terms, ...draftTerms];
-    const rawPhrase = allTerms
-      .filter((term) => term.type === "text" || term.type === "fulltext")
-      .map((term) => term.value)
-      .filter(Boolean)
-      .join(" ");
-    const constraintTerms = allTerms.filter((term) => term.type !== "text" && term.type !== "fulltext");
-    if (isNaturalLanguageQuery(rawPhrase)) {
-      const allowedIds = new Set(
-        searchScopePlugins()
-          .filter((plugin) => (
-            !constraintTerms.length
-            || matchesSearchSelection(pluginSearchContext(plugin), { terms: constraintTerms, draftTerms: [] })
-          ))
-          .map((plugin) => plugin.id),
-      );
-      const smartMatches = allowedIds.size
-        ? rankPluginsByIntent(rawPhrase, getIntentIndex(), {
-            compatOnly: state.compat === "ready",
-            filter: (plugin) => allowedIds.has(plugin.id),
-            limit: 12,
-          })
-        : [];
-      if (smartMatches.length) {
-        showingIntentFallback = true;
-        intentFallback.hidden = false;
-        intentFallbackSummary.textContent = `No exact phrase match — showing ${smartMatches.length} closest plugins for your description.`;
-        intentFallbackGrid.innerHTML = smartMatches
-          .map(({ plugin }) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
-          .join("");
-        bindCardActions(intentFallbackGrid);
-        setupPreviewFlip(intentFallbackGrid);
-      }
+    const smartMatches = smartIntentMatches({ limit: 12 });
+    if (smartMatches.length) {
+      showingIntentFallback = true;
+      intentFallback.hidden = false;
+      intentFallbackSummary.textContent = `No exact phrase match — showing ${smartMatches.length} closest plugins for your description.`;
+      intentFallbackGrid.innerHTML = smartMatches
+        .map(({ plugin }) => pluginCard(plugin, { showNew: true, previewBack: cardPreviewBack(plugin) }))
+        .join("");
+      bindCardActions(intentFallbackGrid);
+      setupPreviewFlip(intentFallbackGrid);
     }
   }
   if (intentFallback && !showingIntentFallback) {
@@ -3094,7 +3427,8 @@ function setupHeroWordmark() {
   };
 
   const resize = () => {
-    const density = Math.min(window.devicePixelRatio || 1, 2);
+    // Keep the backing store at an integer multiple so adjacent cells never develop subpixel seams on fractional DPR/zoom.
+    const density = Math.min(Math.max(1, Math.ceil(window.devicePixelRatio || 1)), 2);
     canvas.width = logicalWidth * density;
     canvas.height = logicalHeight * density;
     context.setTransform(density, 0, 0, density, 0, 0);
@@ -3593,6 +3927,14 @@ async function init() {
       state.discoverSavedOnly = false;
       state.discoverQuery = "";
       state.discoverTopic = btn.dataset.discoverTopic;
+      if (state.discoverTopic === "fresh") state.discoverSort = "default";
+      state.discoverSeed = 0;
+      state.discoverIndex = 0;
+      render();
+    });
+    discoverSortSelect?.addEventListener("change", () => {
+      state.discoverSavedOnly = false;
+      state.discoverSort = discoverSortSelect.value || "default";
       state.discoverSeed = 0;
       state.discoverIndex = 0;
       render();
@@ -3618,7 +3960,6 @@ async function init() {
       if (exampleBtn) {
         state.discoverSavedOnly = false;
         state.discoverQuery = exampleBtn.dataset.discoverExample || "";
-        state.discoverCompatOnly = false;
         state.discoverSeed = 0;
         state.discoverIndex = 0;
         render();
@@ -3657,11 +3998,13 @@ async function init() {
       render({ announce: true });
     });
     discoverCompatBtn?.addEventListener("click", () => {
+      if (discoverCompatBtn.getAttribute("aria-disabled") === "true") return;
       state.discoverCompatOnly = !state.discoverCompatOnly;
       state.discoverIndex = 0;
       render();
     });
     discoverSavedTab?.addEventListener("click", () => {
+      if (discoverSavedTab.getAttribute("aria-disabled") === "true") return;
       state.discoverSavedOnly = !state.discoverSavedOnly;
       state.discoverIndex = 0;
       render();
@@ -3675,6 +4018,7 @@ async function init() {
       renderDiscoverView();
     });
     discoverShuffle?.addEventListener("click", () => {
+      if (discoverShuffle.getAttribute("aria-disabled") === "true") return;
       state.discoverSavedOnly = false;
       const nextSeed = ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
       state.discoverSeed = nextSeed === state.discoverSeed ? nextSeed + 1 : nextSeed;
@@ -3720,6 +4064,7 @@ async function init() {
       renderSortOptions();
       render({ announce: true });
     });
+    setupControlTooltips(splitTopRank.parentElement);
     const jumpToPage = () => {
       const requested = Number.parseInt(splitPageInput.value, 10);
       const totalPages = Number(splitPageInput.max) || 1;
@@ -3790,6 +4135,7 @@ async function init() {
     renderRecentlyAdded();
     document.querySelector("#gems-sort-link")?.addEventListener("click", (event) => {
       event.preventDefault();
+      if (discoverView()) setCatalogView("cards");
       state.sort = "installRate";
       state.page = 1;
       renderSortOptions();
@@ -3838,6 +4184,7 @@ async function init() {
         });
         refreshCardRanks();
         if (splitView() && !engagementSorts.has(state.sort)) render({ historyMode: "none" });
+        else if (discoverView() && !engagementSorts.has(state.sort)) render({ historyMode: "none" });
         if (engagementSorts.has(state.sort)) {
           const focusToken = pluginCardFocusToken();
           render();
@@ -3851,6 +4198,7 @@ async function init() {
         state.engagementEnabled = false;
         hidePendingEngagement(document);
         if (splitView()) render({ historyMode: "none" });
+        else if (discoverView()) render({ historyMode: "none" });
         const previousSort = state.sort;
         const previousLabel = sortOptions[state.source]
           .find(([value]) => value === previousSort)?.[1] || previousSort;
@@ -3944,9 +4292,10 @@ async function init() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if ((event.key === "/" || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")) && document.activeElement !== search) {
+    const activeSearch = discoverView() && discoverAskInput ? discoverAskInput : search;
+    if ((event.key === "/" || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")) && document.activeElement !== activeSearch) {
       event.preventDefault();
-      search.focus();
+      activeSearch.focus();
     }
   });
 
@@ -4096,6 +4445,7 @@ async function init() {
   });
 
   document.querySelector("#clear-filters").addEventListener("click", resetFilters);
+  splitClearFilters?.addEventListener("click", resetFilters);
   document.querySelector("#empty-reset").addEventListener("click", resetFilters);
 }
 

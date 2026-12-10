@@ -85,11 +85,41 @@ const samplePlugins = [
   {
     id: "example.floating-workspace",
     name: "Floating Window Mode",
-    description: "Toggle a clean floating workspace per monitor from the Omarchy bar.",
+    description: "Instantly toggle a clean floating workspace per monitor from the Omarchy bar.",
     category: "Desktop",
     kind: "Bar widget",
     tags: ["bar", "workspaces"],
     stars: 5,
+    omarchyCompat: { status: "ready" },
+  },
+  {
+    id: "example.float-new-windows",
+    name: "Float New Windows",
+    description: "Bar toggle: float every newly opened window instead of tiling it.",
+    category: "Widgets",
+    kind: "Bar widget",
+    tags: ["bar", "hyprland"],
+    stars: 2,
+    omarchyCompat: { status: "ready" },
+  },
+  {
+    id: "example.theme-forge",
+    name: "Theme Forge",
+    description: "Design an Omarchy theme in a real tiled window as you go, with one click to restore your old theme.",
+    category: "Appearance",
+    kind: "Panel",
+    tags: ["bar", "theme"],
+    stars: 12,
+    omarchyCompat: { status: "ready" },
+  },
+  {
+    id: "example.sandbox-allow",
+    name: "Sandbox Enclave",
+    description: "MicroVM sandbox that allows agents to access chosen folders and answer network requests with one click.",
+    category: "Developer Tools",
+    kind: "Bar widget",
+    tags: ["bar", "ai"],
+    stars: 15,
     omarchyCompat: { status: "ready" },
   },
   {
@@ -152,6 +182,23 @@ test("intent search matches glassy bars, snow particles, floating workspaces, lo
     rankPluginsByIntent("Logitech G mouse keyboard and headset controls", index)[0]?.plugin.id,
     "example.logitech-manager",
   );
+});
+
+test("intent search matches one-click floating questions over unrelated allows/go/tiled descriptions", () => {
+  const results = rankPluginsByIntent(
+    "Hey, there is a plugin that allows me to go floating with just one click?",
+    index,
+  );
+  const topIds = results.slice(0, 2).map((item) => item.plugin.id);
+  assert.ok(topIds.includes("example.floating-workspace"), `expected floating-workspace in top 2, got ${topIds}`);
+  assert.ok(topIds.includes("example.float-new-windows"), `expected float-new-windows in top 2, got ${topIds}`);
+  assert.equal(results[0]?.plugin.id === "example.theme-forge", false);
+  assert.equal(results[0]?.plugin.id === "example.sandbox-allow", false);
+  const groups = parseIntentQuery(
+    "Hey, there is a plugin that allows me to go floating with just one click?",
+    index,
+  ).map((group) => group.root);
+  assert.deepEqual(groups, ["float", "click"]);
 });
 
 test("intent search respects compatOnly and ignores stopword-only input", () => {
