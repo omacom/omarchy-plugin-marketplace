@@ -4209,6 +4209,69 @@ test("catalog discovery ignores manifests added after listing approval", async (
   }
 });
 
+test("dual-kind bar and bar-widget plugins classify as Bar and match Bar taxonomy", async () => {
+  const dualBar = {
+    schemaVersion: 1,
+    id: "example.dual-bar",
+    name: "Dual Shell",
+    version: "1.0.0",
+    author: "Example",
+    description: "Custom bar replacement with a companion bar widget button.",
+    kinds: ["bar", "bar-widget"],
+    entryPoints: { bar: "Bar.qml", barWidget: "BarWidget.qml" },
+  };
+  const widgetOnly = {
+    schemaVersion: 1,
+    id: "example.widget-only",
+    name: "Widget Only",
+    version: "1.0.0",
+    author: "Example",
+    description: "Single widget in the Omarchy bar.",
+    kinds: ["bar-widget"],
+    entryPoints: { barWidget: "BarWidget.qml" },
+  };
+  const tree = [
+    { path: "dual/manifest.json", type: "blob", mode: "100644" },
+    { path: "dual/Bar.qml", type: "blob", mode: "100644" },
+    { path: "dual/BarWidget.qml", type: "blob", mode: "100644" },
+    { path: "widget/manifest.json", type: "blob", mode: "100644" },
+    { path: "widget/BarWidget.qml", type: "blob", mode: "100644" },
+  ];
+  const context = {
+    repository: { owner: "example", repository: "bar-suite", slug: "example/bar-suite" },
+    commitSha: "b".repeat(40),
+    tree,
+    treeByPath: new Map(tree.map((entry) => [entry.path, entry])),
+    metadata: {},
+  };
+  const source = {
+    repo: "https://github.com/example/bar-suite",
+    addedAt: "2026-07-28",
+    listedAt: "2026-07-28T12:00:00.000Z",
+    plugins: {
+      "example.dual-bar": {},
+      "example.widget-only": {},
+    },
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => new Response(
+    JSON.stringify(String(url).includes("/widget/") ? widgetOnly : dualBar),
+    { status: 200 },
+  );
+  try {
+    const result = await discoveredPlugins(source, context, null);
+    const byId = new Map(result.map((plugin) => [plugin.id, plugin]));
+    assert.equal(byId.get("example.dual-bar").kind, "Bar");
+    assert.equal(byId.get("example.dual-bar").category, "Desktop");
+    assert.equal(matchesBarTaxonomy(byId.get("example.dual-bar")), true);
+    assert.equal(byId.get("example.widget-only").kind, "Bar widget");
+    assert.equal(byId.get("example.widget-only").category, "Widgets");
+    assert.equal(matchesBarTaxonomy(byId.get("example.widget-only")), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("plugin manifests require stable marketplace identity fields", () => {
   const manifest = {
     schemaVersion: 1,
