@@ -374916,8 +374916,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-14",
       "listedAt": "2026-10-14T21:30:02.586Z",
-      "listingValidatedCommit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
-      "listingValidatedAt": "2026-12-12T03:13:50.181Z",
+      "listingValidatedCommit": "c2553511027051700ff33d18aca3b34d44b0afc3",
+      "listingValidatedAt": "2026-12-12T20:27:35.043Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -374926,8 +374926,8 @@
         "pluginIds": [
           "slovn.activity-lite"
         ],
-        "commit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
-        "checkedAt": "2026-12-12T03:13:50.181Z",
+        "commit": "c2553511027051700ff33d18aca3b34d44b0afc3",
+        "checkedAt": "2026-12-12T20:27:35.043Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -375092,6 +375092,55 @@
             "reviewedAt": "2026-10-31T20:38:08.583Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
+          "validatedAt": "2026-12-12T03:13:50.181Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T20:27:35.043Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pavellizunov/omarchy-loadlet",
+            "pluginIds": [
+              "slovn.activity-lite"
+            ],
+            "commit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
+            "checkedAt": "2026-12-12T03:13:50.181Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management",
+              "sudoers-modification"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pavellizunov/omarchy-loadlet",
+            "pluginIds": [
+              "slovn.activity-lite"
+            ],
+            "commit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-12T03:13:50.181Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management",
+              "sudoers-modification"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-10T20:02:11.949Z",
+            "requestEventId": 39093679445,
+            "requestedAt": "2026-12-12T02:58:32Z",
+            "reviewedAt": "2026-12-12T03:13:50.181Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -375100,10 +375149,10 @@
         "pluginIds": [
           "slovn.activity-lite"
         ],
-        "commit": "a001caf8b17b951c983acdcef892d4e1903b9dda",
+        "commit": "c2553511027051700ff33d18aca3b34d44b0afc3",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-12T03:13:50.181Z",
+        "baselineCheckedAt": "2026-12-12T20:27:35.043Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -375112,10 +375161,10 @@
           "service-management",
           "sudoers-modification"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-10T20:02:11.949Z",
-        "requestEventId": 39093679445,
-        "requestedAt": "2026-12-12T02:58:32Z",
-        "reviewedAt": "2026-12-12T03:13:50.181Z",
+        "reviewedBaselineCheckedAt": "2026-12-12T19:57:33.729Z",
+        "requestEventId": 39148064073,
+        "requestedAt": "2026-12-12T20:26:58Z",
+        "reviewedAt": "2026-12-12T20:27:35.043Z",
         "reviewer": "HANCORE-linux"
       }
     },
