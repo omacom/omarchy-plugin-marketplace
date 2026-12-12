@@ -510829,6 +510829,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/santhoshdodo2721/OmaDialbox",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T05:52:59.433Z",
+      "listingValidatedCommit": "2cdd3959bae09675b7cfad9f3dd3a8c516a9fba7",
+      "listingValidatedAt": "2026-12-12T05:52:59.433Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "santhoshdodo2721/omadialbox",
+        "pluginIds": [
+          "santhoshdodo2721.omadialbox"
+        ],
+        "commit": "2cdd3959bae09675b7cfad9f3dd3a8c516a9fba7",
+        "checkedAt": "2026-12-12T05:52:59.240Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "santhoshdodo2721/omadialbox",
+        "pluginIds": [
+          "santhoshdodo2721.omadialbox"
+        ],
+        "commit": "2cdd3959bae09675b7cfad9f3dd3a8c516a9fba7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T05:52:59.240Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T05:32:52.510Z",
+        "requestEventId": 39101529421,
+        "requestedAt": "2026-12-12T05:39:04Z",
+        "reviewedAt": "2026-12-12T05:52:59.240Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "santhoshdodo2721.omadialbox": {
+          "category": "System",
+          "tags": [
+            "ai",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
