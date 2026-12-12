@@ -160327,8 +160327,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-06",
       "listedAt": "2026-09-06T02:00:36.830Z",
-      "listingValidatedCommit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
-      "listingValidatedAt": "2026-12-07T13:16:27.312Z",
+      "listingValidatedCommit": "b825e07aa32496b250d395616ebc90475e5e0325",
+      "listingValidatedAt": "2026-12-12T10:34:52.483Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -160337,8 +160337,8 @@
         "pluginIds": [
           "mechurisr.media-search"
         ],
-        "commit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
-        "checkedAt": "2026-12-07T13:16:27.312Z",
+        "commit": "b825e07aa32496b250d395616ebc90475e5e0325",
+        "checkedAt": "2026-12-12T10:34:52.483Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -160520,6 +160520,53 @@
             "reviewedAt": "2026-12-03T18:37:57.071Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
+          "validatedAt": "2026-12-07T13:16:27.312Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T10:34:52.483Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "mechurisr/omarchy-media-search",
+            "pluginIds": [
+              "mechurisr.media-search"
+            ],
+            "commit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
+            "checkedAt": "2026-12-07T13:16:27.312Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "mechurisr/omarchy-media-search",
+            "pluginIds": [
+              "mechurisr.media-search"
+            ],
+            "commit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T13:16:27.312Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T13:10:18.226Z",
+            "requestEventId": 38487648056,
+            "requestedAt": "2026-12-07T13:12:06Z",
+            "reviewedAt": "2026-12-07T13:16:27.312Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -160528,10 +160575,10 @@
         "pluginIds": [
           "mechurisr.media-search"
         ],
-        "commit": "d54467b0f22eafcda56de5d5869dbb51876c13de",
+        "commit": "b825e07aa32496b250d395616ebc90475e5e0325",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T13:16:27.312Z",
+        "baselineCheckedAt": "2026-12-12T10:34:52.483Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -160539,10 +160586,10 @@
           "package-manager",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-07T13:10:18.226Z",
-        "requestEventId": 38487648056,
-        "requestedAt": "2026-12-07T13:12:06Z",
-        "reviewedAt": "2026-12-07T13:16:27.312Z",
+        "reviewedBaselineCheckedAt": "2026-12-12T10:24:50.211Z",
+        "requestEventId": 39115346969,
+        "requestedAt": "2026-12-12T10:32:45Z",
+        "reviewedAt": "2026-12-12T10:34:52.483Z",
         "reviewer": "HANCORE-linux"
       }
     },
