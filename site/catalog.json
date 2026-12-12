@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:12:37.321Z",
+  "generatedAt": "2026-12-12T07:29:16.310Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -459332,6 +459332,66 @@
       "upstreamValidatedAt": "2026-12-12T06:31:46.898Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "13164567783c8bcc5b405771d7f5a17019a7a417e4098e03cf95cf3ac520e348",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.yanntalhouarne.drive-lens",
+      "name": "DriveLens",
+      "description": "Unprivileged USB/removable drive safe-eject, NVMe/SATA thermal monitor, and SMB/NFS/SSHFS network mounts cockpit for Omarchy",
+      "author": "Yann Talhouarne",
+      "version": "1.0.0",
+      "repo": "https://github.com/yanntalhouarne/omarchy-drive-lens",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "ceefc4140a94e7894146d57efd0de3d683b6ae38",
+      "verificationCheckedAt": "2026-12-12T07:29:15.427Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T07:29:15.575Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/yanntalhouarne/omarchy-drive-lens.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Hardware",
+      "tags": [
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-12T07:26:24Z",
+      "repositoryRelease": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/yanntalhouarne/omarchy-drive-lens/tree/v1.0.0"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "amber",
+      "initials": "D",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/14-yanntalhouarne-omarchy-drive-lens-detail.webp",
+      "previewWidth": 1440,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/14-yanntalhouarne-omarchy-drive-lens-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 450,
+      "previewSourceWidth": 1440,
+      "previewSourceHeight": 900,
+      "listingValidatedCommit": "ceefc4140a94e7894146d57efd0de3d683b6ae38",
+      "listingValidatedAt": "2026-12-12T07:29:15.575Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "ceefc4140a94e7894146d57efd0de3d683b6ae38",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-12T07:29:16.310Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "ceefc4140a94e7894146d57efd0de3d683b6ae38",
+      "upstreamValidatedAt": "2026-12-12T07:29:16.310Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "cd95395f86581999755f75a1bd7b6b247efaee651e3c7470e56cdd30b5f04035",
       "status": "Available"
     },
     {
