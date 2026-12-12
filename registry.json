@@ -510637,6 +510637,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jwwhangbo/omaguard",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T05:44:05.883Z",
+      "listingValidatedCommit": "016c56e153c58c5b226534773b518683aef17957",
+      "listingValidatedAt": "2026-12-12T05:44:05.883Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jwwhangbo/omaguard",
+        "pluginIds": [
+          "jwwhangbo.omaguard"
+        ],
+        "commit": "016c56e153c58c5b226534773b518683aef17957",
+        "checkedAt": "2026-12-12T05:44:05.650Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jwwhangbo/omaguard",
+        "pluginIds": [
+          "jwwhangbo.omaguard"
+        ],
+        "commit": "016c56e153c58c5b226534773b518683aef17957",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T05:44:05.650Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T05:23:05.438Z",
+        "requestEventId": 39100941510,
+        "requestedAt": "2026-12-12T05:26:34Z",
+        "reviewedAt": "2026-12-12T05:44:05.650Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jwwhangbo.omaguard": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
