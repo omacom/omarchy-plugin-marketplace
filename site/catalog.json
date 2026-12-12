@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:11:46.690Z",
+  "generatedAt": "2026-12-12T06:13:45.295Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -459031,6 +459031,66 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "a307355e76ec8dff372a8cc35ce93e824040c0494694f3cfe95dd1f1dd08876d",
       "status": "Manual setup"
+    },
+    {
+      "id": "io.github.yanntalhouarne.git-lens",
+      "name": "GitLens",
+      "description": "Local multi-repository Git & worktree cockpit for Omarchy: dirty/unpushed radar, active worktrees, cross-repo commit feed, and 1-click terminal or Lazygit launch",
+      "author": "Yann Talhouarne",
+      "version": "1.0.0",
+      "repo": "https://github.com/yanntalhouarne/omarchy-git-lens",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "d69b2df25a301971c280f08f7e8213ede6ed0760",
+      "verificationCheckedAt": "2026-12-12T06:13:44.239Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T06:13:44.437Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/yanntalhouarne/omarchy-git-lens.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Developer Tools",
+      "tags": [
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-12T06:00:09Z",
+      "repositoryRelease": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/yanntalhouarne/omarchy-git-lens/tree/v1.0.0"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "rose",
+      "initials": "G",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/14-yanntalhouarne-omarchy-git-lens-detail.webp",
+      "previewWidth": 1440,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/14-yanntalhouarne-omarchy-git-lens-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 450,
+      "previewSourceWidth": 1440,
+      "previewSourceHeight": 900,
+      "listingValidatedCommit": "d69b2df25a301971c280f08f7e8213ede6ed0760",
+      "listingValidatedAt": "2026-12-12T06:13:44.437Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "d69b2df25a301971c280f08f7e8213ede6ed0760",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-12T06:13:45.295Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "d69b2df25a301971c280f08f7e8213ede6ed0760",
+      "upstreamValidatedAt": "2026-12-12T06:13:45.295Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "438c218f1c10ee226aed5f1f05a0820f894440e50e9d5fe95b9c4b1020676a88",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
