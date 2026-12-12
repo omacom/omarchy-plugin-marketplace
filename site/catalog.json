@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:26:36.722Z",
+  "generatedAt": "2026-12-12T08:28:47.077Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -243161,17 +243161,17 @@
       "name": "Armoury",
       "description": "ASUS laptop control centre: tabbed panel (Overview / Fan / Battery / Advanced) with CPU+GPU temp gauges, fan-curve editor on supported machines (capability-gated), battery health & wear, charge care mode, GPU mode switching on dGPU machines, charge-limit slider, fan, platform profile, pending-reboot flag, and a read-only firmware-attribute browser",
       "author": "gdeyoung",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "repo": "https://github.com/gdeyoung/omarchy-armoury",
       "sourceType": "community",
-      "verificationStatus": "unverified",
+      "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
-      "verificationCoverage": "update-unverified",
+      "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "82501836c36f040e8d7449c8d6fdf1a8f448edf1",
-      "verificationCheckedAt": "2026-10-02T22:50:25.875Z",
+      "verificationCommit": "59469f26237bebe180bc1e89bfa6e8922007d2b7",
+      "verificationCheckedAt": "2026-12-12T08:28:46.060Z",
       "verificationMethod": "maintainer-reviewed",
-      "verificationReviewedAt": "2026-10-02T22:50:25.875Z",
+      "verificationReviewedAt": "2026-12-12T08:28:46.060Z",
       "verificationReviewedBy": "HANCORE-linux",
       "manifestPath": "manifest.json",
       "addedAt": "2026-09-24",
@@ -243188,11 +243188,17 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "repositoryUpdatedAt": "2026-11-30T04:46:04Z",
+      "repositoryUpdatedAt": "2026-12-12T08:01:39Z",
       "repositoryRelease": {
-        "tag": "v0.5.0",
-        "url": "https://github.com/gdeyoung/omarchy-armoury/releases/tag/v0.5.0",
-        "publishedAt": "2026-10-02T21:08:57Z"
+        "tag": "v0.5.3",
+        "url": "https://github.com/gdeyoung/omarchy-armoury/releases/tag/v0.5.3",
+        "publishedAt": "2026-12-12T08:01:40Z"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
       },
       "accent": "amber",
       "initials": "A",
@@ -243205,25 +243211,19 @@
       "previewThumbnailHeight": 405,
       "previewSourceWidth": 2000,
       "previewSourceHeight": 1125,
-      "listingValidatedCommit": "82501836c36f040e8d7449c8d6fdf1a8f448edf1",
-      "listingValidatedAt": "2026-10-02T22:50:25.875Z",
+      "listingValidatedCommit": "59469f26237bebe180bc1e89bfa6e8922007d2b7",
+      "listingValidatedAt": "2026-12-12T08:28:46.060Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "0477e66cc1ccda12a8cbe2f2723c81c2d1e0cb71",
+      "upstreamObservedCommit": "59469f26237bebe180bc1e89bfa6e8922007d2b7",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-11T20:49:18.261Z",
+      "upstreamCheckedAt": "2026-12-12T08:28:47.077Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "0477e66cc1ccda12a8cbe2f2723c81c2d1e0cb71",
-      "upstreamValidatedAt": "2026-11-30T15:24:05.780Z",
+      "upstreamValidatedCommit": "59469f26237bebe180bc1e89bfa6e8922007d2b7",
+      "upstreamValidatedAt": "2026-12-12T08:28:47.077Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "c323af8e9b3211eac4e2053eb1a7c0db0aca4ffa2ab1b14c41451c9ee3a2f0ed",
-      "versionUpdatedAt": "2026-11-30T15:24:05.780Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "e2cd79d082e3f0ee770ae48908deb64b6e559c01d0a8f82a5e8be36622038b30",
+      "versionUpdatedAt": "2026-12-12T08:28:47.077Z",
+      "status": "Available"
     },
     {
       "id": "io.github.pixdevsapps.hertz-radio",
