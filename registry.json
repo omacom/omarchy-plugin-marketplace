@@ -512520,6 +512520,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/mfabijanic/sevpn-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T09:28:12.902Z",
+      "listingValidatedCommit": "f24cf0ba3d10fdc17661f4c697f79b52e1e8e2b4",
+      "listingValidatedAt": "2026-12-12T09:28:12.902Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mfabijanic/sevpn-omarchy",
+        "pluginIds": [
+          "io.github.mfabijanic.sevpn"
+        ],
+        "commit": "f24cf0ba3d10fdc17661f4c697f79b52e1e8e2b4",
+        "checkedAt": "2026-12-12T09:28:12.752Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.mfabijanic.sevpn": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
