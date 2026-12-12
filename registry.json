@@ -511090,6 +511090,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/thefighterjet-labs/omarchy-assistant",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T06:07:41.642Z",
+      "listingValidatedCommit": "d5af7b98412562714af3ea6f9080a9f225d56d9c",
+      "listingValidatedAt": "2026-12-12T06:07:41.642Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thefighterjet-labs/omarchy-assistant",
+        "pluginIds": [
+          "thefighterjet.assistant"
+        ],
+        "commit": "d5af7b98412562714af3ea6f9080a9f225d56d9c",
+        "checkedAt": "2026-12-12T06:07:41.456Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thefighterjet-labs/omarchy-assistant",
+        "pluginIds": [
+          "thefighterjet.assistant"
+        ],
+        "commit": "d5af7b98412562714af3ea6f9080a9f225d56d9c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T06:07:41.456Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T06:01:05.991Z",
+        "requestEventId": 39102686128,
+        "requestedAt": "2026-12-12T06:02:41Z",
+        "reviewedAt": "2026-12-12T06:07:41.456Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "thefighterjet.assistant": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
