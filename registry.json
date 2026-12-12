@@ -321076,8 +321076,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T17:18:53.153Z",
-      "listingValidatedCommit": "3d5177108c1c2c979600de65f689b21fa57e747e",
-      "listingValidatedAt": "2026-12-04T07:14:26.432Z",
+      "listingValidatedCommit": "daacfd15981261d6f6021bbcfb4a13867d1d87b1",
+      "listingValidatedAt": "2026-12-12T03:48:11.820Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -321086,8 +321086,8 @@
         "pluginIds": [
           "smartalb.vpn"
         ],
-        "commit": "3d5177108c1c2c979600de65f689b21fa57e747e",
-        "checkedAt": "2026-12-04T07:14:26.432Z",
+        "commit": "daacfd15981261d6f6021bbcfb4a13867d1d87b1",
+        "checkedAt": "2026-12-12T03:48:11.820Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -321112,30 +321112,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "smartalb/omarchy-vpn-widget",
-        "pluginIds": [
-          "smartalb.vpn"
-        ],
-        "commit": "3d5177108c1c2c979600de65f689b21fa57e747e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-04T07:14:26.432Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "sudoers-modification",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-04T06:53:04.016Z",
-        "requestEventId": 38186006235,
-        "requestedAt": "2026-12-04T07:13:44Z",
-        "reviewedAt": "2026-12-04T07:14:26.432Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -321186,8 +321162,81 @@
             "reviewedAt": "2026-10-02T17:18:53.040Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3d5177108c1c2c979600de65f689b21fa57e747e",
+          "validatedAt": "2026-12-04T07:14:26.432Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T03:48:11.820Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "smartalb/omarchy-vpn-widget",
+            "pluginIds": [
+              "smartalb.vpn"
+            ],
+            "commit": "3d5177108c1c2c979600de65f689b21fa57e747e",
+            "checkedAt": "2026-12-04T07:14:26.432Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "smartalb/omarchy-vpn-widget",
+            "pluginIds": [
+              "smartalb.vpn"
+            ],
+            "commit": "3d5177108c1c2c979600de65f689b21fa57e747e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-04T07:14:26.432Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "sudoers-modification",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-04T06:53:04.016Z",
+            "requestEventId": 38186006235,
+            "requestedAt": "2026-12-04T07:13:44Z",
+            "reviewedAt": "2026-12-04T07:14:26.432Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "smartalb/omarchy-vpn-widget",
+        "pluginIds": [
+          "smartalb.vpn"
+        ],
+        "commit": "daacfd15981261d6f6021bbcfb4a13867d1d87b1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T03:48:11.820Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T04:33:51.852Z",
+        "requestEventId": 39095379064,
+        "requestedAt": "2026-12-12T03:30:29Z",
+        "reviewedAt": "2026-12-12T03:48:11.820Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Excalimbito/ominder",
