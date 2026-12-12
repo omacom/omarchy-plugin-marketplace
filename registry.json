@@ -508588,6 +508588,61 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/distokstic/omarchy-pomodoro",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:33:28.357Z",
+      "listingValidatedCommit": "ad7f6eef200ff1fadf7f137b14c0878f2e878a72",
+      "listingValidatedAt": "2026-12-12T03:33:28.357Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "distokstic/omarchy-pomodoro",
+        "pluginIds": [
+          "io.github.distokstic.pomodoro"
+        ],
+        "commit": "ad7f6eef200ff1fadf7f137b14c0878f2e878a72",
+        "checkedAt": "2026-12-12T03:33:28.113Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "distokstic/omarchy-pomodoro",
+        "pluginIds": [
+          "io.github.distokstic.pomodoro"
+        ],
+        "commit": "ad7f6eef200ff1fadf7f137b14c0878f2e878a72",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T03:33:28.113Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T12:55:39.676Z",
+        "requestEventId": 39094753574,
+        "requestedAt": "2026-12-12T03:18:29Z",
+        "reviewedAt": "2026-12-12T03:33:28.113Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.distokstic.pomodoro": {
+          "category": "Productivity",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
