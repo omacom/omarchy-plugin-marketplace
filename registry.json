@@ -515111,6 +515111,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Dabu333/omarchy-workspace-dots",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T20:22:11.822Z",
+      "listingValidatedCommit": "d06c87b820215a80752d3f1be16d56099b75f2f9",
+      "listingValidatedAt": "2026-12-12T20:22:11.822Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dabu333/omarchy-workspace-dots",
+        "pluginIds": [
+          "dabu333.workspace-dots"
+        ],
+        "commit": "d06c87b820215a80752d3f1be16d56099b75f2f9",
+        "checkedAt": "2026-12-12T20:22:11.585Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dabu333/omarchy-workspace-dots",
+        "pluginIds": [
+          "dabu333.workspace-dots"
+        ],
+        "commit": "d06c87b820215a80752d3f1be16d56099b75f2f9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T20:22:11.585Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T20:20:16.088Z",
+        "requestEventId": 39147725042,
+        "requestedAt": "2026-12-12T20:21:37Z",
+        "reviewedAt": "2026-12-12T20:22:11.585Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "dabu333.workspace-dots": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
