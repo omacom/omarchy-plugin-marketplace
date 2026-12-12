@@ -508785,6 +508785,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ukbalfa/walltime",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:46:09.585Z",
+      "listingValidatedCommit": "c3a8165dc54f039d7a0d7f08932e66dc6ffb5b82",
+      "listingValidatedAt": "2026-12-12T03:46:09.585Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ukbalfa/walltime",
+        "pluginIds": [
+          "walltime.clock"
+        ],
+        "commit": "c3a8165dc54f039d7a0d7f08932e66dc6ffb5b82",
+        "checkedAt": "2026-12-12T03:46:09.365Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "walltime.clock": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
