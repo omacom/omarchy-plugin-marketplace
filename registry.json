@@ -416003,8 +416003,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T22:05:20.182Z",
-      "listingValidatedCommit": "531265e647d22281bf509be184735052fa59468d",
-      "listingValidatedAt": "2026-12-09T01:57:21.727Z",
+      "listingValidatedCommit": "621b8ad1a3cb1886f440b9178a7dcbe7035924a7",
+      "listingValidatedAt": "2026-12-12T06:19:27.077Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -416013,8 +416013,8 @@
         "pluginIds": [
           "jgarza.hyprripple"
         ],
-        "commit": "531265e647d22281bf509be184735052fa59468d",
-        "checkedAt": "2026-12-09T01:57:21.727Z",
+        "commit": "621b8ad1a3cb1886f440b9178a7dcbe7035924a7",
+        "checkedAt": "2026-12-12T06:19:27.077Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -416035,28 +416035,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jgarza9788/hyprripple",
-        "pluginIds": [
-          "jgarza.hyprripple"
-        ],
-        "commit": "531265e647d22281bf509be184735052fa59468d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T01:57:21.727Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T01:49:41.208Z",
-        "requestEventId": 38698589463,
-        "requestedAt": "2026-12-09T01:54:36Z",
-        "reviewedAt": "2026-12-09T01:57:21.727Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -416103,8 +416081,75 @@
             "reviewedAt": "2026-10-28T22:05:20.000Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "531265e647d22281bf509be184735052fa59468d",
+          "validatedAt": "2026-12-09T01:57:21.727Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T06:19:27.077Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jgarza9788/hyprripple",
+            "pluginIds": [
+              "jgarza.hyprripple"
+            ],
+            "commit": "531265e647d22281bf509be184735052fa59468d",
+            "checkedAt": "2026-12-09T01:57:21.727Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jgarza9788/hyprripple",
+            "pluginIds": [
+              "jgarza.hyprripple"
+            ],
+            "commit": "531265e647d22281bf509be184735052fa59468d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T01:57:21.727Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T01:49:41.208Z",
+            "requestEventId": 38698589463,
+            "requestedAt": "2026-12-09T01:54:36Z",
+            "reviewedAt": "2026-12-09T01:57:21.727Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jgarza9788/hyprripple",
+        "pluginIds": [
+          "jgarza.hyprripple"
+        ],
+        "commit": "621b8ad1a3cb1886f440b9178a7dcbe7035924a7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T06:19:27.077Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T06:15:53.754Z",
+        "requestEventId": 39103390639,
+        "requestedAt": "2026-12-12T06:17:21Z",
+        "reviewedAt": "2026-12-12T06:19:27.077Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/jgarza9788/loadout",
