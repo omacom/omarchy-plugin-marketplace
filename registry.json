@@ -383846,8 +383846,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-17",
       "listedAt": "2026-10-17T04:08:54.242Z",
-      "listingValidatedCommit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
-      "listingValidatedAt": "2026-10-22T05:26:09.873Z",
+      "listingValidatedCommit": "b90caf4d1b7c634977a0c645496648d7f971b2f1",
+      "listingValidatedAt": "2026-12-12T08:26:35.856Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -383856,14 +383856,15 @@
         "pluginIds": [
           "gdeyoung.audiofx"
         ],
-        "commit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
-        "checkedAt": "2026-10-22T05:26:09.873Z",
+        "commit": "b90caf4d1b7c634977a0c645496648d7f971b2f1",
+        "checkedAt": "2026-12-12T08:26:35.856Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
-          "package-manager"
+          "package-manager",
+          "service-management"
         ]
       },
       "plugins": {
@@ -383876,28 +383877,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "gdeyoung/omarchy-audiofx",
-        "pluginIds": [
-          "gdeyoung.audiofx"
-        ],
-        "commit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-22T05:26:09.873Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-20T14:04:19.257Z",
-        "requestEventId": 33917170601,
-        "requestedAt": "2026-10-22T05:25:38Z",
-        "reviewedAt": "2026-10-22T05:26:09.873Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -383919,8 +383898,76 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
+          "validatedAt": "2026-10-22T05:26:09.873Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T08:26:35.856Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "gdeyoung/omarchy-audiofx",
+            "pluginIds": [
+              "gdeyoung.audiofx"
+            ],
+            "commit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
+            "checkedAt": "2026-10-22T05:26:09.873Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "gdeyoung/omarchy-audiofx",
+            "pluginIds": [
+              "gdeyoung.audiofx"
+            ],
+            "commit": "d6189bcd952210615b8a97a05d650fd1241fc6dd",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-22T05:26:09.873Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-20T14:04:19.257Z",
+            "requestEventId": 33917170601,
+            "requestedAt": "2026-10-22T05:25:38Z",
+            "reviewedAt": "2026-10-22T05:26:09.873Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gdeyoung/omarchy-audiofx",
+        "pluginIds": [
+          "gdeyoung.audiofx"
+        ],
+        "commit": "b90caf4d1b7c634977a0c645496648d7f971b2f1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T08:26:35.856Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T08:01:58.411Z",
+        "requestEventId": 39109432470,
+        "requestedAt": "2026-12-12T08:25:59Z",
+        "reviewedAt": "2026-12-12T08:26:35.856Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/yozniax/flolinr-omarchy",
