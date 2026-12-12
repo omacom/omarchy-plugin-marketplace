@@ -511904,6 +511904,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/veklund/omarchy-alt-tab",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T08:20:23.544Z",
+      "listingValidatedCommit": "9a61f77389b7360a722c2579ec241a5c1cd56068",
+      "listingValidatedAt": "2026-12-12T08:20:23.544Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "veklund/omarchy-alt-tab",
+        "pluginIds": [
+          "io.github.veklund.alt-tab"
+        ],
+        "commit": "9a61f77389b7360a722c2579ec241a5c1cd56068",
+        "checkedAt": "2026-12-12T08:20:23.371Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.veklund.alt-tab": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
