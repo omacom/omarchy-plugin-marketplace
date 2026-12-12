@@ -511976,6 +511976,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/marcoyuuu/omarchy-slack-unreads",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T08:24:05.216Z",
+      "listingValidatedCommit": "97ddb9a6cee97852780517d4cef658cc82a147e9",
+      "listingValidatedAt": "2026-12-12T08:24:05.216Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "marcoyuuu/omarchy-slack-unreads",
+        "pluginIds": [
+          "yu.slack-inbox"
+        ],
+        "commit": "97ddb9a6cee97852780517d4cef658cc82a147e9",
+        "checkedAt": "2026-12-12T08:24:05.011Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "marcoyuuu/omarchy-slack-unreads",
+        "pluginIds": [
+          "yu.slack-inbox"
+        ],
+        "commit": "97ddb9a6cee97852780517d4cef658cc82a147e9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T08:24:05.011Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-10T20:16:23.364Z",
+        "requestEventId": 39109127570,
+        "requestedAt": "2026-12-12T08:19:26Z",
+        "reviewedAt": "2026-12-12T08:24:05.011Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "yu.slack-inbox": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
