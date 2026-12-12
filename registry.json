@@ -396302,8 +396302,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-21",
       "listedAt": "2026-10-21T05:16:52.059Z",
-      "listingValidatedCommit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
-      "listingValidatedAt": "2026-10-21T05:16:52.059Z",
+      "listingValidatedCommit": "0f3f2e314a0849f4c5271c060d668db6d555521b",
+      "listingValidatedAt": "2026-12-12T11:12:12.685Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -396312,37 +396312,14 @@
         "pluginIds": [
           "io.github.second-state.vibeup"
         ],
-        "commit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
-        "checkedAt": "2026-10-21T05:16:51.885Z",
+        "commit": "0f3f2e314a0849f4c5271c060d668db6d555521b",
+        "checkedAt": "2026-12-12T11:12:12.684Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "second-state/omarchy-vibeup-plugin",
-        "pluginIds": [
-          "io.github.second-state.vibeup"
-        ],
-        "commit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T05:16:51.885Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-21T05:12:17.893Z",
-        "requestEventId": 33813314240,
-        "requestedAt": "2026-10-21T05:16:19Z",
-        "reviewedAt": "2026-10-21T05:16:51.885Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.second-state.vibeup": {
@@ -396353,7 +396330,75 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "second-state/omarchy-vibeup-plugin",
+        "pluginIds": [
+          "io.github.second-state.vibeup"
+        ],
+        "commit": "0f3f2e314a0849f4c5271c060d668db6d555521b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T11:12:12.684Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T11:08:18.811Z",
+        "requestEventId": 39117211686,
+        "requestedAt": "2026-12-12T11:11:39Z",
+        "reviewedAt": "2026-12-12T11:12:12.685Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
+          "validatedAt": "2026-10-21T05:16:52.059Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T11:12:12.685Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "second-state/omarchy-vibeup-plugin",
+            "pluginIds": [
+              "io.github.second-state.vibeup"
+            ],
+            "commit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
+            "checkedAt": "2026-10-21T05:16:51.885Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "second-state/omarchy-vibeup-plugin",
+            "pluginIds": [
+              "io.github.second-state.vibeup"
+            ],
+            "commit": "ee3fdad663e83b24ef66940484f05b21f20d7c57",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-21T05:16:51.885Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-21T05:12:17.893Z",
+            "requestEventId": 33813314240,
+            "requestedAt": "2026-10-21T05:16:19Z",
+            "reviewedAt": "2026-10-21T05:16:51.885Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/hari45wavin/omarchy-mac-dock",
