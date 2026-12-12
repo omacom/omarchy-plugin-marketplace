@@ -244995,8 +244995,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T03:32:00.801Z",
-      "listingValidatedCommit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
-      "listingValidatedAt": "2026-10-26T01:20:15.025Z",
+      "listingValidatedCommit": "0e14d52bf2b8455cfe2c321c5776595f9b51fae6",
+      "listingValidatedAt": "2026-12-12T02:05:40.444Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -245005,8 +245005,8 @@
         "pluginIds": [
           "roddy.seafile"
         ],
-        "commit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
-        "checkedAt": "2026-10-26T01:20:15.025Z",
+        "commit": "0e14d52bf2b8455cfe2c321c5776595f9b51fae6",
+        "checkedAt": "2026-12-12T02:05:40.444Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -245029,28 +245029,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "roddygithub/omarseafile",
-        "pluginIds": [
-          "roddy.seafile"
-        ],
-        "commit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T01:20:15.025Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-22T22:05:05.903Z",
-        "requestEventId": 34213874405,
-        "requestedAt": "2026-10-26T00:47:27Z",
-        "reviewedAt": "2026-10-26T01:20:15.025Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -245097,8 +245075,75 @@
             "reviewedAt": "2026-09-22T03:32:00.698Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
+          "validatedAt": "2026-10-26T01:20:15.025Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T02:05:40.444Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "roddygithub/omarseafile",
+            "pluginIds": [
+              "roddy.seafile"
+            ],
+            "commit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
+            "checkedAt": "2026-10-26T01:20:15.025Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "roddygithub/omarseafile",
+            "pluginIds": [
+              "roddy.seafile"
+            ],
+            "commit": "65a6f5258c8d01dccddd98b28fd0ed953839a9c1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T01:20:15.025Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-22T22:05:05.903Z",
+            "requestEventId": 34213874405,
+            "requestedAt": "2026-10-26T00:47:27Z",
+            "reviewedAt": "2026-10-26T01:20:15.025Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "roddygithub/omarseafile",
+        "pluginIds": [
+          "roddy.seafile"
+        ],
+        "commit": "0e14d52bf2b8455cfe2c321c5776595f9b51fae6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T02:05:40.444Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T15:09:36.122Z",
+        "requestEventId": 39090906450,
+        "requestedAt": "2026-12-12T02:05:01Z",
+        "reviewedAt": "2026-12-12T02:05:40.444Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/fooblahblah/omarchy-otp",
