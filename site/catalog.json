@@ -162386,9 +162386,9 @@
       "addedAt": "2026-09-08",
       "listedAt": "2026-09-08T18:59:22.422Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/kostadinkadiev/omarchy-remote-desktop.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This plugin controls the hypr-rdp RDP server, which it does not bundle. Install the hypr-rdp package, version 0.1.10 or newer, before enabling the plugin. Follow the upstream installation instructions.",
       "category": "System",
       "tags": [
         "quickshell",
@@ -162424,7 +162424,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "702a7757fad7e7bd2e795219b370abe5b736650897c2d5bf52376fee53505219",
       "versionUpdatedAt": "2026-12-03T03:47:24.560Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.sh3nron.aura-blur",
