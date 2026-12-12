@@ -508168,6 +508168,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/TL-kls/omarchy-standby",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:11:59.842Z",
+      "listingValidatedCommit": "7af3b0f2ad295556a625d4a0eea95899d97fcfd8",
+      "listingValidatedAt": "2026-12-12T03:11:59.842Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tl-kls/omarchy-standby",
+        "pluginIds": [
+          "io.github.tl-kls.standby"
+        ],
+        "commit": "7af3b0f2ad295556a625d4a0eea95899d97fcfd8",
+        "checkedAt": "2026-12-12T03:11:59.704Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tl-kls/omarchy-standby",
+        "pluginIds": [
+          "io.github.tl-kls.standby"
+        ],
+        "commit": "7af3b0f2ad295556a625d4a0eea95899d97fcfd8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T03:11:59.704Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T02:26:56.437Z",
+        "requestEventId": 39093563691,
+        "requestedAt": "2026-12-12T02:56:22Z",
+        "reviewedAt": "2026-12-12T03:11:59.704Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.tl-kls.standby": {
+          "category": "Desktop",
+          "tags": [
+            "quickshell",
+            "hyprland",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
