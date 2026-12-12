@@ -449448,8 +449448,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T05:47:28.922Z",
-      "listingValidatedCommit": "d1849331f58b06c6f898b83871cd5be688274bdd",
-      "listingValidatedAt": "2026-11-14T05:47:28.922Z",
+      "listingValidatedCommit": "b6fe6c7866c25c6e35add58300268c65db85d6fb",
+      "listingValidatedAt": "2026-12-12T03:15:43.422Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -449458,35 +449458,12 @@
         "pluginIds": [
           "io.github.splashymorningstar.keybindings"
         ],
-        "commit": "d1849331f58b06c6f898b83871cd5be688274bdd",
-        "checkedAt": "2026-11-14T05:47:28.772Z",
-        "outcome": "review-required",
+        "commit": "b6fe6c7866c25c6e35add58300268c65db85d6fb",
+        "checkedAt": "2026-12-12T03:15:43.422Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "privilege"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "splashymorningstar/omarchy-keyboard-shortcuts",
-        "pluginIds": [
-          "io.github.splashymorningstar.keybindings"
-        ],
-        "commit": "d1849331f58b06c6f898b83871cd5be688274bdd",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-14T05:47:28.772Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-14T05:27:25.685Z",
-        "requestEventId": 36103582793,
-        "requestedAt": "2026-11-14T05:46:51Z",
-        "reviewedAt": "2026-11-14T05:47:28.772Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "io.github.splashymorningstar.keybindings": {
@@ -449502,7 +449479,52 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d1849331f58b06c6f898b83871cd5be688274bdd",
+          "validatedAt": "2026-11-14T05:47:28.922Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T03:15:43.422Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "splashymorningstar/omarchy-keyboard-shortcuts",
+            "pluginIds": [
+              "io.github.splashymorningstar.keybindings"
+            ],
+            "commit": "d1849331f58b06c6f898b83871cd5be688274bdd",
+            "checkedAt": "2026-11-14T05:47:28.772Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "splashymorningstar/omarchy-keyboard-shortcuts",
+            "pluginIds": [
+              "io.github.splashymorningstar.keybindings"
+            ],
+            "commit": "d1849331f58b06c6f898b83871cd5be688274bdd",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-14T05:47:28.772Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-14T05:27:25.685Z",
+            "requestEventId": 36103582793,
+            "requestedAt": "2026-11-14T05:46:51Z",
+            "reviewedAt": "2026-11-14T05:47:28.772Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/djseng/lockdown",
