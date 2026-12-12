@@ -511770,6 +511770,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/KRQQN/omarchy-docker-status",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T07:47:36.618Z",
+      "listingValidatedCommit": "b520a277595329cdf4684d7ee15b0b13b2436001",
+      "listingValidatedAt": "2026-12-12T07:47:36.618Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "krqqn/omarchy-docker-status",
+        "pluginIds": [
+          "krqqn.docker-status"
+        ],
+        "commit": "b520a277595329cdf4684d7ee15b0b13b2436001",
+        "checkedAt": "2026-12-12T07:47:36.431Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "krqqn.docker-status": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
