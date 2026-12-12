@@ -421273,8 +421273,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-30",
       "listedAt": "2026-10-30T23:02:32.836Z",
-      "listingValidatedCommit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
-      "listingValidatedAt": "2026-12-03T14:55:47.426Z",
+      "listingValidatedCommit": "c85586a396b938f8802b9232b24078df77c4a1e0",
+      "listingValidatedAt": "2026-12-12T06:09:48.136Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -421283,8 +421283,8 @@
         "pluginIds": [
           "konochi.konocontrol"
         ],
-        "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
-        "checkedAt": "2026-12-03T14:55:47.426Z",
+        "commit": "c85586a396b938f8802b9232b24078df77c4a1e0",
+        "checkedAt": "2026-12-12T06:09:48.136Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -421343,6 +421343,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+          "validatedAt": "2026-12-03T14:55:47.426Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T06:09:48.136Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "xvvhang/omarchy-konocontrol-plugin",
+            "pluginIds": [
+              "konochi.konocontrol"
+            ],
+            "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+            "checkedAt": "2026-12-03T14:55:47.426Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "xvvhang/omarchy-konocontrol-plugin",
+            "pluginIds": [
+              "konochi.konocontrol"
+            ],
+            "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-03T14:55:47.426Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-30T06:45:13.740Z",
+            "requestEventId": 38099140230,
+            "requestedAt": "2026-12-03T14:37:07Z",
+            "reviewedAt": "2026-12-03T14:55:47.426Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -421351,19 +421394,19 @@
         "pluginIds": [
           "konochi.konocontrol"
         ],
-        "commit": "584b5c2152000eee64015f5fc0d802acd97e7e01",
+        "commit": "c85586a396b938f8802b9232b24078df77c4a1e0",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-03T14:55:47.426Z",
+        "baselineCheckedAt": "2026-12-12T06:09:48.136Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-30T06:45:13.740Z",
-        "requestEventId": 38099140230,
-        "requestedAt": "2026-12-03T14:37:07Z",
-        "reviewedAt": "2026-12-03T14:55:47.426Z",
+        "reviewedBaselineCheckedAt": "2026-12-12T06:03:08.850Z",
+        "requestEventId": 39102767500,
+        "requestedAt": "2026-12-12T06:04:23Z",
+        "reviewedAt": "2026-12-12T06:09:48.136Z",
         "reviewer": "HANCORE-linux"
       }
     },
