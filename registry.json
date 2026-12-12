@@ -125142,8 +125142,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-31",
       "listedAt": "2026-08-31T07:43:37.804Z",
-      "listingValidatedCommit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
-      "listingValidatedAt": "2026-08-31T07:43:37.804Z",
+      "listingValidatedCommit": "bb2d84d5e21b6335108427ccfe538444e8c1e96e",
+      "listingValidatedAt": "2026-12-12T04:57:49.463Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -125152,35 +125152,14 @@
         "pluginIds": [
           "io.github.weedwhitesandwine.ripcord"
         ],
-        "commit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
-        "checkedAt": "2026-08-31T07:43:37.752Z",
+        "commit": "bb2d84d5e21b6335108427ccfe538444e8c1e96e",
+        "checkedAt": "2026-12-12T04:57:49.463Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "weedwhitesandwine/ripcord",
-        "pluginIds": [
-          "io.github.weedwhitesandwine.ripcord"
-        ],
-        "commit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-31T07:43:37.752Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-30T07:10:13.466Z",
-        "requestEventId": 30264486554,
-        "requestedAt": "2026-08-31T07:42:56Z",
-        "reviewedAt": "2026-08-31T07:43:37.752Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.weedwhitesandwine.ripcord": {
@@ -125191,7 +125170,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "weedwhitesandwine/ripcord",
+        "pluginIds": [
+          "io.github.weedwhitesandwine.ripcord"
+        ],
+        "commit": "bb2d84d5e21b6335108427ccfe538444e8c1e96e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T04:57:49.463Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T16:56:46.323Z",
+        "requestEventId": 39098884345,
+        "requestedAt": "2026-12-12T04:43:23Z",
+        "reviewedAt": "2026-12-12T04:57:49.463Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
+          "validatedAt": "2026-08-31T07:43:37.804Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T04:57:49.463Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "weedwhitesandwine/ripcord",
+            "pluginIds": [
+              "io.github.weedwhitesandwine.ripcord"
+            ],
+            "commit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
+            "checkedAt": "2026-08-31T07:43:37.752Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "weedwhitesandwine/ripcord",
+            "pluginIds": [
+              "io.github.weedwhitesandwine.ripcord"
+            ],
+            "commit": "f4a69454838f6e0339fa5afee6b50ba14126a2ee",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-31T07:43:37.752Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-30T07:10:13.466Z",
+            "requestEventId": 30264486554,
+            "requestedAt": "2026-08-31T07:42:56Z",
+            "reviewedAt": "2026-08-31T07:43:37.752Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Kiryuuki/oma-taskvomi",
