@@ -300529,8 +300529,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-30",
       "listedAt": "2026-09-30T19:42:15.869Z",
-      "listingValidatedCommit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
-      "listingValidatedAt": "2026-10-06T16:23:23.855Z",
+      "listingValidatedCommit": "b11b12818d796e1870169f1ec90e8a1799c85279",
+      "listingValidatedAt": "2026-12-12T01:57:01.445Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -300539,8 +300539,8 @@
         "pluginIds": [
           "quatrro.automations"
         ],
-        "commit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
-        "checkedAt": "2026-10-06T16:23:23.854Z",
+        "commit": "b11b12818d796e1870169f1ec90e8a1799c85279",
+        "checkedAt": "2026-12-12T01:57:01.445Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -300563,30 +300563,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "purodelphi/omarchy-automations",
-        "pluginIds": [
-          "quatrro.automations"
-        ],
-        "commit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-06T16:23:23.854Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "sudoers-modification"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-06T15:15:02.432Z",
-        "requestEventId": 32617743071,
-        "requestedAt": "2026-10-06T16:22:43Z",
-        "reviewedAt": "2026-10-06T16:23:23.855Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -300637,8 +300613,81 @@
             "reviewedAt": "2026-09-30T19:42:15.761Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
+          "validatedAt": "2026-10-06T16:23:23.855Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T01:57:01.445Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "purodelphi/omarchy-automations",
+            "pluginIds": [
+              "quatrro.automations"
+            ],
+            "commit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
+            "checkedAt": "2026-10-06T16:23:23.854Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "sudoers-modification"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "purodelphi/omarchy-automations",
+            "pluginIds": [
+              "quatrro.automations"
+            ],
+            "commit": "b2920850992a31eb6418ad4ffe0c040c159465bc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-06T16:23:23.854Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "sudoers-modification"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-06T15:15:02.432Z",
+            "requestEventId": 32617743071,
+            "requestedAt": "2026-10-06T16:22:43Z",
+            "reviewedAt": "2026-10-06T16:23:23.855Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "purodelphi/omarchy-automations",
+        "pluginIds": [
+          "quatrro.automations"
+        ],
+        "commit": "b11b12818d796e1870169f1ec90e8a1799c85279",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T01:57:01.445Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "sudoers-modification"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T16:35:09.305Z",
+        "requestEventId": 39090225228,
+        "requestedAt": "2026-12-12T01:52:03Z",
+        "reviewedAt": "2026-12-12T01:57:01.445Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/navjottomer/omarchy-printer",
