@@ -513357,6 +513357,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/techaeris/JARVISMail-Notification",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T13:17:48.316Z",
+      "listingValidatedCommit": "e7e0cedd6ab2013ce30b0e893835c558d9489171",
+      "listingValidatedAt": "2026-12-12T13:17:48.316Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "techaeris/jarvismail-notification",
+        "pluginIds": [
+          "io.github.techaeris.jarvismail-notification"
+        ],
+        "commit": "e7e0cedd6ab2013ce30b0e893835c558d9489171",
+        "checkedAt": "2026-12-12T13:17:48.084Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "techaeris/jarvismail-notification",
+        "pluginIds": [
+          "io.github.techaeris.jarvismail-notification"
+        ],
+        "commit": "e7e0cedd6ab2013ce30b0e893835c558d9489171",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T13:17:48.084Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T13:16:05.400Z",
+        "requestEventId": 39123558820,
+        "requestedAt": "2026-12-12T13:17:12Z",
+        "reviewedAt": "2026-12-12T13:17:48.084Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.techaeris.jarvismail-notification": {
+          "category": "System",
+          "tags": [
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
