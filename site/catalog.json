@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:16:24.130Z",
+  "generatedAt": "2026-12-12T12:23:38.010Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -448153,14 +448153,14 @@
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
       "verificationCommit": "85332dde4c2a9de3240887e818999b4737b569f3",
-      "verificationCheckedAt": "2026-12-12T02:52:08.039Z",
+      "verificationCheckedAt": "2026-12-12T12:23:38.010Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T09:58:37.355Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/stovness/holdmic-omarchy.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Widgets",
       "tags": [
         "bar",
@@ -448200,7 +448200,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "83e6ca50ddd27c4458e625be7c1a095f8e65b567cb5d9602e0b222901deb9bff",
       "versionUpdatedAt": "2026-12-10T12:16:54.975Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "yamz8.newmarchy",
