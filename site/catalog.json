@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:01:47.988Z",
+  "generatedAt": "2026-12-12T06:03:26.557Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -458845,6 +458845,66 @@
       "upstreamValidatedAt": "2026-12-12T05:56:36.050Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "ce61bb47cf31a52ddbf60e1d48ca5017f0800762dab097e52533fc91da5d9842",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.yanntalhouarne.home-lens",
+      "name": "HomeLens",
+      "description": "Native Home Assistant cockpit for Omarchy: pinned favorites, lights with inline brightness bars, switches, thermostats, sensors, 1-click scenes, and zero-terminal setup",
+      "author": "Yann Talhouarne",
+      "version": "1.0.0",
+      "repo": "https://github.com/yanntalhouarne/omarchy-home-lens",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "3e84aae9cf659e75e2926f09f6644bf945ef9415",
+      "verificationCheckedAt": "2026-12-12T06:03:25.668Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T06:03:25.823Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/yanntalhouarne/omarchy-home-lens.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Desktop",
+      "tags": [
+        "bar",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-12T05:33:21Z",
+      "repositoryRelease": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/yanntalhouarne/omarchy-home-lens/tree/v1.0.0"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "lime",
+      "initials": "H",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/14-yanntalhouarne-omarchy-home-lens-detail.webp",
+      "previewWidth": 1440,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/14-yanntalhouarne-omarchy-home-lens-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 450,
+      "previewSourceWidth": 1440,
+      "previewSourceHeight": 900,
+      "listingValidatedCommit": "3e84aae9cf659e75e2926f09f6644bf945ef9415",
+      "listingValidatedAt": "2026-12-12T06:03:25.823Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "3e84aae9cf659e75e2926f09f6644bf945ef9415",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-12T06:03:26.557Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "3e84aae9cf659e75e2926f09f6644bf945ef9415",
+      "upstreamValidatedAt": "2026-12-12T06:03:26.557Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "f48b87b36ccb2380c9d49b7535bb64cd164c403afb64082bf4283dcec41502d6",
       "status": "Available"
     },
     {
