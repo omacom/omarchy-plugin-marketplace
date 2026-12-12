@@ -514388,6 +514388,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Blizl/omarchy-miru",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T17:55:11.871Z",
+      "listingValidatedCommit": "0b9d25c25009c0a3ff8d8a7f2ede1548c1b727aa",
+      "listingValidatedAt": "2026-12-12T17:55:11.871Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "blizl/omarchy-miru",
+        "pluginIds": [
+          "io.github.blizl.miru"
+        ],
+        "commit": "0b9d25c25009c0a3ff8d8a7f2ede1548c1b727aa",
+        "checkedAt": "2026-12-12T17:55:11.679Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "blizl/omarchy-miru",
+        "pluginIds": [
+          "io.github.blizl.miru"
+        ],
+        "commit": "0b9d25c25009c0a3ff8d8a7f2ede1548c1b727aa",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T17:55:11.679Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T17:52:07.803Z",
+        "requestEventId": 39139275430,
+        "requestedAt": "2026-12-12T17:52:50Z",
+        "reviewedAt": "2026-12-12T17:55:11.679Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.blizl.miru": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "security",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
