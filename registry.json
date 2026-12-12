@@ -511446,6 +511446,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jeffsauer/appetizer",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T06:31:46.004Z",
+      "listingValidatedCommit": "4740a0a862c14273b872a63312394aa4fd848a4d",
+      "listingValidatedAt": "2026-12-12T06:31:46.004Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jeffsauer/appetizer",
+        "pluginIds": [
+          "io.github.jeffsauer.appetizer"
+        ],
+        "commit": "4740a0a862c14273b872a63312394aa4fd848a4d",
+        "checkedAt": "2026-12-12T06:31:45.835Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeffsauer/appetizer",
+        "pluginIds": [
+          "io.github.jeffsauer.appetizer"
+        ],
+        "commit": "4740a0a862c14273b872a63312394aa4fd848a4d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T06:31:45.835Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T06:30:02.684Z",
+        "requestEventId": 39104038660,
+        "requestedAt": "2026-12-12T06:31:07Z",
+        "reviewedAt": "2026-12-12T06:31:45.836Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.jeffsauer.appetizer": {
+          "category": "Widgets",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
