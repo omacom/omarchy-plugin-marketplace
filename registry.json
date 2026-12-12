@@ -225932,8 +225932,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T20:00:25.624Z",
-      "listingValidatedCommit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
-      "listingValidatedAt": "2026-10-26T08:50:18.863Z",
+      "listingValidatedCommit": "a1a338ad2665adf9d8e0d76b8461ad9334b00a09",
+      "listingValidatedAt": "2026-12-12T01:55:11.280Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -225942,8 +225942,8 @@
         "pluginIds": [
           "brenoperucchi.omabackup"
         ],
-        "commit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
-        "checkedAt": "2026-10-26T08:50:18.862Z",
+        "commit": "a1a338ad2665adf9d8e0d76b8461ad9334b00a09",
+        "checkedAt": "2026-12-12T01:55:11.280Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -226057,6 +226057,51 @@
             "reviewedAt": "2026-10-03T07:02:37.886Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
+          "validatedAt": "2026-10-26T08:50:18.863Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T01:55:11.280Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "brenoperucchi/omabackup",
+            "pluginIds": [
+              "brenoperucchi.omabackup"
+            ],
+            "commit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
+            "checkedAt": "2026-10-26T08:50:18.862Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "brenoperucchi/omabackup",
+            "pluginIds": [
+              "brenoperucchi.omabackup"
+            ],
+            "commit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T08:50:18.862Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-22T19:16:42.079Z",
+            "requestEventId": 34240048499,
+            "requestedAt": "2026-10-26T08:49:44Z",
+            "reviewedAt": "2026-10-26T08:50:18.863Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -226065,20 +226110,20 @@
         "pluginIds": [
           "brenoperucchi.omabackup"
         ],
-        "commit": "8b6b15ac7fafb4064f8e0bcc1212291a16e222a3",
+        "commit": "a1a338ad2665adf9d8e0d76b8461ad9334b00a09",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T08:50:18.862Z",
+        "baselineCheckedAt": "2026-12-12T01:55:11.280Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "service-management",
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-22T19:16:42.079Z",
-        "requestEventId": 34240048499,
-        "requestedAt": "2026-10-26T08:49:44Z",
-        "reviewedAt": "2026-10-26T08:50:18.863Z",
+        "reviewedBaselineCheckedAt": "2026-12-10T23:58:21.099Z",
+        "requestEventId": 39090134412,
+        "requestedAt": "2026-12-12T01:50:16Z",
+        "reviewedAt": "2026-12-12T01:55:11.280Z",
         "reviewer": "HANCORE-linux"
       }
     },
