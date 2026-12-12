@@ -512880,6 +512880,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Morganczech/omarchy-quicknote",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T11:14:32.187Z",
+      "listingValidatedCommit": "8bc8e40b8df3bfc8714fe2cd2874d140411aca60",
+      "listingValidatedAt": "2026-12-12T11:14:32.187Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "morganczech/omarchy-quicknote",
+        "pluginIds": [
+          "gruut.quicknote"
+        ],
+        "commit": "8bc8e40b8df3bfc8714fe2cd2874d140411aca60",
+        "checkedAt": "2026-12-12T11:14:32.003Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "morganczech/omarchy-quicknote",
+        "pluginIds": [
+          "gruut.quicknote"
+        ],
+        "commit": "8bc8e40b8df3bfc8714fe2cd2874d140411aca60",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T11:14:32.003Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T11:11:57.009Z",
+        "requestEventId": 39117335264,
+        "requestedAt": "2026-12-12T11:14:00Z",
+        "reviewedAt": "2026-12-12T11:14:32.003Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "gruut.quicknote": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
