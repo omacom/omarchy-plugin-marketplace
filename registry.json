@@ -179299,8 +179299,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-08",
       "listedAt": "2026-09-08T21:49:44.782Z",
-      "listingValidatedCommit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
-      "listingValidatedAt": "2026-09-08T21:49:44.782Z",
+      "listingValidatedCommit": "1117c69f5f0c3000b90ac799a4a08a21fd725a94",
+      "listingValidatedAt": "2026-12-12T03:17:39.349Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -179309,35 +179309,15 @@
         "pluginIds": [
           "dev.jotpin"
         ],
-        "commit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
-        "checkedAt": "2026-09-08T21:49:44.716Z",
+        "commit": "1117c69f5f0c3000b90ac799a4a08a21fd725a94",
+        "checkedAt": "2026-12-12T03:17:39.349Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "installer"
+          "installer",
+          "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "l1qu1d/jotpin",
-        "pluginIds": [
-          "dev.jotpin"
-        ],
-        "commit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-08T21:49:44.716Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-08T17:29:17.641Z",
-        "requestEventId": 30786987898,
-        "requestedAt": "2026-09-08T21:48:39Z",
-        "reviewedAt": "2026-09-08T21:49:44.716Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "dev.jotpin": {
@@ -179347,7 +179327,74 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "l1qu1d/jotpin",
+        "pluginIds": [
+          "dev.jotpin"
+        ],
+        "commit": "1117c69f5f0c3000b90ac799a4a08a21fd725a94",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T03:17:39.349Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T08:26:46.163Z",
+        "requestEventId": 39093961415,
+        "requestedAt": "2026-12-12T03:03:31Z",
+        "reviewedAt": "2026-12-12T03:17:39.349Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
+          "validatedAt": "2026-09-08T21:49:44.782Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T03:17:39.349Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "l1qu1d/jotpin",
+            "pluginIds": [
+              "dev.jotpin"
+            ],
+            "commit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
+            "checkedAt": "2026-09-08T21:49:44.716Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "l1qu1d/jotpin",
+            "pluginIds": [
+              "dev.jotpin"
+            ],
+            "commit": "16ba2462967ff1cb9457e1a2216773ee584fe42f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-08T21:49:44.716Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-08T17:29:17.641Z",
+            "requestEventId": 30786987898,
+            "requestedAt": "2026-09-08T21:48:39Z",
+            "reviewedAt": "2026-09-08T21:49:44.716Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/hikari112/omarchy-tts",
