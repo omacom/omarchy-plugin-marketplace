@@ -418104,8 +418104,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-30",
       "listedAt": "2026-10-30T00:55:41.720Z",
-      "listingValidatedCommit": "bad17ea43cc645f4e819214ec655d61981cd3941",
-      "listingValidatedAt": "2026-10-30T19:48:15.575Z",
+      "listingValidatedCommit": "6a82351cf9156648f573b4409c7ad8bfb0f3e60d",
+      "listingValidatedAt": "2026-12-12T04:08:26.253Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -418114,8 +418114,8 @@
         "pluginIds": [
           "ianm.tinnitus"
         ],
-        "commit": "bad17ea43cc645f4e819214ec655d61981cd3941",
-        "checkedAt": "2026-10-30T19:48:15.575Z",
+        "commit": "6a82351cf9156648f573b4409c7ad8bfb0f3e60d",
+        "checkedAt": "2026-12-12T04:08:26.252Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -418133,28 +418133,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "imcmurray/omarchy-tinnitus-notch",
-        "pluginIds": [
-          "ianm.tinnitus"
-        ],
-        "commit": "bad17ea43cc645f4e819214ec655d61981cd3941",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-30T19:48:15.575Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-30T06:01:19.361Z",
-        "requestEventId": 34727047271,
-        "requestedAt": "2026-10-30T19:46:47Z",
-        "reviewedAt": "2026-10-30T19:48:15.575Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -418201,8 +418179,75 @@
             "reviewedAt": "2026-10-30T00:55:41.550Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "bad17ea43cc645f4e819214ec655d61981cd3941",
+          "validatedAt": "2026-10-30T19:48:15.575Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T04:08:26.253Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "imcmurray/omarchy-tinnitus-notch",
+            "pluginIds": [
+              "ianm.tinnitus"
+            ],
+            "commit": "bad17ea43cc645f4e819214ec655d61981cd3941",
+            "checkedAt": "2026-10-30T19:48:15.575Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "imcmurray/omarchy-tinnitus-notch",
+            "pluginIds": [
+              "ianm.tinnitus"
+            ],
+            "commit": "bad17ea43cc645f4e819214ec655d61981cd3941",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-30T19:48:15.575Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-30T06:01:19.361Z",
+            "requestEventId": 34727047271,
+            "requestedAt": "2026-10-30T19:46:47Z",
+            "reviewedAt": "2026-10-30T19:48:15.575Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "imcmurray/omarchy-tinnitus-notch",
+        "pluginIds": [
+          "ianm.tinnitus"
+        ],
+        "commit": "6a82351cf9156648f573b4409c7ad8bfb0f3e60d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T04:08:26.252Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T06:27:14.516Z",
+        "requestEventId": 39096234942,
+        "requestedAt": "2026-12-12T03:48:28Z",
+        "reviewedAt": "2026-12-12T04:08:26.253Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/cesarfilho/Omarvel",
