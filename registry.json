@@ -509145,6 +509145,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Heineck66/omarchy-sysmon",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T04:05:22.628Z",
+      "listingValidatedCommit": "48d78f33510f0badfac0b6459f089ac65e355d56",
+      "listingValidatedAt": "2026-12-12T04:05:22.628Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "heineck66/omarchy-sysmon",
+        "pluginIds": [
+          "github.heineck66.omasys"
+        ],
+        "commit": "48d78f33510f0badfac0b6459f089ac65e355d56",
+        "checkedAt": "2026-12-12T04:05:22.438Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "github.heineck66.omasys": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
