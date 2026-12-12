@@ -500902,8 +500902,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-06",
       "listedAt": "2026-12-06T05:34:28.504Z",
-      "listingValidatedCommit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
-      "listingValidatedAt": "2026-12-06T17:02:55.426Z",
+      "listingValidatedCommit": "2876f1b3d80aac8c946a0369d66b192ec9c85fe7",
+      "listingValidatedAt": "2026-12-12T18:02:28.262Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -500912,8 +500912,8 @@
         "pluginIds": [
           "thetxeagle.frosted-lock"
         ],
-        "commit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
-        "checkedAt": "2026-12-06T17:02:55.426Z",
+        "commit": "2876f1b3d80aac8c946a0369d66b192ec9c85fe7",
+        "checkedAt": "2026-12-12T18:02:28.262Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -500932,29 +500932,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "thetxeagle/omarchy-event-horizon",
-        "pluginIds": [
-          "thetxeagle.frosted-lock"
-        ],
-        "commit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T17:02:55.426Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T15:11:34.544Z",
-        "requestEventId": 38397413484,
-        "requestedAt": "2026-12-06T15:46:20Z",
-        "reviewedAt": "2026-12-06T17:02:55.426Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -501003,8 +500980,78 @@
             "reviewedAt": "2026-12-06T05:34:28.351Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
+          "validatedAt": "2026-12-06T17:02:55.426Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T18:02:28.262Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "thetxeagle/omarchy-event-horizon",
+            "pluginIds": [
+              "thetxeagle.frosted-lock"
+            ],
+            "commit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
+            "checkedAt": "2026-12-06T17:02:55.426Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "thetxeagle/omarchy-event-horizon",
+            "pluginIds": [
+              "thetxeagle.frosted-lock"
+            ],
+            "commit": "612c1005d2c23722ac144d8c4e9d6fe917eb10b7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T17:02:55.426Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T15:11:34.544Z",
+            "requestEventId": 38397413484,
+            "requestedAt": "2026-12-06T15:46:20Z",
+            "reviewedAt": "2026-12-06T17:02:55.426Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thetxeagle/omarchy-event-horizon",
+        "pluginIds": [
+          "thetxeagle.frosted-lock"
+        ],
+        "commit": "2876f1b3d80aac8c946a0369d66b192ec9c85fe7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T18:02:28.262Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T03:24:14.025Z",
+        "requestEventId": 39139791857,
+        "requestedAt": "2026-12-12T18:01:54Z",
+        "reviewedAt": "2026-12-12T18:02:28.262Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/xiyeming/omarchy-backdrop-video",
