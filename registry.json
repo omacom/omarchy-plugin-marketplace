@@ -513638,6 +513638,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/daveHylde/omarchy-audio-fx",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T14:06:15.775Z",
+      "listingValidatedCommit": "e111d26da30f73ad8db4293d1bc974b31ee0489b",
+      "listingValidatedAt": "2026-12-12T14:06:15.775Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "davehylde/omarchy-audio-fx",
+        "pluginIds": [
+          "davehylde.audio-fx"
+        ],
+        "commit": "e111d26da30f73ad8db4293d1bc974b31ee0489b",
+        "checkedAt": "2026-12-12T14:06:15.586Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "davehylde/omarchy-audio-fx",
+        "pluginIds": [
+          "davehylde.audio-fx"
+        ],
+        "commit": "e111d26da30f73ad8db4293d1bc974b31ee0489b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T14:06:15.586Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T14:04:50.054Z",
+        "requestEventId": 39126129856,
+        "requestedAt": "2026-12-12T14:05:42Z",
+        "reviewedAt": "2026-12-12T14:06:15.586Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "davehylde.audio-fx": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
