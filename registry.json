@@ -178828,7 +178828,11 @@
             "hyprland",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin controls the hypr-rdp RDP server, which it does not bundle. Install the hypr-rdp package, version 0.1.10 or newer, before enabling the plugin. Follow the upstream installation instructions."
+          }
         }
       },
       "maintainerVerificationReview": {
