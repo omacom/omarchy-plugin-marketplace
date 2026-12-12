@@ -508867,6 +508867,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/themartiano/noiiise-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:50:08.106Z",
+      "listingValidatedCommit": "85198c265f56dfc41e09d2a6da8e413219f743e3",
+      "listingValidatedAt": "2026-12-12T03:50:08.106Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "themartiano/noiiise-omarchy",
+        "pluginIds": [
+          "martiano.noiiise"
+        ],
+        "commit": "85198c265f56dfc41e09d2a6da8e413219f743e3",
+        "checkedAt": "2026-12-12T03:50:07.915Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "themartiano/noiiise-omarchy",
+        "pluginIds": [
+          "martiano.noiiise"
+        ],
+        "commit": "85198c265f56dfc41e09d2a6da8e413219f743e3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T03:50:07.915Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T16:17:34.202Z",
+        "requestEventId": 39095454850,
+        "requestedAt": "2026-12-12T03:32:02Z",
+        "reviewedAt": "2026-12-12T03:50:07.915Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "martiano.noiiise": {
+          "category": "Productivity",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
