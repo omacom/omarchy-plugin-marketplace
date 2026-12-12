@@ -461390,8 +461390,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T13:12:47.529Z",
-      "listingValidatedCommit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
-      "listingValidatedAt": "2026-11-19T13:12:47.529Z",
+      "listingValidatedCommit": "e7ef9b189c2c6353d65329204490826f1e4625d1",
+      "listingValidatedAt": "2026-12-12T19:53:49.192Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -461400,39 +461400,16 @@
         "pluginIds": [
           "io.github.sette7blo.omanero"
         ],
-        "commit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
-        "checkedAt": "2026-11-19T13:12:47.340Z",
+        "commit": "e7ef9b189c2c6353d65329204490826f1e4625d1",
+        "checkedAt": "2026-12-12T19:53:49.191Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "installer",
+          "privilege",
           "package-manager",
-          "privilege"
+          "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sette7blo/omanero",
-        "pluginIds": [
-          "io.github.sette7blo.omanero"
-        ],
-        "commit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-19T13:12:47.340Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-18T22:40:06.649Z",
-        "requestEventId": 36651391988,
-        "requestedAt": "2026-11-19T12:59:52Z",
-        "reviewedAt": "2026-11-19T13:12:47.340Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.sette7blo.omanero": {
@@ -461447,7 +461424,79 @@
             "note": "The wallet runs on monero-wallet-rpc from the Arch monero package, and also needs python, qrencode and wl-clipboard. The plugin never installs packages by itself. Install them once as described in the upstream README, before or after adding the plugin. Until they are installed, the panel shows what is missing."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sette7blo/omanero",
+        "pluginIds": [
+          "io.github.sette7blo.omanero"
+        ],
+        "commit": "e7ef9b189c2c6353d65329204490826f1e4625d1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T19:53:49.191Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-08T22:56:01.285Z",
+        "requestEventId": 39146070433,
+        "requestedAt": "2026-12-12T19:52:57Z",
+        "reviewedAt": "2026-12-12T19:53:49.192Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
+          "validatedAt": "2026-11-19T13:12:47.529Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T19:53:49.192Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sette7blo/omanero",
+            "pluginIds": [
+              "io.github.sette7blo.omanero"
+            ],
+            "commit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
+            "checkedAt": "2026-11-19T13:12:47.340Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sette7blo/omanero",
+            "pluginIds": [
+              "io.github.sette7blo.omanero"
+            ],
+            "commit": "f0bd91d5b75502119b4dd27e81e033feaeb39c33",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-19T13:12:47.340Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-18T22:40:06.649Z",
+            "requestEventId": 36651391988,
+            "requestedAt": "2026-11-19T12:59:52Z",
+            "reviewedAt": "2026-11-19T13:12:47.340Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Frestina/cronward-omarchy",
