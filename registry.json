@@ -511848,6 +511848,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/kelmankenberg/Plugin-Compatibility-and-Rollback-Manager",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T08:16:24.744Z",
+      "listingValidatedCommit": "52533383bf24eecf87e4e82fbee3ce843a5f7d9b",
+      "listingValidatedAt": "2026-12-12T08:16:24.744Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kelmankenberg/plugin-compatibility-and-rollback-manager",
+        "pluginIds": [
+          "kel.plugin-compatibility"
+        ],
+        "commit": "52533383bf24eecf87e4e82fbee3ce843a5f7d9b",
+        "checkedAt": "2026-12-12T08:16:24.568Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "kel.plugin-compatibility": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
