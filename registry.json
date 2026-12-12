@@ -514502,6 +514502,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/lucasvllima/omshare",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T18:09:57.773Z",
+      "listingValidatedCommit": "502414a94ebe0dd1a44957785eb45edb11b8e01e",
+      "listingValidatedAt": "2026-12-12T18:09:57.773Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lucasvllima/omshare",
+        "pluginIds": [
+          "io.github.lucasvllima.omshare"
+        ],
+        "commit": "502414a94ebe0dd1a44957785eb45edb11b8e01e",
+        "checkedAt": "2026-12-12T18:09:57.597Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lucasvllima/omshare",
+        "pluginIds": [
+          "io.github.lucasvllima.omshare"
+        ],
+        "commit": "502414a94ebe0dd1a44957785eb45edb11b8e01e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T18:09:57.597Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T18:08:34.667Z",
+        "requestEventId": 39140224465,
+        "requestedAt": "2026-12-12T18:09:21Z",
+        "reviewedAt": "2026-12-12T18:09:57.598Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.lucasvllima.omshare": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
