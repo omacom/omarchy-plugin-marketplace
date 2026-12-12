@@ -472477,8 +472477,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-24",
       "listedAt": "2026-11-24T04:51:35.127Z",
-      "listingValidatedCommit": "720342781da0c2200b9870e22682096039eb2f77",
-      "listingValidatedAt": "2026-11-24T04:51:35.127Z",
+      "listingValidatedCommit": "9e0574f504ba228f491be57b05655664fc6e0a64",
+      "listingValidatedAt": "2026-12-12T08:48:58.302Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -472487,8 +472487,8 @@
         "pluginIds": [
           "io.github.aryanhamedani.jalali-calendar"
         ],
-        "commit": "720342781da0c2200b9870e22682096039eb2f77",
-        "checkedAt": "2026-11-24T04:51:34.973Z",
+        "commit": "9e0574f504ba228f491be57b05655664fc6e0a64",
+        "checkedAt": "2026-12-12T08:48:58.302Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -472499,30 +472499,6 @@
           "package-manager"
         ]
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aryanhamedani/jalali-calendar",
-        "pluginIds": [
-          "io.github.aryanhamedani.jalali-calendar"
-        ],
-        "commit": "720342781da0c2200b9870e22682096039eb2f77",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-24T04:51:34.973Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-24T04:01:55.342Z",
-        "requestEventId": 37090805383,
-        "requestedAt": "2026-11-24T04:50:56Z",
-        "reviewedAt": "2026-11-24T04:51:34.973Z",
-        "reviewer": "HANCORE-linux"
-      },
       "plugins": {
         "io.github.aryanhamedani.jalali-calendar": {
           "category": "Widgets",
@@ -472532,7 +472508,82 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aryanhamedani/jalali-calendar",
+        "pluginIds": [
+          "io.github.aryanhamedani.jalali-calendar"
+        ],
+        "commit": "9e0574f504ba228f491be57b05655664fc6e0a64",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T08:48:58.302Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T08:43:03.361Z",
+        "requestEventId": 39110465885,
+        "requestedAt": "2026-12-12T08:48:25Z",
+        "reviewedAt": "2026-12-12T08:48:58.302Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "720342781da0c2200b9870e22682096039eb2f77",
+          "validatedAt": "2026-11-24T04:51:35.127Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T08:48:58.302Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aryanhamedani/jalali-calendar",
+            "pluginIds": [
+              "io.github.aryanhamedani.jalali-calendar"
+            ],
+            "commit": "720342781da0c2200b9870e22682096039eb2f77",
+            "checkedAt": "2026-11-24T04:51:34.973Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aryanhamedani/jalali-calendar",
+            "pluginIds": [
+              "io.github.aryanhamedani.jalali-calendar"
+            ],
+            "commit": "720342781da0c2200b9870e22682096039eb2f77",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-24T04:51:34.973Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-24T04:01:55.342Z",
+            "requestEventId": 37090805383,
+            "requestedAt": "2026-11-24T04:50:56Z",
+            "reviewedAt": "2026-11-24T04:51:34.973Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/benwillems/omarchy-spacex-sky",
