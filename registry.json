@@ -480597,8 +480597,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-27",
       "listedAt": "2026-11-27T10:14:15.393Z",
-      "listingValidatedCommit": "1fff2357d04397c73408a91a44dff78ecd250182",
-      "listingValidatedAt": "2026-12-06T11:23:39.002Z",
+      "listingValidatedCommit": "5f5661630c2a81a26913a475fcba347c74f0e10b",
+      "listingValidatedAt": "2026-12-12T04:03:26.502Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -480607,8 +480607,8 @@
         "pluginIds": [
           "io.mcmurray.freenet-explorer"
         ],
-        "commit": "1fff2357d04397c73408a91a44dff78ecd250182",
-        "checkedAt": "2026-12-06T11:23:39.002Z",
+        "commit": "5f5661630c2a81a26913a475fcba347c74f0e10b",
+        "checkedAt": "2026-12-12T04:03:26.502Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -480631,28 +480631,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "imcmurray/omarchy-freenet-explorer",
-        "pluginIds": [
-          "io.mcmurray.freenet-explorer"
-        ],
-        "commit": "1fff2357d04397c73408a91a44dff78ecd250182",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T11:23:39.002Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T08:52:49.378Z",
-        "requestEventId": 38381417971,
-        "requestedAt": "2026-12-06T10:26:39Z",
-        "reviewedAt": "2026-12-06T11:23:39.002Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -480699,8 +480677,75 @@
             "reviewedAt": "2026-11-27T10:14:15.192Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "1fff2357d04397c73408a91a44dff78ecd250182",
+          "validatedAt": "2026-12-06T11:23:39.002Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T04:03:26.502Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "imcmurray/omarchy-freenet-explorer",
+            "pluginIds": [
+              "io.mcmurray.freenet-explorer"
+            ],
+            "commit": "1fff2357d04397c73408a91a44dff78ecd250182",
+            "checkedAt": "2026-12-06T11:23:39.002Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "imcmurray/omarchy-freenet-explorer",
+            "pluginIds": [
+              "io.mcmurray.freenet-explorer"
+            ],
+            "commit": "1fff2357d04397c73408a91a44dff78ecd250182",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T11:23:39.002Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T08:52:49.378Z",
+            "requestEventId": 38381417971,
+            "requestedAt": "2026-12-06T10:26:39Z",
+            "reviewedAt": "2026-12-06T11:23:39.002Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "imcmurray/omarchy-freenet-explorer",
+        "pluginIds": [
+          "io.mcmurray.freenet-explorer"
+        ],
+        "commit": "5f5661630c2a81a26913a475fcba347c74f0e10b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T04:03:26.502Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-11T05:58:28.576Z",
+        "requestEventId": 39096051632,
+        "requestedAt": "2026-12-12T03:44:33Z",
+        "reviewedAt": "2026-12-12T04:03:26.502Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/krhr5/omarchy-tailnet",
