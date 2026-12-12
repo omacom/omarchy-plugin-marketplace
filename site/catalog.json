@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:06:22.310Z",
+  "generatedAt": "2026-12-12T03:08:05.646Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -457537,6 +457537,55 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "7d7c87570d63a798c2ca0c2070822af6b3c205223a92ffc35b9f07e4433b14db",
       "status": "Manual setup"
+    },
+    {
+      "id": "phil.fip-radio",
+      "name": "FIP Radio",
+      "description": "Shows the song currently on air on FIP Radio with a now-playing popup card.",
+      "author": "phil",
+      "version": "1.0.0",
+      "repo": "https://github.com/philippe-nougaillon/fip-radio-plugin",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+      "verificationCheckedAt": "2026-12-12T03:08:04.433Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:08:04.665Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/philippe-nougaillon/fip-radio-plugin.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "media",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-10T18:29:17Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "lime",
+      "initials": "FR",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+      "listingValidatedAt": "2026-12-12T03:08:04.665Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-12T03:08:05.646Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+      "upstreamValidatedAt": "2026-12-12T03:08:05.646Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "480a7c4ccb92202856ef84bfca273d954af735d099f86f8413377ca5552c578c",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",

@@ -508112,6 +508112,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/philippe-nougaillon/fip-radio-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:08:04.665Z",
+      "listingValidatedCommit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+      "listingValidatedAt": "2026-12-12T03:08:04.665Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "philippe-nougaillon/fip-radio-plugin",
+        "pluginIds": [
+          "phil.fip-radio"
+        ],
+        "commit": "809a4138c96f827d7443560d3e7e8df2a1825f6d",
+        "checkedAt": "2026-12-12T03:08:04.433Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "phil.fip-radio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
