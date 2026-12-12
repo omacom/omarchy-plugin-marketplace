@@ -514677,6 +514677,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/eyadsibai/omarchy-beam-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T18:54:57.859Z",
+      "listingValidatedCommit": "e7e628e1258cca273a81d0c730bbafdd59d5d191",
+      "listingValidatedAt": "2026-12-12T18:54:57.859Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "eyadsibai/omarchy-beam-plugin",
+        "pluginIds": [
+          "eyad.beam"
+        ],
+        "commit": "e7e628e1258cca273a81d0c730bbafdd59d5d191",
+        "checkedAt": "2026-12-12T18:54:57.638Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "eyadsibai/omarchy-beam-plugin",
+        "pluginIds": [
+          "eyad.beam"
+        ],
+        "commit": "e7e628e1258cca273a81d0c730bbafdd59d5d191",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T18:54:57.638Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T18:52:04.239Z",
+        "requestEventId": 39142680439,
+        "requestedAt": "2026-12-12T18:53:02Z",
+        "reviewedAt": "2026-12-12T18:54:57.638Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "eyad.beam": {
+          "category": "Hardware",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
