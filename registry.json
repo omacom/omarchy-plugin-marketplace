@@ -512483,6 +512483,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/runningnak3d/omarchy-cava",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T09:11:08.341Z",
+      "listingValidatedCommit": "3a0eb46d52f0e4d8666fb10c78ce514fca15bb24",
+      "listingValidatedAt": "2026-12-12T09:11:08.341Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "runningnak3d/omarchy-cava",
+        "pluginIds": [
+          "swango.cava"
+        ],
+        "commit": "3a0eb46d52f0e4d8666fb10c78ce514fca15bb24",
+        "checkedAt": "2026-12-12T09:11:08.127Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "swango.cava": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
