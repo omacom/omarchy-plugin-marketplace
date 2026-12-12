@@ -513201,6 +513201,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/MultiUpGame/DeskPad",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T12:16:23.404Z",
+      "listingValidatedCommit": "43a41f99a2e2159516764788d52a3f344701d9ce",
+      "listingValidatedAt": "2026-12-12T12:16:23.404Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "multiupgame/deskpad",
+        "pluginIds": [
+          "multi-man.deskpad"
+        ],
+        "commit": "43a41f99a2e2159516764788d52a3f344701d9ce",
+        "checkedAt": "2026-12-12T12:16:23.226Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "multiupgame/deskpad",
+        "pluginIds": [
+          "multi-man.deskpad"
+        ],
+        "commit": "43a41f99a2e2159516764788d52a3f344701d9ce",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T12:16:23.226Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T12:14:50.428Z",
+        "requestEventId": 39120400004,
+        "requestedAt": "2026-12-12T12:15:44Z",
+        "reviewedAt": "2026-12-12T12:16:23.226Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "multi-man.deskpad": {
+          "category": "Hardware",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
