@@ -508751,6 +508751,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/theju-bot/system-monitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:44:13.187Z",
+      "listingValidatedCommit": "7c86c5999ea7e856ca4e4f14b11399d805e6aef3",
+      "listingValidatedAt": "2026-12-12T03:44:13.187Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "theju-bot/system-monitor",
+        "pluginIds": [
+          "theju-bot.sysmon"
+        ],
+        "commit": "7c86c5999ea7e856ca4e4f14b11399d805e6aef3",
+        "checkedAt": "2026-12-12T03:44:13.053Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "theju-bot.sysmon": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
