@@ -508554,6 +508554,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jtervone/omarchy-wireguard-nm",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:31:32.406Z",
+      "listingValidatedCommit": "83c4a5c48067ea5dee69f955e1d5b1be56ba3c74",
+      "listingValidatedAt": "2026-12-12T03:31:32.406Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jtervone/omarchy-wireguard-nm",
+        "pluginIds": [
+          "jtervone.wireguard-nm"
+        ],
+        "commit": "83c4a5c48067ea5dee69f955e1d5b1be56ba3c74",
+        "checkedAt": "2026-12-12T03:31:32.262Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "jtervone.wireguard-nm": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
