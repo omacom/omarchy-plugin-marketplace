@@ -507450,6 +507450,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/abhi152003/omarchy-mission-control",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T02:08:33.830Z",
+      "listingValidatedCommit": "c6823885313c6c37bd09c97f7a709baf9a0dc8bd",
+      "listingValidatedAt": "2026-12-12T02:08:33.830Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "abhi152003/omarchy-mission-control",
+        "pluginIds": [
+          "abhip05.mission-control"
+        ],
+        "commit": "c6823885313c6c37bd09c97f7a709baf9a0dc8bd",
+        "checkedAt": "2026-12-12T02:08:33.590Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "abhip05.mission-control": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
