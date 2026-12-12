@@ -512936,6 +512936,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/fitnessptuk-spec/SSGuard",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T11:19:48.834Z",
+      "listingValidatedCommit": "df354cda9ece3b5984119ffdebea1e05b7ce9433",
+      "listingValidatedAt": "2026-12-12T11:19:48.834Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fitnessptuk-spec/ssguard",
+        "pluginIds": [
+          "snax2.ssguard"
+        ],
+        "commit": "df354cda9ece3b5984119ffdebea1e05b7ce9433",
+        "checkedAt": "2026-12-12T11:19:48.648Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fitnessptuk-spec/ssguard",
+        "pluginIds": [
+          "snax2.ssguard"
+        ],
+        "commit": "df354cda9ece3b5984119ffdebea1e05b7ce9433",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T11:19:48.648Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T11:17:58.799Z",
+        "requestEventId": 39117586660,
+        "requestedAt": "2026-12-12T11:19:08Z",
+        "reviewedAt": "2026-12-12T11:19:48.648Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "snax2.ssguard": {
+          "category": "System",
+          "tags": [
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
