@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:13:45.295Z",
+  "generatedAt": "2026-12-12T06:15:28.340Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -459090,6 +459090,66 @@
       "upstreamValidatedAt": "2026-12-12T06:13:45.295Z",
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "438c218f1c10ee226aed5f1f05a0820f894440e50e9d5fe95b9c4b1020676a88",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.yanntalhouarne.cert-lens",
+      "name": "CertLens",
+      "description": "TLS/SSL certificate expiry, SANs, and SHA-256 fingerprint-change monitor for Omarchy using pure Python stdlib",
+      "author": "Yann Talhouarne",
+      "version": "1.0.0",
+      "repo": "https://github.com/yanntalhouarne/omarchy-cert-lens",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "93de2460806fc23b8616ac594341d7a28f03d3ab",
+      "verificationCheckedAt": "2026-12-12T06:15:27.276Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T06:15:27.462Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/yanntalhouarne/omarchy-cert-lens.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "System",
+      "tags": [
+        "bar",
+        "security"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-12T06:08:01Z",
+      "repositoryRelease": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/yanntalhouarne/omarchy-cert-lens/tree/v1.0.0"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "rose",
+      "initials": "C",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/14-yanntalhouarne-omarchy-cert-lens-detail.webp",
+      "previewWidth": 1440,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/14-yanntalhouarne-omarchy-cert-lens-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 450,
+      "previewSourceWidth": 1440,
+      "previewSourceHeight": 900,
+      "listingValidatedCommit": "93de2460806fc23b8616ac594341d7a28f03d3ab",
+      "listingValidatedAt": "2026-12-12T06:15:27.462Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "93de2460806fc23b8616ac594341d7a28f03d3ab",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-12T06:15:28.340Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "93de2460806fc23b8616ac594341d7a28f03d3ab",
+      "upstreamValidatedAt": "2026-12-12T06:15:28.340Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "5a1952d7cf75873bce8ff0e5988ebfbbeeca8da52371341fa04ef8dc8bdc8d83",
       "status": "Available"
     },
     {
