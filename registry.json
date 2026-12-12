@@ -513575,6 +513575,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/apanic/omarchy-ssh-touch",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T13:57:02.251Z",
+      "listingValidatedCommit": "df384d08417290024c51f79b39b62221e2c4c8b7",
+      "listingValidatedAt": "2026-12-12T13:57:02.251Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "apanic/omarchy-ssh-touch",
+        "pluginIds": [
+          "io.github.apanic.ssh-touch"
+        ],
+        "commit": "df384d08417290024c51f79b39b62221e2c4c8b7",
+        "checkedAt": "2026-12-12T13:57:02.077Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "apanic/omarchy-ssh-touch",
+        "pluginIds": [
+          "io.github.apanic.ssh-touch"
+        ],
+        "commit": "df384d08417290024c51f79b39b62221e2c4c8b7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T13:57:02.077Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T13:55:34.322Z",
+        "requestEventId": 39125620534,
+        "requestedAt": "2026-12-12T13:56:23Z",
+        "reviewedAt": "2026-12-12T13:57:02.077Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.apanic.ssh-touch": {
+          "category": "Widgets",
+          "tags": [
+            "security",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
