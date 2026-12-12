@@ -507649,6 +507649,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ParkerrDev/vetro",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T02:39:07.869Z",
+      "listingValidatedCommit": "26aa32181119ec0070742771e286dc2e1414c7f9",
+      "listingValidatedAt": "2026-12-12T02:39:07.869Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "parkerrdev/vetro",
+        "pluginIds": [
+          "io.github.parkerrdev.vetro"
+        ],
+        "commit": "26aa32181119ec0070742771e286dc2e1414c7f9",
+        "checkedAt": "2026-12-12T02:39:07.615Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "parkerrdev/vetro",
+        "pluginIds": [
+          "io.github.parkerrdev.vetro"
+        ],
+        "commit": "26aa32181119ec0070742771e286dc2e1414c7f9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-12T02:39:07.615Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-12T00:04:18.877Z",
+        "requestEventId": 39091542710,
+        "requestedAt": "2026-12-12T02:17:22Z",
+        "reviewedAt": "2026-12-12T02:39:07.615Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.parkerrdev.vetro": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
