@@ -508926,6 +508926,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/tamdintdesign/omarchy-fingerprint",
+      "type": "plugin-source",
+      "addedAt": "2026-12-12",
+      "listedAt": "2026-12-12T03:52:08.857Z",
+      "listingValidatedCommit": "28e04873249b8d357047b3280db3f375bef28a3e",
+      "listingValidatedAt": "2026-12-12T03:52:08.857Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tamdintdesign/omarchy-fingerprint",
+        "pluginIds": [
+          "mus.fingerprint"
+        ],
+        "commit": "28e04873249b8d357047b3280db3f375bef28a3e",
+        "checkedAt": "2026-12-12T03:52:08.662Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "mus.fingerprint": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "security",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
