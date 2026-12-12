@@ -475364,8 +475364,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-25",
       "listedAt": "2026-11-25T19:45:04.930Z",
-      "listingValidatedCommit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
-      "listingValidatedAt": "2026-11-25T19:45:04.930Z",
+      "listingValidatedCommit": "3a513642b17dddd5bc32cc6d965fcdf6ac5b5c86",
+      "listingValidatedAt": "2026-12-12T02:11:50.205Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -475374,35 +475374,12 @@
         "pluginIds": [
           "io.github.phiberr.linkpick"
         ],
-        "commit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
-        "checkedAt": "2026-11-25T19:45:04.765Z",
-        "outcome": "review-required",
+        "commit": "3a513642b17dddd5bc32cc6d965fcdf6ac5b5c86",
+        "checkedAt": "2026-12-12T02:11:50.205Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "privilege"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "phiberr/omarchy-linkpick",
-        "pluginIds": [
-          "io.github.phiberr.linkpick"
-        ],
-        "commit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-25T19:45:04.765Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-25T19:12:49.285Z",
-        "requestEventId": 37292504907,
-        "requestedAt": "2026-11-25T19:44:30Z",
-        "reviewedAt": "2026-11-25T19:45:04.765Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "io.github.phiberr.linkpick": {
@@ -475418,7 +475395,52 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
+          "validatedAt": "2026-11-25T19:45:04.930Z",
+          "branch": "main",
+          "supersededAt": "2026-12-12T02:11:50.205Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "phiberr/omarchy-linkpick",
+            "pluginIds": [
+              "io.github.phiberr.linkpick"
+            ],
+            "commit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
+            "checkedAt": "2026-11-25T19:45:04.765Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "phiberr/omarchy-linkpick",
+            "pluginIds": [
+              "io.github.phiberr.linkpick"
+            ],
+            "commit": "d9e254e0878d8c85c7813edc93a19aaba3e87324",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-25T19:45:04.765Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-25T19:12:49.285Z",
+            "requestEventId": 37292504907,
+            "requestedAt": "2026-11-25T19:44:30Z",
+            "reviewedAt": "2026-11-25T19:45:04.765Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/acrogenesis/omarchy-steelseries",
