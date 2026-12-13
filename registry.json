@@ -517061,6 +517061,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Foxems/omarchy-switchboard",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T13:51:58.400Z",
+      "listingValidatedCommit": "a7a5bc79bf950e0f01806ab5a3f94b645bceaed1",
+      "listingValidatedAt": "2026-12-13T13:51:58.400Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "foxems/omarchy-switchboard",
+        "pluginIds": [
+          "foxems.switchboard"
+        ],
+        "commit": "a7a5bc79bf950e0f01806ab5a3f94b645bceaed1",
+        "checkedAt": "2026-12-13T13:51:58.215Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "foxems.switchboard": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
