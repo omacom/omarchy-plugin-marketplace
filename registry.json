@@ -517833,6 +517833,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Brunovski3/omarchy-mesh",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T23:59:10.769Z",
+      "listingValidatedCommit": "1df8d3e55e8228d187618a56993b978fa3d6ce3c",
+      "listingValidatedAt": "2026-12-13T23:59:10.769Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "brunovski3/omarchy-mesh",
+        "pluginIds": [
+          "bsantos.mesh"
+        ],
+        "commit": "1df8d3e55e8228d187618a56993b978fa3d6ce3c",
+        "checkedAt": "2026-12-13T23:59:10.617Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "brunovski3/omarchy-mesh",
+        "pluginIds": [
+          "bsantos.mesh"
+        ],
+        "commit": "1df8d3e55e8228d187618a56993b978fa3d6ce3c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T23:59:10.617Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T23:57:35.612Z",
+        "requestEventId": 39234316293,
+        "requestedAt": "2026-12-13T23:58:38Z",
+        "reviewedAt": "2026-12-13T23:59:10.617Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "bsantos.mesh": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "vpn"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
