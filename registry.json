@@ -517282,6 +517282,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/userghosty/omarchy-steam-wallpaper",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T16:52:11.533Z",
+      "listingValidatedCommit": "45e691789120e3de42cc96c2b119656ae767772d",
+      "listingValidatedAt": "2026-12-13T16:52:11.533Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "userghosty/omarchy-steam-wallpaper",
+        "pluginIds": [
+          "kaba4ok.live-wallpaper"
+        ],
+        "commit": "45e691789120e3de42cc96c2b119656ae767772d",
+        "checkedAt": "2026-12-13T16:52:11.272Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "userghosty/omarchy-steam-wallpaper",
+        "pluginIds": [
+          "kaba4ok.live-wallpaper"
+        ],
+        "commit": "45e691789120e3de42cc96c2b119656ae767772d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T16:52:11.272Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T16:48:53.077Z",
+        "requestEventId": 39209215428,
+        "requestedAt": "2026-12-13T16:51:30Z",
+        "reviewedAt": "2026-12-13T16:52:11.273Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "kaba4ok.live-wallpaper": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "media",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
