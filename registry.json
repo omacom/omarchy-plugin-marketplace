@@ -516570,6 +516570,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/rifatul7156/omarchy-split-workspaces",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T04:38:16.421Z",
+      "listingValidatedCommit": "c9287d13a9a5e5a5f82518e76dfdbac2bc00591f",
+      "listingValidatedAt": "2026-12-13T04:38:16.421Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rifatul7156/omarchy-split-workspaces",
+        "pluginIds": [
+          "io.github.rifatul7156.split-workspaces"
+        ],
+        "commit": "c9287d13a9a5e5a5f82518e76dfdbac2bc00591f",
+        "checkedAt": "2026-12-13T04:38:16.178Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rifatul7156/omarchy-split-workspaces",
+        "pluginIds": [
+          "io.github.rifatul7156.split-workspaces"
+        ],
+        "commit": "c9287d13a9a5e5a5f82518e76dfdbac2bc00591f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T04:38:16.178Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T04:36:53.489Z",
+        "requestEventId": 39172850226,
+        "requestedAt": "2026-12-13T04:37:39Z",
+        "reviewedAt": "2026-12-13T04:38:16.178Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rifatul7156.split-workspaces": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
