@@ -516798,6 +516798,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/scornflake/roomlux",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T07:59:13.669Z",
+      "listingValidatedCommit": "3ebd0235c39fcc32d11891cca8349dac04ed1f94",
+      "listingValidatedAt": "2026-12-13T07:59:13.669Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "scornflake/roomlux",
+        "pluginIds": [
+          "scornflake.roomlux"
+        ],
+        "commit": "3ebd0235c39fcc32d11891cca8349dac04ed1f94",
+        "checkedAt": "2026-12-13T07:59:13.460Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "scornflake/roomlux",
+        "pluginIds": [
+          "scornflake.roomlux"
+        ],
+        "commit": "3ebd0235c39fcc32d11891cca8349dac04ed1f94",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T07:59:13.460Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T07:57:30.702Z",
+        "requestEventId": 39181696186,
+        "requestedAt": "2026-12-13T07:58:40Z",
+        "reviewedAt": "2026-12-13T07:59:13.460Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "scornflake.roomlux": {
+          "category": "System",
+          "tags": [
+            "power-management",
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
