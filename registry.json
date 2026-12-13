@@ -517795,6 +517795,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/CyberZenSec/omarchy-npu",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T23:50:22.819Z",
+      "listingValidatedCommit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
+      "listingValidatedAt": "2026-12-13T23:50:22.819Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cyberzensec/omarchy-npu",
+        "pluginIds": [
+          "cyberzensec.npu"
+        ],
+        "commit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
+        "checkedAt": "2026-12-13T23:50:22.613Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "cyberzensec.npu": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
