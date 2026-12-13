@@ -517347,6 +517347,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/mhmodmonim/omarchy-logi-cards",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T16:54:02.310Z",
+      "listingValidatedCommit": "4d684cb2674eb3bf71bf2bf76095334de2f99612",
+      "listingValidatedAt": "2026-12-13T16:54:02.310Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mhmodmonim/omarchy-logi-cards",
+        "pluginIds": [
+          "logi-cards.desktop"
+        ],
+        "commit": "4d684cb2674eb3bf71bf2bf76095334de2f99612",
+        "checkedAt": "2026-12-13T16:54:02.116Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mhmodmonim/omarchy-logi-cards",
+        "pluginIds": [
+          "logi-cards.desktop"
+        ],
+        "commit": "4d684cb2674eb3bf71bf2bf76095334de2f99612",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T16:54:02.116Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T16:49:31.590Z",
+        "requestEventId": 39209270195,
+        "requestedAt": "2026-12-13T16:52:27Z",
+        "reviewedAt": "2026-12-13T16:54:02.116Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "logi-cards.desktop": {
+          "category": "Hardware",
+          "tags": [
+            "power-management",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
