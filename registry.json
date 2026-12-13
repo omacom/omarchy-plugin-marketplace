@@ -517701,6 +517701,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sumoward/omarchy-pomodoro",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T21:12:26.501Z",
+      "listingValidatedCommit": "41fc81644165160eeb61efc92ed7b56bc70c2897",
+      "listingValidatedAt": "2026-12-13T21:12:26.501Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sumoward/omarchy-pomodoro",
+        "pluginIds": [
+          "sumoward.pomodoro"
+        ],
+        "commit": "41fc81644165160eeb61efc92ed7b56bc70c2897",
+        "checkedAt": "2026-12-13T21:12:26.331Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-pomodoro",
+        "pluginIds": [
+          "sumoward.pomodoro"
+        ],
+        "commit": "41fc81644165160eeb61efc92ed7b56bc70c2897",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T21:12:26.331Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T21:10:40.083Z",
+        "requestEventId": 39224501932,
+        "requestedAt": "2026-12-13T21:11:48Z",
+        "reviewedAt": "2026-12-13T21:12:26.332Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sumoward.pomodoro": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
