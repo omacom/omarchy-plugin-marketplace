@@ -517470,6 +517470,38 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Padrosum/omarchy-memory",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T17:28:43.529Z",
+      "listingValidatedCommit": "e088babbf89337dedbd185692d3232a816a22fe3",
+      "listingValidatedAt": "2026-12-13T17:28:43.529Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "padrosum/omarchy-memory",
+        "pluginIds": [
+          "io.github.padrosum.memory"
+        ],
+        "commit": "e088babbf89337dedbd185692d3232a816a22fe3",
+        "checkedAt": "2026-12-13T17:28:43.346Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.padrosum.memory": {
+          "category": "Widgets",
+          "tags": [
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
