@@ -480592,8 +480592,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-26",
       "listedAt": "2026-11-26T04:09:18.289Z",
-      "listingValidatedCommit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
-      "listingValidatedAt": "2026-11-26T04:09:18.289Z",
+      "listingValidatedCommit": "6d270dd55ebd56fb727dfe6587be2e2179f1927d",
+      "listingValidatedAt": "2026-12-13T05:48:58.411Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -480602,8 +480602,8 @@
         "pluginIds": [
           "tesserarius.deskflow"
         ],
-        "commit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
-        "checkedAt": "2026-11-26T04:09:18.092Z",
+        "commit": "6d270dd55ebd56fb727dfe6587be2e2179f1927d",
+        "checkedAt": "2026-12-13T05:48:58.411Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -480612,29 +480612,6 @@
           "package-manager",
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tesserariusllc/omarchy-deskflow",
-        "pluginIds": [
-          "tesserarius.deskflow"
-        ],
-        "commit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-26T04:09:18.092Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-26T04:01:08.149Z",
-        "requestEventId": 37327733878,
-        "requestedAt": "2026-11-26T04:08:48Z",
-        "reviewedAt": "2026-11-26T04:09:18.092Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "tesserarius.deskflow": {
@@ -480650,7 +480627,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tesserariusllc/omarchy-deskflow",
+        "pluginIds": [
+          "tesserarius.deskflow"
+        ],
+        "commit": "6d270dd55ebd56fb727dfe6587be2e2179f1927d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T05:48:58.411Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T05:45:48.110Z",
+        "requestEventId": 39176052593,
+        "requestedAt": "2026-12-13T05:47:54Z",
+        "reviewedAt": "2026-12-13T05:48:58.411Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
+          "validatedAt": "2026-11-26T04:09:18.289Z",
+          "branch": "main",
+          "supersededAt": "2026-12-13T05:48:58.411Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tesserariusllc/omarchy-deskflow",
+            "pluginIds": [
+              "tesserarius.deskflow"
+            ],
+            "commit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
+            "checkedAt": "2026-11-26T04:09:18.092Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "tesserariusllc/omarchy-deskflow",
+            "pluginIds": [
+              "tesserarius.deskflow"
+            ],
+            "commit": "616cb85354869b5b11145d1c69ef7fb423b1d3a8",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-26T04:09:18.092Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-26T04:01:08.149Z",
+            "requestEventId": 37327733878,
+            "requestedAt": "2026-11-26T04:08:48Z",
+            "reviewedAt": "2026-11-26T04:09:18.092Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/korex-f/habit",
