@@ -516762,6 +516762,42 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jeesondk/omarchy-mistral-plan",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T07:27:39.026Z",
+      "listingValidatedCommit": "a96729824926d448bfbf8914a74142bf28ef428c",
+      "listingValidatedAt": "2026-12-13T07:27:39.026Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jeesondk/omarchy-mistral-plan",
+        "pluginIds": [
+          "io.github.jeesondk.mistral-plan"
+        ],
+        "commit": "a96729824926d448bfbf8914a74142bf28ef428c",
+        "checkedAt": "2026-12-13T07:27:38.851Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.jeesondk.mistral-plan": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
