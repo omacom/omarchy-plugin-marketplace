@@ -515836,6 +515836,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/phren0logy/omarchy-dashtext",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T00:42:08.357Z",
+      "listingValidatedCommit": "c799747b1e7fbd38f159c4867cc997a949dca5ac",
+      "listingValidatedAt": "2026-12-13T00:42:08.357Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "phren0logy/omarchy-dashtext",
+        "pluginIds": [
+          "phren0logy.dashtext"
+        ],
+        "commit": "c799747b1e7fbd38f159c4867cc997a949dca5ac",
+        "checkedAt": "2026-12-13T00:42:08.162Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "phren0logy.dashtext": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
