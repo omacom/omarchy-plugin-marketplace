@@ -516464,6 +516464,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/huang1982/omarchy-plugin-audio-plus",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T04:29:08.660Z",
+      "listingValidatedCommit": "e32021e6d2a91cf5c28556ba6f98087e8af2caa3",
+      "listingValidatedAt": "2026-12-13T04:29:08.660Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "huang1982/omarchy-plugin-audio-plus",
+        "pluginIds": [
+          "huang.audioplus"
+        ],
+        "commit": "e32021e6d2a91cf5c28556ba6f98087e8af2caa3",
+        "checkedAt": "2026-12-13T04:29:08.484Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "huang1982/omarchy-plugin-audio-plus",
+        "pluginIds": [
+          "huang.audioplus"
+        ],
+        "commit": "e32021e6d2a91cf5c28556ba6f98087e8af2caa3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T04:29:08.484Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T04:26:46.514Z",
+        "requestEventId": 39172419011,
+        "requestedAt": "2026-12-13T04:28:17Z",
+        "reviewedAt": "2026-12-13T04:29:08.484Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "huang.audioplus": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
