@@ -516111,6 +516111,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/satishask/omarchy-sysstats",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T02:09:45.222Z",
+      "listingValidatedCommit": "db8ffbbb5baecf49c909e6941ba8ab3f8842212c",
+      "listingValidatedAt": "2026-12-13T02:09:45.222Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "satishask/omarchy-sysstats",
+        "pluginIds": [
+          "satishask.sysstats"
+        ],
+        "commit": "db8ffbbb5baecf49c909e6941ba8ab3f8842212c",
+        "checkedAt": "2026-12-13T02:09:44.990Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "satishask.sysstats": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
