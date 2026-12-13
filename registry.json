@@ -517408,6 +517408,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/janmang8225/omarchy-battery-reminder",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T17:09:58.498Z",
+      "listingValidatedCommit": "86f0b8494b20a708f774c6fa6ddb325891d4a6d1",
+      "listingValidatedAt": "2026-12-13T17:09:58.498Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "janmang8225/omarchy-battery-reminder",
+        "pluginIds": [
+          "io.github.janmang8225.battery-reminder"
+        ],
+        "commit": "86f0b8494b20a708f774c6fa6ddb325891d4a6d1",
+        "checkedAt": "2026-12-13T17:09:58.324Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "janmang8225/omarchy-battery-reminder",
+        "pluginIds": [
+          "io.github.janmang8225.battery-reminder"
+        ],
+        "commit": "86f0b8494b20a708f774c6fa6ddb325891d4a6d1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T17:09:58.324Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T17:08:13.035Z",
+        "requestEventId": 39210231995,
+        "requestedAt": "2026-12-13T17:09:06Z",
+        "reviewedAt": "2026-12-13T17:09:58.324Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.janmang8225.battery-reminder": {
+          "category": "System",
+          "tags": [
+            "system",
+            "power-management"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
