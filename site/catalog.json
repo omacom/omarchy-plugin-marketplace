@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:54:40.609Z",
+  "generatedAt": "2026-12-13T00:07:25.068Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -462400,6 +462400,54 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "9f8b394e83de3ce6e6cec59e9c67e69de95f3a6eac1d5dc2adf66f9d705b6313",
       "status": "Manual setup"
+    },
+    {
+      "id": "vince.skate-weather",
+      "name": "Skate Weather",
+      "description": "Skate weather score, dry-ground check, 7-day forecast, and ranked skate spots",
+      "author": "vince",
+      "version": "1.0.0",
+      "repo": "https://github.com/vincepall/omarchy-skate-weather",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "f53951cedd4ec85b3a1bd36d914352329c515ae3",
+      "verificationCheckedAt": "2026-12-13T00:07:24.163Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T00:07:24.332Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/vincepall/omarchy-skate-weather.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "quickshell"
+      ],
+      "license": "See repository",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-13T00:05:00Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "violet",
+      "initials": "SW",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "f53951cedd4ec85b3a1bd36d914352329c515ae3",
+      "listingValidatedAt": "2026-12-13T00:07:24.332Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "f53951cedd4ec85b3a1bd36d914352329c515ae3",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-13T00:07:25.068Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "f53951cedd4ec85b3a1bd36d914352329c515ae3",
+      "upstreamValidatedAt": "2026-12-13T00:07:25.068Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "ecb17f9c0755acc80008ae58f03e861dfac8c954bec403de8d81b56cd4e49933",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
