@@ -517607,6 +517607,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/mfaizey/omarchy-omoney",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T20:41:34.380Z",
+      "listingValidatedCommit": "f76225649918bc2d709e121c8e87cce4226a7ee6",
+      "listingValidatedAt": "2026-12-13T20:41:34.380Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mfaizey/omarchy-omoney",
+        "pluginIds": [
+          "io.github.mfaizey.omoney"
+        ],
+        "commit": "f76225649918bc2d709e121c8e87cce4226a7ee6",
+        "checkedAt": "2026-12-13T20:41:34.177Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mfaizey/omarchy-omoney",
+        "pluginIds": [
+          "io.github.mfaizey.omoney"
+        ],
+        "commit": "f76225649918bc2d709e121c8e87cce4226a7ee6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T20:41:34.177Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T20:39:29.547Z",
+        "requestEventId": 39222719034,
+        "requestedAt": "2026-12-13T20:40:59Z",
+        "reviewedAt": "2026-12-13T20:41:34.177Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.mfaizey.omoney": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell",
+            "finance",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
