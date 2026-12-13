@@ -517219,6 +517219,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/linuxfruitsaladai/OMX-PXLdrive-LFS",
+      "type": "plugin-source",
+      "addedAt": "2026-12-13",
+      "listedAt": "2026-12-13T16:47:26.377Z",
+      "listingValidatedCommit": "04b330ccb7e107463748985b9ce881c29d9a6119",
+      "listingValidatedAt": "2026-12-13T16:47:26.377Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "linuxfruitsaladai/omx-pxldrive-lfs",
+        "pluginIds": [
+          "omx.pxldrive"
+        ],
+        "commit": "04b330ccb7e107463748985b9ce881c29d9a6119",
+        "checkedAt": "2026-12-13T16:47:26.200Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "linuxfruitsaladai/omx-pxldrive-lfs",
+        "pluginIds": [
+          "omx.pxldrive"
+        ],
+        "commit": "04b330ccb7e107463748985b9ce881c29d9a6119",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-13T16:47:26.200Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T16:45:00.124Z",
+        "requestEventId": 39208949566,
+        "requestedAt": "2026-12-13T16:46:46Z",
+        "reviewedAt": "2026-12-13T16:47:26.200Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "omx.pxldrive": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
