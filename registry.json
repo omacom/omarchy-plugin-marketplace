@@ -518543,6 +518543,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sumoward/omarchy-primary-mirror",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T10:57:22.409Z",
+      "listingValidatedCommit": "adfc9d0014f1c4b3b5eb9c52d87b80f5a1e14b5d",
+      "listingValidatedAt": "2026-12-14T10:57:22.409Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sumoward/omarchy-primary-mirror",
+        "pluginIds": [
+          "sumoward.primary-mirror"
+        ],
+        "commit": "adfc9d0014f1c4b3b5eb9c52d87b80f5a1e14b5d",
+        "checkedAt": "2026-12-14T10:57:22.162Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-primary-mirror",
+        "pluginIds": [
+          "sumoward.primary-mirror"
+        ],
+        "commit": "adfc9d0014f1c4b3b5eb9c52d87b80f5a1e14b5d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T10:57:22.162Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T10:55:47.379Z",
+        "requestEventId": 39286270461,
+        "requestedAt": "2026-12-14T10:56:48Z",
+        "reviewedAt": "2026-12-14T10:57:22.162Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sumoward.primary-mirror": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
