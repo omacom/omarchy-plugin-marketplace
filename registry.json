@@ -518153,6 +518153,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sumoward/omarchy-display-modes",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T08:15:45.712Z",
+      "listingValidatedCommit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+      "listingValidatedAt": "2026-12-14T08:15:45.712Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sumoward/omarchy-display-modes",
+        "pluginIds": [
+          "sumoward.display-modes"
+        ],
+        "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+        "checkedAt": "2026-12-14T08:15:45.556Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-display-modes",
+        "pluginIds": [
+          "sumoward.display-modes"
+        ],
+        "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T08:15:45.556Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T08:12:57.695Z",
+        "requestEventId": 39269300821,
+        "requestedAt": "2026-12-14T08:15:13Z",
+        "reviewedAt": "2026-12-14T08:15:45.556Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sumoward.display-modes": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
