@@ -505240,8 +505240,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-07",
       "listedAt": "2026-12-07T12:06:14.893Z",
-      "listingValidatedCommit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
-      "listingValidatedAt": "2026-12-07T12:06:14.893Z",
+      "listingValidatedCommit": "5b4d77393de59fadd3fc6c8c748c6673ef22e4b6",
+      "listingValidatedAt": "2026-12-14T16:48:51.528Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -505250,35 +505250,14 @@
         "pluginIds": [
           "aashutosh31.reviewcleaner"
         ],
-        "commit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
-        "checkedAt": "2026-12-07T12:06:14.693Z",
+        "commit": "5b4d77393de59fadd3fc6c8c748c6673ef22e4b6",
+        "checkedAt": "2026-12-14T16:48:51.528Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aashutosh31/omarchy-review-cleaner",
-        "pluginIds": [
-          "aashutosh31.reviewcleaner"
-        ],
-        "commit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T12:06:14.693Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-07T11:59:28.468Z",
-        "requestEventId": 38480402333,
-        "requestedAt": "2026-12-07T12:01:38Z",
-        "reviewedAt": "2026-12-07T12:06:14.693Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "aashutosh31.reviewcleaner": {
@@ -505290,7 +505269,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aashutosh31/omarchy-review-cleaner",
+        "pluginIds": [
+          "aashutosh31.reviewcleaner"
+        ],
+        "commit": "5b4d77393de59fadd3fc6c8c748c6673ef22e4b6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T16:48:51.528Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T22:43:15.004Z",
+        "requestEventId": 39327132209,
+        "requestedAt": "2026-12-14T16:43:45Z",
+        "reviewedAt": "2026-12-14T16:48:51.528Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
+          "validatedAt": "2026-12-07T12:06:14.893Z",
+          "branch": "main",
+          "supersededAt": "2026-12-14T16:48:51.528Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aashutosh31/omarchy-review-cleaner",
+            "pluginIds": [
+              "aashutosh31.reviewcleaner"
+            ],
+            "commit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
+            "checkedAt": "2026-12-07T12:06:14.693Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aashutosh31/omarchy-review-cleaner",
+            "pluginIds": [
+              "aashutosh31.reviewcleaner"
+            ],
+            "commit": "fe585b89b66188a879c1c22f4d4df00c6db29539",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T12:06:14.693Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T11:59:28.468Z",
+            "requestEventId": 38480402333,
+            "requestedAt": "2026-12-07T12:01:38Z",
+            "reviewedAt": "2026-12-07T12:06:14.693Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/xpmaekr/omarchy-floating-titlebars",
