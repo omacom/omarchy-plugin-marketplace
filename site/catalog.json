@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:59:11.540Z",
+  "generatedAt": "2026-12-14T00:41:27.523Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -464428,6 +464428,55 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "5b19186b231691dbbc8376cf12e44efd69b675b9625d1f4b50ecefaa5f39b1dd",
       "status": "Manual setup"
+    },
+    {
+      "id": "io.github.markplusgood.rise",
+      "name": "Rise",
+      "description": "A wake-up alarm in your bar and terminal. Repeating alarms, snooze, fade-in, and it keeps the laptop from sleeping until the alarm has rung.",
+      "author": "Markos (markplusgood)",
+      "version": "1.0.0",
+      "repo": "https://github.com/markplusgood/omarchy-rise",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "4521274a2f0f319dd46a74cb5039ff86289aa8c5",
+      "verificationCheckedAt": "2026-12-14T00:41:26.641Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T00:41:26.793Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/markplusgood/omarchy-rise.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Productivity",
+      "tags": [
+        "bar",
+        "quickshell",
+        "power-management"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-14T00:38:21Z",
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "violet",
+      "initials": "R",
+      "kind": "Bar widget",
+      "listingValidatedCommit": "4521274a2f0f319dd46a74cb5039ff86289aa8c5",
+      "listingValidatedAt": "2026-12-14T00:41:26.793Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "4521274a2f0f319dd46a74cb5039ff86289aa8c5",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-14T00:41:27.523Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "4521274a2f0f319dd46a74cb5039ff86289aa8c5",
+      "upstreamValidatedAt": "2026-12-14T00:41:27.523Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "e840dad1fbb0def4279b9ef30ea4af3e73601efbce99f9828354c785d393bd8a",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
