@@ -518838,6 +518838,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/SorataAragaki/omarchy-warp",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T13:46:00.307Z",
+      "listingValidatedCommit": "52e8b21ef291a314c173a423a268394cc7e8fc6e",
+      "listingValidatedAt": "2026-12-14T13:46:00.307Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sorataaragaki/omarchy-warp",
+        "pluginIds": [
+          "io.github.sorataaragaki.warp"
+        ],
+        "commit": "52e8b21ef291a314c173a423a268394cc7e8fc6e",
+        "checkedAt": "2026-12-14T13:46:00.116Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.sorataaragaki.warp": {
+          "category": "Widgets",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
