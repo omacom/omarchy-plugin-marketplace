@@ -520614,6 +520614,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Trikooo/omarchy-control-center",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T20:56:47.274Z",
+      "listingValidatedCommit": "a8cbf135c562ae59ac10ff1137aa686523b8be4b",
+      "listingValidatedAt": "2026-12-14T20:56:47.274Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "trikooo/omarchy-control-center",
+        "pluginIds": [
+          "trikoo.control-center"
+        ],
+        "commit": "a8cbf135c562ae59ac10ff1137aa686523b8be4b",
+        "checkedAt": "2026-12-14T20:56:47.067Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "trikooo/omarchy-control-center",
+        "pluginIds": [
+          "trikoo.control-center"
+        ],
+        "commit": "a8cbf135c562ae59ac10ff1137aa686523b8be4b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T20:56:47.067Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T17:59:19.213Z",
+        "requestEventId": 39349459577,
+        "requestedAt": "2026-12-14T20:03:31Z",
+        "reviewedAt": "2026-12-14T20:56:47.067Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "trikoo.control-center": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
