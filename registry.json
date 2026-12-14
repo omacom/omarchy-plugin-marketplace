@@ -518641,6 +518641,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jardous/omarchy-pipewire",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T11:50:29.203Z",
+      "listingValidatedCommit": "3045d5e5d7e0b37a186d460f8f5f63919f87e899",
+      "listingValidatedAt": "2026-12-14T11:50:29.203Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jardous/omarchy-pipewire",
+        "pluginIds": [
+          "jiri.pipewire"
+        ],
+        "commit": "3045d5e5d7e0b37a186d460f8f5f63919f87e899",
+        "checkedAt": "2026-12-14T11:50:29.026Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "jiri.pipewire": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
