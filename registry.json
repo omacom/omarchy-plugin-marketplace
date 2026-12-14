@@ -517323,8 +517323,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-13",
       "listedAt": "2026-12-13T02:15:12.285Z",
-      "listingValidatedCommit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
-      "listingValidatedAt": "2026-12-13T02:15:12.285Z",
+      "listingValidatedCommit": "8e9ee12a0facd85dc976d9f79046a9ddc2925fde",
+      "listingValidatedAt": "2026-12-14T20:46:57.614Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -517333,8 +517333,8 @@
         "pluginIds": [
           "io.github.fbocolowski.omadisc"
         ],
-        "commit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
-        "checkedAt": "2026-12-13T02:15:12.061Z",
+        "commit": "8e9ee12a0facd85dc976d9f79046a9ddc2925fde",
+        "checkedAt": "2026-12-14T20:46:57.614Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -517342,28 +517342,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "fbocolowski/omadisc",
-        "pluginIds": [
-          "io.github.fbocolowski.omadisc"
-        ],
-        "commit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-13T02:15:12.061Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-13T02:12:54.375Z",
-        "requestEventId": 39166377042,
-        "requestedAt": "2026-12-13T02:14:33Z",
-        "reviewedAt": "2026-12-13T02:15:12.061Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.fbocolowski.omadisc": {
@@ -517379,7 +517357,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fbocolowski/omadisc",
+        "pluginIds": [
+          "io.github.fbocolowski.omadisc"
+        ],
+        "commit": "8e9ee12a0facd85dc976d9f79046a9ddc2925fde",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T20:46:57.614Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T19:02:00.932Z",
+        "requestEventId": 39349175256,
+        "requestedAt": "2026-12-14T20:00:52Z",
+        "reviewedAt": "2026-12-14T20:46:57.614Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
+          "validatedAt": "2026-12-13T02:15:12.285Z",
+          "branch": "master",
+          "supersededAt": "2026-12-14T20:46:57.614Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "fbocolowski/omadisc",
+            "pluginIds": [
+              "io.github.fbocolowski.omadisc"
+            ],
+            "commit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
+            "checkedAt": "2026-12-13T02:15:12.061Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "fbocolowski/omadisc",
+            "pluginIds": [
+              "io.github.fbocolowski.omadisc"
+            ],
+            "commit": "589a4abb34647f9e14e90eed663d97a4e127ae1f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-13T02:15:12.061Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-13T02:12:54.375Z",
+            "requestEventId": 39166377042,
+            "requestedAt": "2026-12-13T02:14:33Z",
+            "reviewedAt": "2026-12-13T02:15:12.061Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/newtorob/omarchy-portal",
