@@ -520204,6 +520204,61 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/pappyholt6-sudo/pholt.control-center",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T19:57:56.171Z",
+      "listingValidatedCommit": "92982a69ea4b60c7e5ec44088e6b584295845ad6",
+      "listingValidatedAt": "2026-12-14T19:57:56.171Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pappyholt6-sudo/pholt.control-center",
+        "pluginIds": [
+          "pholt.control-center"
+        ],
+        "commit": "92982a69ea4b60c7e5ec44088e6b584295845ad6",
+        "checkedAt": "2026-12-14T19:57:55.930Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pappyholt6-sudo/pholt.control-center",
+        "pluginIds": [
+          "pholt.control-center"
+        ],
+        "commit": "92982a69ea4b60c7e5ec44088e6b584295845ad6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T19:57:55.930Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T17:59:53.141Z",
+        "requestEventId": 39347372326,
+        "requestedAt": "2026-12-14T19:44:10Z",
+        "reviewedAt": "2026-12-14T19:57:55.930Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "pholt.control-center": {
+          "category": "Widgets",
+          "tags": [
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
