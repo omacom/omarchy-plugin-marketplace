@@ -436122,8 +436122,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-06",
       "listedAt": "2026-11-06T01:26:51.053Z",
-      "listingValidatedCommit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
-      "listingValidatedAt": "2026-12-12T03:03:06.092Z",
+      "listingValidatedCommit": "7df93b2589014b808ceb0bd9a1cfcd16cc39a250",
+      "listingValidatedAt": "2026-12-14T17:00:35.508Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -436132,8 +436132,8 @@
         "pluginIds": [
           "com.aeonarc.delux-m900"
         ],
-        "commit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
-        "checkedAt": "2026-12-12T03:03:06.092Z",
+        "commit": "7df93b2589014b808ceb0bd9a1cfcd16cc39a250",
+        "checkedAt": "2026-12-14T17:00:35.508Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -436154,27 +436154,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aeonarchq/omarchy-delux-m900",
-        "pluginIds": [
-          "com.aeonarc.delux-m900"
-        ],
-        "commit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-12T03:03:06.092Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-10T18:00:49.809Z",
-        "requestEventId": 39092089309,
-        "requestedAt": "2026-12-12T02:28:08Z",
-        "reviewedAt": "2026-12-12T03:03:06.092Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -436219,8 +436198,72 @@
             "reviewedAt": "2026-11-06T01:26:50.917Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
+          "validatedAt": "2026-12-12T03:03:06.092Z",
+          "branch": "main",
+          "supersededAt": "2026-12-14T17:00:35.508Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aeonarchq/omarchy-delux-m900",
+            "pluginIds": [
+              "com.aeonarc.delux-m900"
+            ],
+            "commit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
+            "checkedAt": "2026-12-12T03:03:06.092Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aeonarchq/omarchy-delux-m900",
+            "pluginIds": [
+              "com.aeonarc.delux-m900"
+            ],
+            "commit": "99da922e88165a055c44b7d4462264f6c3d1dca7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-12T03:03:06.092Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-10T18:00:49.809Z",
+            "requestEventId": 39092089309,
+            "requestedAt": "2026-12-12T02:28:08Z",
+            "reviewedAt": "2026-12-12T03:03:06.092Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aeonarchq/omarchy-delux-m900",
+        "pluginIds": [
+          "com.aeonarc.delux-m900"
+        ],
+        "commit": "7df93b2589014b808ceb0bd9a1cfcd16cc39a250",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T17:00:35.508Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-13T14:17:47.219Z",
+        "requestEventId": 39329011908,
+        "requestedAt": "2026-12-14T16:59:29Z",
+        "reviewedAt": "2026-12-14T17:00:35.508Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/AeonArcHQ/omarchy-obsbot-meet-se",
