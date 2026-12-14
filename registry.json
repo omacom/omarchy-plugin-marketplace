@@ -502603,8 +502603,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-07",
       "listedAt": "2026-12-07T14:38:46.469Z",
-      "listingValidatedCommit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
-      "listingValidatedAt": "2026-12-07T14:38:46.469Z",
+      "listingValidatedCommit": "1c0be6e4da11ef2af13cdbc8f3c783ab03aad2ee",
+      "listingValidatedAt": "2026-12-14T23:41:55.715Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -502613,37 +502613,16 @@
         "pluginIds": [
           "io.github.echograv.eportfolio"
         ],
-        "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
-        "checkedAt": "2026-12-07T14:38:46.271Z",
+        "commit": "1c0be6e4da11ef2af13cdbc8f3c783ab03aad2ee",
+        "checkedAt": "2026-12-14T23:41:55.715Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager",
-          "privilege"
+          "privilege",
+          "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "echograv/eportfolio",
-        "pluginIds": [
-          "io.github.echograv.eportfolio"
-        ],
-        "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T14:38:46.271Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-07T14:36:54.139Z",
-        "requestEventId": 38497230141,
-        "requestedAt": "2026-12-07T14:38:03Z",
-        "reviewedAt": "2026-12-07T14:38:46.271Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.echograv.eportfolio": {
@@ -502659,7 +502638,77 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "echograv/eportfolio",
+        "pluginIds": [
+          "io.github.echograv.eportfolio"
+        ],
+        "commit": "1c0be6e4da11ef2af13cdbc8f3c783ab03aad2ee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T23:41:55.715Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T20:06:10.454Z",
+        "requestEventId": 39369712427,
+        "requestedAt": "2026-12-14T23:28:58Z",
+        "reviewedAt": "2026-12-14T23:41:55.715Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+          "validatedAt": "2026-12-07T14:38:46.469Z",
+          "branch": "master",
+          "supersededAt": "2026-12-14T23:41:55.715Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "echograv/eportfolio",
+            "pluginIds": [
+              "io.github.echograv.eportfolio"
+            ],
+            "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+            "checkedAt": "2026-12-07T14:38:46.271Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "echograv/eportfolio",
+            "pluginIds": [
+              "io.github.echograv.eportfolio"
+            ],
+            "commit": "14685876b730330eaad7816ce54e0b7f9bae3fba",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T14:38:46.271Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T14:36:54.139Z",
+            "requestEventId": 38497230141,
+            "requestedAt": "2026-12-07T14:38:03Z",
+            "reviewedAt": "2026-12-07T14:38:46.271Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/thebenwalther/omarchy-force-quit",
