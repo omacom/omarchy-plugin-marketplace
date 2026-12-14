@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:03:43.531Z",
+  "generatedAt": "2026-12-14T18:15:31.583Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -126652,17 +126652,17 @@
       "name": "Bottom Launcher",
       "description": "Mouse-activated and Alt+Tab rising window switcher and launcher for Omarchy on Hyprland",
       "author": "taisau",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "repo": "https://github.com/taisau/omarchy-bottom-launcher",
       "sourceType": "community",
       "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "7de0f0f271a9a297f9a07d504bedbb95072ad9bb",
-      "verificationCheckedAt": "2026-11-02T22:00:25.100Z",
+      "verificationCommit": "414bf35782d3468cc3f54b9c96a20bc54c47cf84",
+      "verificationCheckedAt": "2026-12-14T18:15:30.939Z",
       "verificationMethod": "maintainer-reviewed",
-      "verificationReviewedAt": "2026-11-02T22:00:25.100Z",
+      "verificationReviewedAt": "2026-12-14T18:15:30.939Z",
       "verificationReviewedBy": "HANCORE-linux",
       "manifestPath": "manifest.json",
       "addedAt": "2026-09-02",
@@ -126679,7 +126679,13 @@
       ],
       "license": "MIT",
       "stars": 1,
-      "repositoryUpdatedAt": "2026-11-02T11:14:45Z",
+      "repositoryUpdatedAt": "2026-12-14T02:57:10Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
       "accent": "violet",
       "initials": "BL",
       "kind": "Service",
@@ -126691,25 +126697,19 @@
       "previewThumbnailHeight": 260,
       "previewSourceWidth": 900,
       "previewSourceHeight": 325,
-      "listingValidatedCommit": "7de0f0f271a9a297f9a07d504bedbb95072ad9bb",
-      "listingValidatedAt": "2026-11-02T22:00:25.100Z",
+      "listingValidatedCommit": "414bf35782d3468cc3f54b9c96a20bc54c47cf84",
+      "listingValidatedAt": "2026-12-14T18:15:30.939Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "7de0f0f271a9a297f9a07d504bedbb95072ad9bb",
+      "upstreamObservedCommit": "414bf35782d3468cc3f54b9c96a20bc54c47cf84",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-13T19:02:46.517Z",
+      "upstreamCheckedAt": "2026-12-14T18:15:31.583Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "7de0f0f271a9a297f9a07d504bedbb95072ad9bb",
-      "upstreamValidatedAt": "2026-11-02T22:00:25.805Z",
+      "upstreamValidatedCommit": "414bf35782d3468cc3f54b9c96a20bc54c47cf84",
+      "upstreamValidatedAt": "2026-12-14T18:15:31.583Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "1539ec11317d5815e326c32ba73e0524d24e83cc32285dfa0d90db5094070a9e",
-      "versionUpdatedAt": "2026-11-02T12:21:58.692Z",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "e2d0178eef4f766916678a7a5060ca38e50eac2aef549d9e17ec92d1424d4177",
+      "versionUpdatedAt": "2026-12-14T18:15:31.583Z",
+      "status": "Available"
     },
     {
       "id": "leoom.aliases",
