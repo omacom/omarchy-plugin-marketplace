@@ -400228,8 +400228,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-25",
       "listedAt": "2026-10-25T21:38:35.694Z",
-      "listingValidatedCommit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
-      "listingValidatedAt": "2026-10-25T21:38:35.694Z",
+      "listingValidatedCommit": "e3a15da32e1920351b9bb8f3fd918ab3dabc258d",
+      "listingValidatedAt": "2026-12-14T23:58:01.204Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -400238,8 +400238,8 @@
         "pluginIds": [
           "io.github.bmaltais.omadisplaylink"
         ],
-        "commit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
-        "checkedAt": "2026-10-25T21:38:35.551Z",
+        "commit": "e3a15da32e1920351b9bb8f3fd918ab3dabc258d",
+        "checkedAt": "2026-12-14T23:58:01.204Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -400249,30 +400249,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bmaltais/omadisplaylink",
-        "pluginIds": [
-          "io.github.bmaltais.omadisplaylink"
-        ],
-        "commit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-25T21:38:35.551Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "package-manager",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-25T21:10:29.577Z",
-        "requestEventId": 34204501297,
-        "requestedAt": "2026-10-25T21:16:01Z",
-        "reviewedAt": "2026-10-25T21:38:35.551Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.bmaltais.omadisplaylink": {
@@ -400288,7 +400264,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bmaltais/omadisplaylink",
+        "pluginIds": [
+          "io.github.bmaltais.omadisplaylink"
+        ],
+        "commit": "e3a15da32e1920351b9bb8f3fd918ab3dabc258d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T23:58:01.204Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T10:29:44.668Z",
+        "requestEventId": 39370614575,
+        "requestedAt": "2026-12-14T23:39:57Z",
+        "reviewedAt": "2026-12-14T23:58:01.204Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
+          "validatedAt": "2026-10-25T21:38:35.694Z",
+          "branch": "main",
+          "supersededAt": "2026-12-14T23:58:01.204Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bmaltais/omadisplaylink",
+            "pluginIds": [
+              "io.github.bmaltais.omadisplaylink"
+            ],
+            "commit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
+            "checkedAt": "2026-10-25T21:38:35.551Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bmaltais/omadisplaylink",
+            "pluginIds": [
+              "io.github.bmaltais.omadisplaylink"
+            ],
+            "commit": "6174ea2a4ddeb4453955c71c7ab8f16ca3393dab",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-25T21:38:35.551Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "package-manager",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-25T21:10:29.577Z",
+            "requestEventId": 34204501297,
+            "requestedAt": "2026-10-25T21:16:01Z",
+            "reviewedAt": "2026-10-25T21:38:35.551Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/AkinleyeMicheal/omarchy-brownout",
