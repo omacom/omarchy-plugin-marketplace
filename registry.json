@@ -142,6 +142,10 @@
     "kiryuuki.oma-immich",
     "kiryuuki.oma-kasm",
     "kiryuuki.oma-netscan",
+    "kiryuuki.oma-pad",
+    "kiryuuki.oma-pulse",
+    "kiryuuki.oma-taskvomi",
+    "kitsuneforgering.fileorganizer",
     "leewynne.next-ufc",
     "local.omastat",
     "loxone",
@@ -151,12 +155,14 @@
     "mindwtr",
     "mluva.dictation",
     "modoterra.omabench",
+    "mrnv.speaker-eq",
     "multi-monitor.workspaces",
     "murphi.openfortivpn",
     "nagualcode.quickmail",
     "nagualcode.speakercorners",
     "nagualcode.thetinybuttons",
     "nagualcode.touchflow",
+    "natto.hardware-monitor",
     "nick.somafm",
     "nobelc.hdmiaudio",
     "oma.borg",
@@ -169,6 +175,8 @@
     "paisen.omo-anitrack",
     "pick.screenshot",
     "plugin.hider",
+    "puck.acer-xb273u-v3",
+    "puck.forza-fx-2200lcd",
     "pym.display-reserve",
     "quickshell.ytmusic",
     "r4venward.wallpaper-video",
@@ -180,6 +188,7 @@
     "sabb4th.cloudkit",
     "se.mindfulstack.omyview",
     "setup.defaults",
+    "shkoki.cfp",
     "sidath.estimation-gym",
     "simple.dock",
     "sisyphus.papyrus",
@@ -125495,61 +125504,6 @@
       ]
     },
     {
-      "repo": "https://github.com/Kiryuuki/oma-taskvomi",
-      "type": "plugin-source",
-      "addedAt": "2026-08-31",
-      "listedAt": "2026-08-31T07:45:33.859Z",
-      "listingValidatedCommit": "9ba09e396e4cec9767ddfb1ba09819092ef66ca6",
-      "listingValidatedAt": "2026-09-04T14:21:26.589Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "kiryuuki/oma-taskvomi",
-        "pluginIds": [
-          "kiryuuki.oma-taskvomi"
-        ],
-        "commit": "9ba09e396e4cec9767ddfb1ba09819092ef66ca6",
-        "checkedAt": "2026-09-04T14:21:26.589Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "kiryuuki.oma-taskvomi": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "3f6ef6c69c9634aa931225cccc12d662757752c2",
-          "validatedAt": "2026-08-31T07:45:33.859Z",
-          "branch": "main",
-          "supersededAt": "2026-09-04T14:21:26.589Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "kiryuuki/oma-taskvomi",
-            "pluginIds": [
-              "kiryuuki.oma-taskvomi"
-            ],
-            "commit": "3f6ef6c69c9634aa931225cccc12d662757752c2",
-            "checkedAt": "2026-08-31T07:45:33.808Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/libre-webui/omarchy-libre-webui",
       "type": "plugin-source",
       "addedAt": "2026-08-31",
@@ -153362,71 +153316,6 @@
       }
     },
     {
-      "repo": "https://github.com/AndrijaSkontra/omarchy-cfp",
-      "type": "plugin-source",
-      "addedAt": "2026-09-04",
-      "listedAt": "2026-09-04T21:18:08.868Z",
-      "listingValidatedCommit": "fb5b23cba3f0c7d7e95371188484e65f56593312",
-      "listingValidatedAt": "2026-09-04T21:18:08.868Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "andrijaskontra/omarchy-cfp",
-        "pluginIds": [
-          "shkoki.cfp"
-        ],
-        "commit": "fb5b23cba3f0c7d7e95371188484e65f56593312",
-        "checkedAt": "2026-09-04T21:18:08.801Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "sudoers-modification"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "andrijaskontra/omarchy-cfp",
-        "pluginIds": [
-          "shkoki.cfp"
-        ],
-        "commit": "fb5b23cba3f0c7d7e95371188484e65f56593312",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-04T21:18:08.801Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "sudoers-modification"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-04T07:58:15.633Z",
-        "requestEventId": 30575673225,
-        "requestedAt": "2026-09-04T19:00:24Z",
-        "reviewedAt": "2026-09-04T21:18:08.801Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "shkoki.cfp": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell",
-            "security"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/samara-hub-ro/samara-quick-apps",
       "type": "plugin-source",
       "addedAt": "2026-09-04",
@@ -155611,40 +155500,6 @@
       }
     },
     {
-      "repo": "https://github.com/Kiryuuki/oma-pad",
-      "type": "plugin-source",
-      "addedAt": "2026-09-05",
-      "listedAt": "2026-09-05T16:26:57.066Z",
-      "listingValidatedCommit": "83ece6ad5616cbbd37e8ae0a73651001df57fc43",
-      "listingValidatedAt": "2026-09-05T16:26:57.066Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "kiryuuki/oma-pad",
-        "pluginIds": [
-          "kiryuuki.oma-pad"
-        ],
-        "commit": "83ece6ad5616cbbd37e8ae0a73651001df57fc43",
-        "checkedAt": "2026-09-05T16:26:57.001Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "kiryuuki.oma-pad": {
-          "category": "Desktop",
-          "tags": [
-            "launcher",
-            "hyprland",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/Djjamonconqueso/steelseries.mouse-controller",
       "type": "plugin-source",
       "addedAt": "2026-09-05",
@@ -156348,40 +156203,6 @@
         "requestedAt": "2026-10-21T19:39:33Z",
         "reviewedAt": "2026-10-21T20:07:30.416Z",
         "reviewer": "HANCORE-linux"
-      }
-    },
-    {
-      "repo": "https://github.com/Kiryuuki/oma-pulse",
-      "type": "plugin-source",
-      "addedAt": "2026-09-05",
-      "listedAt": "2026-09-05T16:57:06.554Z",
-      "listingValidatedCommit": "f6dae34f22a5faf06adca5fc2c5ab22604ace561",
-      "listingValidatedAt": "2026-09-05T16:57:06.554Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "kiryuuki/oma-pulse",
-        "pluginIds": [
-          "kiryuuki.oma-pulse"
-        ],
-        "commit": "f6dae34f22a5faf06adca5fc2c5ab22604ace561",
-        "checkedAt": "2026-09-05T16:57:06.490Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "kiryuuki.oma-pulse": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
       }
     },
     {
@@ -367266,44 +367087,6 @@
       }
     },
     {
-      "repo": "https://github.com/KitsuneForgering/FileOrganizer",
-      "type": "plugin-source",
-      "addedAt": "2026-10-12",
-      "listedAt": "2026-10-12T03:09:25.703Z",
-      "listingValidatedCommit": "714d51edbcd83322ec3640f68718a936f686c247",
-      "listingValidatedAt": "2026-10-12T03:09:25.703Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "kitsuneforgering/fileorganizer",
-        "pluginIds": [
-          "kitsuneforgering.fileorganizer"
-        ],
-        "commit": "714d51edbcd83322ec3640f68718a936f686c247",
-        "checkedAt": "2026-10-12T03:09:25.569Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "kitsuneforgering.fileorganizer": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/JPDoesDev/omarchy-magnifier",
       "type": "plugin-source",
       "addedAt": "2026-10-12",
@@ -385759,127 +385542,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/cjbricklz/omarchy-forza-fx-2200lcd",
-      "type": "plugin-source",
-      "addedAt": "2026-10-17",
-      "listedAt": "2026-10-17T23:37:23.633Z",
-      "listingValidatedCommit": "60374f702b72547f8bf9fbaaee2a032cf3ff9033",
-      "listingValidatedAt": "2026-10-17T23:37:23.633Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "cjbricklz/omarchy-forza-fx-2200lcd",
-        "pluginIds": [
-          "puck.forza-fx-2200lcd"
-        ],
-        "commit": "60374f702b72547f8bf9fbaaee2a032cf3ff9033",
-        "checkedAt": "2026-10-17T23:37:23.495Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "service-management"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "cjbricklz/omarchy-forza-fx-2200lcd",
-        "pluginIds": [
-          "puck.forza-fx-2200lcd"
-        ],
-        "commit": "60374f702b72547f8bf9fbaaee2a032cf3ff9033",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-17T23:37:23.495Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-17T16:30:38.305Z",
-        "requestEventId": 33545596834,
-        "requestedAt": "2026-10-17T23:16:26Z",
-        "reviewedAt": "2026-10-17T23:37:23.495Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "puck.forza-fx-2200lcd": {
-          "category": "Hardware",
-          "tags": [
-            "power-management",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/cjbricklz/omarchy-acer-xb273u-v3",
-      "type": "plugin-source",
-      "addedAt": "2026-10-17",
-      "listedAt": "2026-10-17T23:40:44.181Z",
-      "listingValidatedCommit": "ace69294714f0cfba716fb214abb27bc231ef3f3",
-      "listingValidatedAt": "2026-10-17T23:40:44.181Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "cjbricklz/omarchy-acer-xb273u-v3",
-        "pluginIds": [
-          "puck.acer-xb273u-v3"
-        ],
-        "commit": "ace69294714f0cfba716fb214abb27bc231ef3f3",
-        "checkedAt": "2026-10-17T23:40:44.039Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "cjbricklz/omarchy-acer-xb273u-v3",
-        "pluginIds": [
-          "puck.acer-xb273u-v3"
-        ],
-        "commit": "ace69294714f0cfba716fb214abb27bc231ef3f3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-17T23:40:44.039Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-17T16:30:44.468Z",
-        "requestEventId": 33545655831,
-        "requestedAt": "2026-10-17T23:18:02Z",
-        "reviewedAt": "2026-10-17T23:40:44.039Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "puck.acer-xb273u-v3": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/neilofneils404/clone-keeper",
@@ -454957,40 +454619,6 @@
       }
     },
     {
-      "repo": "https://github.com/nattocode/omarchy-hardware-monitor",
-      "type": "plugin-source",
-      "addedAt": "2026-11-16",
-      "listedAt": "2026-11-16T16:30:16.881Z",
-      "listingValidatedCommit": "5c4041949185295797960f897c4ffa612589b09e",
-      "listingValidatedAt": "2026-11-16T16:30:16.881Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "nattocode/omarchy-hardware-monitor",
-        "pluginIds": [
-          "natto.hardware-monitor"
-        ],
-        "commit": "5c4041949185295797960f897c4ffa612589b09e",
-        "checkedAt": "2026-11-16T16:30:16.716Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "natto.hardware-monitor": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/AldoHassiel/oma-project",
       "type": "plugin-source",
       "addedAt": "2026-11-16",
@@ -488039,40 +487667,6 @@
             "mode": "manual",
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/VivatVibe/omarchy-speaker-eq",
-      "type": "plugin-source",
-      "addedAt": "2026-12-01",
-      "listedAt": "2026-12-01T04:53:48.616Z",
-      "listingValidatedCommit": "d9c708ccfa967c0d0d7a534327ac9ae323a702ef",
-      "listingValidatedAt": "2026-12-01T04:53:48.616Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "vivatvibe/omarchy-speaker-eq",
-        "pluginIds": [
-          "mrnv.speaker-eq"
-        ],
-        "commit": "d9c708ccfa967c0d0d7a534327ac9ae323a702ef",
-        "checkedAt": "2026-12-01T04:53:48.418Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "mrnv.speaker-eq": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "media",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
         }
       }
     },
