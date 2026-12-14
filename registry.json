@@ -519894,6 +519894,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/trojancoding/omarchy-power-policy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T17:48:43.658Z",
+      "listingValidatedCommit": "339ecf3aa64e8e62a17acd36c2894d991d4ad0a0",
+      "listingValidatedAt": "2026-12-14T17:48:43.658Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "trojancoding/omarchy-power-policy",
+        "pluginIds": [
+          "trojancoding.power-policy"
+        ],
+        "commit": "339ecf3aa64e8e62a17acd36c2894d991d4ad0a0",
+        "checkedAt": "2026-12-14T17:48:43.475Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "trojancoding.power-policy": {
+          "category": "System",
+          "tags": [
+            "power-management",
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
