@@ -517934,6 +517934,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/thecalamityjoe87/omarchy-hangar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T01:27:07.876Z",
+      "listingValidatedCommit": "739d85f49d8dcdc97e609a62eb3216c37e0df163",
+      "listingValidatedAt": "2026-12-14T01:27:07.876Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thecalamityjoe87/omarchy-hangar",
+        "pluginIds": [
+          "thecalamityjoe87.hangar"
+        ],
+        "commit": "739d85f49d8dcdc97e609a62eb3216c37e0df163",
+        "checkedAt": "2026-12-14T01:27:07.733Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thecalamityjoe87/omarchy-hangar",
+        "pluginIds": [
+          "thecalamityjoe87.hangar"
+        ],
+        "commit": "739d85f49d8dcdc97e609a62eb3216c37e0df163",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T01:27:07.733Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T01:25:40.812Z",
+        "requestEventId": 39239923323,
+        "requestedAt": "2026-12-14T01:26:32Z",
+        "reviewedAt": "2026-12-14T01:27:07.733Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "thecalamityjoe87.hangar": {
+          "category": "Desktop",
+          "tags": [
+            "launcher"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
