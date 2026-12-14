@@ -517140,6 +517140,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/yamz8/omarchy-godaddy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T23:50:30.456Z",
+      "listingValidatedCommit": "0c650373d5ac30a66a498b94f75e16f702337f89",
+      "listingValidatedAt": "2026-12-14T23:50:30.456Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yamz8/omarchy-godaddy",
+        "pluginIds": [
+          "yamz8.godaddy"
+        ],
+        "commit": "0c650373d5ac30a66a498b94f75e16f702337f89",
+        "checkedAt": "2026-12-14T23:50:30.298Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "yamz8.godaddy": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
