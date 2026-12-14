@@ -287410,7 +287410,11 @@
           "tags": [
             "vpn"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Cisco VPN requires the networkmanager-openconnect and python-gobject packages installed with administrator authorization. Follow the upstream README or use the widget's Install packages prompt after enabling."
+          }
         }
       },
       "maintainerVerificationReview": {

@@ -255460,9 +255460,9 @@
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T19:41:47.858Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/Jeffe747/omarchy-cisco-vpn.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Cisco VPN requires the networkmanager-openconnect and python-gobject packages installed with administrator authorization. Follow the upstream README or use the widget's Install packages prompt after enabling.",
       "category": "Widgets",
       "tags": [
         "vpn"
@@ -255486,9 +255486,9 @@
       "upstreamValidatedCommit": "96fcc31273225db9cff08d9e280719e3776a7a96",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "10213400cf2db14b21c6fddcbc178e6cb1c935aa11849d10b6bc3e16e36b1ec4",
+      "upstreamSourceFingerprint": "e27bfd6e01da3901431a50bbce2559dccf7e96bd9e2b67724d1922569ec08e66",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "woodenplastic.information-wallpaper-overlay",
