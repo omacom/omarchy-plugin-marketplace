@@ -519600,6 +519600,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/tawman/omarchy-scansnap",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T17:03:07.893Z",
+      "listingValidatedCommit": "c519f36403902bab1ac7baaf1cf388797180ac8f",
+      "listingValidatedAt": "2026-12-14T17:03:07.893Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tawman/omarchy-scansnap",
+        "pluginIds": [
+          "io.github.tawman.scansnap"
+        ],
+        "commit": "c519f36403902bab1ac7baaf1cf388797180ac8f",
+        "checkedAt": "2026-12-14T17:03:07.661Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tawman/omarchy-scansnap",
+        "pluginIds": [
+          "io.github.tawman.scansnap"
+        ],
+        "commit": "c519f36403902bab1ac7baaf1cf388797180ac8f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T17:03:07.661Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T16:59:55.021Z",
+        "requestEventId": 39329379184,
+        "requestedAt": "2026-12-14T17:02:27Z",
+        "reviewedAt": "2026-12-14T17:03:07.661Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.tawman.scansnap": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
