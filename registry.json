@@ -519061,6 +519061,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/sumoward/omarchy-kids-spelling-bee",
+      "type": "plugin-source",
+      "addedAt": "2026-12-14",
+      "listedAt": "2026-12-14T15:53:28.693Z",
+      "listingValidatedCommit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+      "listingValidatedAt": "2026-12-14T15:53:28.693Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sumoward/omarchy-kids-spelling-bee",
+        "pluginIds": [
+          "io.github.sumoward.kids-spelling-bee"
+        ],
+        "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+        "checkedAt": "2026-12-14T15:53:28.530Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-kids-spelling-bee",
+        "pluginIds": [
+          "io.github.sumoward.kids-spelling-bee"
+        ],
+        "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-14T15:53:28.530Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T15:47:59.294Z",
+        "requestEventId": 39320466910,
+        "requestedAt": "2026-12-14T15:48:51Z",
+        "reviewedAt": "2026-12-14T15:53:28.530Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.sumoward.kids-spelling-bee": {
+          "category": "Kids",
+          "tags": [
+            "bar",
+            "education",
+            "kids"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
