@@ -519116,8 +519116,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-15",
       "listedAt": "2026-12-15T04:25:22.623Z",
-      "listingValidatedCommit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
-      "listingValidatedAt": "2026-12-15T04:25:22.623Z",
+      "listingValidatedCommit": "f381653320006e30285966c175f12a6db318a4fa",
+      "listingValidatedAt": "2026-12-15T04:34:57.556Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -519126,35 +519126,14 @@
         "pluginIds": [
           "marcelomaia.orla"
         ],
-        "commit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
-        "checkedAt": "2026-12-15T04:25:22.420Z",
+        "commit": "f381653320006e30285966c175f12a6db318a4fa",
+        "checkedAt": "2026-12-15T04:34:57.556Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ymarcelomaia/orla-omarchy",
-        "pluginIds": [
-          "marcelomaia.orla"
-        ],
-        "commit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T04:25:22.420Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T04:23:31.915Z",
-        "requestEventId": 39392188448,
-        "requestedAt": "2026-12-15T04:24:43Z",
-        "reviewedAt": "2026-12-15T04:25:22.420Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "marcelomaia.orla": {
@@ -519166,7 +519145,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ymarcelomaia/orla-omarchy",
+        "pluginIds": [
+          "marcelomaia.orla"
+        ],
+        "commit": "f381653320006e30285966c175f12a6db318a4fa",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T04:34:57.556Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T04:29:01.579Z",
+        "requestEventId": 39393109253,
+        "requestedAt": "2026-12-15T04:34:24Z",
+        "reviewedAt": "2026-12-15T04:34:57.556Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
+          "validatedAt": "2026-12-15T04:25:22.623Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T04:34:57.556Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ymarcelomaia/orla-omarchy",
+            "pluginIds": [
+              "marcelomaia.orla"
+            ],
+            "commit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
+            "checkedAt": "2026-12-15T04:25:22.420Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ymarcelomaia/orla-omarchy",
+            "pluginIds": [
+              "marcelomaia.orla"
+            ],
+            "commit": "3c9a51b8be12e3ee84da73f20b438b37ec7fcb54",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T04:25:22.420Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T04:23:31.915Z",
+            "requestEventId": 39392188448,
+            "requestedAt": "2026-12-15T04:24:43Z",
+            "reviewedAt": "2026-12-15T04:25:22.420Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/AlexR1712/omarchy-live-dictation",
