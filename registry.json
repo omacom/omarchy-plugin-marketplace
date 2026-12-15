@@ -302198,8 +302198,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-01",
       "listedAt": "2026-10-01T01:11:24.853Z",
-      "listingValidatedCommit": "648c5435fc53820085e5333244545ada45b75bc1",
-      "listingValidatedAt": "2026-11-11T18:16:34.559Z",
+      "listingValidatedCommit": "7a269bb65b778842022d737be4104765823895e5",
+      "listingValidatedAt": "2026-12-15T00:54:53.820Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -302208,14 +302208,14 @@
         "pluginIds": [
           "io.github.ralphk-86.omarchy-proton"
         ],
-        "commit": "648c5435fc53820085e5333244545ada45b75bc1",
-        "checkedAt": "2026-11-11T18:16:34.559Z",
+        "commit": "7a269bb65b778842022d737be4104765823895e5",
+        "checkedAt": "2026-12-15T00:54:53.820Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "privilege",
+          "package-manager",
           "service-management",
           "sudoers-modification",
           "installer"
@@ -302440,6 +302440,57 @@
             "reviewedAt": "2026-11-11T16:30:40.283Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "648c5435fc53820085e5333244545ada45b75bc1",
+          "validatedAt": "2026-11-11T18:16:34.559Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T00:54:53.820Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ralphk-86/omarchy-proton",
+            "pluginIds": [
+              "io.github.ralphk-86.omarchy-proton"
+            ],
+            "commit": "648c5435fc53820085e5333244545ada45b75bc1",
+            "checkedAt": "2026-11-11T18:16:34.559Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "service-management",
+              "sudoers-modification",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ralphk-86/omarchy-proton",
+            "pluginIds": [
+              "io.github.ralphk-86.omarchy-proton"
+            ],
+            "commit": "648c5435fc53820085e5333244545ada45b75bc1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-11T18:16:34.559Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "service-management",
+              "sudoers-modification",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-11T18:07:40.088Z",
+            "requestEventId": 35829673518,
+            "requestedAt": "2026-11-11T18:15:46Z",
+            "reviewedAt": "2026-11-11T18:16:34.559Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -302448,23 +302499,23 @@
         "pluginIds": [
           "io.github.ralphk-86.omarchy-proton"
         ],
-        "commit": "648c5435fc53820085e5333244545ada45b75bc1",
+        "commit": "7a269bb65b778842022d737be4104765823895e5",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-11T18:16:34.559Z",
+        "baselineCheckedAt": "2026-12-15T00:54:53.820Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "privilege",
+          "package-manager",
           "service-management",
           "sudoers-modification",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-11T18:07:40.088Z",
-        "requestEventId": 35829673518,
-        "requestedAt": "2026-11-11T18:15:46Z",
-        "reviewedAt": "2026-11-11T18:16:34.559Z",
+        "reviewedBaselineCheckedAt": "2026-12-14T13:38:12.779Z",
+        "requestEventId": 39373307556,
+        "requestedAt": "2026-12-15T00:12:46Z",
+        "reviewedAt": "2026-12-15T00:54:53.820Z",
         "reviewer": "HANCORE-linux"
       }
     },
