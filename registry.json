@@ -419536,8 +419536,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-30",
       "listedAt": "2026-10-30T03:45:40.534Z",
-      "listingValidatedCommit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
-      "listingValidatedAt": "2026-10-30T03:45:40.534Z",
+      "listingValidatedCommit": "ed2decb462991b446e8c9830319ccf9bbb302a32",
+      "listingValidatedAt": "2026-12-15T11:52:14.308Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -419546,8 +419546,8 @@
         "pluginIds": [
           "lumania.island"
         ],
-        "commit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
-        "checkedAt": "2026-10-30T03:45:40.362Z",
+        "commit": "ed2decb462991b446e8c9830319ccf9bbb302a32",
+        "checkedAt": "2026-12-15T11:52:14.307Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -419555,28 +419555,6 @@
           "bundled-executable-binary",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rover-001/lumania-shell",
-        "pluginIds": [
-          "lumania.island"
-        ],
-        "commit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-30T03:45:40.362Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "bundled-executable-binary",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-30T03:38:42.712Z",
-        "requestEventId": 34655832069,
-        "requestedAt": "2026-10-30T03:45:08Z",
-        "reviewedAt": "2026-10-30T03:45:40.362Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "lumania.island": {
@@ -419588,7 +419566,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rover-001/lumania-shell",
+        "pluginIds": [
+          "lumania.island"
+        ],
+        "commit": "ed2decb462991b446e8c9830319ccf9bbb302a32",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T11:52:14.307Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T11:22:31.685Z",
+        "requestEventId": 39433111690,
+        "requestedAt": "2026-12-15T11:51:39Z",
+        "reviewedAt": "2026-12-15T11:52:14.308Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
+          "validatedAt": "2026-10-30T03:45:40.534Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T11:52:14.308Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rover-001/lumania-shell",
+            "pluginIds": [
+              "lumania.island"
+            ],
+            "commit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
+            "checkedAt": "2026-10-30T03:45:40.362Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rover-001/lumania-shell",
+            "pluginIds": [
+              "lumania.island"
+            ],
+            "commit": "0fbf0a68b2b99253a63855eeb0735158874d0299",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-30T03:45:40.362Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-30T03:38:42.712Z",
+            "requestEventId": 34655832069,
+            "requestedAt": "2026-10-30T03:45:08Z",
+            "reviewedAt": "2026-10-30T03:45:40.362Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/harnessix/omarchy-paddock",
