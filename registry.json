@@ -520504,6 +520504,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/yinon-mitin/omarchy-key-bindings",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T12:34:21.858Z",
+      "listingValidatedCommit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+      "listingValidatedAt": "2026-12-15T12:34:21.858Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yinon-mitin/omarchy-key-bindings",
+        "pluginIds": [
+          "io.github.yinon-mitin.keybind"
+        ],
+        "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+        "checkedAt": "2026-12-15T12:34:21.593Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yinon-mitin/omarchy-key-bindings",
+        "pluginIds": [
+          "io.github.yinon-mitin.keybind"
+        ],
+        "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T12:34:21.593Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T12:28:25.163Z",
+        "requestEventId": 39437155884,
+        "requestedAt": "2026-12-15T12:29:38Z",
+        "reviewedAt": "2026-12-15T12:34:21.594Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.yinon-mitin.keybind": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
