@@ -519536,6 +519536,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/lamweilun/hivemind",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T07:53:57.421Z",
+      "listingValidatedCommit": "426aacb4a51d482928a28cf0ee35c6eea058d1ae",
+      "listingValidatedAt": "2026-12-15T07:53:57.421Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lamweilun/hivemind",
+        "pluginIds": [
+          "io.github.lamweilun.hivemind"
+        ],
+        "commit": "426aacb4a51d482928a28cf0ee35c6eea058d1ae",
+        "checkedAt": "2026-12-15T07:53:57.237Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.lamweilun.hivemind": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
