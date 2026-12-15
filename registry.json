@@ -517533,8 +517533,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T09:16:15.195Z",
-      "listingValidatedCommit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
-      "listingValidatedAt": "2026-12-14T09:16:15.195Z",
+      "listingValidatedCommit": "18cb4ea79ff12a0799f9b62df518477c52415e4a",
+      "listingValidatedAt": "2026-12-15T12:28:59.896Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -517543,35 +517543,12 @@
         "pluginIds": [
           "org.dusec.coinpaper"
         ],
-        "commit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
-        "checkedAt": "2026-12-14T09:16:15.016Z",
-        "outcome": "review-required",
+        "commit": "18cb4ea79ff12a0799f9b62df518477c52415e4a",
+        "checkedAt": "2026-12-15T12:28:59.896Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dusec82/omarchy-coinpaper",
-        "pluginIds": [
-          "org.dusec.coinpaper"
-        ],
-        "commit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T09:16:15.016Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T09:13:13.815Z",
-        "requestEventId": 39275158517,
-        "requestedAt": "2026-12-14T09:15:06Z",
-        "reviewedAt": "2026-12-14T09:16:15.016Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "org.dusec.coinpaper": {
@@ -517587,7 +517564,52 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
+          "validatedAt": "2026-12-14T09:16:15.195Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T12:28:59.896Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dusec82/omarchy-coinpaper",
+            "pluginIds": [
+              "org.dusec.coinpaper"
+            ],
+            "commit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
+            "checkedAt": "2026-12-14T09:16:15.016Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dusec82/omarchy-coinpaper",
+            "pluginIds": [
+              "org.dusec.coinpaper"
+            ],
+            "commit": "a49c884676b3f21b50abe3491d1fd7e7d2a99b6c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T09:16:15.016Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T09:13:13.815Z",
+            "requestEventId": 39275158517,
+            "requestedAt": "2026-12-14T09:15:06Z",
+            "reviewedAt": "2026-12-14T09:16:15.016Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/BenLewies/omarchy-omaword",
