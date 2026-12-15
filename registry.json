@@ -516021,8 +516021,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T10:11:42.303Z",
-      "listingValidatedCommit": "5469c7dc993804df574787aebe6f42733294ee56",
-      "listingValidatedAt": "2026-12-14T10:11:42.303Z",
+      "listingValidatedCommit": "95c9c6c4df4b89fc974db4b998d281231684923b",
+      "listingValidatedAt": "2026-12-15T00:01:20.478Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -516031,8 +516031,8 @@
         "pluginIds": [
           "bjl.omaword"
         ],
-        "commit": "5469c7dc993804df574787aebe6f42733294ee56",
-        "checkedAt": "2026-12-14T10:11:42.064Z",
+        "commit": "95c9c6c4df4b89fc974db4b998d281231684923b",
+        "checkedAt": "2026-12-15T00:01:20.478Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -516041,29 +516041,6 @@
           "installer",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "benlewies/omarchy-omaword",
-        "pluginIds": [
-          "bjl.omaword"
-        ],
-        "commit": "5469c7dc993804df574787aebe6f42733294ee56",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T10:11:42.064Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T10:08:26.259Z",
-        "requestEventId": 39281287007,
-        "requestedAt": "2026-12-14T10:11:04Z",
-        "reviewedAt": "2026-12-14T10:11:42.064Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "bjl.omaword": {
@@ -516078,7 +516055,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "benlewies/omarchy-omaword",
+        "pluginIds": [
+          "bjl.omaword"
+        ],
+        "commit": "95c9c6c4df4b89fc974db4b998d281231684923b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T00:01:20.478Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T10:44:45.395Z",
+        "requestEventId": 39371020497,
+        "requestedAt": "2026-12-14T23:44:53Z",
+        "reviewedAt": "2026-12-15T00:01:20.478Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "5469c7dc993804df574787aebe6f42733294ee56",
+          "validatedAt": "2026-12-14T10:11:42.303Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T00:01:20.478Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "benlewies/omarchy-omaword",
+            "pluginIds": [
+              "bjl.omaword"
+            ],
+            "commit": "5469c7dc993804df574787aebe6f42733294ee56",
+            "checkedAt": "2026-12-14T10:11:42.064Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "benlewies/omarchy-omaword",
+            "pluginIds": [
+              "bjl.omaword"
+            ],
+            "commit": "5469c7dc993804df574787aebe6f42733294ee56",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T10:11:42.064Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T10:08:26.259Z",
+            "requestEventId": 39281287007,
+            "requestedAt": "2026-12-14T10:11:04Z",
+            "reviewedAt": "2026-12-14T10:11:42.064Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tunabayramoglu/omarchy-oled-care",
