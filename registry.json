@@ -517408,6 +517408,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Flogrv/frappe",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T00:04:54.392Z",
+      "listingValidatedCommit": "85a7a81f4e8679fc7c45aa0fa47d60834c72a05d",
+      "listingValidatedAt": "2026-12-15T00:04:54.392Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "flogrv/frappe",
+        "pluginIds": [
+          "io.github.flogrv.frappe"
+        ],
+        "commit": "85a7a81f4e8679fc7c45aa0fa47d60834c72a05d",
+        "checkedAt": "2026-12-15T00:04:54.147Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "flogrv/frappe",
+        "pluginIds": [
+          "io.github.flogrv.frappe"
+        ],
+        "commit": "85a7a81f4e8679fc7c45aa0fa47d60834c72a05d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T00:04:54.147Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-14T21:32:03.981Z",
+        "requestEventId": 39371116184,
+        "requestedAt": "2026-12-14T23:46:02Z",
+        "reviewedAt": "2026-12-15T00:04:54.147Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.flogrv.frappe": {
+          "category": "Productivity",
+          "tags": [
+            "education",
+            "bar",
+            "games"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
