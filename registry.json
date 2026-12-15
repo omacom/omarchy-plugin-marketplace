@@ -518498,6 +518498,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/RamboRogers/omarchy-helldeck",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T01:31:19.983Z",
+      "listingValidatedCommit": "b2367e880b1cb3e923dfb996ae6d5dbac5c9b1db",
+      "listingValidatedAt": "2026-12-15T01:31:19.983Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ramborogers/omarchy-helldeck",
+        "pluginIds": [
+          "io.github.ramborogers.helldeck"
+        ],
+        "commit": "b2367e880b1cb3e923dfb996ae6d5dbac5c9b1db",
+        "checkedAt": "2026-12-15T01:31:19.788Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ramborogers/omarchy-helldeck",
+        "pluginIds": [
+          "io.github.ramborogers.helldeck"
+        ],
+        "commit": "b2367e880b1cb3e923dfb996ae6d5dbac5c9b1db",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T01:31:19.788Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T00:40:55.758Z",
+        "requestEventId": 39378478204,
+        "requestedAt": "2026-12-15T01:20:12Z",
+        "reviewedAt": "2026-12-15T01:31:19.788Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ramborogers.helldeck": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "games",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
