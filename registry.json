@@ -520237,6 +520237,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Foxems/omarchy-taskline",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T11:40:44.826Z",
+      "listingValidatedCommit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+      "listingValidatedAt": "2026-12-15T11:40:44.826Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "foxems/omarchy-taskline",
+        "pluginIds": [
+          "foxems.taskline"
+        ],
+        "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+        "checkedAt": "2026-12-15T11:40:44.678Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foxems/omarchy-taskline",
+        "pluginIds": [
+          "foxems.taskline"
+        ],
+        "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T11:40:44.678Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T11:38:37.803Z",
+        "requestEventId": 39431966000,
+        "requestedAt": "2026-12-15T11:40:00Z",
+        "reviewedAt": "2026-12-15T11:40:44.678Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "foxems.taskline": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
