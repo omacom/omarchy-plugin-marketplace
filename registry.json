@@ -519778,6 +519778,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/merzeria/omasheet-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T09:06:01.632Z",
+      "listingValidatedCommit": "f4de971fdeadb52b29156196bf01ec11dda46176",
+      "listingValidatedAt": "2026-12-15T09:06:01.632Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "merzeria/omasheet-plugin",
+        "pluginIds": [
+          "io.github.merzeria.omasheet"
+        ],
+        "commit": "f4de971fdeadb52b29156196bf01ec11dda46176",
+        "checkedAt": "2026-12-15T09:06:01.482Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "merzeria/omasheet-plugin",
+        "pluginIds": [
+          "io.github.merzeria.omasheet"
+        ],
+        "commit": "f4de971fdeadb52b29156196bf01ec11dda46176",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T09:06:01.482Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T09:02:26.182Z",
+        "requestEventId": 39415573621,
+        "requestedAt": "2026-12-15T09:05:25Z",
+        "reviewedAt": "2026-12-15T09:06:01.482Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.merzeria.omasheet": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "games"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
