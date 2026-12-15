@@ -520127,8 +520127,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T23:34:43.726Z",
-      "listingValidatedCommit": "c7c57a847bb353578ae569455a56d4ac386b4694",
-      "listingValidatedAt": "2026-12-14T23:34:43.726Z",
+      "listingValidatedCommit": "66b6f50621169efd03dc463854e56213494dcdab",
+      "listingValidatedAt": "2026-12-15T21:19:41.396Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -520137,35 +520137,14 @@
         "pluginIds": [
           "anansi.face-auth"
         ],
-        "commit": "c7c57a847bb353578ae569455a56d4ac386b4694",
-        "checkedAt": "2026-12-14T23:34:43.544Z",
+        "commit": "66b6f50621169efd03dc463854e56213494dcdab",
+        "checkedAt": "2026-12-15T21:19:41.396Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "damiaojr/omarchy-face-auth-plugin",
-        "pluginIds": [
-          "anansi.face-auth"
-        ],
-        "commit": "c7c57a847bb353578ae569455a56d4ac386b4694",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T23:34:43.544Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T22:32:07.139Z",
-        "requestEventId": 39369298754,
-        "requestedAt": "2026-12-14T23:24:03Z",
-        "reviewedAt": "2026-12-14T23:34:43.544Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "anansi.face-auth": {
@@ -520181,7 +520160,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "damiaojr/omarchy-face-auth-plugin",
+        "pluginIds": [
+          "anansi.face-auth"
+        ],
+        "commit": "66b6f50621169efd03dc463854e56213494dcdab",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T21:19:41.396Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T21:07:28.463Z",
+        "requestEventId": 39497402730,
+        "requestedAt": "2026-12-15T21:16:41Z",
+        "reviewedAt": "2026-12-15T21:19:41.396Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "c7c57a847bb353578ae569455a56d4ac386b4694",
+          "validatedAt": "2026-12-14T23:34:43.726Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T21:19:41.396Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "damiaojr/omarchy-face-auth-plugin",
+            "pluginIds": [
+              "anansi.face-auth"
+            ],
+            "commit": "c7c57a847bb353578ae569455a56d4ac386b4694",
+            "checkedAt": "2026-12-14T23:34:43.544Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "damiaojr/omarchy-face-auth-plugin",
+            "pluginIds": [
+              "anansi.face-auth"
+            ],
+            "commit": "c7c57a847bb353578ae569455a56d4ac386b4694",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T23:34:43.544Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T22:32:07.139Z",
+            "requestEventId": 39369298754,
+            "requestedAt": "2026-12-14T23:24:03Z",
+            "reviewedAt": "2026-12-14T23:34:43.544Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/yamz8/omarchy-godaddy",
