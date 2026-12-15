@@ -519420,6 +519420,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/kruzkasu223/chrome-theme-unlock-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T06:45:04.514Z",
+      "listingValidatedCommit": "64e293826ddbdd419832ded4442237d0c8304262",
+      "listingValidatedAt": "2026-12-15T06:45:04.514Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kruzkasu223/chrome-theme-unlock-omarchy",
+        "pluginIds": [
+          "io.github.kruzkasu223.chrome-theme-unlock"
+        ],
+        "commit": "64e293826ddbdd419832ded4442237d0c8304262",
+        "checkedAt": "2026-12-15T06:45:04.331Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kruzkasu223/chrome-theme-unlock-omarchy",
+        "pluginIds": [
+          "io.github.kruzkasu223.chrome-theme-unlock"
+        ],
+        "commit": "64e293826ddbdd419832ded4442237d0c8304262",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T06:45:04.331Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T06:41:41.623Z",
+        "requestEventId": 39402996233,
+        "requestedAt": "2026-12-15T06:44:09Z",
+        "reviewedAt": "2026-12-15T06:45:04.331Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.kruzkasu223.chrome-theme-unlock": {
+          "category": "Appearance",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
