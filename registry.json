@@ -90820,7 +90820,11 @@
           "tags": [
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Super Productivity for Omarchy requires the Super Productivity desktop app with its local REST API enabled under Settings → Misc, which creates the access token the plugin reads. Follow the upstream README to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
