@@ -408065,8 +408065,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-27",
       "listedAt": "2026-10-27T18:28:16.955Z",
-      "listingValidatedCommit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
-      "listingValidatedAt": "2026-10-27T18:28:16.955Z",
+      "listingValidatedCommit": "6104a2ee147a15c54261e89dcd269a4af86271f2",
+      "listingValidatedAt": "2026-12-15T00:29:13.870Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -408075,8 +408075,8 @@
         "pluginIds": [
           "fenrirrhogar.omarchy360"
         ],
-        "commit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
-        "checkedAt": "2026-10-27T18:28:16.806Z",
+        "commit": "6104a2ee147a15c54261e89dcd269a4af86271f2",
+        "checkedAt": "2026-12-15T00:29:13.870Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -408085,29 +408085,6 @@
           "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "fenrirrhogar/omarchy360",
-        "pluginIds": [
-          "fenrirrhogar.omarchy360"
-        ],
-        "commit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-27T18:28:16.806Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-27T18:04:49.909Z",
-        "requestEventId": 34398054004,
-        "requestedAt": "2026-10-27T18:14:05Z",
-        "reviewedAt": "2026-10-27T18:28:16.806Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "fenrirrhogar.omarchy360": {
@@ -408122,7 +408099,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fenrirrhogar/omarchy360",
+        "pluginIds": [
+          "fenrirrhogar.omarchy360"
+        ],
+        "commit": "6104a2ee147a15c54261e89dcd269a4af86271f2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T00:29:13.870Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T00:02:34.235Z",
+        "requestEventId": 39372829424,
+        "requestedAt": "2026-12-15T00:06:56Z",
+        "reviewedAt": "2026-12-15T00:29:13.870Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
+          "validatedAt": "2026-10-27T18:28:16.955Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T00:29:13.870Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "fenrirrhogar/omarchy360",
+            "pluginIds": [
+              "fenrirrhogar.omarchy360"
+            ],
+            "commit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
+            "checkedAt": "2026-10-27T18:28:16.806Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "fenrirrhogar/omarchy360",
+            "pluginIds": [
+              "fenrirrhogar.omarchy360"
+            ],
+            "commit": "0f75444ceb0fb29815b2e8ae90010d4a372c9d5c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-27T18:28:16.806Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-27T18:04:49.909Z",
+            "requestEventId": 34398054004,
+            "requestedAt": "2026-10-27T18:14:05Z",
+            "reviewedAt": "2026-10-27T18:28:16.806Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/busabase/omarchy-busabase",
