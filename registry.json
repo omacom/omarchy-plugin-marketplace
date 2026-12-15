@@ -508055,8 +508055,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T01:44:07.992Z",
-      "listingValidatedCommit": "45ca0d449351489e27041baf33a956aeae2adad3",
-      "listingValidatedAt": "2026-12-09T02:30:07.592Z",
+      "listingValidatedCommit": "12216c8c3665e5ccaeb3a7ae75560762c0970e82",
+      "listingValidatedAt": "2026-12-15T20:48:55.416Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -508065,8 +508065,8 @@
         "pluginIds": [
           "toastdevv.agent-desktop-control"
         ],
-        "commit": "45ca0d449351489e27041baf33a956aeae2adad3",
-        "checkedAt": "2026-12-09T02:30:07.592Z",
+        "commit": "12216c8c3665e5ccaeb3a7ae75560762c0970e82",
+        "checkedAt": "2026-12-15T20:48:55.416Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -508092,31 +508092,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "toastdevv/agent-desktop-control",
-        "pluginIds": [
-          "toastdevv.agent-desktop-control"
-        ],
-        "commit": "45ca0d449351489e27041baf33a956aeae2adad3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T02:30:07.592Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T02:27:03.555Z",
-        "requestEventId": 38701076405,
-        "requestedAt": "2026-12-09T02:29:29Z",
-        "reviewedAt": "2026-12-09T02:30:07.592Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -508169,8 +508144,84 @@
             "reviewedAt": "2026-12-09T01:44:07.783Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "45ca0d449351489e27041baf33a956aeae2adad3",
+          "validatedAt": "2026-12-09T02:30:07.592Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T20:48:55.416Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "toastdevv/agent-desktop-control",
+            "pluginIds": [
+              "toastdevv.agent-desktop-control"
+            ],
+            "commit": "45ca0d449351489e27041baf33a956aeae2adad3",
+            "checkedAt": "2026-12-09T02:30:07.592Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "toastdevv/agent-desktop-control",
+            "pluginIds": [
+              "toastdevv.agent-desktop-control"
+            ],
+            "commit": "45ca0d449351489e27041baf33a956aeae2adad3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T02:30:07.592Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T02:27:03.555Z",
+            "requestEventId": 38701076405,
+            "requestedAt": "2026-12-09T02:29:29Z",
+            "reviewedAt": "2026-12-09T02:30:07.592Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "toastdevv/agent-desktop-control",
+        "pluginIds": [
+          "toastdevv.agent-desktop-control"
+        ],
+        "commit": "12216c8c3665e5ccaeb3a7ae75560762c0970e82",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T20:48:55.416Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T20:45:34.525Z",
+        "requestEventId": 39494417572,
+        "requestedAt": "2026-12-15T20:48:05Z",
+        "reviewedAt": "2026-12-15T20:48:55.416Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/leandrooricchio/omarchy-docker",
