@@ -450711,8 +450711,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T06:29:47.750Z",
-      "listingValidatedCommit": "4f3ab4efa422b150aacdc952441603f32840eb48",
-      "listingValidatedAt": "2026-12-12T03:04:48.129Z",
+      "listingValidatedCommit": "32d4fec31accbe7c8a0caf61278736175777c0ac",
+      "listingValidatedAt": "2026-12-15T17:17:06.506Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -450721,8 +450721,8 @@
         "pluginIds": [
           "com.aeonarc.logitech-panel"
         ],
-        "commit": "4f3ab4efa422b150aacdc952441603f32840eb48",
-        "checkedAt": "2026-12-12T03:04:48.129Z",
+        "commit": "32d4fec31accbe7c8a0caf61278736175777c0ac",
+        "checkedAt": "2026-12-15T17:17:06.506Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -450744,28 +450744,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aeonarchq/omarchy-logitech-panel",
-        "pluginIds": [
-          "com.aeonarc.logitech-panel"
-        ],
-        "commit": "4f3ab4efa422b150aacdc952441603f32840eb48",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-12T03:04:48.129Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-10T18:00:56.360Z",
-        "requestEventId": 39092168192,
-        "requestedAt": "2026-12-12T02:29:41Z",
-        "reviewedAt": "2026-12-12T03:04:48.129Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -450812,8 +450790,75 @@
             "reviewedAt": "2026-11-14T06:29:47.586Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "4f3ab4efa422b150aacdc952441603f32840eb48",
+          "validatedAt": "2026-12-12T03:04:48.129Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T17:17:06.506Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aeonarchq/omarchy-logitech-panel",
+            "pluginIds": [
+              "com.aeonarc.logitech-panel"
+            ],
+            "commit": "4f3ab4efa422b150aacdc952441603f32840eb48",
+            "checkedAt": "2026-12-12T03:04:48.129Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aeonarchq/omarchy-logitech-panel",
+            "pluginIds": [
+              "com.aeonarc.logitech-panel"
+            ],
+            "commit": "4f3ab4efa422b150aacdc952441603f32840eb48",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-12T03:04:48.129Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-10T18:00:56.360Z",
+            "requestEventId": 39092168192,
+            "requestedAt": "2026-12-12T02:29:41Z",
+            "reviewedAt": "2026-12-12T03:04:48.129Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aeonarchq/omarchy-logitech-panel",
+        "pluginIds": [
+          "com.aeonarc.logitech-panel"
+        ],
+        "commit": "32d4fec31accbe7c8a0caf61278736175777c0ac",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T17:17:06.506Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T17:08:14.329Z",
+        "requestEventId": 39471624065,
+        "requestedAt": "2026-12-15T17:16:28Z",
+        "reviewedAt": "2026-12-15T17:17:06.506Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/roonakyadav/omarchy-clipboard-bulk-paste",
