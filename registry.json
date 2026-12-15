@@ -340975,8 +340975,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-05",
       "listedAt": "2026-10-05T19:16:22.849Z",
-      "listingValidatedCommit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
-      "listingValidatedAt": "2026-10-05T19:16:22.849Z",
+      "listingValidatedCommit": "fb1bfea8849cc017682476196532f4055d6848f2",
+      "listingValidatedAt": "2026-12-15T06:04:40.983Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -340985,35 +340985,16 @@
         "pluginIds": [
           "onnwee.spool"
         ],
-        "commit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
-        "checkedAt": "2026-10-05T19:16:22.774Z",
+        "commit": "fb1bfea8849cc017682476196532f4055d6848f2",
+        "checkedAt": "2026-12-15T06:04:40.983Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "package-manager",
+          "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "patrickfanella/omarchy-plugin-spool",
-        "pluginIds": [
-          "onnwee.spool"
-        ],
-        "commit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-05T19:16:22.774Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-05T00:18:01.331Z",
-        "requestEventId": 32538546710,
-        "requestedAt": "2026-10-05T19:15:04Z",
-        "reviewedAt": "2026-10-05T19:16:22.774Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "onnwee.spool": {
@@ -341025,7 +341006,75 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "patrickfanella/omarchy-plugin-spool",
+        "pluginIds": [
+          "onnwee.spool"
+        ],
+        "commit": "fb1bfea8849cc017682476196532f4055d6848f2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T06:04:40.983Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T05:51:28.802Z",
+        "requestEventId": 39399764047,
+        "requestedAt": "2026-12-15T06:04:07Z",
+        "reviewedAt": "2026-12-15T06:04:40.983Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
+          "validatedAt": "2026-10-05T19:16:22.849Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T06:04:40.983Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "patrickfanella/omarchy-plugin-spool",
+            "pluginIds": [
+              "onnwee.spool"
+            ],
+            "commit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
+            "checkedAt": "2026-10-05T19:16:22.774Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "patrickfanella/omarchy-plugin-spool",
+            "pluginIds": [
+              "onnwee.spool"
+            ],
+            "commit": "01f2562b51ea61d33467aaafa120abc04672b4e6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-05T19:16:22.774Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-05T00:18:01.331Z",
+            "requestEventId": 32538546710,
+            "requestedAt": "2026-10-05T19:15:04Z",
+            "reviewedAt": "2026-10-05T19:16:22.774Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/mnbszk/skk-mode-indicator",
