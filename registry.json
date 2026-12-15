@@ -518262,6 +518262,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/herremig/omarchy-mouse-battery",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T01:16:36.702Z",
+      "listingValidatedCommit": "e9c028eb870c5b69c8225ae037fa91f5232ada29",
+      "listingValidatedAt": "2026-12-15T01:16:36.702Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "herremig/omarchy-mouse-battery",
+        "pluginIds": [
+          "herremig.mouse-battery"
+        ],
+        "commit": "e9c028eb870c5b69c8225ae037fa91f5232ada29",
+        "checkedAt": "2026-12-15T01:16:36.470Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "herremig.mouse-battery": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "power-management",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
