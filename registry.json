@@ -521004,8 +521004,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-15",
       "listedAt": "2026-12-15T14:06:24.373Z",
-      "listingValidatedCommit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
-      "listingValidatedAt": "2026-12-15T14:06:24.373Z",
+      "listingValidatedCommit": "f91b154dd8f99fcf9915a401380add923402e293",
+      "listingValidatedAt": "2026-12-15T14:28:01.938Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -521014,35 +521014,14 @@
         "pluginIds": [
           "editor-code-assistant.eca-omarchy"
         ],
-        "commit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
-        "checkedAt": "2026-12-15T14:06:24.206Z",
+        "commit": "f91b154dd8f99fcf9915a401380add923402e293",
+        "checkedAt": "2026-12-15T14:28:01.938Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "editor-code-assistant/eca-omarchy",
-        "pluginIds": [
-          "editor-code-assistant.eca-omarchy"
-        ],
-        "commit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T14:06:24.206Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T14:04:51.106Z",
-        "requestEventId": 39448018615,
-        "requestedAt": "2026-12-15T14:05:51Z",
-        "reviewedAt": "2026-12-15T14:06:24.206Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "editor-code-assistant.eca-omarchy": {
@@ -521057,7 +521036,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "editor-code-assistant/eca-omarchy",
+        "pluginIds": [
+          "editor-code-assistant.eca-omarchy"
+        ],
+        "commit": "f91b154dd8f99fcf9915a401380add923402e293",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T14:28:01.938Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T14:21:48.546Z",
+        "requestEventId": 39450666656,
+        "requestedAt": "2026-12-15T14:27:25Z",
+        "reviewedAt": "2026-12-15T14:28:01.938Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
+          "validatedAt": "2026-12-15T14:06:24.373Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T14:28:01.938Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "editor-code-assistant/eca-omarchy",
+            "pluginIds": [
+              "editor-code-assistant.eca-omarchy"
+            ],
+            "commit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
+            "checkedAt": "2026-12-15T14:06:24.206Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "editor-code-assistant/eca-omarchy",
+            "pluginIds": [
+              "editor-code-assistant.eca-omarchy"
+            ],
+            "commit": "b69bf83b5b9c82b8d1b6590c560c80afbbc047a7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T14:06:24.206Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T14:04:51.106Z",
+            "requestEventId": 39448018615,
+            "requestedAt": "2026-12-15T14:05:51Z",
+            "reviewedAt": "2026-12-15T14:06:24.206Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     }
   ],
   "builtInSources": [
