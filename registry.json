@@ -521982,6 +521982,61 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/bezmku/hat-media",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T20:40:20.422Z",
+      "listingValidatedCommit": "53bc83c889cdd737a9d07a99ded0b619f9aa2202",
+      "listingValidatedAt": "2026-12-15T20:40:20.422Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bezmku/hat-media",
+        "pluginIds": [
+          "hat.media"
+        ],
+        "commit": "53bc83c889cdd737a9d07a99ded0b619f9aa2202",
+        "checkedAt": "2026-12-15T20:40:20.194Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bezmku/hat-media",
+        "pluginIds": [
+          "hat.media"
+        ],
+        "commit": "53bc83c889cdd737a9d07a99ded0b619f9aa2202",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T20:40:20.194Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T20:34:38.479Z",
+        "requestEventId": 39493562197,
+        "requestedAt": "2026-12-15T20:39:47Z",
+        "reviewedAt": "2026-12-15T20:40:20.194Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "hat.media": {
+          "category": "Widgets",
+          "tags": [
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
