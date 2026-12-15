@@ -520564,6 +520564,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/yinon-mitin/omarchy-key-checker",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T12:36:20.361Z",
+      "listingValidatedCommit": "3d082895a21e9376366dbd29633616936b50d43e",
+      "listingValidatedAt": "2026-12-15T12:36:20.361Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yinon-mitin/omarchy-key-checker",
+        "pluginIds": [
+          "io.github.yinon-mitin.keycheck"
+        ],
+        "commit": "3d082895a21e9376366dbd29633616936b50d43e",
+        "checkedAt": "2026-12-15T12:36:20.176Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yinon-mitin/omarchy-key-checker",
+        "pluginIds": [
+          "io.github.yinon-mitin.keycheck"
+        ],
+        "commit": "3d082895a21e9376366dbd29633616936b50d43e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T12:36:20.176Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T12:28:16.285Z",
+        "requestEventId": 39437171385,
+        "requestedAt": "2026-12-15T12:29:47Z",
+        "reviewedAt": "2026-12-15T12:36:20.176Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.yinon-mitin.keycheck": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
