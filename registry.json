@@ -359468,8 +359468,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-10",
       "listedAt": "2026-10-10T03:08:30.571Z",
-      "listingValidatedCommit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
-      "listingValidatedAt": "2026-10-26T18:12:29.363Z",
+      "listingValidatedCommit": "fd137edc612ff0bc05498ce84c159b406f4c0ab4",
+      "listingValidatedAt": "2026-12-15T23:34:37.790Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -359478,16 +359478,16 @@
         "pluginIds": [
           "richardb.yagi"
         ],
-        "commit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
-        "checkedAt": "2026-10-26T18:12:29.363Z",
+        "commit": "fd137edc612ff0bc05498ce84c159b406f4c0ab4",
+        "checkedAt": "2026-12-15T23:34:37.789Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege",
-          "package-manager",
           "service-management",
-          "installer"
+          "installer",
+          "privilege",
+          "package-manager"
         ]
       },
       "plugins": {
@@ -359644,6 +359644,55 @@
             "reviewedAt": "2026-10-12T04:14:07.585Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
+          "validatedAt": "2026-10-26T18:12:29.363Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T23:34:37.790Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rickbacci/yagi",
+            "pluginIds": [
+              "richardb.yagi"
+            ],
+            "commit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
+            "checkedAt": "2026-10-26T18:12:29.363Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rickbacci/yagi",
+            "pluginIds": [
+              "richardb.yagi"
+            ],
+            "commit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T18:12:29.363Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-25T02:55:12.396Z",
+            "requestEventId": 34290467270,
+            "requestedAt": "2026-10-26T18:11:52Z",
+            "reviewedAt": "2026-10-26T18:12:29.363Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -359652,22 +359701,22 @@
         "pluginIds": [
           "richardb.yagi"
         ],
-        "commit": "764c64a17e5f9e5b9903589703d74a976ad474ee",
+        "commit": "fd137edc612ff0bc05498ce84c159b406f4c0ab4",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T18:12:29.363Z",
+        "baselineCheckedAt": "2026-12-15T23:34:37.789Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "privilege",
-          "package-manager",
           "service-management",
-          "installer"
+          "installer",
+          "privilege",
+          "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-25T02:55:12.396Z",
-        "requestEventId": 34290467270,
-        "requestedAt": "2026-10-26T18:11:52Z",
-        "reviewedAt": "2026-10-26T18:12:29.363Z",
+        "reviewedBaselineCheckedAt": "2026-12-15T23:29:22.766Z",
+        "requestEventId": 39510064915,
+        "requestedAt": "2026-12-15T23:33:59Z",
+        "reviewedAt": "2026-12-15T23:34:37.790Z",
         "reviewer": "HANCORE-linux"
       }
     },
