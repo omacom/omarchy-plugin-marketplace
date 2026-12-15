@@ -513061,8 +513061,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-12",
       "listedAt": "2026-12-12T09:28:12.902Z",
-      "listingValidatedCommit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
-      "listingValidatedAt": "2026-12-15T09:09:50.829Z",
+      "listingValidatedCommit": "719e896b04abcfc018ef357c24d85ba45a22bd61",
+      "listingValidatedAt": "2026-12-15T12:40:01.563Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -513071,8 +513071,8 @@
         "pluginIds": [
           "io.github.mfabijanic.sevpn"
         ],
-        "commit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
-        "checkedAt": "2026-12-15T09:09:50.829Z",
+        "commit": "719e896b04abcfc018ef357c24d85ba45a22bd61",
+        "checkedAt": "2026-12-15T12:40:01.563Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -513098,30 +513098,6 @@
           }
         }
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "mfabijanic/sevpn-omarchy",
-        "pluginIds": [
-          "io.github.mfabijanic.sevpn"
-        ],
-        "commit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T09:09:50.829Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T09:02:59.625Z",
-        "requestEventId": 39415814918,
-        "requestedAt": "2026-12-15T09:07:45Z",
-        "reviewedAt": "2026-12-15T09:09:50.829Z",
-        "reviewer": "HANCORE-linux"
-      },
       "listingValidationHistory": [
         {
           "commit": "f24cf0ba3d10fdc17661f4c697f79b52e1e8e2b4",
@@ -513142,8 +513118,81 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
+          "validatedAt": "2026-12-15T09:09:50.829Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T12:40:01.563Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "mfabijanic/sevpn-omarchy",
+            "pluginIds": [
+              "io.github.mfabijanic.sevpn"
+            ],
+            "commit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
+            "checkedAt": "2026-12-15T09:09:50.829Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "mfabijanic/sevpn-omarchy",
+            "pluginIds": [
+              "io.github.mfabijanic.sevpn"
+            ],
+            "commit": "0cb2256a9c3cdb24c9a5d119b1310b7a0bea1127",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T09:09:50.829Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T09:02:59.625Z",
+            "requestEventId": 39415814918,
+            "requestedAt": "2026-12-15T09:07:45Z",
+            "reviewedAt": "2026-12-15T09:09:50.829Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mfabijanic/sevpn-omarchy",
+        "pluginIds": [
+          "io.github.mfabijanic.sevpn"
+        ],
+        "commit": "719e896b04abcfc018ef357c24d85ba45a22bd61",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T12:40:01.563Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T12:28:49.092Z",
+        "requestEventId": 39437670596,
+        "requestedAt": "2026-12-15T12:34:29Z",
+        "reviewedAt": "2026-12-15T12:40:01.563Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/CornillieJ/omarchy-key-visual",
