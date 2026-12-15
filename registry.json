@@ -517607,6 +517607,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/thismortalshade-crypto/omarchy-christmas-radio",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T00:15:03.493Z",
+      "listingValidatedCommit": "2e99b5be9a7905d78fe5b573d64d3e52343b0688",
+      "listingValidatedAt": "2026-12-15T00:15:03.493Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thismortalshade-crypto/omarchy-christmas-radio",
+        "pluginIds": [
+          "io.github.thismortalshade-crypto.christmas-radio"
+        ],
+        "commit": "2e99b5be9a7905d78fe5b573d64d3e52343b0688",
+        "checkedAt": "2026-12-15T00:15:03.352Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.thismortalshade-crypto.christmas-radio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
