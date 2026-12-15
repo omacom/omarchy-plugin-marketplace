@@ -347076,8 +347076,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T04:22:04.087Z",
-      "listingValidatedCommit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
-      "listingValidatedAt": "2026-11-03T09:57:36.853Z",
+      "listingValidatedCommit": "f5e518311773261dd6c916928b974765b0353a1a",
+      "listingValidatedAt": "2026-12-15T20:06:22.805Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -347086,8 +347086,8 @@
         "pluginIds": [
           "vinicgobbi.nowbar"
         ],
-        "commit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
-        "checkedAt": "2026-11-03T09:57:36.853Z",
+        "commit": "f5e518311773261dd6c916928b974765b0353a1a",
+        "checkedAt": "2026-12-15T20:06:22.805Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -347104,28 +347104,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "vinicgobbi/omarchy-plugin-nowbar",
-        "pluginIds": [
-          "vinicgobbi.nowbar"
-        ],
-        "commit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T09:57:36.853Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-03T02:19:06.986Z",
-        "requestEventId": 35004663065,
-        "requestedAt": "2026-11-03T09:57:06Z",
-        "reviewedAt": "2026-11-03T09:57:36.853Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -347170,8 +347148,75 @@
             "reviewedAt": "2026-10-07T04:22:03.957Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
+          "validatedAt": "2026-11-03T09:57:36.853Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T20:06:22.805Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "vinicgobbi/omarchy-plugin-nowbar",
+            "pluginIds": [
+              "vinicgobbi.nowbar"
+            ],
+            "commit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
+            "checkedAt": "2026-11-03T09:57:36.853Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "vinicgobbi/omarchy-plugin-nowbar",
+            "pluginIds": [
+              "vinicgobbi.nowbar"
+            ],
+            "commit": "b33e5c234c82b2f4d943d7f2f1d61c6afde85cce",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T09:57:36.853Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-03T02:19:06.986Z",
+            "requestEventId": 35004663065,
+            "requestedAt": "2026-11-03T09:57:06Z",
+            "reviewedAt": "2026-11-03T09:57:36.853Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vinicgobbi/omarchy-plugin-nowbar",
+        "pluginIds": [
+          "vinicgobbi.nowbar"
+        ],
+        "commit": "f5e518311773261dd6c916928b974765b0353a1a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T20:06:22.805Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T19:56:03.623Z",
+        "requestEventId": 39489688246,
+        "requestedAt": "2026-12-15T20:02:59Z",
+        "reviewedAt": "2026-12-15T20:06:22.805Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/SilverStoneSecure/Wpal",
