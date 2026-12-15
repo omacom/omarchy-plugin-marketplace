@@ -204589,8 +204589,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-15",
       "listedAt": "2026-09-15T19:11:52.631Z",
-      "listingValidatedCommit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
-      "listingValidatedAt": "2026-11-02T21:26:44.985Z",
+      "listingValidatedCommit": "8cd4ffea6c171db331f13f91499c8a8fa3d0b15f",
+      "listingValidatedAt": "2026-12-15T08:47:37.040Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -204599,8 +204599,8 @@
         "pluginIds": [
           "community.network"
         ],
-        "commit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
-        "checkedAt": "2026-11-02T21:26:44.985Z",
+        "commit": "8cd4ffea6c171db331f13f91499c8a8fa3d0b15f",
+        "checkedAt": "2026-12-15T08:47:37.040Z",
         "outcome": "needs-fixes",
         "enforcementMode": "selective",
         "findings": [
@@ -204608,7 +204608,8 @@
         ],
         "capabilities": [
           "privilege",
-          "package-manager"
+          "package-manager",
+          "installer"
         ]
       },
       "plugins": {
@@ -204621,30 +204622,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "guneshbari/omarchy-network",
-        "pluginIds": [
-          "community.network"
-        ],
-        "commit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-02T21:26:44.985Z",
-        "baselineOutcome": "needs-fixes",
-        "findings": [
-          "curl-pipe-shell"
-        ],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-02T15:00:32.164Z",
-        "requestEventId": 34957022268,
-        "requestedAt": "2026-11-02T21:26:08Z",
-        "reviewedAt": "2026-11-02T21:26:44.985Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -204691,8 +204668,82 @@
             "reviewedAt": "2026-09-15T19:11:52.548Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
+          "validatedAt": "2026-11-02T21:26:44.985Z",
+          "branch": "main",
+          "supersededAt": "2026-12-15T08:47:37.040Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "guneshbari/omarchy-network",
+            "pluginIds": [
+              "community.network"
+            ],
+            "commit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
+            "checkedAt": "2026-11-02T21:26:44.985Z",
+            "outcome": "needs-fixes",
+            "enforcementMode": "selective",
+            "findings": [
+              "curl-pipe-shell"
+            ],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "guneshbari/omarchy-network",
+            "pluginIds": [
+              "community.network"
+            ],
+            "commit": "ecaa08f9d34bfe1e0160afeb43ab33b76c0f8fb0",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-02T21:26:44.985Z",
+            "baselineOutcome": "needs-fixes",
+            "findings": [
+              "curl-pipe-shell"
+            ],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-02T15:00:32.164Z",
+            "requestEventId": 34957022268,
+            "requestedAt": "2026-11-02T21:26:08Z",
+            "reviewedAt": "2026-11-02T21:26:44.985Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "guneshbari/omarchy-network",
+        "pluginIds": [
+          "community.network"
+        ],
+        "commit": "8cd4ffea6c171db331f13f91499c8a8fa3d0b15f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T08:47:37.040Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T08:33:13.110Z",
+        "requestEventId": 39413720635,
+        "requestedAt": "2026-12-15T08:46:53Z",
+        "reviewedAt": "2026-12-15T08:47:37.040Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/tymurbogach/omarchy-sleepwalker",
