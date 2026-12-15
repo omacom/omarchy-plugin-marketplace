@@ -518407,6 +518407,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/RamboRogers/omarchy-cyberdata",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T01:26:58.755Z",
+      "listingValidatedCommit": "b400687745811b71b5d2280a2c669075faebdff8",
+      "listingValidatedAt": "2026-12-15T01:26:58.755Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ramborogers/omarchy-cyberdata",
+        "pluginIds": [
+          "io.github.ramborogers.cyberdata"
+        ],
+        "commit": "b400687745811b71b5d2280a2c669075faebdff8",
+        "checkedAt": "2026-12-15T01:26:58.574Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.ramborogers.cyberdata": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
