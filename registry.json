@@ -238739,8 +238739,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-21",
       "listedAt": "2026-09-21T18:17:13.939Z",
-      "listingValidatedCommit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
-      "listingValidatedAt": "2026-12-07T16:56:33.750Z",
+      "listingValidatedCommit": "f8f36dde4dd657c44cb6fecc21136d0ac6463520",
+      "listingValidatedAt": "2026-12-15T02:14:52.667Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -238749,8 +238749,8 @@
         "pluginIds": [
           "ozdil.omastudio"
         ],
-        "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
-        "checkedAt": "2026-12-07T16:56:33.750Z",
+        "commit": "f8f36dde4dd657c44cb6fecc21136d0ac6463520",
+        "checkedAt": "2026-12-15T02:14:52.666Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -238810,6 +238810,51 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+          "validatedAt": "2026-12-07T16:56:33.750Z",
+          "branch": "master",
+          "supersededAt": "2026-12-15T02:14:52.667Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ozdil/omarchy-omastudio",
+            "pluginIds": [
+              "ozdil.omastudio"
+            ],
+            "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+            "checkedAt": "2026-12-07T16:56:33.750Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ozdil/omarchy-omastudio",
+            "pluginIds": [
+              "ozdil.omastudio"
+            ],
+            "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-07T16:56:33.750Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-07T16:50:37.744Z",
+            "requestEventId": 38513240867,
+            "requestedAt": "2026-12-07T16:53:27Z",
+            "reviewedAt": "2026-12-07T16:56:33.750Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -238818,20 +238863,20 @@
         "pluginIds": [
           "ozdil.omastudio"
         ],
-        "commit": "63c9a7f8454bf0e3fe2bb4ca173a4b55060c46d7",
+        "commit": "f8f36dde4dd657c44cb6fecc21136d0ac6463520",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-07T16:56:33.750Z",
+        "baselineCheckedAt": "2026-12-15T02:14:52.666Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-07T16:50:37.744Z",
-        "requestEventId": 38513240867,
-        "requestedAt": "2026-12-07T16:53:27Z",
-        "reviewedAt": "2026-12-07T16:56:33.750Z",
+        "reviewedBaselineCheckedAt": "2026-12-14T18:23:08.822Z",
+        "requestEventId": 39382485945,
+        "requestedAt": "2026-12-15T02:14:17Z",
+        "reviewedAt": "2026-12-15T02:14:52.667Z",
         "reviewer": "HANCORE-linux"
       }
     },
