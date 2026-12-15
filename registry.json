@@ -519040,6 +519040,76 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ferdousbhai/icloud-for-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T04:06:31.049Z",
+      "listingValidatedCommit": "7f28e777a889aa721370e3a8bacd250b26e2dabf",
+      "listingValidatedAt": "2026-12-15T04:06:31.049Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ferdousbhai/icloud-for-omarchy",
+        "pluginIds": [
+          "ferdousbhai.icloud"
+        ],
+        "commit": "7f28e777a889aa721370e3a8bacd250b26e2dabf",
+        "checkedAt": "2026-12-15T04:06:30.871Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ferdousbhai/icloud-for-omarchy",
+        "pluginIds": [
+          "ferdousbhai.icloud"
+        ],
+        "commit": "7f28e777a889aa721370e3a8bacd250b26e2dabf",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T04:06:30.871Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T04:02:43.271Z",
+        "requestEventId": 39390519490,
+        "requestedAt": "2026-12-15T04:04:23Z",
+        "reviewedAt": "2026-12-15T04:06:30.871Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ferdousbhai.icloud": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
