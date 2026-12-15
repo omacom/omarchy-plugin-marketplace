@@ -518614,6 +518614,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/minimo-io/omarchy-offline-manual",
+      "type": "plugin-source",
+      "addedAt": "2026-12-15",
+      "listedAt": "2026-12-15T01:35:11.440Z",
+      "listingValidatedCommit": "22648515edbe5275faf59246879862a8ec6289e2",
+      "listingValidatedAt": "2026-12-15T01:35:11.440Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "minimo-io/omarchy-offline-manual",
+        "pluginIds": [
+          "io.github.minimo-io.offline-manual"
+        ],
+        "commit": "22648515edbe5275faf59246879862a8ec6289e2",
+        "checkedAt": "2026-12-15T01:35:11.186Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "minimo-io/omarchy-offline-manual",
+        "pluginIds": [
+          "io.github.minimo-io.offline-manual"
+        ],
+        "commit": "22648515edbe5275faf59246879862a8ec6289e2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-15T01:35:11.186Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-15T01:19:01.146Z",
+        "requestEventId": 39379523109,
+        "requestedAt": "2026-12-15T01:34:33Z",
+        "reviewedAt": "2026-12-15T01:35:11.186Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.minimo-io.offline-manual": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "education",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
