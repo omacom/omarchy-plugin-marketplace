@@ -437917,6 +437917,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/TheMridul/LeyMelody",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T20:48:05.604Z",
+      "listingValidatedCommit": "4f88c54d28ab1073c90e3ded606586bd62a3da83",
+      "listingValidatedAt": "2026-12-16T20:48:05.604Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "themridul/leymelody",
+        "pluginIds": [
+          "io.github.themridul.leymelody"
+        ],
+        "commit": "4f88c54d28ab1073c90e3ded606586bd62a3da83",
+        "checkedAt": "2026-12-16T20:48:05.440Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.themridul.leymelody": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
