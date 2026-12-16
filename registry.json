@@ -402446,8 +402446,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-01",
       "listedAt": "2026-12-01T14:53:43.268Z",
-      "listingValidatedCommit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
-      "listingValidatedAt": "2026-12-01T14:53:43.268Z",
+      "listingValidatedCommit": "4b78e874ba7997e2eae64f2672fb9b10d4c3e1b1",
+      "listingValidatedAt": "2026-12-16T18:53:07.906Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -402456,8 +402456,8 @@
         "pluginIds": [
           "maximilian-maag.subsystem-for-windows"
         ],
-        "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
-        "checkedAt": "2026-12-01T14:53:43.052Z",
+        "commit": "4b78e874ba7997e2eae64f2672fb9b10d4c3e1b1",
+        "checkedAt": "2026-12-16T18:53:07.905Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -402467,30 +402467,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "maximilian-maag/omarchy-subsystem-for-windows",
-        "pluginIds": [
-          "maximilian-maag.subsystem-for-windows"
-        ],
-        "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T14:53:43.052Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-01T06:41:08.386Z",
-        "requestEventId": 37841686256,
-        "requestedAt": "2026-12-01T14:53:07Z",
-        "reviewedAt": "2026-12-01T14:53:43.052Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "maximilian-maag.subsystem-for-windows": {
@@ -402504,7 +402480,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maximilian-maag/omarchy-subsystem-for-windows",
+        "pluginIds": [
+          "maximilian-maag.subsystem-for-windows"
+        ],
+        "commit": "4b78e874ba7997e2eae64f2672fb9b10d4c3e1b1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T18:53:07.905Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T18:50:03.594Z",
+        "requestEventId": 39621799862,
+        "requestedAt": "2026-12-16T18:51:59Z",
+        "reviewedAt": "2026-12-16T18:53:07.906Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+          "validatedAt": "2026-12-01T14:53:43.268Z",
+          "branch": "master",
+          "supersededAt": "2026-12-16T18:53:07.906Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "maximilian-maag/omarchy-subsystem-for-windows",
+            "pluginIds": [
+              "maximilian-maag.subsystem-for-windows"
+            ],
+            "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+            "checkedAt": "2026-12-01T14:53:43.052Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "maximilian-maag/omarchy-subsystem-for-windows",
+            "pluginIds": [
+              "maximilian-maag.subsystem-for-windows"
+            ],
+            "commit": "45c11712a6e5936850380a04c9dd7fcb64131c80",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T14:53:43.052Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-01T06:41:08.386Z",
+            "requestEventId": 37841686256,
+            "requestedAt": "2026-12-01T14:53:07Z",
+            "reviewedAt": "2026-12-01T14:53:43.052Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/AlexMedela/omarchy-alcove",
