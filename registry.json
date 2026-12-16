@@ -58238,7 +58238,11 @@
           "tags": [
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Super Productivity for Omarchy requires the Super Productivity desktop app with its local REST API enabled under Settings → Misc, which creates the access token the plugin reads. Follow the upstream README to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
@@ -109513,7 +109517,11 @@
             "hyprland",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin controls the hypr-rdp RDP server, which it does not bundle. Install the hypr-rdp package, version 0.1.10 or newer, before enabling the plugin. Follow the upstream installation instructions."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -177004,7 +177012,11 @@
             "ai",
             "hyprland"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Doubao Say requires a separate installer to prepare its runtime. Follow the upstream Linux installation instructions and complete setup before enabling the plugin."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -204086,7 +204098,11 @@
           "tags": [
             "vpn"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Cisco VPN requires the networkmanager-openconnect and python-gobject packages installed with administrator authorization. Follow the upstream README or use the widget’s Install packages prompt after enabling."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -345596,7 +345612,11 @@
             "quickshell",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "YubiKey Lock Screen requires a separately configured FIDO2 PAM service (omarchy-lock-fido2) and security-key enrollment before enabling key-based unlock. Follow the upstream README or the Omarchy YubiKey guided setup instructions."
+          }
         }
       }
     },
@@ -345630,7 +345650,11 @@
             "quickshell",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "YubiKey Polkit Agent requires a separately configured Polkit PAM rule (/etc/pam.d/polkit-1) and security-key enrollment before enabling key-based authorization. Follow the upstream README or the Omarchy YubiKey guided setup instructions."
+          }
         }
       }
     },
@@ -415880,11 +415904,11 @@
       },
       "plugins": {
         "easternvikings.fogg": {
-          "category": "Productivity",
+          "category": "System",
           "tags": [
             "ai",
-            "bar",
-            "hyprland"
+            "launcher",
+            "system"
           ],
           "manifestPath": "manifest.json"
         }

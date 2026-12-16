@@ -35418,9 +35418,9 @@
       "addedAt": "2026-08-26",
       "listedAt": "2026-08-26T19:19:22.101Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/PatrickFanella/omarchy-superproductivity.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Super Productivity for Omarchy requires the Super Productivity desktop app with its local REST API enabled under Settings → Misc, which creates the access token the plugin reads. Follow the upstream README to complete setup.",
       "category": "Productivity",
       "tags": [
         "bar"
@@ -35457,9 +35457,9 @@
       "upstreamValidatedCommit": "dc4188fc290697b644470cd5fd599eba1c3e8ed7",
       "upstreamValidatedAt": "2026-12-16T00:23:13.590Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "49a02d391057d20bceee6d24f443c0fa60231a73a47add17722bd4573a125cd7",
+      "upstreamSourceFingerprint": "558693d63a5d7d8a842cc6f15715e68f213cd29d59c490a0df4a10b1ef29db2a",
       "versionUpdatedAt": "2026-08-29T10:43:31.905Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.rvcabc.logitech",
@@ -74638,9 +74638,9 @@
       "addedAt": "2026-09-08",
       "listedAt": "2026-09-08T18:59:22.422Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/kostadinkadiev/omarchy-remote-desktop.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "This plugin controls the hypr-rdp RDP server, which it does not bundle. Install the hypr-rdp package, version 0.1.10 or newer, before enabling the plugin. Follow the upstream installation instructions.",
       "category": "System",
       "tags": [
         "quickshell",
@@ -74674,9 +74674,9 @@
       "upstreamValidatedCommit": "68d182e60a279f4dfc7f383c4c7df83fdc3b93ee",
       "upstreamValidatedAt": "2026-12-03T03:47:24.560Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "702a7757fad7e7bd2e795219b370abe5b736650897c2d5bf52376fee53505219",
+      "upstreamSourceFingerprint": "4deda0eb70aabcb8ecb3b2e7c8df171faa0b460160b50eac2f1183052ef2e3c8",
       "versionUpdatedAt": "2026-12-03T03:47:24.560Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.sh3nron.aura-blur",
@@ -129724,9 +129724,9 @@
       "addedAt": "2026-09-23",
       "listedAt": "2026-09-23T06:34:29.113Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/quanru/doubao-say.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Doubao Say requires a separate installer to prepare its runtime. Follow the upstream Linux installation instructions and complete setup before enabling the plugin.",
       "category": "Productivity",
       "tags": [
         "ai",
@@ -129756,9 +129756,9 @@
       "upstreamValidatedCommit": "9079457a212593afd6f6690ae0efa3ff375d69fb",
       "upstreamValidatedAt": "2026-12-14T22:31:37.874Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "8383fc4f2fe19993d766e1a1c0d42b7477eb98ec88c71d538fc41893a3de6c97",
+      "upstreamSourceFingerprint": "d52965e62a7520d73f41287a076888e2f412d666e7f9f66d86e665faa1134949",
       "versionUpdatedAt": "2026-12-14T22:31:37.874Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.lukebest.omarsync",
@@ -149695,9 +149695,9 @@
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T19:41:47.858Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/Jeffe747/omarchy-cisco-vpn.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Cisco VPN requires the networkmanager-openconnect and python-gobject packages installed with administrator authorization. Follow the upstream README or use the widget’s Install packages prompt after enabling.",
       "category": "Widgets",
       "tags": [
         "vpn"
@@ -149721,9 +149721,9 @@
       "upstreamValidatedCommit": "96fcc31273225db9cff08d9e280719e3776a7a96",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "10213400cf2db14b21c6fddcbc178e6cb1c935aa11849d10b6bc3e16e36b1ec4",
+      "upstreamSourceFingerprint": "d7d6fed0b5904db5c7aa9e9cecb88f2edee1d2c7bb449a0db2f2a7ffc693cf8f",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "woodenplastic.information-wallpaper-overlay",
@@ -265125,9 +265125,9 @@
       "addedAt": "2026-11-05",
       "listedAt": "2026-11-05T23:30:38.973Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/marselnenaj/omarchy-yubikey-lock.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "YubiKey Lock Screen requires a separately configured FIDO2 PAM service (omarchy-lock-fido2) and security-key enrollment before enabling key-based unlock. Follow the upstream README or the Omarchy YubiKey guided setup instructions.",
       "category": "System",
       "tags": [
         "security",
@@ -265155,9 +265155,9 @@
       "upstreamValidatedCommit": "a7b42b7f0813779896c2a1d762ea514c566f338a",
       "upstreamValidatedAt": "2026-11-08T11:16:01.486Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "f662f42c1d55b9b851a4dc1103feb25742cf656740be41216fb3b05ab333f95a",
+      "upstreamSourceFingerprint": "eefa090377aa23b178daf3ee2712ed3ef94aa116a97bce6149979238556e8488",
       "versionUpdatedAt": "2026-11-08T11:16:01.486Z",
-      "status": "Available",
+      "status": "Manual setup",
       "omarchyCompat": {
         "status": "ready"
       }
@@ -265180,9 +265180,9 @@
       "addedAt": "2026-11-05",
       "listedAt": "2026-11-05T23:34:59.693Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/marselnenaj/omarchy-yubikey-polkit.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "YubiKey Polkit Agent requires a separately configured Polkit PAM rule (/etc/pam.d/polkit-1) and security-key enrollment before enabling key-based authorization. Follow the upstream README or the Omarchy YubiKey guided setup instructions.",
       "category": "System",
       "tags": [
         "security",
@@ -265210,9 +265210,9 @@
       "upstreamValidatedCommit": "28b40d90b4894fedad650110f3a30f8dfe9b99c0",
       "upstreamValidatedAt": "2026-11-08T11:16:01.486Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "c095140ff4f266b2ab4ee3b464ae34dacc0aabf7fdd5b25917f8391da4bca1c8",
+      "upstreamSourceFingerprint": "48c6a7148f08b611d6ff9904a25b5b1db874a53fd988d92e162cc7ac372e3382",
       "versionUpdatedAt": "2026-11-08T11:16:01.486Z",
-      "status": "Available",
+      "status": "Manual setup",
       "omarchyCompat": {
         "status": "ready"
       }
@@ -335740,11 +335740,11 @@
       "installAvailable": true,
       "installCommand": "omarchy plugin add https://github.com/easternvikings/fogg.git --enable",
       "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
-      "category": "Productivity",
+      "category": "System",
       "tags": [
         "ai",
-        "bar",
-        "hyprland"
+        "launcher",
+        "system"
       ],
       "license": "MIT",
       "stars": 3,
@@ -335778,7 +335778,7 @@
       "upstreamValidatedCommit": "94654c4e633a12dc2cdaa4d9f5f9158338a2c5c0",
       "upstreamValidatedAt": "2026-12-15T22:22:24.117Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "d0330dc216dc31e99e7278bcade7f77357a62b88941f9bbb24359a8649ad9dac",
+      "upstreamSourceFingerprint": "4dbe64efc96c2be08f54c5f488f4aa9082ab91871416a888c4c7326646490eaa",
       "versionUpdatedAt": "2026-12-14T22:31:37.874Z",
       "status": "Available"
     },
