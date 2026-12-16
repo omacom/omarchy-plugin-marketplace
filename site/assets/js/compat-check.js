@@ -339,7 +339,65 @@ export function validatePluginManifest(manifest, filePaths = new Set()) {
   return checks;
 }
 
-export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
+function normalizeRelativePath(value) {
+  return String(value || "").trim().replace(/^\.\//, "").replace(/^\/+/, "");
+}
+
+function pinsQtQuickBelow612(stripped) {
+  let hasPinnedBelow612 = false;
+  const importPattern = /(?:^|[;\n])\s*import\s+QtQuick(?![.\w$])(?:\s+(\d+)(?:\.(\d+))?)?(?:\s+as\s+[A-Za-z_]\w*)?\s*(?=[;\n]|$)/g;
+  for (const match of stripped.matchAll(importPattern)) {
+    const majorStr = match[1];
+    const minorStr = match[2];
+    if (majorStr === undefined) {
+      return false;
+    }
+    const major = Number(majorStr);
+    if (minorStr === undefined) {
+      if (major >= 6) return false;
+      hasPinnedBelow612 = true;
+      continue;
+    }
+    const minor = Number(minorStr);
+    if (major > 6 || (major === 6 && minor >= 12)) {
+      return false;
+    }
+    hasPinnedBelow612 = true;
+  }
+  return hasPinnedBelow612;
+}
+
+function buildNestedManifestMap(nestedManifests = []) {
+  const byDir = new Map();
+  if (!Array.isArray(nestedManifests)) return byDir;
+  for (const entry of nestedManifests) {
+    if (!entry || typeof entry !== "object") continue;
+    const manifest = entry.manifest;
+    if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) continue;
+    const normalized = normalizeRelativePath(entry.path);
+    if (!/(?:^|\/)manifest\.json$/i.test(normalized)) continue;
+    const slashIndex = normalized.lastIndexOf("/");
+    const dir = slashIndex >= 0 ? normalized.slice(0, slashIndex) : "";
+    byDir.set(dir, manifest);
+  }
+  return byDir;
+}
+
+function resolveOwningManifest(filePath, rootManifest, nestedManifestMap) {
+  if (!nestedManifestMap || nestedManifestMap.size === 0) return rootManifest;
+  const normalized = normalizeRelativePath(filePath);
+  let slashIndex = normalized.lastIndexOf("/");
+  while (slashIndex >= 0) {
+    const dir = normalized.slice(0, slashIndex);
+    if (nestedManifestMap.has(dir)) {
+      return nestedManifestMap.get(dir);
+    }
+    slashIndex = dir.lastIndexOf("/");
+  }
+  return nestedManifestMap.get("") || rootManifest;
+}
+
+export function checkQmlCompatibility(qmlFiles = [], manifest = null, options = {}) {
   const checks = [];
   const add = (severity, id, title, detail, file) => {
     checks.push({ severity, id, title, detail, file });
@@ -348,6 +406,9 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
   const kinds = Array.isArray(manifest?.kinds) ? manifest.kinds : [];
   const isBarWidget = kinds.includes("bar-widget");
   const isFullBar = kinds.includes("bar");
+  const nestedManifestMap = buildNestedManifestMap(options?.nestedManifests);
+  const repoHasFullBar = isFullBar
+    || [...nestedManifestMap.values()].some((item) => Array.isArray(item?.kinds) && item.kinds.includes("bar"));
   const barWidgetEntry = typeof manifest?.entryPoints?.barWidget === "string"
     ? manifest.entryPoints.barWidget.replace(/^\.\//, "")
     : "";
@@ -360,9 +421,12 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
     const withoutComments = stripQmlComments(content);
     const importsCommons = /\bimport\s+qs\.Commons\b/.test(stripped);
     const definesOwnColorProp = /\bproperty\s+\w+\s+Color\b/.test(stripped);
+    const pinnedBelowQt612 = pinsQtQuickBelow612(stripped);
+    const owningManifest = resolveOwningManifest(path, manifest, nestedManifestMap);
+    const fileIsFullBar = Array.isArray(owningManifest?.kinds) && owningManifest.kinds.includes("bar");
 
-    // 1. Qt 6.12 unqualified Color.* shadowing (#14553)
-    if (!definesOwnColorProp) {
+    // 1. Qt 6.12 unqualified Color.* shadowing (#14553, #16512)
+    if (!definesOwnColorProp && !pinnedBelowQt612) {
       const bareColorMatch = /(?<![.\w$])Color\.(?:background|foreground|accent|selection|muted|urgent|bar|popups|menu|osd|lock|border|surface|text|bg|fg|dark|light|bright|red|green|yellow|blue|magenta|cyan|white|black|alpha)\b/.exec(stripped)
         || (importsCommons ? /\btarget\s*:\s*Color\b/.exec(stripped) : null);
       if (bareColorMatch) {
@@ -390,11 +454,15 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
       );
     }
 
-    // 3. Restricted third-party shell/registry capabilities (1702cf0bee)
-    const crossServiceMatch = /\b(?:serviceFor|firstPartyServiceFor)\s*\(\s*["'](omarchy\.[a-z0-9._-]+)["']\s*\)/i.exec(withoutComments);
-    if (crossServiceMatch) {
-      const targetId = crossServiceMatch[1];
-      const blocked = restrictedAuthServices.has(targetId) || !isFullBar;
+    // 3. Restricted third-party shell/registry capabilities (1702cf0bee, #16512)
+    const crossServicePattern = /(\bbar\s*(?:\?\.|\.)\s*shell\s*(?:\?\.|\.)\s*)?\b(serviceFor|firstPartyServiceFor)\s*\(\s*["'](omarchy\.[a-z0-9._-]+)["']\s*\)/gi;
+    for (const crossServiceMatch of withoutComments.matchAll(crossServicePattern)) {
+      const viaBarFacade = Boolean(crossServiceMatch[1])
+        && crossServiceMatch[2].toLowerCase() === "firstpartyservicefor";
+      const targetId = crossServiceMatch[3];
+      const normalizedTargetId = targetId.toLowerCase();
+      const allowedByBar = fileIsFullBar || (repoHasFullBar && viaBarFacade);
+      const blocked = restrictedAuthServices.has(normalizedTargetId) || !allowedByBar;
       if (blocked) {
         const line = lineNumberAt(withoutComments, crossServiceMatch.index);
         add(
@@ -404,6 +472,7 @@ export function checkQmlCompatibility(qmlFiles = [], manifest = null) {
           "Omarchy 4.5 / 4.6+ restricts third-party plugins to their own service via PluginShellApi and blocks authentication services (omarchy.lock, omarchy.polkit, omarchy.fingerprint).",
           path,
         );
+        break;
       }
     }
 
@@ -475,6 +544,7 @@ export function checkRepositoryReadiness({
   manifest = null,
   manifestPath = "manifest.json",
   manifestError = "",
+  nestedManifests = [],
   qmlFiles = [],
   textFiles = [],
   catalogIds = null,
@@ -571,7 +641,7 @@ export function checkRepositoryReadiness({
   const oversizedFiles = Array.isArray(scanMeta?.oversizedFiles) ? scanMeta.oversizedFiles : [];
   const treeTruncated = Boolean(scanMeta?.treeTruncated);
 
-  checks.push(...checkQmlCompatibility(readableQmlFiles, manifest));
+  checks.push(...checkQmlCompatibility(readableQmlFiles, manifest, { nestedManifests }));
 
   // Quick pre-check for blocking Automated Security Baseline patterns
   for (const { path, content } of readableTextFiles) {

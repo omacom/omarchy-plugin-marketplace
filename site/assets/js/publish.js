@@ -6,14 +6,14 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261209-01";
+} from "./shared.js?v=20261216-01";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
   isExcludedCompatQmlPath,
   normalizeManifestPath,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261209-01";
+} from "./compat-check.js?v=20261216-01";
 
 setupThemeToggle();
 setupCopyButtons();
@@ -27,6 +27,7 @@ setupSectionNavigation({
 });
 
 const maxQmlFiles = 20;
+const maxNestedManifestFiles = 40;
 const maxScriptFiles = 4;
 const maxFetchedBytes = 256 * 1024;
 let cachedCatalogIds = null;
@@ -101,8 +102,20 @@ function selectFilesToScan(treeEntries, manifest, manifestPath = "manifest.json"
     if (!textCandidates.includes(script)) textCandidates.push(script);
   }
 
+  const isCandidateNestedManifest = (path) => {
+    if (!inPluginScope(path) || path === targetManifestPath || !/\/manifest\.json$/i.test(path)) return false;
+    const relativePath = dirPrefix ? path.slice(dirPrefix.length) : path;
+    return !isExcludedCompatQmlPath(relativePath);
+  };
+  const nestedManifestPaths = blobs
+    .filter((entry) => isCandidateNestedManifest(entry.path))
+    .map((entry) => entry.path)
+    .sort()
+    .slice(0, maxNestedManifestFiles);
+
   return {
     qmlPaths: qmlCandidates,
+    nestedManifestPaths,
     textPaths: textCandidates,
     omittedQmlCount,
     omittedScriptCount,
@@ -243,6 +256,7 @@ function setupPluginChecker() {
 
       const {
         qmlPaths,
+        nestedManifestPaths,
         textPaths,
         omittedQmlCount,
         omittedScriptCount,
@@ -260,11 +274,33 @@ function setupPluginChecker() {
       const qmlContents = qmlDownloads.filter((file) => file.content !== null);
       const textContents = textDownloads.filter((file) => file.content !== null);
 
+      let nestedManifests = [];
+      if (
+        nestedManifestPaths.length > 0
+        && qmlContents.some((file) => /\b(?:serviceFor|firstPartyServiceFor)\b/i.test(file.content))
+      ) {
+        const manifestDownloads = await Promise.all(
+          nestedManifestPaths.map(async (path) => {
+            const raw = await fetchRawText(parsed.owner, parsed.repo, branch, path);
+            if (!raw) return null;
+            try {
+              const parsedNested = JSON.parse(raw);
+              if (!parsedNested || typeof parsedNested !== "object" || Array.isArray(parsedNested)) return null;
+              return { path, manifest: parsedNested };
+            } catch {
+              return null;
+            }
+          }),
+        );
+        nestedManifests = manifestDownloads.filter(Boolean);
+      }
+
       const report = checkRepositoryReadiness({
         treeEntries,
         manifest,
         manifestPath: targetManifestPath,
         manifestError,
+        nestedManifests,
         qmlFiles: qmlContents,
         textFiles: textContents,
         catalogIds,

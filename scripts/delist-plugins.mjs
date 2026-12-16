@@ -11,7 +11,7 @@ import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-const maximumBatchSize = 20;
+const maximumBatchSize = 250;
 const maximumPluginIdLength = 128;
 const previewPrefix = "assets/img/plugins/";
 

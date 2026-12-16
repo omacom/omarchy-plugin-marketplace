@@ -84,7 +84,8 @@ test("delisting input requires unique bounded manifest plugin IDs", () => {
   assert.throws(() => parsePluginIds("example.one example.one"), /must not be repeated/);
   assert.throws(() => parsePluginIds("Example.One"), /Invalid plugin ID/);
   assert.throws(() => parsePluginIds("example..one"), /Invalid plugin ID/);
-  assert.throws(() => parsePluginIds(Array.from({ length: 21 }, (_, index) => `example.${index}`).join(" ")), /at most 20/);
+  assert.equal(parsePluginIds(Array.from({ length: 250 }, (_, index) => `example.${index}`).join(" ")).length, 250);
+  assert.throws(() => parsePluginIds(Array.from({ length: 251 }, (_, index) => `example.${index}`).join(" ")), /at most 250/);
 });
 
 test("a delisting plan retires one complete source without unrelated drift", () => {
