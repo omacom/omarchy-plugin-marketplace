@@ -523011,6 +523011,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/thetxeagle/omarchy-resonance",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T01:14:52.961Z",
+      "listingValidatedCommit": "6419e43a3590bf48ab72a7a17590e7ae31f5fcdf",
+      "listingValidatedAt": "2026-12-16T01:14:52.961Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thetxeagle/omarchy-resonance",
+        "pluginIds": [
+          "thetxeagle.resonance"
+        ],
+        "commit": "6419e43a3590bf48ab72a7a17590e7ae31f5fcdf",
+        "checkedAt": "2026-12-16T01:14:52.714Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thetxeagle/omarchy-resonance",
+        "pluginIds": [
+          "thetxeagle.resonance"
+        ],
+        "commit": "6419e43a3590bf48ab72a7a17590e7ae31f5fcdf",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T01:14:52.714Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T01:06:28.501Z",
+        "requestEventId": 39517543338,
+        "requestedAt": "2026-12-16T01:10:30Z",
+        "reviewedAt": "2026-12-16T01:14:52.714Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "thetxeagle.resonance": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "power-management"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
