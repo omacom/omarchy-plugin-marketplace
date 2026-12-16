@@ -434181,6 +434181,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/SorataAragaki/omarchy-peek",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T09:22:46.852Z",
+      "listingValidatedCommit": "76cf6cc38e8debba90c1f84e1de2bacb8a3b047b",
+      "listingValidatedAt": "2026-12-16T09:22:46.852Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sorataaragaki/omarchy-peek",
+        "pluginIds": [
+          "io.github.sorataaragaki.peek"
+        ],
+        "commit": "76cf6cc38e8debba90c1f84e1de2bacb8a3b047b",
+        "checkedAt": "2026-12-16T09:22:46.677Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sorataaragaki/omarchy-peek",
+        "pluginIds": [
+          "io.github.sorataaragaki.peek"
+        ],
+        "commit": "76cf6cc38e8debba90c1f84e1de2bacb8a3b047b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T09:22:46.677Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T09:16:23.601Z",
+        "requestEventId": 39556166969,
+        "requestedAt": "2026-12-16T09:22:06Z",
+        "reviewedAt": "2026-12-16T09:22:46.677Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.sorataaragaki.peek": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
