@@ -619,6 +619,9 @@ const output = {
   method: "Local TF-IDF similarity",
   scope: "community",
   release: { date: "2026-08-14", label: "Omarchy Quattro v4.0.0 release" },
+  milestones: [
+    { date: "2026-12-16", title: "QA & LIFECYCLE POLICY", subtitle: "CLEANUP" },
+  ],
   world,
   clusters,
   nodes,

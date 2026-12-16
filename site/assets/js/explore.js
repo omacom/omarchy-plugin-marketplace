@@ -1,8 +1,8 @@
-import { accentColor, formatDate, legibleColor, setupThemeToggle } from "./shared.js?v=20261216-01";
-import { createExplorerSearchMatcher, repositoryPublisher } from "./explore-search.js?v=20261216-01";
+import { accentColor, formatDate, legibleColor, setupThemeToggle } from "./shared.js?v=20261216-02";
+import { createExplorerSearchMatcher, repositoryPublisher } from "./explore-search.js?v=20261216-02";
 import { themeById } from "./themes.js?v=20261201-02";
 import { inclusiveDayCount, inclusiveRangeStart } from "./growth-range.js?v=20260828-18";
-import { matchesBarTaxonomy, matchesVpnTaxonomy } from "./taxonomy.js?v=20261216-01";
+import { matchesBarTaxonomy, matchesVpnTaxonomy } from "./taxonomy.js?v=20261216-02";
 
 const number = new Intl.NumberFormat("en-US");
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
@@ -1239,6 +1239,49 @@ function renderGrowth({ updateUrl = true } = {}) {
     ? { x: Math.min(chart.right - releaseBoxWidth, Math.max(chart.left, x(releaseIndex))), y: chart.top + 10, width: releaseBoxWidth, height: releaseBoxHeight }
     : null;
 
+  const endValueBox = !projection ? growthGuideModel.endValue : null;
+  const defaultMilestones = [
+    { date: "2026-12-16", title: "QA & LIFECYCLE POLICY", subtitle: "CLEANUP" },
+  ];
+  const milestones = Array.isArray(explorer.milestones) ? explorer.milestones : defaultMilestones;
+  const milestoneBoxes = [];
+  for (const milestone of milestones) {
+    if (!milestone?.date || milestone.date === explorer.release.date) continue;
+    const milestoneIndex = points.findIndex((point) => point.date === milestone.date);
+    if (milestoneIndex < 0) continue;
+    const title = String(milestone.title || "").trim();
+    if (!title) continue;
+    const formattedDate = posterDate.format(new Date(`${milestone.date}T00:00:00Z`)).toUpperCase();
+    const meta = milestone.subtitle ? `${formattedDate} · ${String(milestone.subtitle).trim().toUpperCase()}` : formattedDate;
+    const width = Math.max(releaseBoxWidth, Math.ceil(Math.max(title.length * 12.4, meta.length * 10.4)) + 32);
+    const height = releaseBoxHeight;
+    const lineX = x(milestoneIndex);
+    const fitsRight = lineX + width <= chart.right;
+    const preferredX = fitsRight
+      ? lineX
+      : Math.max(chart.left, lineX - width);
+    const accentOnRight = !fitsRight;
+    const candidateYs = [chart.top + 10, chart.top + 84, chart.bottom - height - 20];
+    const avoids = [
+      ...(releaseBox ? [releaseBox] : []),
+      ...(endValueBox ? [endValueBox] : []),
+      ...milestoneBoxes.map((item) => item.box),
+    ];
+    const collides = (candidate, other) => candidate.x < other.x + other.width + 4
+      && candidate.x + candidate.width + 4 > other.x
+      && candidate.y < other.y + other.height + 4
+      && candidate.y + candidate.height + 4 > other.y;
+    const chosenY = candidateYs.find((candidateY) => !avoids.some((other) => collides({ x: preferredX, y: candidateY, width, height }, other)))
+      ?? candidateYs[0];
+    milestoneBoxes.push({
+      lineX,
+      title,
+      meta,
+      accentOnRight,
+      box: { x: preferredX, y: chosenY, width, height },
+    });
+  }
+
   if (projection) {
     // Straight segments are exact here: every projected value is linear in days since the anchor.
     const startSlot = Math.max(0, dayOffset(from, projection.anchorDate));
@@ -1257,7 +1300,10 @@ function renderGrowth({ updateUrl = true } = {}) {
     // at the point like the release badge, then centered, then ending at the point), further up next, and below
     // the point last. A position is taken only if its box overlaps no badge, its pointer crosses no badge, and
     // its box covers no earlier pointer.
-    const occupied = releaseBox ? [releaseBox] : [];
+    const occupied = [
+      ...(releaseBox ? [releaseBox] : []),
+      ...milestoneBoxes.map((item) => item.box),
+    ];
     const pointers = [];
     const gap = 8;
     const boxesOverlap = (first, second) => first.x < second.x + second.width + gap && first.x + first.width + gap > second.x
@@ -1337,6 +1383,21 @@ function renderGrowth({ updateUrl = true } = {}) {
     const releaseDate = posterDate.format(new Date(`${explorer.release.date}T00:00:00Z`)).toUpperCase();
     releaseLayer.append(svgElement("text", { class: "release-label", x: boxX + 16, y: boxY + 25 }, "OMARCHY QUATTRO v4.0.0"));
     releaseLayer.append(svgElement("text", { class: "release-label-meta", x: boxX + 16, y: boxY + 48 }, `${releaseDate} · RELEASE`));
+  }
+
+  for (const milestone of milestoneBoxes) {
+    const { lineX, title, meta, accentOnRight, box } = milestone;
+    releaseLayer.append(svgElement("line", { class: "release-line", x1: lineX, y1: chart.top, x2: lineX, y2: chart.bottom }));
+    releaseLayer.append(svgElement("rect", { class: "release-label-box", x: box.x, y: box.y, width: box.width, height: box.height }));
+    releaseLayer.append(svgElement("rect", {
+      class: "release-label-accent",
+      x: accentOnRight ? box.x + box.width - 4 : box.x,
+      y: box.y,
+      width: 4,
+      height: box.height,
+    }));
+    releaseLayer.append(svgElement("text", { class: "release-label", x: box.x + 16, y: box.y + 25 }, title));
+    releaseLayer.append(svgElement("text", { class: "release-label-meta", x: box.x + 16, y: box.y + 48 }, meta));
   }
 }
 

@@ -3,7 +3,7 @@ import {
   parseSearchDraft,
   pluginSearchContext,
   repositoryPublisher,
-} from "./search.js?v=20261216-01";
+} from "./search.js?v=20261216-02";
 
 export { repositoryPublisher };
 

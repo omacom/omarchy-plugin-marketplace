@@ -1,16 +1,29 @@
 <div align="center">
 
-<p><a href="https://omarchyplugins.com/"><img src="site/assets/img/readme-tagline.png" alt="Browse and discover community plugins for Omarchy at omarchyplugins.com" width="660"></a></p>
+# Omarchy Plugin Marketplace
 
-<a href="https://omarchyplugins.com/develop.html"><img src="site/assets/img/readme-nav/develop.png" alt="Develop" width="104"></a> <a href="https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=submit-plugin.yml"><img src="site/assets/img/readme-nav/submit.png" alt="Submit a Plugin" width="176"></a> <a href="https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml"><img src="site/assets/img/readme-nav/verify.png" alt="Request Automated Plugin Verification" width="340"></a>
+Browse, inspect, and install community plugins for Omarchy at **[omarchyplugins.com](https://omarchyplugins.com/)**.
+
+**[Browse Catalog](https://omarchyplugins.com/)** · **[Explore](https://omarchyplugins.com/explore.html)** · **[Develop](https://omarchyplugins.com/develop.html)** · **[Compatibility Check](https://omarchyplugins.com/publish.html#check-plugin)** · **[Submit a Plugin](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=submit-plugin.yml)** · **[Verify / Update](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml)**
 
 </div>
 
----
-
 <p align="center">
-  <img src="preview.png" alt="Omarchy Plugin Marketplace" width="960">
+  <a href="https://omarchyplugins.com/">
+    <img src="preview.png" alt="Omarchy Plugin Marketplace" width="960">
+  </a>
 </p>
+
+## Quick Links
+
+| Action | Where |
+| --- | --- |
+| **Browse & search plugins** | [omarchyplugins.com](https://omarchyplugins.com/) |
+| **Check Omarchy 4.5 / 4.6+ compatibility** | [Browser compatibility checker](https://omarchyplugins.com/publish.html#check-plugin) |
+| **Build a plugin** | [Developer guide](https://omarchyplugins.com/develop.html) |
+| **Submit a new plugin** | [Plugin submission form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=submit-plugin.yml) · [CLI & AI guide](SUBMISSION.md) |
+| **Verify or update a listed plugin** | [Plugin verification form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml) · [Verification guide](VERIFICATION.md) |
+| **Report a security issue** | [Private security advisory](https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new) · [Security policy](SECURITY.md) |
 
 ## Submit a Plugin
 
@@ -19,6 +32,16 @@ Submit one public GitHub repository containing the required manifest, README, an
 ## Verify or Update a Listed Plugin
 
 Use the single [plugin verification form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml) and choose whether to verify the currently listed snapshot or publish a newer upstream commit. A listed-snapshot request accepts only the exact recorded SHA. A newer-commit request keeps the current snapshot unchanged until the target SHA passes compatibility validation, the Automated Security Baseline, explicit maintainer approval, testing, and deployment. The [verification guide](VERIFICATION.md) explains both paths, display states, required values, and limits.
+
+## QA & Lifecycle Policy
+
+Community plugins are reviewed on objective health rather than popularity — **GitHub stars are never a delisting criterion**, and working plugins stay listed indefinitely. Built-in plugins and shell suites are excluded from automated plugin delisting rules. Renamed repositories with active GitHub redirects can be migrated instead of delisted.
+
+1. **Stage 1 (immediate):** Deleted/private (`404`) repositories, archived (read-only) community repositories, or `SECURITY.md` violations are delisted immediately.
+2. **Stage 2 (grace period):** Plugins failing catalog validation (`Compatibility failed`) with no upstream commits for **≥ 30 days**, or never-verified broken plugins with no upstream commits for **≥ 90 days**, are delisted.
+3. **Stage 3 (incompatible & unmaintained):** Plugins with confirmed Omarchy 4.5 / 4.6+ compatibility errors (`needs-fixes`) and no upstream commits for **≥ 90 days** are delisted (listings with open verification requests are skipped).
+
+Delisted plugin IDs are permanently retired. Authors who later update a delisted plugin for current Omarchy releases can submit it fresh under a new plugin ID.
 
 ## Engagement Metrics
 
