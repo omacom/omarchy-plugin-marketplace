@@ -116,6 +116,7 @@ import {
 } from "../site/assets/js/themes.js";
 import {
   catalogCategoryTotals,
+  matchesKidsAndEducationTaxonomy,
   matchesKidsTaxonomy,
   matchesBarTaxonomy,
   matchesVpnTaxonomy,
@@ -1309,10 +1310,12 @@ test("Kids catalog filtering uses only the exact controlled taxonomy", () => {
   for (const plugin of [
     { category: "Kids", tags: ["games"] },
     { category: "Other", tags: ["kids", "kids"] },
-    { category: "Productivity", tags: ["education"] },
   ]) {
     assert.equal(matchesKidsTaxonomy(plugin), true);
+    assert.equal(matchesKidsAndEducationTaxonomy(plugin), true);
   }
+  assert.equal(matchesKidsTaxonomy({ category: "Productivity", tags: ["education"] }), false);
+  assert.equal(matchesKidsAndEducationTaxonomy({ category: "Productivity", tags: ["education"] }), true);
   for (const plugin of [
     undefined,
     {},
@@ -1324,18 +1327,21 @@ test("Kids catalog filtering uses only the exact controlled taxonomy", () => {
     { category: "Productivity", tags: ["quickshell"], description: "Kids education reference" },
   ]) {
     assert.equal(matchesKidsTaxonomy(plugin), false);
+    assert.equal(matchesKidsAndEducationTaxonomy(plugin), false);
   }
 
   const totals = catalogCategoryTotals([
     { category: "Kids", tags: ["games"] },
     { category: "Kids", tags: ["education"] },
+    { category: "Other", tags: ["kids"] },
     { category: "Other", tags: ["education"] },
     { category: "Productivity", tags: ["quickshell"] },
   ]);
   assert.equal([...totals.keys()].filter((category) => category === "Kids").length, 1);
   assert.equal(totals.get("Kids"), 3);
-  assert.equal(totals.get("Other"), 1);
+  assert.equal(totals.get("Other"), 2);
   assert.equal(totals.get("Productivity"), 1);
+  assert.equal(catalogCategoryTotals([{ category: "Other", tags: ["education"] }]).has("Kids"), false);
   assert.equal(catalogCategoryTotals([{ category: "Other", tags: [] }]).has("Kids"), false);
 });
 
@@ -1495,15 +1501,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261216-03");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-03");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-03");
+  assert.equal(keys[0], "20261216-04");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-04");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-04");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261216-03");
+  assert.equal(styleKeys[0], "20261216-04");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -1926,7 +1932,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.app, /completion\.type === "fulltext" \? "text" : completion\.type/);
   assert.match(files.app, /"Search plugins, tag:media, kind:panel, or @author…"/);
   assert.match(files.app, /function filteredPlugins\(\) \{[\s\S]*searchScopePlugins\(\)\.filter\(\(plugin\) => pluginMatchesActiveSearch\(plugin\)\)/);
-  assert.match(files.app, /const taxonomyFilterTags = \["ai", "finance", "games", "security"\]/);
+  assert.match(files.app, /const taxonomyFilterTags = \["ai", "education", "finance", "games", "security"\]/);
   assert.match(files.app, /const taxonomyCatalogFilters = \[\s*\["VPN", matchesVpnTaxonomy\],\s*\["Bar", matchesBarTaxonomy\],\s*\]/);
   assert.match(files.app, /if \(filter === "Kids"\) return matchesKidsTaxonomy\(plugin\)/);
   assert.match(files.app, /for \(const \[value, matches\] of taxonomyCatalogFilters\) \{\s*if \(filter === value\) return matches\(plugin\);/);
@@ -1936,6 +1942,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.taxonomyJs, /export function matchesBarTaxonomy\(plugin\)/);
   assert.match(files.taxonomyJs, /tags\.includes\("vpn"\)/);
   assert.match(files.taxonomyJs, /export function catalogCategoryTotals\(plugins\)/);
+  assert.match(files.sharedJs, /education: "Education"/);
   assert.match(files.sharedJs, /finance: "Finance"/);
   assert.match(files.sharedJs, /vpn: "VPN"/);
   assert.doesNotMatch(files.app, /taxonomyFilterTags = \[[^\]]*"kids"/);

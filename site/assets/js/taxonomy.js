@@ -60,7 +60,12 @@ function taxonomyTerms(value) {
 
 export function matchesKidsTaxonomy(plugin) {
   const tags = Array.isArray(plugin?.tags) ? plugin.tags : [];
-  return plugin?.category === "Kids" || tags.includes("kids") || tags.includes("education");
+  return plugin?.category === "Kids" || tags.includes("kids");
+}
+
+export function matchesKidsAndEducationTaxonomy(plugin) {
+  const tags = Array.isArray(plugin?.tags) ? plugin.tags : [];
+  return matchesKidsTaxonomy(plugin) || tags.includes("education");
 }
 
 export function matchesVpnTaxonomy(plugin) {
