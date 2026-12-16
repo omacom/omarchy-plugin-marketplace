@@ -98375,8 +98375,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-06",
       "listedAt": "2026-09-06T02:53:32.470Z",
-      "listingValidatedCommit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
-      "listingValidatedAt": "2026-09-22T20:01:05.771Z",
+      "listingValidatedCommit": "a051dc3308453f336549b5b6c346588372c24c91",
+      "listingValidatedAt": "2026-12-16T11:00:31.664Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -98385,8 +98385,8 @@
         "pluginIds": [
           "ianm.capture-overlay"
         ],
-        "commit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
-        "checkedAt": "2026-09-22T20:01:05.771Z",
+        "commit": "a051dc3308453f336549b5b6c346588372c24c91",
+        "checkedAt": "2026-12-16T11:00:31.664Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -98409,27 +98409,6 @@
           }
         }
       },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "imcmurray/omarchy-capture-overlay",
-        "pluginIds": [
-          "ianm.capture-overlay"
-        ],
-        "commit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-22T20:01:05.771Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-19T05:46:38.780Z",
-        "requestEventId": 31627878130,
-        "requestedAt": "2026-09-22T19:59:18Z",
-        "reviewedAt": "2026-09-22T20:01:05.771Z",
-        "reviewer": "HANCORE-linux"
-      },
       "listingValidationHistory": [
         {
           "commit": "df7377b6c3d0a3a152ffdfa2bd50757f4bbd14c0",
@@ -98450,8 +98429,72 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
+          "validatedAt": "2026-09-22T20:01:05.771Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T11:00:31.664Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "imcmurray/omarchy-capture-overlay",
+            "pluginIds": [
+              "ianm.capture-overlay"
+            ],
+            "commit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
+            "checkedAt": "2026-09-22T20:01:05.771Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "imcmurray/omarchy-capture-overlay",
+            "pluginIds": [
+              "ianm.capture-overlay"
+            ],
+            "commit": "188fea0682341f6f7459f2ceeedf2b97cba3fd43",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-22T20:01:05.771Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-19T05:46:38.780Z",
+            "requestEventId": 31627878130,
+            "requestedAt": "2026-09-22T19:59:18Z",
+            "reviewedAt": "2026-09-22T20:01:05.771Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "imcmurray/omarchy-capture-overlay",
+        "pluginIds": [
+          "ianm.capture-overlay"
+        ],
+        "commit": "a051dc3308453f336549b5b6c346588372c24c91",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T11:00:31.664Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T10:50:06.934Z",
+        "requestEventId": 39567278410,
+        "requestedAt": "2026-12-16T10:59:56Z",
+        "reviewedAt": "2026-12-16T11:00:31.664Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/alexanderpuschkinberlin/omarchy-keyboard-backlight",
