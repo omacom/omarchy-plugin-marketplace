@@ -325011,8 +325011,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-28",
       "listedAt": "2026-10-28T01:41:07.212Z",
-      "listingValidatedCommit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
-      "listingValidatedAt": "2026-10-28T01:41:07.212Z",
+      "listingValidatedCommit": "75bce95942e3d92fe70a2b47c0b0e69f720460b9",
+      "listingValidatedAt": "2026-12-16T23:46:25.449Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -325021,8 +325021,8 @@
         "pluginIds": [
           "io.github.jagrat7.omarchy-tts-local"
         ],
-        "commit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
-        "checkedAt": "2026-10-28T01:41:07.062Z",
+        "commit": "75bce95942e3d92fe70a2b47c0b0e69f720460b9",
+        "checkedAt": "2026-12-16T23:46:25.449Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -325032,30 +325032,6 @@
           "installer",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jagrat7/omarchy-tts-local",
-        "pluginIds": [
-          "io.github.jagrat7.omarchy-tts-local"
-        ],
-        "commit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T01:41:07.062Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T01:12:15.053Z",
-        "requestEventId": 34430144855,
-        "requestedAt": "2026-10-28T01:40:37Z",
-        "reviewedAt": "2026-10-28T01:41:07.062Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.jagrat7.omarchy-tts-local": {
@@ -325071,7 +325047,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jagrat7/omarchy-tts-local",
+        "pluginIds": [
+          "io.github.jagrat7.omarchy-tts-local"
+        ],
+        "commit": "75bce95942e3d92fe70a2b47c0b0e69f720460b9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T23:46:25.449Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T23:43:02.989Z",
+        "requestEventId": 39650731674,
+        "requestedAt": "2026-12-16T23:45:51Z",
+        "reviewedAt": "2026-12-16T23:46:25.449Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
+          "validatedAt": "2026-10-28T01:41:07.212Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T23:46:25.449Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jagrat7/omarchy-tts-local",
+            "pluginIds": [
+              "io.github.jagrat7.omarchy-tts-local"
+            ],
+            "commit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
+            "checkedAt": "2026-10-28T01:41:07.062Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jagrat7/omarchy-tts-local",
+            "pluginIds": [
+              "io.github.jagrat7.omarchy-tts-local"
+            ],
+            "commit": "3feba41b0f566fae4094eb64bfc59a9880008a65",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T01:41:07.062Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T01:12:15.053Z",
+            "requestEventId": 34430144855,
+            "requestedAt": "2026-10-28T01:40:37Z",
+            "reviewedAt": "2026-10-28T01:41:07.062Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/YardQuit/megacmd-applet",
