@@ -432712,8 +432712,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-15",
       "listedAt": "2026-12-15T11:40:44.826Z",
-      "listingValidatedCommit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
-      "listingValidatedAt": "2026-12-15T11:40:44.826Z",
+      "listingValidatedCommit": "87043dec00fee5e44c1eab6ac2c30694496ed0ee",
+      "listingValidatedAt": "2026-12-16T08:37:02.930Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -432722,35 +432722,14 @@
         "pluginIds": [
           "foxems.taskline"
         ],
-        "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
-        "checkedAt": "2026-12-15T11:40:44.678Z",
+        "commit": "87043dec00fee5e44c1eab6ac2c30694496ed0ee",
+        "checkedAt": "2026-12-16T08:37:02.930Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "foxems/omarchy-taskline",
-        "pluginIds": [
-          "foxems.taskline"
-        ],
-        "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T11:40:44.678Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T11:38:37.803Z",
-        "requestEventId": 39431966000,
-        "requestedAt": "2026-12-15T11:40:00Z",
-        "reviewedAt": "2026-12-15T11:40:44.678Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "foxems.taskline": {
@@ -432762,7 +432741,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "foxems/omarchy-taskline",
+        "pluginIds": [
+          "foxems.taskline"
+        ],
+        "commit": "87043dec00fee5e44c1eab6ac2c30694496ed0ee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T08:37:02.930Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T08:28:30.359Z",
+        "requestEventId": 39551428700,
+        "requestedAt": "2026-12-16T08:36:30Z",
+        "reviewedAt": "2026-12-16T08:37:02.930Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+          "validatedAt": "2026-12-15T11:40:44.826Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T08:37:02.930Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foxems/omarchy-taskline",
+            "pluginIds": [
+              "foxems.taskline"
+            ],
+            "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+            "checkedAt": "2026-12-15T11:40:44.678Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foxems/omarchy-taskline",
+            "pluginIds": [
+              "foxems.taskline"
+            ],
+            "commit": "acd79c0f1ca48e547fa8a849c97c6837accbec5e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T11:40:44.678Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T11:38:37.803Z",
+            "requestEventId": 39431966000,
+            "requestedAt": "2026-12-15T11:40:00Z",
+            "reviewedAt": "2026-12-15T11:40:44.678Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/corvllv5-ui/gram-protocols",
