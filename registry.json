@@ -211847,8 +211847,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-28",
       "listedAt": "2026-09-28T17:54:12.549Z",
-      "listingValidatedCommit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
-      "listingValidatedAt": "2026-12-01T15:37:47.362Z",
+      "listingValidatedCommit": "726ffcdc12a0bae29f5b20fd7733f63be5d64d42",
+      "listingValidatedAt": "2026-12-16T11:33:43.958Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -211857,8 +211857,8 @@
         "pluginIds": [
           "crmne.omacal"
         ],
-        "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
-        "checkedAt": "2026-12-01T15:37:47.362Z",
+        "commit": "726ffcdc12a0bae29f5b20fd7733f63be5d64d42",
+        "checkedAt": "2026-12-16T11:33:43.958Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -211917,6 +211917,51 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+          "validatedAt": "2026-12-01T15:37:47.362Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T11:33:43.958Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "crmne/omarchy-calendar",
+            "pluginIds": [
+              "crmne.omacal"
+            ],
+            "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+            "checkedAt": "2026-12-01T15:37:47.362Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "crmne/omarchy-calendar",
+            "pluginIds": [
+              "crmne.omacal"
+            ],
+            "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T15:37:47.362Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-18T21:18:46.328Z",
+            "requestEventId": 37844025335,
+            "requestedAt": "2026-12-01T15:13:05Z",
+            "reviewedAt": "2026-12-01T15:37:47.362Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -211925,20 +211970,20 @@
         "pluginIds": [
           "crmne.omacal"
         ],
-        "commit": "20bf66d4c4d462a6690feff164a4ca62fe11c62f",
+        "commit": "726ffcdc12a0bae29f5b20fd7733f63be5d64d42",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T15:37:47.362Z",
+        "baselineCheckedAt": "2026-12-16T11:33:43.958Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-18T21:18:46.328Z",
-        "requestEventId": 37844025335,
-        "requestedAt": "2026-12-01T15:13:05Z",
-        "reviewedAt": "2026-12-01T15:37:47.362Z",
+        "reviewedBaselineCheckedAt": "2026-12-16T11:11:00.165Z",
+        "requestEventId": 39570861558,
+        "requestedAt": "2026-12-16T11:33:02Z",
+        "reviewedAt": "2026-12-16T11:33:43.958Z",
         "reviewer": "HANCORE-linux"
       }
     },
