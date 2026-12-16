@@ -436714,6 +436714,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/parker-brown-family/omarchy-do-everything-strap",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T17:04:25.038Z",
+      "listingValidatedCommit": "a30a4c2f803553fbf826acf3684b16c8f22a21c7",
+      "listingValidatedAt": "2026-12-16T17:04:25.038Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "parker-brown-family/omarchy-do-everything-strap",
+        "pluginIds": [
+          "brownfamilysports.strap"
+        ],
+        "commit": "a30a4c2f803553fbf826acf3684b16c8f22a21c7",
+        "checkedAt": "2026-12-16T17:04:24.838Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "parker-brown-family/omarchy-do-everything-strap",
+        "pluginIds": [
+          "brownfamilysports.strap"
+        ],
+        "commit": "a30a4c2f803553fbf826acf3684b16c8f22a21c7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T17:04:24.838Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T17:02:58.746Z",
+        "requestEventId": 39609729815,
+        "requestedAt": "2026-12-16T17:03:43Z",
+        "reviewedAt": "2026-12-16T17:04:24.838Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "brownfamilysports.strap": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
