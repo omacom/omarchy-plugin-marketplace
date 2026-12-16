@@ -1547,6 +1547,7 @@ function suitePlugin(source, context, preview) {
 }
 
 const omarchyCompatMaxQmlFiles = 120;
+const omarchyCompatMaxNestedManifests = 50;
 const omarchyCompatMaxBytes = 256 * 1024;
 
 export async function inspectPluginOmarchyCompat(context, manifest, manifestPath, {
@@ -1560,6 +1561,7 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
       .map((value) => value.replace(/^\.\//, "")),
   );
   const candidates = [];
+  const nestedManifestCandidates = [];
   const seenRelativePaths = new Set();
   let oversizedCount = 0;
 
@@ -1567,6 +1569,12 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
     if (!isBlob(entry) || typeof entry.path !== "string") continue;
     if (dirPrefix && !entry.path.startsWith(dirPrefix)) continue;
     const relativePath = dirPrefix ? entry.path.slice(dirPrefix.length) : entry.path;
+    if (/\/manifest\.json$/i.test(relativePath) && !isExcludedCompatQmlPath(relativePath)) {
+      if (!entry.size || entry.size <= omarchyCompatMaxBytes) {
+        nestedManifestCandidates.push({ fullPath: entry.path, relativePath });
+      }
+      continue;
+    }
     if (!/\.qml$/i.test(relativePath) || isExcludedCompatQmlPath(relativePath, entryPointPaths)) continue;
     seenRelativePaths.add(relativePath);
     if (entry.size && entry.size > omarchyCompatMaxBytes) {
@@ -1620,7 +1628,30 @@ export async function inspectPluginOmarchyCompat(context, manifest, manifestPath
     else unreadCount += 1;
   }
 
-  const checks = checkQmlCompatibility(readableFiles, manifest);
+  const nestedManifests = [];
+  if (
+    nestedManifestCandidates.length > 0
+    && readableFiles.some((file) => /\b(?:serviceFor|firstPartyServiceFor)\b/i.test(file.content))
+  ) {
+    nestedManifestCandidates.sort((left, right) => left.relativePath.localeCompare(right.relativePath));
+    const selectedManifests = nestedManifestCandidates.slice(0, omarchyCompatMaxNestedManifests);
+    const loadedManifests = await Promise.all(selectedManifests.map(async (item) => {
+      try {
+        const content = await readSnapshotText(context.repository, item.fullPath, context.commitSha);
+        if (Buffer.byteLength(content, "utf8") > omarchyCompatMaxBytes) return null;
+        const parsed = JSON.parse(content);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+        return { path: item.relativePath, manifest: parsed };
+      } catch {
+        return null;
+      }
+    }));
+    for (const item of loadedManifests) {
+      if (item) nestedManifests.push(item);
+    }
+  }
+
+  const checks = checkQmlCompatibility(readableFiles, manifest, { nestedManifests });
   const issues = [...new Set(
     checks.filter((check) => check.severity === "error").map((check) => check.id),
   )].sort();

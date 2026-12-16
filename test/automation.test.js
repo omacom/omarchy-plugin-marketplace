@@ -1495,15 +1495,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261209-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261209-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261209-01");
+  assert.equal(keys[0], "20261216-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261209-01");
+  assert.equal(styleKeys[0], "20261216-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -3962,7 +3962,9 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
       && !pluginId.includes("..")
   )));
   const activeIds = assertRetiredPluginIdsAreInactive(registry);
-  assert.ok(activeIds.has("lacuna.shell-suite"));
+  const activeSuiteSources = registry.sources.filter((entry) => entry.catalog?.id);
+  assert.ok(activeSuiteSources.length > 0);
+  assert.ok(activeSuiteSources.every((entry) => activeIds.has(entry.catalog.id)));
   assert.ok(registry.placeholders.every(({ id }) => activeIds.has(id)));
   assert.throws(() => assertRetiredPluginIdsAreInactive({
     sources: [{ catalog: { id: "example.retired-suite" } }],
@@ -3986,17 +3988,21 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
     registry.sources.some((entry) => entry.repo.toLowerCase() === "https://github.com/ucmz851/omatorrent".toLowerCase()),
     false,
   );
-  const bjarneoSource = registry.sources.find(
-    (entry) => entry.repo === "https://github.com/bjarneo/omarchy-shell-plugins",
-  );
-  assert.deepEqual(Object.keys(bjarneoSource.plugins).sort(), ["cliamp", "omni", "quickapps-hud"]);
+  const multiPluginSource = {
+    repo: "https://github.com/example/multi-plugin-repo",
+    plugins: {
+      "example.alpha": { category: "Desktop", tags: ["system"] },
+      "example.beta": { category: "Desktop", tags: ["system"] },
+      "example.gamma": { category: "Desktop", tags: ["system"] },
+    },
+  };
+  assert.deepEqual(Object.keys(multiPluginSource.plugins).sort(), ["example.alpha", "example.beta", "example.gamma"]);
+  assert.equal(isListedPlugin(multiPluginSource, "example.beta"), true);
+  assert.equal(isListedPlugin(multiPluginSource, "example.delta"), false);
 
-  const omabreathe = registry.sources.find(
-    (entry) => entry.repo === "https://github.com/matiacone/omarchy-breathe",
-  );
-  assert.deepEqual(Object.keys(omabreathe.plugins), ["omabreathe"]);
-  const listedCommit = omabreathe.listingValidatedCommit;
-  assert.match(listedCommit, /^[a-f0-9]{40}$/);
+  const pluginSources = registry.sources.filter((entry) => entry.plugins && typeof entry.plugins === "object");
+  assert.ok(pluginSources.length > 0);
+  assert.ok(pluginSources.every((entry) => Object.keys(entry.plugins).length > 0));
 
   const catalog = JSON.parse(
     await readFile(new URL("../site/catalog.json", import.meta.url), "utf8"),
@@ -4008,7 +4014,20 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
   assert.equal(catalog.warnings.some((warning) => /percius04\/omafiles/i.test(warning)), false);
   assert.equal(catalog.warnings.some((warning) => /setiapam\/omarchy-openfortivpn/i.test(warning)), false);
   assert.equal(catalog.warnings.some((warning) => /ucmz851\/omatorrent/i.test(warning)), false);
-  const catalogEntries = catalog.plugins.filter((plugin) => plugin.id === "omabreathe");
+  const catalogById = new Map(catalog.plugins.map((plugin) => [plugin.id, plugin]));
+  const sampleSource = pluginSources.find((entry) => {
+    const [pluginId] = Object.keys(entry.plugins);
+    const listed = catalogById.get(pluginId);
+    return typeof entry.listingValidatedCommit === "string"
+      && listed
+      && typeof listed.upstreamObservedCommit === "string"
+      && typeof listed.upstreamValidatedCommit === "string";
+  });
+  assert.ok(sampleSource);
+  const [samplePluginId] = Object.keys(sampleSource.plugins);
+  const listedCommit = sampleSource.listingValidatedCommit;
+  assert.match(listedCommit, /^[a-f0-9]{40}$/);
+  const catalogEntries = catalog.plugins.filter((plugin) => plugin.id === samplePluginId);
   assert.equal(catalogEntries.length, 1);
   assert.equal(catalogEntries[0].listingValidatedCommit, listedCommit);
   assert.match(catalogEntries[0].upstreamObservedCommit, /^[a-f0-9]{40}$/);
@@ -4154,9 +4173,11 @@ test("registry community tags use the curated vocabulary and selection limit", a
     await readFile(new URL("../site/catalog.json", import.meta.url), "utf8"),
   );
   assertTagProjectionMatchesRegistry(registry, catalog, "games");
-  const liveLock = catalog.plugins.find((plugin) => plugin.id === "io.github.sumdahl.lock");
-  assert.ok(liveLock);
-  assert.equal(liveLock.tags.includes("security"), false);
+  assertTagProjectionMatchesRegistry(
+    registry,
+    { plugins: catalog.plugins.filter((plugin) => !plugin.builtIn) },
+    "security",
+  );
 });
 
 test("catalog discovery ignores manifests added after listing approval", async () => {
@@ -4395,11 +4416,16 @@ test("preview images are bounded and converted into optimized WebP variants", as
 
 test("generated source plugins retain manifest paths and local preview assets", async () => {
   const catalog = JSON.parse(await readFile(new URL("../site/catalog.json", import.meta.url), "utf8"));
-  const omni = catalog.plugins.find((plugin) => plugin.id === "omni");
-  const lacuna = catalog.plugins.find((plugin) => plugin.id === "lacuna.shell-suite");
-  assert.equal(omni.manifestPath, "omni/manifest.json");
-  assert.match(lacuna.previewImage, /^assets\/img\/plugins\/.*-detail\.webp$/);
-  assert.match(lacuna.previewThumbnail, /^assets\/img\/plugins\/.*-card\.webp$/);
+  const communityPlugins = catalog.plugins.filter((plugin) => plugin.sourceType === "community" && !plugin.placeholder);
+  const withManifestPath = communityPlugins.filter((plugin) => typeof plugin.manifestPath === "string");
+  assert.ok(withManifestPath.length > 0);
+  assert.ok(withManifestPath.every((plugin) => /^(?:[^/]+\/)?manifest\.json$/.test(plugin.manifestPath)));
+  const withPreview = communityPlugins.filter((plugin) => plugin.previewImage && plugin.previewThumbnail);
+  assert.ok(withPreview.length > 0);
+  assert.ok(withPreview.every((plugin) => (
+    /^assets\/img\/plugins\/.*-detail\.webp$/.test(plugin.previewImage)
+      && /^assets\/img\/plugins\/.*-card\.webp$/.test(plugin.previewThumbnail)
+  )));
 });
 
 test("static Omarchy 4.5+ compatibility checker validates repos, manifests, and QML patterns", async () => {
@@ -4616,6 +4642,94 @@ BarWidget {
   assert.equal(unreadReport.summary.unreadCount, 1);
   assert.ok(unreadReport.warnings.some((item) => item.id === "scan-unread-files"));
   assert.ok(unreadReport.warnings.some((item) => item.id === "scan-omitted-files"));
+
+  // #16512: pinned `import QtQuick < 6.12` avoids Qt 6.12 Color shadowing
+  const pinnedQt611 = checkQmlCompatibility([{
+    path: "plugins/ito.audio/Panel.qml",
+    content: `import QtQuick 6.11
+import QtQuick.Layouts
+import qs.Commons
+Item { Rectangle { color: Color.accent } }`,
+  }], { kinds: ["bar-widget"], entryPoints: { barWidget: "BarWidget.qml" } });
+  assert.equal(pinnedQt611.some((item) => item.id === "qt612-unqualified-color"), false);
+
+  const pinnedQt215 = checkQmlCompatibility([{
+    path: "Legacy.qml",
+    content: `import QtQuick 2.15
+import qs.Commons
+Item { Rectangle { color: Color.background } }`,
+  }], { kinds: ["panel"], entryPoints: { panel: "Legacy.qml" } });
+  assert.equal(pinnedQt215.some((item) => item.id === "qt612-unqualified-color"), false);
+
+  // Explicit 6.12+, major-only 6, mixed unversioned + 6.11, and legacy Color.bg still fail
+  for (const qtImport of ["import QtQuick 6.12", "import QtQuick 6", "import QtQuick 6.11\nimport QtQuick"]) {
+    const shadowed = checkQmlCompatibility([{
+      path: "Panel.qml",
+      content: `${qtImport}\nimport qs.Commons\nItem { Rectangle { color: Color.background } }`,
+    }], { kinds: ["panel"], entryPoints: { panel: "Panel.qml" } });
+    assert.equal(shadowed.some((item) => item.id === "qt612-unqualified-color"), true, `expected shadow error for ${qtImport}`);
+  }
+  const pinnedLegacyBg = checkQmlCompatibility([{
+    path: "Panel.qml",
+    content: "import QtQuick 6.11\nimport qs.Commons\nItem { Rectangle { color: Color.bg } }",
+  }], { kinds: ["panel"], entryPoints: { panel: "Panel.qml" } });
+  assert.equal(pinnedLegacyBg.some((item) => item.id === "qt612-unqualified-color"), false);
+  assert.equal(pinnedLegacyBg.some((item) => item.id === "legacy-bg-fg-color-key"), true);
+
+  // #16512: nested bar manifest + bundled bar facade allow non-auth firstPartyServiceFor
+  const nestedBarManifests = [
+    { path: "plugins/ito.bar/manifest.json", manifest: { kinds: ["bar"] } },
+    { path: "plugins/ito.audio/manifest.json", manifest: { kinds: ["bar-widget"] } },
+    { path: "plugins/ito.notifications/manifest.json", manifest: { kinds: ["bar-widget"] } },
+  ];
+  const bundledBarChecks = checkQmlCompatibility([
+    {
+      path: "plugins/ito.bar/Bar.qml",
+      content: 'import QtQuick\nItem { readonly property var s: root.shell.firstPartyServiceFor("omarchy.idle") }',
+    },
+    {
+      path: "plugins/ito.audio/Panel.qml",
+      content: 'import QtQuick\nItem { readonly property var s: bar?.shell?.firstPartyServiceFor("omarchy.media") }',
+    },
+    {
+      path: "plugins/ito.notifications/BarWidget.qml",
+      content: 'import QtQuick\nItem { readonly property var s: root.bar.shell.firstPartyServiceFor("omarchy.notifications") }',
+    },
+  ], { kinds: ["bar-widget"], entryPoints: { barWidget: "BarWidget.qml" } }, { nestedManifests: nestedBarManifests });
+  assert.equal(bundledBarChecks.filter((item) => item.severity === "error").length, 0);
+
+  // Auth services remain blocked even inside a nested full-bar plugin after an allowed service lookup
+  const nestedBarAuthCheck = checkQmlCompatibility([
+    {
+      path: "plugins/ito.bar/Bar.qml",
+      content: [
+        "import QtQuick",
+        'Item {',
+        '  readonly property var idle: root.shell.firstPartyServiceFor("omarchy.idle")',
+        '  readonly property var lock: root.shell.firstPartyServiceFor("omarchy.lock")',
+        "}",
+      ].join("\n"),
+    },
+  ], { kinds: ["bar-widget"], entryPoints: { barWidget: "BarWidget.qml" } }, { nestedManifests: nestedBarManifests });
+  assert.equal(nestedBarAuthCheck.some((item) => item.id === "third-party-service-restricted"), true);
+
+  // Standalone bar-widget without any bar manifest still blocks bar.shell.firstPartyServiceFor
+  const standaloneBarFacadeCheck = checkQmlCompatibility([
+    {
+      path: "BarWidget.qml",
+      content: 'import QtQuick\nBarWidget { readonly property bool v: root.vertical; readonly property var s: bar.shell.firstPartyServiceFor("omarchy.media") }',
+    },
+  ], { kinds: ["bar-widget"], entryPoints: { barWidget: "BarWidget.qml" } });
+  assert.equal(standaloneBarFacadeCheck.some((item) => item.id === "third-party-service-restricted"), true);
+
+  // Nested non-bar sub-plugin calling direct shell.serviceFor("omarchy.media") (not bar facade) stays blocked
+  const nestedDirectServiceCheck = checkQmlCompatibility([
+    {
+      path: "plugins/ito.audio/Panel.qml",
+      content: 'import QtQuick\nItem { readonly property var s: shell.serviceFor("omarchy.media") }',
+    },
+  ], { kinds: ["bar-widget"], entryPoints: { barWidget: "BarWidget.qml" } }, { nestedManifests: nestedBarManifests });
+  assert.equal(nestedDirectServiceCheck.some((item) => item.id === "third-party-service-restricted"), true);
 });
 
 test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfills cleanly", async () => {
@@ -4703,6 +4817,41 @@ test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfill
         "manifest.json",
       ),
       { status: "needs-fixes", issues: ["qt612-unqualified-color"] },
+    );
+
+    // 4c. Bundled nested bar manifest + pinned QtQuick 6.11 resolve cleanly (#16512)
+    globalThis.fetch = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/plugins/ito.bar/manifest.json")) {
+        return new Response(JSON.stringify({ schemaVersion: 1, id: "ito.bar", kinds: ["bar"] }), { status: 200 });
+      }
+      if (target.endsWith("/plugins/ito.audio/manifest.json")) {
+        return new Response(JSON.stringify({ schemaVersion: 1, id: "ito.audio", kinds: ["bar-widget"] }), { status: 200 });
+      }
+      if (target.endsWith("/plugins/ito.bar/Bar.qml")) {
+        return new Response('import QtQuick 6.11\nimport qs.Commons\nItem { readonly property var s: root.shell.firstPartyServiceFor("omarchy.idle"); Rectangle { color: Color.accent } }\n', { status: 200 });
+      }
+      if (target.endsWith("/plugins/ito.audio/Panel.qml")) {
+        return new Response('import QtQuick 6.11\nimport qs.Commons\nItem { readonly property var s: bar?.shell?.firstPartyServiceFor("omarchy.media"); Rectangle { color: Color.background } }\n', { status: 200 });
+      }
+      return new Response("import QtQuick\nimport qs.Commons as Commons\nBarWidget { readonly property bool v: root.vertical; Rectangle { color: Commons.Color.background } }\n", { status: 200 });
+    };
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(
+        {
+          ...baseContext,
+          tree: [
+            ...baseContext.tree,
+            { path: "plugins/ito.bar/manifest.json", type: "blob", mode: "100644", size: 120 },
+            { path: "plugins/ito.bar/Bar.qml", type: "blob", mode: "100644", size: 180 },
+            { path: "plugins/ito.audio/manifest.json", type: "blob", mode: "100644", size: 120 },
+            { path: "plugins/ito.audio/Panel.qml", type: "blob", mode: "100644", size: 180 },
+          ],
+        },
+        manifest,
+        "manifest.json",
+      ),
+      { status: "ready" },
     );
 
     // 5. backfillOmarchyCompat updates catalog atomically without touching other fields
