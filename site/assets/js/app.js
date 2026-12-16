@@ -47,14 +47,14 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261216-02";
+} from "./shared.js?v=20261216-03";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261216-02";
+} from "./engagement.js?v=20261216-03";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -83,18 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261216-02";
+} from "./search.js?v=20261216-03";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261216-02";
+} from "./taxonomy.js?v=20261216-03";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261216-02";
+} from "./intent-search.js?v=20261216-03";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -229,10 +229,7 @@ const sortOptions = {
     ["views", "Most viewed"],
     ["copies", "Most copied"],
     ["hearts", "Most hearts"],
-    ["rank", "Top ranked"],
-    ["installRate", "Install rate"],
-    ["verified", "Verified"],
-    ["unverified", "Unverified"]
+    ["installRate", "Install rate"]
   ]
 };
 
@@ -995,7 +992,9 @@ function computeFilteredPlugins() {
 
   const sorter = sorters[state.sort] || sorters[sourceDefaultSort()];
   const rankingQuery = searchRankingQuery(parseSearchDraft(state.query));
-  if (!rankingQuery) return result.sort(sorter);
+  const useRelevanceTiers = Boolean(rankingQuery)
+    && (state.sort === sourceDefaultSort() || verificationFilters.has(state.sort));
+  if (!useRelevanceTiers) return result.sort(sorter);
   const tiers = [[], [], [], []];
   for (const plugin of result) {
     tiers[searchRelevanceTier(pluginSearchContext(plugin), rankingQuery)].push(plugin);
@@ -4156,6 +4155,12 @@ async function init() {
     });
     renderSourceFilters();
     renderSortOptions();
+    sort.addEventListener("change", () => {
+      wakeHeroQuiet?.();
+      state.sort = sort.value;
+      state.page = 1;
+      render({ announce: true });
+    });
     await waitForHeroQuiet();
     const counted = await computeCategoryFiltersAsync(categoryScopePlugins(), yieldFrame);
     if (counted || !hasRenderedCatalog) renderCategories();
@@ -4309,12 +4314,6 @@ async function init() {
   }
 
   searchClear.addEventListener("click", () => clearSearchTerms());
-
-  sort.addEventListener("change", () => {
-    state.sort = sort.value;
-    state.page = 1;
-    render({ announce: true });
-  });
 
   const changePage = (offset) => {
     state.page += offset;

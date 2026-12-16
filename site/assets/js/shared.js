@@ -6,7 +6,7 @@ import {
   themeById,
   themePreviewPath,
 } from "./themes.js?v=20261201-02";
-import { repositoryPublisher } from "./search.js?v=20261216-02";
+import { repositoryPublisher } from "./search.js?v=20261216-03";
 
 const accentColors = {
   lime: "#b7ef51",
@@ -694,7 +694,9 @@ export function engagementRanks(plugins, stats = {}) {
     stars: starsById,
   };
   const ranked = [];
-  for (const id of ids) {
+  const copiesEligible = new Set();
+  for (const plugin of plugins) {
+    const { id } = plugin;
     const entry = stats[id];
     const hearts = Number(entry?.hearts) || 0;
     const copies = Number(entry?.copies) || 0;
@@ -703,7 +705,12 @@ export function engagementRanks(plugins, stats = {}) {
     metricValues.hearts.set(id, hearts);
     metricValues.copies.set(id, copies);
     metricValues.views.set(id, views);
-    if (hearts > 0 || copies > 0 || views > 0 || stars > 0) ranked.push(id);
+    if (hearts > 0 || copies > 0 || views > 0 || stars > 0) {
+      ranked.push(id);
+      if (plugin.installAvailable !== false || Boolean(plugin.installCommand) || copies > 0) {
+        copiesEligible.add(id);
+      }
+    }
   }
   const ranks = new Map(ids.map((id) => [id, {
     total: ranked.length, hearts: null, copies: null, views: null, stars: null, overall: null,
@@ -711,7 +718,8 @@ export function engagementRanks(plugins, stats = {}) {
   const compareIds = (a, b) => textCollator.compare(a, b);
   engagementRankMetrics.forEach((metric) => {
     const values = metricValues[metric];
-    const ordered = [...ranked].sort((a, b) => (values.get(b) || 0) - (values.get(a) || 0) || compareIds(a, b));
+    const pool = metric === "copies" ? ranked.filter((id) => copiesEligible.has(id)) : ranked;
+    const ordered = [...pool].sort((a, b) => (values.get(b) || 0) - (values.get(a) || 0) || compareIds(a, b));
     let rank = 0;
     let previous = null;
     for (let index = 0; index < ordered.length; index += 1) {
@@ -725,7 +733,10 @@ export function engagementRanks(plugins, stats = {}) {
   const scoreById = new Map();
   for (const id of ranked) {
     const r = ranks.get(id);
-    scoreById.set(id, r.hearts + r.copies + r.views + r.stars);
+    const score = r.copies === null
+      ? (r.hearts + r.views + r.stars) * 4
+      : (r.hearts + r.copies + r.views + r.stars) * 3;
+    scoreById.set(id, score);
   }
   const overall = [...ranked].sort((a, b) => scoreById.get(a) - scoreById.get(b) || compareIds(a, b));
   let rank = 0;

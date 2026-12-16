@@ -1495,15 +1495,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261216-02");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-02");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-02");
+  assert.equal(keys[0], "20261216-03");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-03");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-03");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261216-02");
+  assert.equal(styleKeys[0], "20261216-03");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -2324,6 +2324,46 @@ test("engagement ranks combine hearts, copies, and views into one standing", () 
   assert.equal(readCatalogView({ getItem: () => "split" }), "split");
   assert.equal(readCatalogView({ getItem: () => "other" }), "cards");
   assert.equal(readCatalogView({ getItem: () => { throw new Error("blocked"); } }), "cards");
+});
+
+test("engagement ranks normalize plugins without an install command instead of penalizing zero copies", () => {
+  const plugins = [
+    { id: "manual-top", stars: 300, installAvailable: false },
+    { id: "auto-mid", stars: 100, installAvailable: true, installCommand: "omarchy plugin add auto-mid" },
+    { id: "auto-low", stars: 10, installAvailable: true, installCommand: "omarchy plugin add auto-low" },
+    { id: "manual-historical", stars: 50, installAvailable: false },
+  ];
+  const stats = {
+    "manual-top": { hearts: 400, copies: 0, views: 30000 },
+    "auto-mid": { hearts: 200, copies: 500, views: 10000 },
+    "auto-low": { hearts: 5, copies: 50, views: 500 },
+    "manual-historical": { hearts: 80, copies: 1000, views: 4000 },
+  };
+  const ranks = engagementRanks(plugins, stats);
+  assert.deepEqual(ranks.get("manual-top"), {
+    total: 4, hearts: 1, copies: null, views: 1, stars: 1, overall: 1,
+  });
+  assert.equal(ranks.get("auto-mid").copies, 2);
+  assert.equal(ranks.get("manual-historical").copies, 1);
+  assert.equal(ranks.get("auto-low").overall, 4);
+});
+
+test("catalog sorting bypasses search relevance tiers on explicit sorts, drops invalid built-in sorts, and binds early", async () => {
+  const root = new URL("../", import.meta.url);
+  const app = await readFile(new URL("site/assets/js/app.js", root), "utf8");
+  assert.match(
+    app,
+    /const useRelevanceTiers = Boolean\(rankingQuery\)\s*&& \(state\.sort === sourceDefaultSort\(\) \|\| verificationFilters\.has\(state\.sort\)\);\s*if \(!useRelevanceTiers\) return result\.sort\(sorter\);/,
+  );
+  const builtinBlock = app.slice(
+    app.indexOf("builtin: ["),
+    app.indexOf("];", app.indexOf("builtin: [")),
+  );
+  assert.doesNotMatch(builtinBlock, /\["rank"|"Top ranked"|\["verified"|\["unverified"/);
+  const sortBindPos = app.indexOf('sort.addEventListener("change"');
+  const heroQuietAwaitPos = app.indexOf("await waitForHeroQuiet();");
+  assert.ok(sortBindPos > 0 && heroQuietAwaitPos > 0 && sortBindPos < heroQuietAwaitPos);
+  assert.match(app, /sort\.addEventListener\("change", \(\) => \{\s*wakeHeroQuiet\?\.\(\);/);
 });
 
 test("split view keeps the original card and adds tiles with an overall rank", async () => {
