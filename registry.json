@@ -437526,8 +437526,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-16",
       "listedAt": "2026-12-16T18:54:48.369Z",
-      "listingValidatedCommit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
-      "listingValidatedAt": "2026-12-16T18:54:48.369Z",
+      "listingValidatedCommit": "3504371186b2b4d9822baf62f36e1c143b81109d",
+      "listingValidatedAt": "2026-12-16T19:16:49.626Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -437536,35 +437536,14 @@
         "pluginIds": [
           "io.github.gebre-git.glass-player"
         ],
-        "commit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
-        "checkedAt": "2026-12-16T18:54:48.177Z",
+        "commit": "3504371186b2b4d9822baf62f36e1c143b81109d",
+        "checkedAt": "2026-12-16T19:16:49.626Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "gebre-git/omarchy-glass-player",
-        "pluginIds": [
-          "io.github.gebre-git.glass-player"
-        ],
-        "commit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-16T18:54:48.177Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-16T18:50:26.585Z",
-        "requestEventId": 39621941103,
-        "requestedAt": "2026-12-16T18:53:19Z",
-        "reviewedAt": "2026-12-16T18:54:48.177Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.gebre-git.glass-player": {
@@ -437576,7 +437555,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gebre-git/omarchy-glass-player",
+        "pluginIds": [
+          "io.github.gebre-git.glass-player"
+        ],
+        "commit": "3504371186b2b4d9822baf62f36e1c143b81109d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T19:16:49.626Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T19:12:23.005Z",
+        "requestEventId": 39624438426,
+        "requestedAt": "2026-12-16T19:16:06Z",
+        "reviewedAt": "2026-12-16T19:16:49.626Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
+          "validatedAt": "2026-12-16T18:54:48.369Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T19:16:49.626Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "gebre-git/omarchy-glass-player",
+            "pluginIds": [
+              "io.github.gebre-git.glass-player"
+            ],
+            "commit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
+            "checkedAt": "2026-12-16T18:54:48.177Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "gebre-git/omarchy-glass-player",
+            "pluginIds": [
+              "io.github.gebre-git.glass-player"
+            ],
+            "commit": "67c28efa2dbb78a91f71b365c6a1248ec33ea204",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-16T18:54:48.177Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-16T18:50:26.585Z",
+            "requestEventId": 39621941103,
+            "requestedAt": "2026-12-16T18:53:19Z",
+            "reviewedAt": "2026-12-16T18:54:48.177Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     }
   ],
   "builtInSources": [
