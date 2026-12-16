@@ -165218,8 +165218,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-22",
       "listedAt": "2026-09-22T05:51:24.354Z",
-      "listingValidatedCommit": "488432c8779fcb346d51980465fd05514ba64d46",
-      "listingValidatedAt": "2026-10-22T15:06:19.933Z",
+      "listingValidatedCommit": "d75728ae6d0ae8d723b7ac6127b2c198699234e7",
+      "listingValidatedAt": "2026-12-16T15:43:56.654Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -165228,15 +165228,15 @@
         "pluginIds": [
           "sclemance.ragtop"
         ],
-        "commit": "488432c8779fcb346d51980465fd05514ba64d46",
-        "checkedAt": "2026-10-22T15:06:19.933Z",
+        "commit": "d75728ae6d0ae8d723b7ac6127b2c198699234e7",
+        "checkedAt": "2026-12-16T15:43:56.654Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager",
-          "service-management",
           "privilege",
+          "service-management",
           "installer"
         ]
       },
@@ -165545,6 +165545,55 @@
             "reviewedAt": "2026-10-21T21:07:34.084Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "488432c8779fcb346d51980465fd05514ba64d46",
+          "validatedAt": "2026-10-22T15:06:19.933Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T15:43:56.654Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sclemance/ragtop",
+            "pluginIds": [
+              "sclemance.ragtop"
+            ],
+            "commit": "488432c8779fcb346d51980465fd05514ba64d46",
+            "checkedAt": "2026-10-22T15:06:19.933Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sclemance/ragtop",
+            "pluginIds": [
+              "sclemance.ragtop"
+            ],
+            "commit": "488432c8779fcb346d51980465fd05514ba64d46",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-22T15:06:19.933Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-22T14:37:45.083Z",
+            "requestEventId": 33963275497,
+            "requestedAt": "2026-10-22T15:05:44Z",
+            "reviewedAt": "2026-10-22T15:06:19.933Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -165553,22 +165602,22 @@
         "pluginIds": [
           "sclemance.ragtop"
         ],
-        "commit": "488432c8779fcb346d51980465fd05514ba64d46",
+        "commit": "d75728ae6d0ae8d723b7ac6127b2c198699234e7",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-22T15:06:19.933Z",
+        "baselineCheckedAt": "2026-12-16T15:43:56.654Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "package-manager",
-          "service-management",
           "privilege",
+          "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-22T14:37:45.083Z",
-        "requestEventId": 33963275497,
-        "requestedAt": "2026-10-22T15:05:44Z",
-        "reviewedAt": "2026-10-22T15:06:19.933Z",
+        "reviewedBaselineCheckedAt": "2026-12-16T15:37:58.489Z",
+        "requestEventId": 39599991262,
+        "requestedAt": "2026-12-16T15:42:44Z",
+        "reviewedAt": "2026-12-16T15:43:56.654Z",
         "reviewer": "HANCORE-linux"
       }
     },
