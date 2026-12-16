@@ -430280,8 +430280,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-13",
       "listedAt": "2026-12-13T16:52:11.533Z",
-      "listingValidatedCommit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
-      "listingValidatedAt": "2026-12-14T23:30:31.489Z",
+      "listingValidatedCommit": "bba8730f1ddc04dd82074b5f4b404b6cf32bf240",
+      "listingValidatedAt": "2026-12-16T17:02:33.307Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -430290,8 +430290,8 @@
         "pluginIds": [
           "kaba4ok.live-wallpaper"
         ],
-        "commit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
-        "checkedAt": "2026-12-14T23:30:31.489Z",
+        "commit": "bba8730f1ddc04dd82074b5f4b404b6cf32bf240",
+        "checkedAt": "2026-12-16T17:02:33.307Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -430315,29 +430315,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "userghosty/omarchy-steam-wallpaper",
-        "pluginIds": [
-          "kaba4ok.live-wallpaper"
-        ],
-        "commit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T23:30:31.489Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T20:05:36.950Z",
-        "requestEventId": 39369017615,
-        "requestedAt": "2026-12-14T23:20:47Z",
-        "reviewedAt": "2026-12-14T23:30:31.489Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -430386,8 +430363,78 @@
             "reviewedAt": "2026-12-13T16:52:11.273Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
+          "validatedAt": "2026-12-14T23:30:31.489Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T17:02:33.307Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "userghosty/omarchy-steam-wallpaper",
+            "pluginIds": [
+              "kaba4ok.live-wallpaper"
+            ],
+            "commit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
+            "checkedAt": "2026-12-14T23:30:31.489Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "userghosty/omarchy-steam-wallpaper",
+            "pluginIds": [
+              "kaba4ok.live-wallpaper"
+            ],
+            "commit": "b34e388037b0a1ef4b528ab28b35f90f97b71435",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T23:30:31.489Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T20:05:36.950Z",
+            "requestEventId": 39369017615,
+            "requestedAt": "2026-12-14T23:20:47Z",
+            "reviewedAt": "2026-12-14T23:30:31.489Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "userghosty/omarchy-steam-wallpaper",
+        "pluginIds": [
+          "kaba4ok.live-wallpaper"
+        ],
+        "commit": "bba8730f1ddc04dd82074b5f4b404b6cf32bf240",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T17:02:33.307Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T16:58:49.703Z",
+        "requestEventId": 39609525627,
+        "requestedAt": "2026-12-16T17:01:55Z",
+        "reviewedAt": "2026-12-16T17:02:33.307Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/mhmodmonim/omarchy-logi-cards",
