@@ -438114,6 +438114,66 @@
           }
         }
       ]
+    },
+    {
+      "repo": "https://github.com/pomartel/omarchy-iphone-webcam",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T22:18:29.755Z",
+      "listingValidatedCommit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+      "listingValidatedAt": "2026-12-16T22:18:29.755Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pomartel/omarchy-iphone-webcam",
+        "pluginIds": [
+          "pomartel.iphone-webcam"
+        ],
+        "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+        "checkedAt": "2026-12-16T22:18:29.547Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pomartel/omarchy-iphone-webcam",
+        "pluginIds": [
+          "pomartel.iphone-webcam"
+        ],
+        "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T22:18:29.547Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T22:09:39.213Z",
+        "requestEventId": 39643142121,
+        "requestedAt": "2026-12-16T22:17:21Z",
+        "reviewedAt": "2026-12-16T22:18:29.547Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "pomartel.iphone-webcam": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
