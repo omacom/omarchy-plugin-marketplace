@@ -788,6 +788,9 @@ test("growth view preserves the source graphic's presentation hierarchy", () => 
   assert.match(page, /class="explore-freshness"[\s\S]*Data updated[\s\S]*id="explorer-updated"[\s\S]*Daily refresh start[\s\S]*id="explorer-refresh-time"/);
   assert.match(page, /End-of-day Git catalog snapshots \(UTC\)[\s\S]*Active community listings[\s\S]*Omarchy Quattro v4\.0\.0 release[\s\S]*class="growth-source">Source[\s\S]*id="growth-source"/);
   assert.match(script, /releaseBoxWidth = 340[\s\S]*releaseBoxHeight = 60[\s\S]*OMARCHY QUATTRO v4\.0\.0[\s\S]*release-label-meta[\s\S]*`\$\{releaseDate\} · RELEASE`/);
+  assert.match(script, /QA & LIFECYCLE POLICY[\s\S]*accentOnRight[\s\S]*milestoneBoxes/);
+  const buildExplorerScript = fs.readFileSync(new URL("../scripts/build-explorer-data.mjs", import.meta.url), "utf8");
+  assert.match(buildExplorerScript, /date:\s*"2026-12-16"[\s\S]*title:\s*"QA & LIFECYCLE POLICY"[\s\S]*subtitle:\s*"CLEANUP"/);
   assert.match(styles, /\.release-label\s*\{[^}]*font:\s*700 20px var\(--mono\)[^}]*\}[\s\S]*\.release-label-meta\s*\{[^}]*fill:\s*var\(--growth-muted\)[^}]*font:\s*600 16px var\(--mono\)/);
   assert.equal((page.match(/Data updated/g) || []).length, 1);
   assert.equal((page.match(/Daily refresh start/g) || []).length, 1);
@@ -897,7 +900,7 @@ test("all semantic communities remain available in a compact labeled rail", () =
   assert.match(page, /id="graph-match-count"[\s\S]*id="graph-analysis"[^>]+aria-label="Plugin landscape community filters"[\s\S]*id="community-list"/);
   assert.doesNotMatch(page, /id="landscape-title"|id="community-toggle"|id="anchor-list"/);
   assert.match(script, /const leadingClusters = \[\.\.\.explorer\.clusters\][\s\S]*communityFilters\.map\(\(cluster\) =>[\s\S]*community-name/);
-  assert.match(script, /import \{ matchesBarTaxonomy, matchesVpnTaxonomy \} from "\.\/taxonomy\.js\?v=20261216-01"/);
+  assert.match(script, /import \{ matchesBarTaxonomy, matchesVpnTaxonomy \} from "\.\/taxonomy\.js\?v=20261216-02"/);
   assert.match(script, /id: "taxonomy:vpn",\s*label: "VPN",[\s\S]*anchor: "security",\s*matches: matchesVpnTaxonomy,/);
   assert.match(script, /id: "taxonomy:bar",\s*label: "Bar",[\s\S]*anchor: "appearance",\s*matches: matchesBarTaxonomy,/);
   assert.match(script, /const taxonomyFilter = taxonomyCommunityFilters\.find\(\(filter\) => filter\.id === activeCluster\);\s*return taxonomyFilter \? taxonomyFilter\.matches\(node\) : node\.cluster === activeCluster/);

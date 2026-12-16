@@ -1655,10 +1655,21 @@ test("the four accidental maintainer reviews are explicitly revoked", async () =
     ["mateusfl.todoist", { revocationEventId: 29801293608, activeStatus: "unverified" }],
     ["nosignal.quattro-command", { revocationEventId: 29801294912, activeStatus: "unverified" }],
   ]);
+  const retiredIds = new Set(registry.retiredPluginIds || []);
   const sources = registry.sources.filter((entry) => (
     Object.keys(entry.plugins || {}).some((pluginId) => expected.has(pluginId))
   ));
-  assert.equal(sources.length, expected.size);
+  const activeMatchedIds = new Set(
+    sources.flatMap((source) => Object.keys(source.plugins || {}).filter((id) => expected.has(id))),
+  );
+  for (const pluginId of expected.keys()) {
+    const isActive = activeMatchedIds.has(pluginId);
+    const isRetired = retiredIds.has(pluginId);
+    assert.notEqual(isActive, isRetired, `${pluginId} must be either active with revocation evidence or retired`);
+    if (isRetired) {
+      assert.equal(catalog.plugins.some((plugin) => plugin.id === pluginId), false);
+    }
+  }
   for (const source of sources) {
     const pluginId = Object.keys(source.plugins).find((id) => expected.has(id));
     const expectedEvidence = expected.get(pluginId);
@@ -1719,40 +1730,11 @@ test("verification issue, workflow, and documentation preserve automatic publica
     readFile(new URL("README.md", root), "utf8"),
     readFile(new URL("SUBMISSION.md", root), "utf8"),
   ]);
-  const readmeNavSpecs = [
-    { name: "develop.png", sourceWidth: 416, sourceHeight: 160, displayWidth: 104 },
-    { name: "submit.png", sourceWidth: 704, sourceHeight: 160, displayWidth: 176 },
-    { name: "verify.png", sourceWidth: 1360, sourceHeight: 160, displayWidth: 340 },
-  ];
-  const readmeNavAssets = await Promise.all(readmeNavSpecs.map(({ name }) => (
-    readFile(new URL(`site/assets/img/readme-nav/${name}`, root))
-  )));
-  const readmeTagline = await readFile(new URL("site/assets/img/readme-tagline.png", root));
   const readmePreview = await readFile(new URL("preview.png", root));
-
-  for (const asset of [...readmeNavAssets, readmeTagline, readmePreview]) {
-    assert.equal(asset.subarray(1, 4).toString("ascii"), "PNG");
-  }
-  for (const [index, asset] of readmeNavAssets.entries()) {
-    const spec = readmeNavSpecs[index];
-    assert.deepEqual(
-      [asset.readUInt32BE(16), asset.readUInt32BE(20)],
-      [spec.sourceWidth, spec.sourceHeight],
-      spec.name,
-    );
-    assert.match(
-      readme,
-      new RegExp(`readme-nav/${spec.name.replace(".", "\\.")}"[^>]*width="${spec.displayWidth}"`),
-      spec.name,
-    );
-  }
-  assert.deepEqual(
-    [readmeTagline.readUInt32BE(16), readmeTagline.readUInt32BE(20)],
-    [1320, 72],
-  );
+  assert.equal(readmePreview.subarray(1, 4).toString("ascii"), "PNG");
   assert.deepEqual(
     [readmePreview.readUInt32BE(16), readmePreview.readUInt32BE(20)],
-    [1153, 699],
+    [1425, 525],
   );
 
   assert.match(form, /name: Verify or update a listed plugin/);
@@ -1849,13 +1831,13 @@ test("verification issue, workflow, and documentation preserve automatic publica
   assert.match(submissionGuide, /maintainer-verified/);
   assert.match(submissionGuide, /exact match between that report and a fresh scan/);
   assert.doesNotMatch(submissionGuide, /publishes `Verified` only after a complete `passed` result/);
-  assert.match(readme, /<p><a[\s\S]*readme-tagline\.png[\s\S]*<\/a><\/p>/);
-  assert.doesNotMatch(readme, /<h1>|readme-header\.png|omarchy-wordmark\.png|<img[^>]+\sheight="/);
-  assert.match(readme, /readme-tagline\.png" alt="Browse and discover community plugins for Omarchy at omarchyplugins\.com" width="660"/);
-  assert.match(readme, /readme-nav\/develop\.png[\s\S]*readme-nav\/submit\.png[\s\S]*readme-nav\/verify\.png/);
-  assert.doesNotMatch(readme, /readme-nav\/(?:browse|contribute)\.png|<kbd>/);
+  assert.match(readme, /^# Omarchy Plugin Marketplace$/m);
+  assert.doesNotMatch(readme, /<h1>|readme-header\.png|readme-tagline\.png|readme-nav\/|omarchy-wordmark\.png|<img[^>]+\sheight="/);
+  assert.match(readme, /\[Browse Catalog\]\(https:\/\/omarchyplugins\.com\/\)[\s\S]*\[Explore\]\(https:\/\/omarchyplugins\.com\/explore\.html\)[\s\S]*\[Develop\]\(https:\/\/omarchyplugins\.com\/develop\.html\)[\s\S]*\[Compatibility Check\]\(https:\/\/omarchyplugins\.com\/publish\.html#check-plugin\)/);
+  assert.match(readme, /<img src="preview\.png" alt="Omarchy Plugin Marketplace" width="960">/);
   assert.match(readme, /issues\/new\?template=submit-plugin\.yml/);
   assert.match(readme, /^## Verify or Update a Listed Plugin$/m);
+  assert.match(readme, /^## QA & Lifecycle Policy$/m);
   assert.doesNotMatch(readme, /neur0map|ryoku-arch/i);
   assert.match(guide, /maintainer-verified/);
   assert.match(guide, /review-required/);
