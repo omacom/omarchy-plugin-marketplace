@@ -519729,6 +519729,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mapski/Stalwart-Omarchy-CalendarPlugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T05:27:34.459Z",
+      "listingValidatedCommit": "ed8af5b33bfca26f1acc57c473c25505ebe589fd",
+      "listingValidatedAt": "2026-12-16T05:27:34.459Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mapski/stalwart-omarchy-calendarplugin",
+        "pluginIds": [
+          "io.github.mapski.stalwart-calendar"
+        ],
+        "commit": "ed8af5b33bfca26f1acc57c473c25505ebe589fd",
+        "checkedAt": "2026-12-16T05:27:34.230Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.mapski.stalwart-calendar": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
