@@ -145312,7 +145312,11 @@
             "system",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Alienware requires the alienwarectl helper, a root system service that drives the fans, power limits and lighting. Follow the upstream README to install the plugin and the helper together."
+          }
         }
       },
       "maintainerVerificationReview": {
