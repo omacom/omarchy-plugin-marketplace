@@ -394099,8 +394099,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-27",
       "listedAt": "2026-11-27T08:29:37.621Z",
-      "listingValidatedCommit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
-      "listingValidatedAt": "2026-11-27T08:29:37.621Z",
+      "listingValidatedCommit": "4704a8b9a595f17da8acfb0f76e1457896dcab69",
+      "listingValidatedAt": "2026-12-16T12:06:21.159Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -394109,35 +394109,14 @@
         "pluginIds": [
           "ilyamiro.serpantinum-music"
         ],
-        "commit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
-        "checkedAt": "2026-11-27T08:29:37.480Z",
+        "commit": "4704a8b9a595f17da8acfb0f76e1457896dcab69",
+        "checkedAt": "2026-12-16T12:06:21.159Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ilyamiro/serp-omarchy-music",
-        "pluginIds": [
-          "ilyamiro.serpantinum-music"
-        ],
-        "commit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-27T08:29:37.480Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-27T07:42:04.234Z",
-        "requestEventId": 37449762693,
-        "requestedAt": "2026-11-27T08:29:04Z",
-        "reviewedAt": "2026-11-27T08:29:37.480Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "ilyamiro.serpantinum-music": {
@@ -394149,7 +394128,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ilyamiro/serp-omarchy-music",
+        "pluginIds": [
+          "ilyamiro.serpantinum-music"
+        ],
+        "commit": "4704a8b9a595f17da8acfb0f76e1457896dcab69",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T12:06:21.159Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T11:59:52.783Z",
+        "requestEventId": 39574389051,
+        "requestedAt": "2026-12-16T12:05:48Z",
+        "reviewedAt": "2026-12-16T12:06:21.159Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
+          "validatedAt": "2026-11-27T08:29:37.621Z",
+          "branch": "master",
+          "supersededAt": "2026-12-16T12:06:21.159Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ilyamiro/serp-omarchy-music",
+            "pluginIds": [
+              "ilyamiro.serpantinum-music"
+            ],
+            "commit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
+            "checkedAt": "2026-11-27T08:29:37.480Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ilyamiro/serp-omarchy-music",
+            "pluginIds": [
+              "ilyamiro.serpantinum-music"
+            ],
+            "commit": "50cac3db87aece303fd7dc751be3cf10d01953d1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-27T08:29:37.480Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-27T07:42:04.234Z",
+            "requestEventId": 37449762693,
+            "requestedAt": "2026-11-27T08:29:04Z",
+            "reviewedAt": "2026-11-27T08:29:37.480Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/gfaurobert/gregoire.overview",
