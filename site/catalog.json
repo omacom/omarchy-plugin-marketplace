@@ -299777,9 +299777,9 @@
       "addedAt": "2026-11-22",
       "listedAt": "2026-11-22T21:21:16.913Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/micro23/Micro-Pandora.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Widgets",
       "tags": [
         "media",
@@ -299820,7 +299820,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "eae1cc6cd91a38b2e1fe8dc0bb5485220186906c4fbd8ea29f79f354ed98f5a6",
       "versionUpdatedAt": "2026-12-16T19:00:08.658Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "io.github.douglas.gamedeals",
