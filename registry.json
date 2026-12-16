@@ -436357,6 +436357,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mlive1992/omarchy-sandbox",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T16:05:39.089Z",
+      "listingValidatedCommit": "0b66cffe26a110f58c56ef15dce996248b2b60bd",
+      "listingValidatedAt": "2026-12-16T16:05:39.089Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mlive1992/omarchy-sandbox",
+        "pluginIds": [
+          "mlive1992.omarchy-sandbox"
+        ],
+        "commit": "0b66cffe26a110f58c56ef15dce996248b2b60bd",
+        "checkedAt": "2026-12-16T16:05:38.887Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "sudoers-modification",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mlive1992/omarchy-sandbox",
+        "pluginIds": [
+          "mlive1992.omarchy-sandbox"
+        ],
+        "commit": "0b66cffe26a110f58c56ef15dce996248b2b60bd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T16:05:38.887Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "sudoers-modification",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T16:03:28.945Z",
+        "requestEventId": 39602795592,
+        "requestedAt": "2026-12-16T16:05:04Z",
+        "reviewedAt": "2026-12-16T16:05:38.887Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "mlive1992.omarchy-sandbox": {
+          "category": "Developer Tools",
+          "tags": [
+            "security",
+            "hyprland",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
