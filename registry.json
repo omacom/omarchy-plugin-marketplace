@@ -512877,8 +512877,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-13",
       "listedAt": "2026-12-13T00:46:00.160Z",
-      "listingValidatedCommit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
-      "listingValidatedAt": "2026-12-13T00:46:00.160Z",
+      "listingValidatedCommit": "9e824905442875da37c374954f811ecd67663e6f",
+      "listingValidatedAt": "2026-12-16T02:17:24.146Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -512887,37 +512887,14 @@
         "pluginIds": [
           "io.github.parkerrdev.godtools"
         ],
-        "commit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
-        "checkedAt": "2026-12-13T00:46:00.005Z",
+        "commit": "9e824905442875da37c374954f811ecd67663e6f",
+        "checkedAt": "2026-12-16T02:17:24.146Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "parkerrdev/omarchy-god-tools",
-        "pluginIds": [
-          "io.github.parkerrdev.godtools"
-        ],
-        "commit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-13T00:46:00.005Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-13T00:44:42.706Z",
-        "requestEventId": 39162111694,
-        "requestedAt": "2026-12-13T00:45:25Z",
-        "reviewedAt": "2026-12-13T00:46:00.005Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.parkerrdev.godtools": {
@@ -512933,7 +512910,75 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "parkerrdev/omarchy-god-tools",
+        "pluginIds": [
+          "io.github.parkerrdev.godtools"
+        ],
+        "commit": "9e824905442875da37c374954f811ecd67663e6f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T02:17:24.146Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T01:38:44.755Z",
+        "requestEventId": 39520941658,
+        "requestedAt": "2026-12-16T01:56:40Z",
+        "reviewedAt": "2026-12-16T02:17:24.146Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
+          "validatedAt": "2026-12-13T00:46:00.160Z",
+          "branch": "master",
+          "supersededAt": "2026-12-16T02:17:24.146Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "parkerrdev/omarchy-god-tools",
+            "pluginIds": [
+              "io.github.parkerrdev.godtools"
+            ],
+            "commit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
+            "checkedAt": "2026-12-13T00:46:00.005Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "parkerrdev/omarchy-god-tools",
+            "pluginIds": [
+              "io.github.parkerrdev.godtools"
+            ],
+            "commit": "2b21b8ad724b6343d12b256d7591cd5c88e561a1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-13T00:46:00.005Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-13T00:44:42.706Z",
+            "requestEventId": 39162111694,
+            "requestedAt": "2026-12-13T00:45:25Z",
+            "reviewedAt": "2026-12-13T00:46:00.005Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/satishask/omarchy-sysstats",
