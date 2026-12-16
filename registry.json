@@ -437988,6 +437988,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Lobbyboya/omarchy-agent-priority",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T21:30:52.839Z",
+      "listingValidatedCommit": "2c8bf8518d53970fe8927439f2d20a7e0c0d4a72",
+      "listingValidatedAt": "2026-12-16T21:30:52.839Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lobbyboya/omarchy-agent-priority",
+        "pluginIds": [
+          "io.github.lobbyboya.agent-priority"
+        ],
+        "commit": "2c8bf8518d53970fe8927439f2d20a7e0c0d4a72",
+        "checkedAt": "2026-12-16T21:30:52.637Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lobbyboya/omarchy-agent-priority",
+        "pluginIds": [
+          "io.github.lobbyboya.agent-priority"
+        ],
+        "commit": "2c8bf8518d53970fe8927439f2d20a7e0c0d4a72",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T21:30:52.637Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T21:23:37.776Z",
+        "requestEventId": 39638550981,
+        "requestedAt": "2026-12-16T21:30:13Z",
+        "reviewedAt": "2026-12-16T21:30:52.637Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.lobbyboya.agent-priority": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
