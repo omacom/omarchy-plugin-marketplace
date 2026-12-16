@@ -27,7 +27,7 @@ Browse, inspect, and install community plugins for Omarchy at **[omarchyplugins.
 
 ## Submit a Plugin
 
-Submit one public GitHub repository containing the required manifest, README, and license through the [plugin submission form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=submit-plugin.yml). Choose a category and one to three tags, then review the [CLI and AI submission guide](SUBMISSION.md) and [security policy and baseline](SECURITY.md#automated-security-baseline). New listings require a fresh exact-commit scan and an explicit `approved-and-verified` maintainer decision before publication.
+Submit one public GitHub repository containing the required manifest, README, license, and root preview image (`preview.png`, `.webp`, `.jpg`, `.jpeg`, `.avif`, or `.gif`) through the [plugin submission form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=submit-plugin.yml). Choose a category and one to three tags, then review the [CLI and AI submission guide](SUBMISSION.md) and [security policy and baseline](SECURITY.md#automated-security-baseline). New listings require a fresh exact-commit scan and an explicit `approved-and-verified` maintainer decision before publication.
 
 ## Verify or Update a Listed Plugin
 

@@ -614,12 +614,17 @@ export function checkRepositoryReadiness({
     add("error", "repo-license-missing", "Missing root LICENSE file", "Add a root LICENSE file so users and the marketplace know the plugin terms.");
   }
 
-  const hasPreview = [...filePaths].some((path) => /^preview\.(?:png|jpe?g|webp|avif)$/i.test(path));
+  const alreadyListed = Boolean(manifest?.id && catalogIds && catalogIds.has(manifest.id));
+  const hasPreview = [...filePaths].some((path) => /^preview\.(?:png|jpe?g|webp|avif|gif)$/i.test(path));
   if (!hasPreview) {
-    add("warning", "repo-preview-optional", "No root preview image found (optional)", "Adding preview.png (or .webp / .jpg / .avif) gives your plugin a screenshot card in the marketplace.");
+    if (alreadyListed || pluginDirPrefix) {
+      add("warning", "repo-preview-missing", "No root preview image found", "Required for new submissions. Adding preview.png (or .webp / .jpg / .avif / .gif) gives your plugin a screenshot card in the marketplace.");
+    } else {
+      add("error", "repo-preview-missing", "Missing root preview image", "New submissions require a root preview.png (or .webp / .jpg / .jpeg / .avif / .gif) image.");
+    }
   }
 
-  if (manifest?.id && catalogIds && catalogIds.has(manifest.id)) {
+  if (alreadyListed) {
     add(
       "warning",
       "catalog-id-exists",

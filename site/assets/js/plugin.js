@@ -25,7 +25,7 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261216-04";
+} from "./shared.js?v=20261216-05";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -33,8 +33,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261216-04";
-import { repositoryPublisher } from "./search.js?v=20261216-04";
+} from "./engagement.js?v=20261216-05";
+import { repositoryPublisher } from "./search.js?v=20261216-05";
 
 function safeGitHubWebUrl(value) {
   try {

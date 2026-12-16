@@ -42,8 +42,11 @@ const previewDirectory = resolve(root, "site/assets/img/plugins");
 const previewParent = dirname(previewDirectory);
 export const previewByteLimit = 50 * 1024 * 1024;
 export const previewPixelLimit = 40_000_000;
+export const previewAnimatedPixelLimit = 120_000_000;
+export const previewAnimatedMaxPages = 300;
 export const previewCardLimit = 720;
 export const previewDetailLimit = 1600;
+export const previewAnimatedDetailLimit = 960;
 const fileLimit = 1024 * 1024;
 const graphqlResponseByteLimit = 2 * 1024 * 1024;
 const requestTimeout = 15_000;
@@ -58,12 +61,12 @@ export const catalogSourceValidationVersion = 1;
 const accents = ["lime", "amber", "coral", "cyan", "violet", "rose"];
 const supportedKinds = new Set(["bar", "bar-widget", "menu", "overlay", "panel", "service"]);
 const supportedBarSections = ["left", "centerBegin", "center", "centerEnd", "tray", "right"];
-const supportedPreviewFormats = new Set(["png", "jpeg", "webp", "avif", "heif"]);
+const supportedPreviewFormats = new Set(["png", "jpeg", "webp", "avif", "heif", "gif"]);
 const builtInTaxonomyTags = Object.freeze({
   "omarchy.agents": ["ai"],
   "omarchy.polkit": ["security"],
 });
-const defaultPreviewPattern = /^preview\.(?:png|jpe?g|webp|avif)$/i;
+const defaultPreviewPattern = /^preview\.(?:png|jpe?g|webp|avif|gif)$/i;
 export const manifestFieldLimits = Object.freeze({
   id: 128,
   name: 120,
@@ -80,6 +83,7 @@ const errorCodes = new Set([
   "reserved-plugin-id",
   "readme-missing",
   "license-missing",
+  "preview-missing",
   "preview-invalid",
   "unsupported-repository-layout",
 ]);
@@ -1072,7 +1076,7 @@ function previewPathFor(source, context) {
   const candidates = context.tree
     .filter((entry) => !entry.path.includes("/") && isBlob(entry) && defaultPreviewPattern.test(entry.path))
     .map((entry) => entry.path);
-  const priority = ["preview.png", "preview.webp", "preview.jpg", "preview.jpeg", "preview.avif"];
+  const priority = ["preview.gif", "preview.png", "preview.webp", "preview.jpg", "preview.jpeg", "preview.avif"];
   return candidates.sort((left, right) => {
     const leftIndex = priority.indexOf(left.toLowerCase());
     const rightIndex = priority.indexOf(right.toLowerCase());
@@ -1082,7 +1086,7 @@ function previewPathFor(source, context) {
 
 function previewExtension(path) {
   const extension = extname(path).toLowerCase();
-  if ([".png", ".webp", ".jpg", ".jpeg", ".avif"].includes(extension)) return extension;
+  if ([".png", ".webp", ".jpg", ".jpeg", ".avif", ".gif"].includes(extension)) return extension;
   checkError("preview-invalid", `Unsupported preview image extension: ${extension || "none"}`);
 }
 
@@ -1093,18 +1097,30 @@ export function previewFileBase(repository) {
 }
 
 export function validatePreviewMetadata(metadata, label = "Preview") {
+  const frameHeight = Number.isSafeInteger(metadata?.pageHeight) && metadata.pageHeight >= 1
+    ? metadata.pageHeight
+    : metadata?.height;
   if (
     !supportedPreviewFormats.has(metadata?.format)
     || !Number.isSafeInteger(metadata.width)
-    || !Number.isSafeInteger(metadata.height)
+    || !Number.isSafeInteger(frameHeight)
     || metadata.width < 1
-    || metadata.height < 1
-    || metadata.width > previewPixelLimit / metadata.height
+    || frameHeight < 1
+    || metadata.width > previewPixelLimit / frameHeight
   ) {
     checkError(
       "preview-invalid",
-      `${label} must be a valid PNG, JPEG, WebP, or AVIF image within the ${previewPixelLimit}-pixel limit`,
+      `${label} must be a valid PNG, JPEG, WebP, AVIF, or GIF image within the ${previewPixelLimit}-pixel limit`,
     );
+  }
+  const pages = Number.isSafeInteger(metadata?.pages) ? metadata.pages : 1;
+  if (metadata.format === "gif" && pages > 1) {
+    if (pages > previewAnimatedMaxPages || metadata.width * frameHeight * pages > previewAnimatedPixelLimit) {
+      checkError(
+        "preview-invalid",
+        `${label} animated GIF exceeds the ${previewAnimatedMaxPages}-frame or ${previewAnimatedPixelLimit}-pixel limit`,
+      );
+    }
   }
   return metadata;
 }
@@ -1119,6 +1135,9 @@ export async function optimizePreviewBuffer(buffer, repository) {
       await image.metadata(),
       `${repository.slug} preview`,
     );
+    const isAnimatedGif = metadata.format === "gif"
+      && Number.isSafeInteger(metadata.pages)
+      && metadata.pages > 1;
     const card = await image
       .clone()
       .rotate()
@@ -1130,17 +1149,37 @@ export async function optimizePreviewBuffer(buffer, repository) {
       })
       .webp({ quality: 78, alphaQuality: 85, effort: 4, smartSubsample: true })
       .toBuffer({ resolveWithObject: true });
-    const detail = await image
-      .clone()
-      .rotate()
-      .resize({
-        width: previewDetailLimit,
-        height: previewDetailLimit,
-        fit: "inside",
-        withoutEnlargement: true,
+    const detail = isAnimatedGif
+      ? await sharp(buffer, {
+        failOn: "error",
+        animated: true,
+        limitInputPixels: previewAnimatedPixelLimit,
       })
-      .webp({ quality: 82, alphaQuality: 90, effort: 4, smartSubsample: true })
-      .toBuffer({ resolveWithObject: true });
+        .resize({
+          width: previewAnimatedDetailLimit,
+          height: previewAnimatedDetailLimit,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 75, alphaQuality: 85, effort: 4, smartSubsample: true })
+        .toBuffer({ resolveWithObject: true })
+      : await image
+        .clone()
+        .rotate()
+        .resize({
+          width: previewDetailLimit,
+          height: previewDetailLimit,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 82, alphaQuality: 90, effort: 4, smartSubsample: true })
+        .toBuffer({ resolveWithObject: true });
+    const detailHeight = isAnimatedGif && Number.isSafeInteger(detail.info.pageHeight)
+      ? detail.info.pageHeight
+      : detail.info.height;
+    const sourceHeight = Number.isSafeInteger(metadata.pageHeight)
+      ? metadata.pageHeight
+      : metadata.height;
     const fileBase = previewFileBase(repository);
     const cardFileName = `${fileBase}-card.webp`;
     const detailFileName = `${fileBase}-detail.webp`;
@@ -1153,12 +1192,13 @@ export async function optimizePreviewBuffer(buffer, repository) {
       metadata: {
         previewImage: `assets/img/plugins/${detailFileName}`,
         previewWidth: detail.info.width,
-        previewHeight: detail.info.height,
+        previewHeight: detailHeight,
         previewThumbnail: `assets/img/plugins/${cardFileName}`,
         previewThumbnailWidth: card.info.width,
         previewThumbnailHeight: card.info.height,
         previewSourceWidth: metadata.width,
-        previewSourceHeight: metadata.height,
+        previewSourceHeight: sourceHeight,
+        ...(isAnimatedGif ? { previewAnimated: true } : {}),
       },
     };
   } catch (error) {
@@ -1939,6 +1979,9 @@ export async function inspectSubmission(repoUrl) {
   validateRepositoryDocs(context);
   const manifests = await inspectPluginManifests(context, { submission: true });
   const preview = await loadSnapshotPreview(source, context);
+  if (!preview) {
+    checkError("preview-missing", `${context.repository.slug}: a root preview image is required`);
+  }
   return {
     repository: context.repository.slug,
     defaultBranch: context.branch,

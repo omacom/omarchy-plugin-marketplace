@@ -36,6 +36,9 @@ import {
   maximumManifestVersionLength,
   optimizePreviewBuffer,
   parseGitHubRepository,
+  previewAnimatedDetailLimit,
+  previewAnimatedMaxPages,
+  previewAnimatedPixelLimit,
   previewCardLimit,
   previewDetailLimit,
   previewFileBase,
@@ -1501,15 +1504,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261216-04");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-04");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-04");
+  assert.equal(keys[0], "20261216-05");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-05");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-05");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261216-04");
+  assert.equal(styleKeys[0], "20261216-05");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -3059,6 +3062,7 @@ test("submission failures provide concise safe and actionable public feedback", 
     "reserved-plugin-id",
     "readme-missing",
     "license-missing",
+    "preview-missing",
     "preview-invalid",
     "unsupported-repository-layout",
   ];
@@ -4451,6 +4455,7 @@ test("preview images are bounded and converted into optimized WebP variants", as
   assert.equal(optimized.metadata.previewThumbnailWidth, previewCardLimit);
   assert.equal(optimized.metadata.previewWidth, previewDetailLimit);
   assert.doesNotThrow(() => validatePreviewMetadata({ format: "heif", width: 10, height: 10 }));
+  assert.doesNotThrow(() => validatePreviewMetadata({ format: "gif", width: 640, height: 360, pages: 20 }));
   assert.throws(
     () => validatePreviewMetadata({
       format: "png",
@@ -4459,6 +4464,146 @@ test("preview images are bounded and converted into optimized WebP variants", as
     }),
     /pixel limit/,
   );
+  assert.throws(
+    () => validatePreviewMetadata({
+      format: "gif",
+      width: 100,
+      height: 100,
+      pages: previewAnimatedMaxPages + 1,
+    }),
+    /frame/,
+  );
+  assert.throws(
+    () => validatePreviewMetadata({
+      format: "gif",
+      width: 1000,
+      height: 1000,
+      pages: Math.floor(previewAnimatedPixelLimit / 1_000_000) + 1,
+    }),
+    /pixel limit/,
+  );
+});
+
+test("animated GIF previews produce a static card thumbnail and an animated WebP detail preview", async () => {
+  const width = 1280;
+  const height = 720;
+  const pages = 3;
+  const raw = Buffer.alloc(width * height * pages * 4);
+  for (let page = 0; page < pages; page += 1) {
+    const start = page * width * height * 4;
+    for (let offset = start; offset < start + width * height * 4; offset += 4) {
+      raw[offset] = page === 0 ? 220 : 20;
+      raw[offset + 1] = page === 1 ? 220 : 20;
+      raw[offset + 2] = page === 2 ? 220 : 20;
+      raw[offset + 3] = 255;
+    }
+  }
+  const gifInput = await sharp(raw, {
+    raw: { width, height: height * pages, channels: 4, pageHeight: height },
+  })
+    .gif({ delay: [180, 180, 180], loop: 0 })
+    .toBuffer();
+
+  const optimized = await optimizePreviewBuffer(gifInput, {
+    owner: "example",
+    repository: "anim-plugin",
+    slug: "example/anim-plugin",
+  });
+  const cardMeta = await sharp(optimized.outputs[0].buffer, { animated: true }).metadata();
+  const detailMeta = await sharp(optimized.outputs[1].buffer, { animated: true }).metadata();
+  assert.equal(cardMeta.format, "webp");
+  assert.equal(cardMeta.width, previewCardLimit);
+  assert.equal(cardMeta.height, 405);
+  assert.ok(!cardMeta.pages || cardMeta.pages === 1);
+  assert.equal(detailMeta.format, "webp");
+  assert.equal(detailMeta.width, previewAnimatedDetailLimit);
+  assert.equal(detailMeta.pages, pages);
+  assert.equal(detailMeta.pageHeight, 540);
+  assert.equal(optimized.metadata.previewWidth, previewAnimatedDetailLimit);
+  assert.equal(optimized.metadata.previewHeight, 540);
+  assert.equal(optimized.metadata.previewThumbnailWidth, previewCardLimit);
+  assert.equal(optimized.metadata.previewThumbnailHeight, 405);
+  assert.equal(optimized.metadata.previewSourceWidth, width);
+  assert.equal(optimized.metadata.previewSourceHeight, height);
+  assert.equal(optimized.metadata.previewAnimated, true);
+
+  const staticPng = await sharp({
+    create: { width: 160, height: 90, channels: 4, background: { r: 10, g: 20, b: 30, alpha: 1 } },
+  }).png().toBuffer();
+  const staticOptimized = await optimizePreviewBuffer(staticPng, {
+    owner: "example",
+    repository: "static-plugin",
+    slug: "example/static-plugin",
+  });
+  assert.equal(staticOptimized.metadata.previewAnimated, undefined);
+
+  const [buildCatalogJs, appJs, styleCss] = await Promise.all([
+    readFile(new URL("../scripts/build-catalog.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/app.js", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/css/style.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(buildCatalogJs, /const priority = \["preview\.gif", "preview\.png", "preview\.webp"/);
+  assert.match(appJs, /function setupAnimatedPreviews\(root\)/);
+  assert.match(appJs, /if \(plugin\.previewAnimated && plugin\.previewImage && plugin\.previewThumbnail\) return "";/);
+  assert.match(styleCss, /\.preview-gif-badge\s*\{/);
+  assert.match(styleCss, /\.plugin-preview\.has-animated-preview\.is-playing \.preview-gif-badge \{ opacity: 0; \}/);
+});
+
+test("submission checker requires a root preview image for new listings and accepts preview.gif", async () => {
+  const { checkRepositoryReadiness } = await import(
+    new URL("../site/assets/js/compat-check.js", import.meta.url),
+  );
+  const manifest = {
+    schemaVersion: 1,
+    id: "example.preview-check",
+    name: "Preview Check",
+    version: "1.0.0",
+    author: "Example",
+    description: "Tests preview requirement.",
+    license: "MIT",
+    kinds: ["bar-widget"],
+    entryPoints: { barWidget: "Widget.qml" },
+  };
+  const baseEntries = ["manifest.json", "README.md", "LICENSE", "Widget.qml"].map((path) => ({
+    path,
+    type: "blob",
+    mode: "100644",
+  }));
+  const qmlFiles = [{ path: "Widget.qml", content: "import qs.Commons as Commons\nBarWidget { readonly property bool v: root.vertical; Rectangle { color: Commons.Color.background } }\n" }];
+
+  const unlistedMissing = checkRepositoryReadiness({
+    treeEntries: baseEntries,
+    manifest,
+    qmlFiles,
+    catalogIds: new Set(),
+  });
+  assert.equal(
+    unlistedMissing.checks.find((check) => check.id === "repo-preview-missing")?.severity,
+    "error",
+  );
+
+  const listedMissing = checkRepositoryReadiness({
+    treeEntries: baseEntries,
+    manifest,
+    qmlFiles,
+    catalogIds: new Set(["example.preview-check"]),
+  });
+  assert.equal(
+    listedMissing.checks.find((check) => check.id === "repo-preview-missing")?.severity,
+    "warning",
+  );
+
+  const withGif = checkRepositoryReadiness({
+    treeEntries: [...baseEntries, { path: "preview.gif", type: "blob", mode: "100644" }],
+    manifest,
+    qmlFiles,
+    catalogIds: new Set(),
+  });
+  assert.equal(
+    withGif.checks.some((check) => check.id === "repo-preview-missing"),
+    false,
+  );
+  assert.equal(withGif.errors.length, 0);
 });
 
 test("generated source plugins retain manifest paths and local preview assets", async () => {

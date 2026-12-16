@@ -64,9 +64,13 @@ const feedback = Object.freeze({
     reason: "A license file is required in the repository root.",
     action: "Add the root license file and edit the issue to retry.",
   },
+  "preview-missing": {
+    reason: "A root preview image is required for new plugin submissions.",
+    action: "Add a root `preview.png`, `preview.webp`, `preview.jpg`, `preview.jpeg`, `preview.avif`, or `preview.gif` image and edit the issue to retry.",
+  },
   "preview-invalid": {
-    reason: "The optional preview image is invalid or exceeds the supported limits.",
-    action: "Replace or remove the root preview and edit the issue to retry.",
+    reason: "The root preview image is invalid or exceeds the supported limits.",
+    action: "Replace the root preview with a valid PNG, WebP, JPEG, AVIF, or GIF image and edit the issue to retry.",
   },
   "unsupported-repository-layout": {
     reason: "New submissions require one plugin with `manifest.json` in the repository root.",
@@ -236,6 +240,7 @@ export function publicSubmissionFailure(error, { phase = "validation" } = {}) {
     "reserved-plugin-id",
     "readme-missing",
     "license-missing",
+    "preview-missing",
     "preview-invalid",
     "unsupported-repository-layout",
     "plugin-id-listed",
