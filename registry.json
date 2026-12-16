@@ -435522,6 +435522,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dookuss/omascope",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T11:47:58.909Z",
+      "listingValidatedCommit": "2f5315f2502c9397cdee26976569ff2921742079",
+      "listingValidatedAt": "2026-12-16T11:47:58.909Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dookuss/omascope",
+        "pluginIds": [
+          "io.github.dookuss.omascope"
+        ],
+        "commit": "2f5315f2502c9397cdee26976569ff2921742079",
+        "checkedAt": "2026-12-16T11:47:58.729Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dookuss/omascope",
+        "pluginIds": [
+          "io.github.dookuss.omascope"
+        ],
+        "commit": "2f5315f2502c9397cdee26976569ff2921742079",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T11:47:58.729Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T11:44:35.986Z",
+        "requestEventId": 39572184791,
+        "requestedAt": "2026-12-16T11:45:16Z",
+        "reviewedAt": "2026-12-16T11:47:58.729Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dookuss.omascope": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
