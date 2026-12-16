@@ -35,11 +35,12 @@ Use the single [plugin verification form](https://github.com/omacom/omarchy-plug
 
 ## QA & Lifecycle Policy
 
-Community plugins are reviewed on objective health rather than popularity — **GitHub stars are never a delisting criterion**, and working plugins stay listed indefinitely. Built-in plugins and shell suites are excluded from automated plugin delisting rules. Renamed repositories with active GitHub redirects can be migrated instead of delisted.
+Community plugins are reviewed on objective health rather than popularity — **GitHub stars are never a delisting criterion**, and working plugins stay listed indefinitely. Built-in plugins and shell suites are excluded from automated plugin delisting rules.
 
 1. **Stage 1 (immediate):** Deleted/private (`404`) repositories, archived (read-only) community repositories, or `SECURITY.md` violations are delisted immediately.
 2. **Stage 2 (grace period):** Plugins failing catalog validation (`Compatibility failed`) with no upstream commits for **≥ 30 days**, or never-verified broken plugins with no upstream commits for **≥ 90 days**, are delisted.
 3. **Stage 3 (incompatible & unmaintained):** Plugins with confirmed Omarchy 4.5 / 4.6+ compatibility errors (`needs-fixes`) and no upstream commits for **≥ 90 days** are delisted (listings with open verification requests are skipped).
+4. **Stage 4 (repair instead of delist):** Renamed or transferred repositories that keep an active GitHub redirect, unchanged immutable GitHub identity (`nodeId` / `databaseId`), and a valid matching manifest are migrated to their canonical repository URL via `scripts/migrate-repositories.mjs` instead of being delisted.
 
 Delisted plugin IDs are permanently retired. Authors who later update a delisted plugin for current Omarchy releases can submit it fresh under a new plugin ID.
 
