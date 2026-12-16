@@ -345533,7 +345533,11 @@
             "quickshell",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "YubiKey Lock Screen requires a separately configured FIDO2 PAM service (omarchy-lock-fido2) and security-key enrollment before enabling key-based unlock. Follow the upstream README or the Omarchy YubiKey guided setup instructions."
+          }
         }
       }
     },
@@ -345567,7 +345571,11 @@
             "quickshell",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "YubiKey Polkit Agent requires a separately configured Polkit PAM rule (/etc/pam.d/polkit-1) and security-key enrollment before enabling key-based authorization. Follow the upstream README or the Omarchy YubiKey guided setup instructions."
+          }
         }
       }
     },
