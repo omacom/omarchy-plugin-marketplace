@@ -17,7 +17,7 @@
     <meta name="twitter:image" content="https://plugins.omarchy.org/assets/img/omarchy-plugin-marketplace-card.png?v=20261201-05">
     <meta name="twitter:image:alt" content="discover omarchy plugins">
     <title>Build &amp; Publish a Plugin | Omarchy Plugins</title>
-    <link rel="icon" href="favicon.svg?v=20261201-02" type="image/svg+xml"><link rel="stylesheet" href="assets/css/style.css?v=20261216-04">
+    <link rel="icon" href="favicon.svg?v=20261201-02" type="image/svg+xml"><link rel="stylesheet" href="assets/css/style.css?v=20261216-05">
     <script>(function(){var t=null;try{t=localStorage.getItem("omarchy-theme")}catch(e){}document.documentElement.dataset.theme=/^[a-z0-9-]{1,32}$/.test(t||"")?t:"hackerman";})();</script>
   </head>
   <body>
@@ -82,7 +82,7 @@ Before finishing, run and fix all errors from:
             <p class="official-reference">Canonical upstream references: <a href="https://omarchy.org/manual/shell-plugins/" target="_blank" rel="noreferrer">Official Omarchy Shell Plugins Manual ↗</a> · <a href="https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md" target="_blank" rel="noreferrer">omarchy-shell.md specification ↗</a> · <a href="https://github.com/omacom/omarchy/tree/quattro/shell/plugins" target="_blank" rel="noreferrer">Built-in examples ↗</a>. Want a full hands-on walkthrough? Read the <a href="develop.html">step-by-step QML tutorial →</a>.</p>
           </section>
 
-          <section class="docs-section" id="publish"><span class="step-number">04</span><h2>Publish, Verify &amp; Update</h2><p>Keep one plugin per public GitHub repository with <code class="inline-code" translate="no">manifest.json</code>, <code class="inline-code" translate="no">README.md</code>, and <code class="inline-code" translate="no">LICENSE</code> in the repository root, plus an optional root preview (<code class="inline-code" translate="no">preview.png</code>, <code class="inline-code" translate="no">.jpg</code>, <code class="inline-code" translate="no">.webp</code>, or <code class="inline-code" translate="no">.avif</code>, up to 50 MB / 40 MP, optimized automatically).</p>
+          <section class="docs-section" id="publish"><span class="step-number">04</span><h2>Publish, Verify &amp; Update</h2><p>Keep one plugin per public GitHub repository with <code class="inline-code" translate="no">manifest.json</code>, <code class="inline-code" translate="no">README.md</code>, and <code class="inline-code" translate="no">LICENSE</code> in the repository root, plus a required root preview (<code class="inline-code" translate="no">preview.png</code>, <code class="inline-code" translate="no">.jpg</code>, <code class="inline-code" translate="no">.webp</code>, <code class="inline-code" translate="no">.avif</code>, or <code class="inline-code" translate="no">.gif</code>, up to 50 MB / 40 MP, optimized automatically).</p>
             <div class="code-block"><div class="code-head"><span>JSON &nbsp; manifest.json</span><button class="copy-button" type="button" aria-label="Copy minimal manifest.json" data-copy='{"schemaVersion":1,"id":"io.github.yourname.plugin","name":"Plugin name","version":"1.0.0","author":"Your name","license":"MIT","description":"What the plugin does.","kinds":["bar-widget"],"entryPoints":{"barWidget":"BarWidget.qml"},"barWidget":{"displayName":"Plugin name","category":"Utilities","allowMultiple":false,"defaultSection":"centerEnd"}}'><span>Copy</span></button></div><pre><code>{
   <span class="syntax-key">"schemaVersion"</span>: <span class="syntax-number">1</span>,
   <span class="syntax-key">"id"</span>: <span class="syntax-string">"io.github.yourname.plugin"</span>,
@@ -124,6 +124,6 @@ Before finishing, run and fix all errors from:
     </div>
     <nav class="mobile-bottom" aria-label="Mobile navigation"><a href="index.html">Browse</a><a class="active" href="#overview" data-section-ids="overview agent-prompt">Prompt</a><a href="#check-plugin" data-section-ids="check-plugin develop">Check</a><a href="#publish" data-section-ids="publish contribute">Publish</a></nav>
     <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
-    <script type="module" src="assets/js/publish.js?v=20261216-04"></script>
+    <script type="module" src="assets/js/publish.js?v=20261216-05"></script>
   </body>
 </html>

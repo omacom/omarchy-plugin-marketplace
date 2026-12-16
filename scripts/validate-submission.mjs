@@ -118,7 +118,7 @@ export function buildSubmissionValidationReport(repoUrl, result) {
 ✅ Found ${result.manifests.length} valid, uniquely identified plugin manifest${result.manifests.length === 1 ? "" : "s"}
 ✅ Root README and license files detected
 ✅ Quattro compatibility passed at commit \`${safeInline((fullCommit || rawCommit).slice(0, 7))}\`
-${result.preview ? "✅ Optional root preview detected" : "ℹ️ No supported root preview detected — the marketplace will use its fallback preview"}${compatNoticeLine}
+${result.preview ? "✅ Root preview detected" : "ℹ️ No supported root preview detected"}${compatNoticeLine}
 
 ${manifestList}
 
