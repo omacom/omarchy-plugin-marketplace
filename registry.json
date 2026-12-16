@@ -383798,8 +383798,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-23",
       "listedAt": "2026-11-23T22:16:55.740Z",
-      "listingValidatedCommit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
-      "listingValidatedAt": "2026-11-23T22:16:55.740Z",
+      "listingValidatedCommit": "b461ee8f46fdd9c3c8b387911b598f606f354ce8",
+      "listingValidatedAt": "2026-12-16T19:18:37.408Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -383808,8 +383808,8 @@
         "pluginIds": [
           "io.github.brokemac79.omarock"
         ],
-        "commit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
-        "checkedAt": "2026-11-23T22:16:55.590Z",
+        "commit": "b461ee8f46fdd9c3c8b387911b598f606f354ce8",
+        "checkedAt": "2026-12-16T19:18:37.408Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -383817,28 +383817,6 @@
           "package-manager",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "brokemac79/omarock",
-        "pluginIds": [
-          "io.github.brokemac79.omarock"
-        ],
-        "commit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-23T22:16:55.590Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-23T20:52:46.869Z",
-        "requestEventId": 37064475894,
-        "requestedAt": "2026-11-23T22:15:54Z",
-        "reviewedAt": "2026-11-23T22:16:55.590Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.brokemac79.omarock": {
@@ -383853,7 +383831,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "brokemac79/omarock",
+        "pluginIds": [
+          "io.github.brokemac79.omarock"
+        ],
+        "commit": "b461ee8f46fdd9c3c8b387911b598f606f354ce8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T19:18:37.408Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T19:14:13.186Z",
+        "requestEventId": 39624555994,
+        "requestedAt": "2026-12-16T19:17:08Z",
+        "reviewedAt": "2026-12-16T19:18:37.408Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
+          "validatedAt": "2026-11-23T22:16:55.740Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T19:18:37.408Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "brokemac79/omarock",
+            "pluginIds": [
+              "io.github.brokemac79.omarock"
+            ],
+            "commit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
+            "checkedAt": "2026-11-23T22:16:55.590Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "brokemac79/omarock",
+            "pluginIds": [
+              "io.github.brokemac79.omarock"
+            ],
+            "commit": "f24923efa6770fbeabd25d60dca215a9e16b7e19",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-23T22:16:55.590Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-23T20:52:46.869Z",
+            "requestEventId": 37064475894,
+            "requestedAt": "2026-11-23T22:15:54Z",
+            "reviewedAt": "2026-11-23T22:16:55.590Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/alrubearb-sys/peakcast-omarchy",
