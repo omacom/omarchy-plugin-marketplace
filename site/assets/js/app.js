@@ -47,14 +47,14 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261216-05";
+} from "./shared.js?v=20261216-06";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261216-05";
+} from "./engagement.js?v=20261216-06";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -83,18 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261216-05";
+} from "./search.js?v=20261216-06";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261216-05";
+} from "./taxonomy.js?v=20261216-06";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261216-05";
+} from "./intent-search.js?v=20261216-06";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -1288,7 +1288,7 @@ function setupAnimatedPreviews(root) {
       preview.classList.remove("is-playing");
     };
     card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") play();
+      if (event.pointerType !== "touch") play();
     });
     card.addEventListener("pointerleave", pause);
     card.addEventListener("focusin", play);

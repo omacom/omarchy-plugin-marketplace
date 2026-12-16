@@ -970,6 +970,22 @@ svg {
 .detail-preview img { display: block; width: 100%; height: auto; }
 .detail-preview:hover, .detail-preview:focus-visible { border-color: var(--accent); }
 .detail-preview:focus-visible { outline-offset: 3px; }
+.detail-preview-wrap { margin: 24px 0; }
+.detail-preview-wrap .detail-preview { margin: 0; }
+.detail-preview-switcher {
+  display: flex; border: 1px solid var(--line); border-top: 0; background: var(--code-bg);
+}
+.detail-preview-tab {
+  flex: 1; padding: 8px 12px; border: 0; border-right: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-family: var(--mono); font-size: 12px;
+  font-weight: 600; cursor: pointer; transition: color 140ms ease, background 140ms ease;
+}
+.detail-preview-tab:last-child { border-right: 0; }
+.detail-preview-tab:hover, .detail-preview-tab:focus-visible { color: var(--text); background: var(--panel); }
+.detail-preview-tab.is-active {
+  color: var(--accent); background: var(--panel);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
 
 /* Preview lightbox */
 .preview-lightbox {

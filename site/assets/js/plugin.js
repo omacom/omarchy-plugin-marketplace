@@ -25,7 +25,7 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261216-05";
+} from "./shared.js?v=20261216-06";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
@@ -33,8 +33,8 @@ import {
   recordPluginCopy,
   recordPluginHeart,
   recordPluginView,
-} from "./engagement.js?v=20261216-05";
-import { repositoryPublisher } from "./search.js?v=20261216-05";
+} from "./engagement.js?v=20261216-06";
+import { repositoryPublisher } from "./search.js?v=20261216-06";
 
 function safeGitHubWebUrl(value) {
   try {
@@ -131,6 +131,37 @@ function setupDetailMetaLineStarts(root) {
   update();
   root.ownerDocument.fonts?.ready.then(update);
   root.ownerDocument.defaultView?.addEventListener("resize", update);
+}
+
+export function setupPreviewSwitcher(root) {
+  const switcher = root.querySelector("[data-preview-switcher]");
+  const trigger = root.querySelector("[data-preview-open]");
+  const previewImage = trigger?.querySelector("img");
+  if (!switcher || !trigger || !previewImage) return;
+  const buttons = [...switcher.querySelectorAll("[data-preview-choice]")];
+  if (!buttons.length) return;
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextSrc = safePreviewSrc(button.dataset.previewSrc);
+      if (!nextSrc) return;
+      const nextWidth = Number(button.dataset.previewWidth) || 1600;
+      const nextHeight = Number(button.dataset.previewHeight) || 900;
+      const nextAlt = button.dataset.previewAlt || previewImage.alt;
+      const nextAriaLabel = button.dataset.previewAriaLabel || trigger.getAttribute("aria-label") || "";
+      trigger.dataset.fullSrc = nextSrc;
+      previewImage.setAttribute("src", nextSrc);
+      previewImage.setAttribute("width", String(nextWidth));
+      previewImage.setAttribute("height", String(nextHeight));
+      previewImage.setAttribute("alt", nextAlt);
+      if (nextAriaLabel) trigger.setAttribute("aria-label", nextAriaLabel);
+      buttons.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
 }
 
 export function setupPreviewLightbox(root, dialog) {
@@ -517,9 +548,21 @@ export function detailTemplate(plugin, engagement, {
     const params = new URLSearchParams({ tag });
     return `<a class="tag tag-link" href="index.html?${escapeHtml(params.toString())}#catalog" aria-label="${escapeHtml(`Browse plugins tagged ${label}`)}">${escapeHtml(label)}</a>`;
   }).join("");
-  const preview = plugin.previewImage
-    ? `<button class="detail-preview" type="button" data-preview-open data-full-src="${escapeHtml(plugin.previewImage)}" aria-label="${escapeHtml(`Open ${plugin.name} preview`)}"><img src="${escapeHtml(plugin.previewImage)}" alt="${escapeHtml(plugin.name)} desktop preview" width="${Number(plugin.previewWidth) || 1600}" height="${Number(plugin.previewHeight) || 900}"></button>`
+  const primaryPreviewSrc = safePreviewSrc(plugin.previewImage);
+  const secondaryPreviewSrc = safePreviewSrc(plugin.previewSecondaryImage);
+  const primaryWidth = Number(plugin.previewWidth) || 1600;
+  const primaryHeight = Number(plugin.previewHeight) || 900;
+  const secondaryWidth = Number(plugin.previewSecondaryWidth) || 1600;
+  const secondaryHeight = Number(plugin.previewSecondaryHeight) || 900;
+  const primaryButton = primaryPreviewSrc
+    ? `<button class="detail-preview" type="button" data-preview-open data-full-src="${escapeHtml(primaryPreviewSrc)}" aria-label="${escapeHtml(`Open ${plugin.name} preview`)}"><img src="${escapeHtml(primaryPreviewSrc)}" alt="${escapeHtml(plugin.name)} desktop preview" width="${primaryWidth}" height="${primaryHeight}"></button>`
     : "";
+  const preview = primaryButton && secondaryPreviewSrc
+    ? `<div class="detail-preview-wrap">${primaryButton}<div class="detail-preview-switcher" data-preview-switcher role="group" aria-label="Preview media">
+      <button class="detail-preview-tab is-active" type="button" data-preview-choice="primary" aria-pressed="true" data-preview-src="${escapeHtml(primaryPreviewSrc)}" data-preview-width="${primaryWidth}" data-preview-height="${primaryHeight}" data-preview-alt="${escapeHtml(`${plugin.name} animated preview`)}" data-preview-aria-label="${escapeHtml(`Open ${plugin.name} animated preview`)}">Animation (GIF)</button>
+      <button class="detail-preview-tab" type="button" data-preview-choice="secondary" aria-pressed="false" data-preview-src="${escapeHtml(secondaryPreviewSrc)}" data-preview-width="${secondaryWidth}" data-preview-height="${secondaryHeight}" data-preview-alt="${escapeHtml(`${plugin.name} static screenshot`)}" data-preview-aria-label="${escapeHtml(`Open ${plugin.name} static screenshot`)}">Screenshot</button>
+    </div></div>`
+    : primaryButton;
   const installAvailable = marketplaceInstallAvailable(plugin);
   const pluginStatus = displayedStatus(plugin);
   const command = plugin.builtIn
@@ -833,6 +876,7 @@ async function init() {
     });
     setupControlTooltips(content);
     setupDetailMetaLineStarts(content);
+    setupPreviewSwitcher(content);
     setupPreviewLightbox(content, document.querySelector("#preview-lightbox"));
     setupSimilarTabs(content);
     document.querySelector("#aside-verification-link").hidden = !content.querySelector("#verification");

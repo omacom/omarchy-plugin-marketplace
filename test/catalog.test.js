@@ -130,6 +130,7 @@ test("generated previews contain no missing or orphaned files", async () => {
   const referenced = [...new Set(catalog.plugins.flatMap((plugin) => [
     plugin.previewImage,
     plugin.previewThumbnail,
+    plugin.previewSecondaryImage,
   ]).filter(Boolean).map((value) => value.split("/").at(-1)))].sort();
   assert.deepEqual(files, referenced);
 });

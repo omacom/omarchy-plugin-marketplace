@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detailTemplate, selectAuthorPlugins, selectSimilarPlugins, setupPreviewLightbox, setupSimilarTabs } from "../site/assets/js/plugin.js";
+import { detailTemplate, selectAuthorPlugins, selectSimilarPlugins, setupPreviewLightbox, setupPreviewSwitcher, setupSimilarTabs } from "../site/assets/js/plugin.js";
 
 const verifiedCommit = "1".repeat(40);
 const upstreamCommit = "2".repeat(40);
@@ -82,6 +82,91 @@ test("plugin preview uses an escaped native button", () => {
   assert.match(html, /aria-label="Open &quot;&gt;&lt;span data-injected&gt;Unsafe&lt;\/span&gt; preview"/);
   assert.match(html, /alt="&quot;&gt;&lt;span data-injected&gt;Unsafe&lt;\/span&gt; desktop preview"/);
   assert.doesNotMatch(html, /<figure class="detail-preview"|<span data-injected>/);
+  assert.doesNotMatch(html, /data-preview-switcher/);
+});
+
+test("plugin detail renders an Animation/Screenshot switcher when a secondary static preview exists", () => {
+  const html = render({
+    previewImage: "assets/img/plugins/example-detail.webp",
+    previewWidth: 960,
+    previewHeight: 540,
+    previewAnimated: true,
+    previewSecondaryImage: "assets/img/plugins/example-still.webp",
+    previewSecondaryWidth: 1600,
+    previewSecondaryHeight: 900,
+  });
+  assert.match(html, /class="detail-preview-wrap"/);
+  assert.match(html, /data-preview-switcher/);
+  assert.match(html, /data-preview-choice="primary"[^>]*aria-pressed="true"[^>]*>Animation \(GIF\)<\/button>/);
+  assert.match(html, /data-preview-choice="secondary"[^>]*aria-pressed="false"[^>]*>Screenshot<\/button>/);
+
+  // Unsafe secondary URL is ignored
+  const unsafeHtml = render({
+    previewImage: "assets/img/plugins/example-detail.webp",
+    previewSecondaryImage: "javascript:alert(1)",
+  });
+  assert.doesNotMatch(unsafeHtml, /data-preview-switcher/);
+
+  // Clicking secondary tab updates the preview button & img attributes
+  const attrs = new Map([["src", "assets/img/plugins/example-detail.webp"], ["width", "960"], ["height", "540"], ["alt", "Community Plugin desktop preview"]]);
+  const previewImage = {
+    alt: "Community Plugin desktop preview",
+    setAttribute: (k, v) => attrs.set(k, v),
+    getAttribute: (k) => attrs.get(k),
+  };
+  const triggerAttrs = new Map([["aria-label", "Open Community Plugin preview"]]);
+  const trigger = {
+    dataset: { fullSrc: "assets/img/plugins/example-detail.webp" },
+    querySelector: (sel) => sel === "img" ? previewImage : null,
+    setAttribute: (k, v) => triggerAttrs.set(k, v),
+    getAttribute: (k) => triggerAttrs.get(k),
+  };
+  const makeBtn = (dataset, active) => {
+    const classes = new Set(active ? ["is-active"] : []);
+    const btnAttrs = new Map([["aria-pressed", String(active)]]);
+    let clickHandler = null;
+    return {
+      dataset,
+      classList: {
+        toggle: (name, flag) => { if (flag) classes.add(name); else classes.delete(name); },
+        contains: (name) => classes.has(name),
+      },
+      setAttribute: (k, v) => btnAttrs.set(k, v),
+      getAttribute: (k) => btnAttrs.get(k),
+      addEventListener: (type, fn) => { if (type === "click") clickHandler = fn; },
+      click: () => clickHandler?.(),
+    };
+  };
+  const primaryBtn = makeBtn({
+    previewSrc: "assets/img/plugins/example-detail.webp",
+    previewWidth: "960",
+    previewHeight: "540",
+    previewAlt: "Community Plugin animated preview",
+    previewAriaLabel: "Open Community Plugin animated preview",
+  }, true);
+  const secondaryBtn = makeBtn({
+    previewSrc: "assets/img/plugins/example-still.webp",
+    previewWidth: "1600",
+    previewHeight: "900",
+    previewAlt: "Community Plugin static screenshot",
+    previewAriaLabel: "Open Community Plugin static screenshot",
+  }, false);
+  const switcher = {
+    querySelectorAll: (sel) => sel === "[data-preview-choice]" ? [primaryBtn, secondaryBtn] : [],
+  };
+  const root = {
+    querySelector: (sel) => sel === "[data-preview-switcher]" ? switcher : sel === "[data-preview-open]" ? trigger : null,
+  };
+  setupPreviewSwitcher(root);
+  secondaryBtn.click();
+  assert.equal(trigger.dataset.fullSrc, "assets/img/plugins/example-still.webp");
+  assert.equal(attrs.get("src"), "assets/img/plugins/example-still.webp");
+  assert.equal(attrs.get("width"), "1600");
+  assert.equal(attrs.get("height"), "900");
+  assert.equal(secondaryBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(primaryBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(secondaryBtn.classList.contains("is-active"), true);
+  assert.equal(primaryBtn.classList.contains("is-active"), false);
 });
 
 test("preview lightbox keeps untrusted alt text inert and restores focus", () => {
