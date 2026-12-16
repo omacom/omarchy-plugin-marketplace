@@ -404067,8 +404067,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-03",
       "listedAt": "2026-12-03T11:09:51.988Z",
-      "listingValidatedCommit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
-      "listingValidatedAt": "2026-12-03T11:09:51.988Z",
+      "listingValidatedCommit": "2b965edd2d005e3acf25f35c22ee8527d7cdf7e0",
+      "listingValidatedAt": "2026-12-16T18:19:36.262Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -404077,8 +404077,8 @@
         "pluginIds": [
           "maximilian-maag.nextcloud"
         ],
-        "commit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
-        "checkedAt": "2026-12-03T11:09:51.817Z",
+        "commit": "2b965edd2d005e3acf25f35c22ee8527d7cdf7e0",
+        "checkedAt": "2026-12-16T18:19:36.262Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -404087,29 +404087,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "maximilian-maag/omarchy-nextcloud",
-        "pluginIds": [
-          "maximilian-maag.nextcloud"
-        ],
-        "commit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-03T11:09:51.817Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-29T15:01:53.572Z",
-        "requestEventId": 38076958646,
-        "requestedAt": "2026-12-03T10:59:05Z",
-        "reviewedAt": "2026-12-03T11:09:51.817Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "maximilian-maag.nextcloud": {
@@ -404124,7 +404101,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maximilian-maag/omarchy-nextcloud",
+        "pluginIds": [
+          "maximilian-maag.nextcloud"
+        ],
+        "commit": "2b965edd2d005e3acf25f35c22ee8527d7cdf7e0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T18:19:36.262Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T18:13:09.877Z",
+        "requestEventId": 39617846458,
+        "requestedAt": "2026-12-16T18:16:39Z",
+        "reviewedAt": "2026-12-16T18:19:36.262Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+          "validatedAt": "2026-12-03T11:09:51.988Z",
+          "branch": "master",
+          "supersededAt": "2026-12-16T18:19:36.262Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "maximilian-maag/omarchy-nextcloud",
+            "pluginIds": [
+              "maximilian-maag.nextcloud"
+            ],
+            "commit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+            "checkedAt": "2026-12-03T11:09:51.817Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "maximilian-maag/omarchy-nextcloud",
+            "pluginIds": [
+              "maximilian-maag.nextcloud"
+            ],
+            "commit": "1a05283b6b36c5baafdb670390e1a719d4c20297",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-03T11:09:51.817Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-29T15:01:53.572Z",
+            "requestEventId": 38076958646,
+            "requestedAt": "2026-12-03T10:59:05Z",
+            "reviewedAt": "2026-12-03T11:09:51.817Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/0PeterAdel/omarchy-screenflow",
