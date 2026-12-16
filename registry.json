@@ -776,6 +776,7 @@
     "io.github.fabiopauli.omaharness",
     "io.github.fabiopauli.windowcontrols",
     "io.github.falser101.window-preview",
+    "io.github.fatihaydost.houra",
     "io.github.fcsonline.omaguard",
     "io.github.feilian",
     "io.github.felixdacraft.omasony",
@@ -913,6 +914,9 @@
     "io.github.knivfjell.super-button",
     "io.github.kristijan-k.salesforce-orgs",
     "io.github.kristijanw.password-generator",
+    "io.github.krongggggg.caffeine",
+    "io.github.krongggggg.phone",
+    "io.github.krongggggg.seoul-weather",
     "io.github.ks7-10.pulse",
     "io.github.kszx11.adventure",
     "io.github.kszx11.apphider",
@@ -1062,6 +1066,7 @@
     "io.github.pkeenan87.unifi-network",
     "io.github.polidog.social-poster",
     "io.github.polidog.windowmap",
+    "io.github.pooriaarab.content-rabbit",
     "io.github.popidge.omasoccer",
     "io.github.prathamesh913.gamedock",
     "io.github.promaaa.omamoney",
@@ -1448,6 +1453,7 @@
     "local.opencode-go-usage",
     "local.prayer-times",
     "local.warp",
+    "lorismaz.helio-strap",
     "losokos.window-gallery",
     "loxone",
     "lu15ggtz.netscan",
@@ -1769,6 +1775,7 @@
     "robinvanderknaap.statuscake",
     "robzolkos.agent-usage",
     "rocco1324.volume-master",
+    "roddy.omautocliker",
     "rogergdot.forcequit",
     "rogergdot.panes",
     "ronald.input-sources",
@@ -1856,6 +1863,7 @@
     "slcode777.tomato-timer",
     "slowburnaz.omaslang",
     "slw.keyarchy",
+    "smyrnode.macos-keyboard-toggle",
     "so.agent-notch",
     "sofos.clock",
     "sofos.workspaces",
@@ -11260,33 +11268,6 @@
       ]
     },
     {
-      "repo": "https://github.com/krongggggg/omarchy-caffeine",
-      "type": "plugin-source",
-      "addedAt": "2026-08-15",
-      "listedAt": "2026-08-15T10:53:14.691Z",
-      "listingValidatedCommit": "4c328da89d32578c27e86137b8ee7affc01073d0",
-      "listingValidatedAt": "2026-08-15T10:53:14.691Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "4c328da89d32578c27e86137b8ee7affc01073d0",
-        "checkedAt": "2026-08-15T05:01:51.314Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.krongggggg.caffeine": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "power-management"
-          ]
-        }
-      }
-    },
-    {
       "repo": "https://github.com/derluke/omarchy-dual-monitor-workspaces",
       "type": "plugin-source",
       "addedAt": "2026-08-15",
@@ -11410,36 +11391,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/krongggggg/omarchy-phone",
-      "type": "plugin-source",
-      "addedAt": "2026-08-15",
-      "listedAt": "2026-08-15T11:21:27.080Z",
-      "listingValidatedCommit": "cebfd8f46c7125a97cbb21b51d21afcc4b713973",
-      "listingValidatedAt": "2026-08-15T11:21:27.080Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "cebfd8f46c7125a97cbb21b51d21afcc4b713973",
-        "checkedAt": "2026-08-15T05:01:57.554Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "io.github.krongggggg.phone": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "quickshell"
-          ]
-        }
-      }
     },
     {
       "repo": "https://github.com/gigasolo/omafizzy",
@@ -12220,34 +12171,6 @@
           "category": "Productivity",
           "tags": [
             "bar"
-          ]
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/krongggggg/omarchy-seoul-weather",
-      "type": "plugin-source",
-      "addedAt": "2026-08-15",
-      "listedAt": "2026-08-15T14:40:10.579Z",
-      "listingValidatedCommit": "6d83508c1a153f06d4ceec95096f1277fb61ce76",
-      "listingValidatedAt": "2026-08-15T14:40:10.579Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "6d83508c1a153f06d4ceec95096f1277fb61ce76",
-        "checkedAt": "2026-08-15T05:01:56.804Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.krongggggg.seoul-weather": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
           ]
         }
       }
@@ -81159,39 +81082,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/pooriaarab/content-rabbit-omarchy",
-      "type": "plugin-source",
-      "addedAt": "2026-08-31",
-      "listedAt": "2026-08-31T20:36:51.669Z",
-      "listingValidatedCommit": "248570707ee81f3af31e7fbb54cda8be6294b697",
-      "listingValidatedAt": "2026-08-31T20:36:51.669Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "pooriaarab/content-rabbit-omarchy",
-        "pluginIds": [
-          "io.github.pooriaarab.content-rabbit"
-        ],
-        "commit": "248570707ee81f3af31e7fbb54cda8be6294b697",
-        "checkedAt": "2026-08-31T20:36:51.616Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.pooriaarab.content-rabbit": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "launcher"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/jondkinney/omarchy-bazecor-lens",
@@ -252217,61 +252107,6 @@
       }
     },
     {
-      "repo": "https://github.com/smyrnode/macos-keyboard-toggle",
-      "type": "plugin-source",
-      "addedAt": "2026-10-05",
-      "listedAt": "2026-10-05T06:52:24.753Z",
-      "listingValidatedCommit": "da77a04b81a0e154a78245abf1e870998efad008",
-      "listingValidatedAt": "2026-10-05T06:52:24.753Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "smyrnode/macos-keyboard-toggle",
-        "pluginIds": [
-          "smyrnode.macos-keyboard-toggle"
-        ],
-        "commit": "da77a04b81a0e154a78245abf1e870998efad008",
-        "checkedAt": "2026-10-05T06:52:24.640Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "smyrnode/macos-keyboard-toggle",
-        "pluginIds": [
-          "smyrnode.macos-keyboard-toggle"
-        ],
-        "commit": "da77a04b81a0e154a78245abf1e870998efad008",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-05T06:52:24.640Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-05T06:28:38.028Z",
-        "requestEventId": 32483166695,
-        "requestedAt": "2026-10-05T06:43:10Z",
-        "reviewedAt": "2026-10-05T06:52:24.640Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "smyrnode.macos-keyboard-toggle": {
-          "category": "Desktop",
-          "tags": [
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/khabirovar/omarchy-vpn-toggle",
       "type": "plugin-source",
       "addedAt": "2026-10-05",
@@ -333972,40 +333807,6 @@
       }
     },
     {
-      "repo": "https://github.com/fatihaydost/omarchy-houra",
-      "type": "plugin-source",
-      "addedAt": "2026-10-31",
-      "listedAt": "2026-10-31T01:27:04.428Z",
-      "listingValidatedCommit": "feb69ec6f299fbd922b508fad0a452e13263ddeb",
-      "listingValidatedAt": "2026-10-31T01:27:04.428Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "fatihaydost/omarchy-houra",
-        "pluginIds": [
-          "io.github.fatihaydost.houra"
-        ],
-        "commit": "feb69ec6f299fbd922b508fad0a452e13263ddeb",
-        "checkedAt": "2026-10-31T01:27:04.261Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.fatihaydost.houra": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "quickshell",
-            "hyprland"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/EchoGrav/touchtype-qwertz",
       "type": "plugin-source",
       "addedAt": "2026-10-31",
@@ -351129,73 +350930,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/Roddygithub/omautocliker",
-      "type": "plugin-source",
-      "addedAt": "2026-11-08",
-      "listedAt": "2026-11-08T01:10:02.701Z",
-      "listingValidatedCommit": "91e9fb85ee3263715fd6efaf06226a4a2b2cd4d1",
-      "listingValidatedAt": "2026-11-08T01:10:02.701Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "roddygithub/omautocliker",
-        "pluginIds": [
-          "roddy.omautocliker"
-        ],
-        "commit": "91e9fb85ee3263715fd6efaf06226a4a2b2cd4d1",
-        "checkedAt": "2026-11-08T01:10:02.541Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "roddygithub/omautocliker",
-        "pluginIds": [
-          "roddy.omautocliker"
-        ],
-        "commit": "91e9fb85ee3263715fd6efaf06226a4a2b2cd4d1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-08T01:10:02.541Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-08T01:02:38.617Z",
-        "requestEventId": 35469170512,
-        "requestedAt": "2026-11-08T01:09:33Z",
-        "reviewedAt": "2026-11-08T01:10:02.542Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "roddy.omautocliker": {
-          "category": "Productivity",
-          "tags": [
-            "bar",
-            "hyprland",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
     },
     {
       "repo": "https://github.com/cylon58/omarchy-lighting",
@@ -377649,66 +377383,6 @@
           "category": "Widgets",
           "tags": [
             "vpn",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/lorismaz/omarchy-helio-strap",
-      "type": "plugin-source",
-      "addedAt": "2026-11-21",
-      "listedAt": "2026-11-21T13:06:40.889Z",
-      "listingValidatedCommit": "dd8417a31e71f2d95b97d4bcbe8d06d942b024f3",
-      "listingValidatedAt": "2026-11-21T13:06:40.889Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "lorismaz/omarchy-helio-strap",
-        "pluginIds": [
-          "lorismaz.helio-strap"
-        ],
-        "commit": "dd8417a31e71f2d95b97d4bcbe8d06d942b024f3",
-        "checkedAt": "2026-11-21T13:06:40.734Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lorismaz/omarchy-helio-strap",
-        "pluginIds": [
-          "lorismaz.helio-strap"
-        ],
-        "commit": "dd8417a31e71f2d95b97d4bcbe8d06d942b024f3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-21T13:06:40.734Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-21T12:45:00.577Z",
-        "requestEventId": 36860183025,
-        "requestedAt": "2026-11-21T13:06:02Z",
-        "reviewedAt": "2026-11-21T13:06:40.734Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "lorismaz.helio-strap": {
-          "category": "Hardware",
-          "tags": [
             "bar",
             "quickshell"
           ],
