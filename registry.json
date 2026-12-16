@@ -45,15 +45,24 @@
     "data-goblin.fileblade-memory",
     "data-goblin.fileblade-skills",
     "davidxap.ito-verse-shell",
+    "dorneles.omabot",
+    "dorneles.omameet",
+    "dorneles.omapod",
+    "dorneles.omasaver",
     "droidglass.mirror",
+    "emiifont.github-search",
+    "equalizer",
     "esegnorelli.omacapy",
     "esegnorelli.privacy-pulse",
+    "espi.lofi-radio",
     "ess.enteauth",
     "fans.omarchy.arcade",
     "felixzsh.rails",
     "foresight.ryzenadj",
     "fr.rvier.planova",
     "fsavoia.ai-usagebar",
+    "genesis",
+    "glafeara.wireguard",
     "grivera.agents",
     "grivera.airwaves",
     "grivera.jarvis",
@@ -63,7 +72,10 @@
     "grivera.solitaire",
     "grivera.spacex",
     "grivera.switchboard",
+    "h-dong.idle",
     "heast13.downtime",
+    "hegjon.coingecko",
+    "hegjon.passwordstore",
     "hide.learn",
     "iamteedoh.signal",
     "ignotas.mouse-sacrifice",
@@ -76,14 +88,22 @@
     "io.github.aayush9029.omatype",
     "io.github.aayush9029.super-space",
     "io.github.abhishek-1804.drift-detector",
+    "io.github.achevalier-dev.mullvad",
+    "io.github.achevalier-dev.yubikey",
     "io.github.akton1.hub",
     "io.github.alexdont.stereo-scope",
+    "io.github.alinuxfan.pixelbudspro",
     "io.github.amitcpatel.elgato-control",
     "io.github.amitcpatel.homearchy",
     "io.github.amitcpatel.omabar-drawer",
     "io.github.amitcpatel.xeneon-edge",
+    "io.github.ancelik.omarchy-temporal",
     "io.github.archlatam.flatpak",
     "io.github.asdecided.wayfinder",
+    "io.github.bmontythe3rd.display-manager",
+    "io.github.bodhiblues.idle-toggle",
+    "io.github.boyoyooo.proxmarchy",
+    "io.github.brm-src.omawhy",
     "io.github.callmeathul.brand-effects",
     "io.github.ch3w3y.wallpaper-gallery",
     "io.github.coryblische.paperclip",
@@ -2334,25 +2354,6 @@
             "security",
             "bar",
             "system"
-          ]
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/glafeara/omarchy-wireguard",
-      "type": "plugin-source",
-      "addedAt": "2026-07-30",
-      "listedAt": "2026-07-30T16:35:53.163Z",
-      "listingValidatedCommit": "e33ca549a188eef8e580e9740e2f428e9203134c",
-      "listingValidatedAt": "2026-07-30T16:35:53.163Z",
-      "listingValidatedBranch": "main",
-      "plugins": {
-        "glafeara.wireguard": {
-          "category": "System",
-          "tags": [
-            "system",
-            "bar",
-            "security"
           ]
         }
       }
@@ -6352,36 +6353,6 @@
       ]
     },
     {
-      "repo": "https://github.com/Bmontythe3rd/omarchy-display-manager",
-      "type": "plugin-source",
-      "addedAt": "2026-08-13",
-      "listedAt": "2026-08-13T09:55:19.822Z",
-      "listingValidatedCommit": "34dac4c3a3e47cdda2dacd1c6d83173dc8dcaf65",
-      "listingValidatedAt": "2026-08-13T09:55:19.822Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "2",
-        "commit": "34dac4c3a3e47cdda2dacd1c6d83173dc8dcaf65",
-        "checkedAt": "2026-08-13T09:23:48.872Z",
-        "outcome": "review-required",
-        "enforcementMode": "review-only",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "plugins": {
-        "io.github.bmontythe3rd.display-manager": {
-          "category": "Hardware",
-          "tags": [
-            "hyprland",
-            "quickshell",
-            "system"
-          ]
-        }
-      }
-    },
-    {
       "repo": "https://github.com/c4software/hyprland-alttab",
       "type": "plugin-source",
       "addedAt": "2026-08-13",
@@ -9289,36 +9260,6 @@
       ]
     },
     {
-      "repo": "https://github.com/EmiiFont/omarchy-github-search",
-      "type": "plugin-source",
-      "addedAt": "2026-08-14",
-      "listedAt": "2026-08-14T19:41:20.844Z",
-      "listingValidatedCommit": "d999d27c9d651a9256c6b4f2d0948a3e56447c75",
-      "listingValidatedAt": "2026-08-14T19:41:20.844Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "d999d27c9d651a9256c6b4f2d0948a3e56447c75",
-        "checkedAt": "2026-08-14T19:39:11.884Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "emiifont.github-search": {
-          "category": "Developer Tools",
-          "tags": [
-            "launcher",
-            "quickshell",
-            "hyprland"
-          ]
-        }
-      }
-    },
-    {
       "repo": "https://github.com/maduki-tech/omado",
       "type": "plugin-source",
       "addedAt": "2026-08-14",
@@ -12142,35 +12083,6 @@
       }
     },
     {
-      "repo": "https://github.com/ParvvOK/equalizer",
-      "type": "plugin-source",
-      "addedAt": "2026-08-15",
-      "listedAt": "2026-08-15T19:35:04.160Z",
-      "listingValidatedCommit": "480f830d43e79e48fffc20df2a184cc4a502df22",
-      "listingValidatedAt": "2026-08-15T19:35:04.160Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "480f830d43e79e48fffc20df2a184cc4a502df22",
-        "checkedAt": "2026-08-15T19:08:02.130Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "equalizer": {
-          "category": "Other",
-          "tags": [
-            "media"
-          ]
-        }
-      }
-    },
-    {
       "repo": "https://github.com/anagrius/omarchy-resume",
       "type": "plugin-source",
       "addedAt": "2026-08-15",
@@ -14245,39 +14157,6 @@
       ]
     },
     {
-      "repo": "https://github.com/brm-src/omawhy",
-      "type": "plugin-source",
-      "addedAt": "2026-08-16",
-      "listedAt": "2026-08-16T10:22:52.490Z",
-      "listingValidatedCommit": "c765cf92531fb6d1f436bd143b33d918bd44a5e8",
-      "listingValidatedAt": "2026-08-16T10:22:52.490Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "version": "3",
-        "commit": "c765cf92531fb6d1f436bd143b33d918bd44a5e8",
-        "checkedAt": "2026-08-16T10:17:33.924Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "plugins": {
-        "io.github.brm-src.omawhy": {
-          "category": "Widgets",
-          "tags": [
-            "quickshell",
-            "system"
-          ],
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/scottpruett/omarchy-sticky-keys",
       "type": "plugin-source",
       "addedAt": "2026-08-16",
@@ -15167,42 +15046,6 @@
             "bar",
             "quickshell",
             "finance"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/ancelik/omarchy-temporal",
-      "type": "plugin-source",
-      "addedAt": "2026-08-17",
-      "listedAt": "2026-08-17T02:14:21.666Z",
-      "listingValidatedCommit": "02686c027e4618b3262a0bcfb9ad48f2a0d53bc3",
-      "listingValidatedAt": "2026-08-17T02:14:21.666Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ancelik/omarchy-temporal",
-        "pluginIds": [
-          "io.github.ancelik.omarchy-temporal"
-        ],
-        "commit": "02686c027e4618b3262a0bcfb9ad48f2a0d53bc3",
-        "checkedAt": "2026-08-17T01:03:57.398Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "io.github.ancelik.omarchy-temporal": {
-          "category": "Developer Tools",
-          "tags": [
-            "bar",
-            "quickshell"
           ],
           "manifestPath": "manifest.json"
         }
@@ -17036,47 +16879,6 @@
       }
     },
     {
-      "repo": "https://github.com/jvlianodorneles/omasaver",
-      "type": "plugin-source",
-      "addedAt": "2026-08-17",
-      "listedAt": "2026-08-17T02:53:18.314Z",
-      "listingValidatedCommit": "24f7b2c017a0453496dce44a33479d894a4da743",
-      "listingValidatedAt": "2026-08-17T02:53:18.314Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jvlianodorneles/omasaver",
-        "pluginIds": [
-          "dorneles.omasaver"
-        ],
-        "commit": "24f7b2c017a0453496dce44a33479d894a4da743",
-        "checkedAt": "2026-08-16T13:45:46.000Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer",
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "dorneles.omasaver": {
-          "category": "Widgets",
-          "tags": [
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/ahasdemir/hypr-ai-grammar",
       "type": "plugin-source",
       "addedAt": "2026-08-17",
@@ -17264,46 +17066,6 @@
             "bar"
           ],
           "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/ronald2wing/Omarchy-Genesis",
-      "type": "plugin-source",
-      "addedAt": "2026-08-17",
-      "listedAt": "2026-08-17T02:59:13.363Z",
-      "listingValidatedCommit": "9d71370f2454778dba702c5a6285971caedd44d9",
-      "listingValidatedAt": "2026-08-17T02:59:13.363Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ronald2wing/omarchy-genesis",
-        "pluginIds": [
-          "genesis"
-        ],
-        "commit": "9d71370f2454778dba702c5a6285971caedd44d9",
-        "checkedAt": "2026-08-17T01:25:56.371Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "plugins": {
-        "genesis": {
-          "category": "Productivity",
-          "tags": [
-            "ai",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
         }
       }
     },
@@ -20013,45 +19775,6 @@
       }
     },
     {
-      "repo": "https://github.com/JovannyEspinal/omarchy-lofi-radio",
-      "type": "plugin-source",
-      "addedAt": "2026-08-18",
-      "listedAt": "2026-08-18T00:31:03.222Z",
-      "listingValidatedCommit": "19b5ca3f83e603c0669bbc7796208481ad622a09",
-      "listingValidatedAt": "2026-08-18T00:31:03.222Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jovannyespinal/omarchy-lofi-radio",
-        "pluginIds": [
-          "espi.lofi-radio"
-        ],
-        "commit": "19b5ca3f83e603c0669bbc7796208481ad622a09",
-        "checkedAt": "2026-08-17T17:39:12.749Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "espi.lofi-radio": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "media"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/rawritude/omarchy-simple-hotspot",
       "type": "plugin-source",
       "addedAt": "2026-08-18",
@@ -21092,89 +20815,6 @@
             "power-management",
             "system",
             "bar"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/achevalier-dev/omarchy-yubikey",
-      "type": "plugin-source",
-      "addedAt": "2026-08-18",
-      "listedAt": "2026-08-18T00:57:29.538Z",
-      "listingValidatedCommit": "a3e5f7aa5adbb43553379638241eb0a5aa032e8b",
-      "listingValidatedAt": "2026-08-18T00:57:29.538Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "achevalier-dev/omarchy-yubikey",
-        "pluginIds": [
-          "io.github.achevalier-dev.yubikey"
-        ],
-        "commit": "a3e5f7aa5adbb43553379638241eb0a5aa032e8b",
-        "checkedAt": "2026-08-17T12:49:22.644Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "io.github.achevalier-dev.yubikey": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "security",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/achevalier-dev/omarchy-mullvad",
-      "type": "plugin-source",
-      "addedAt": "2026-08-18",
-      "listedAt": "2026-08-18T01:05:52.552Z",
-      "listingValidatedCommit": "a73db763c68fb7b21d4587c9c89c807d372cd931",
-      "listingValidatedAt": "2026-08-18T01:05:52.552Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "achevalier-dev/omarchy-mullvad",
-        "pluginIds": [
-          "io.github.achevalier-dev.mullvad"
-        ],
-        "commit": "a73db763c68fb7b21d4587c9c89c807d372cd931",
-        "checkedAt": "2026-08-17T13:29:55.964Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "io.github.achevalier-dev.mullvad": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "security",
-            "quickshell"
           ],
           "manifestPath": "manifest.json",
           "installation": {
@@ -26100,41 +25740,6 @@
       }
     },
     {
-      "repo": "https://github.com/jvlianodorneles/omabot",
-      "type": "plugin-source",
-      "addedAt": "2026-08-18",
-      "listedAt": "2026-08-18T20:17:57.124Z",
-      "listingValidatedCommit": "51d8e989dd702cc33678219c6f4b5df8521eb3fd",
-      "listingValidatedAt": "2026-08-18T20:17:57.124Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jvlianodorneles/omabot",
-        "pluginIds": [
-          "dorneles.omabot"
-        ],
-        "commit": "51d8e989dd702cc33678219c6f4b5df8521eb3fd",
-        "checkedAt": "2026-08-18T18:39:45.641Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "dorneles.omabot": {
-          "category": "Productivity",
-          "tags": [
-            "ai"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/wbarakat/omarchy-session-restore",
       "type": "plugin-source",
       "addedAt": "2026-08-18",
@@ -28401,41 +28006,6 @@
       }
     },
     {
-      "repo": "https://github.com/hegjon/omarchy-coingecko",
-      "type": "plugin-source",
-      "addedAt": "2026-08-19",
-      "listedAt": "2026-08-19T00:37:18.098Z",
-      "listingValidatedCommit": "51aee7bf408a1d947a0f3d4613fb01762ddee5cf",
-      "listingValidatedAt": "2026-08-19T00:37:18.098Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "hegjon/omarchy-coingecko",
-        "pluginIds": [
-          "hegjon.coingecko"
-        ],
-        "commit": "51aee7bf408a1d947a0f3d4613fb01762ddee5cf",
-        "checkedAt": "2026-08-18T21:32:33.107Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "plugins": {
-        "hegjon.coingecko": {
-          "category": "Appearance",
-          "tags": [
-            "bar",
-            "finance"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/mehiel/mehiel.darky",
       "type": "plugin-source",
       "addedAt": "2026-08-19",
@@ -28492,44 +28062,6 @@
         "requestedAt": "2026-08-19T09:07:29Z",
         "reviewedAt": "2026-08-19T09:07:42.335Z",
         "reviewer": "HANCORE-linux"
-      }
-    },
-    {
-      "repo": "https://github.com/alinuxfan/omarchy-pixelbuds",
-      "type": "plugin-source",
-      "addedAt": "2026-08-19",
-      "listedAt": "2026-08-19T00:39:19.173Z",
-      "listingValidatedCommit": "6ae81711df283f68f01a4c58a06d1e343f42fdb1",
-      "listingValidatedAt": "2026-08-19T00:39:19.173Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "alinuxfan/omarchy-pixelbuds",
-        "pluginIds": [
-          "io.github.alinuxfan.pixelbudspro"
-        ],
-        "commit": "6ae81711df283f68f01a4c58a06d1e343f42fdb1",
-        "checkedAt": "2026-08-18T21:34:32.711Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "plugins": {
-        "io.github.alinuxfan.pixelbudspro": {
-          "category": "Hardware",
-          "tags": [
-            "bar"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
       }
     },
     {
@@ -29281,41 +28813,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/h-dong/omarchy-idle",
-      "type": "plugin-source",
-      "addedAt": "2026-08-19",
-      "listedAt": "2026-08-19T00:57:41.274Z",
-      "listingValidatedCommit": "7123449fdcc9e12d187b684382e49f85ad8d18db",
-      "listingValidatedAt": "2026-08-19T00:57:41.274Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "h-dong/omarchy-idle",
-        "pluginIds": [
-          "h-dong.idle"
-        ],
-        "commit": "7123449fdcc9e12d187b684382e49f85ad8d18db",
-        "checkedAt": "2026-08-19T00:31:17.661Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ]
-      },
-      "plugins": {
-        "h-dong.idle": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "power-management"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/niusnet/omarchy-wrike",
@@ -30804,43 +30301,6 @@
           "tags": [
             "hyprland",
             "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/boyoyooo/proxmarchy",
-      "type": "plugin-source",
-      "addedAt": "2026-08-19",
-      "listedAt": "2026-08-19T16:55:53.429Z",
-      "listingValidatedCommit": "5ba6e6171e98e03ccb743d02e9a6d3ccd5bd7578",
-      "listingValidatedAt": "2026-08-19T16:55:53.429Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "boyoyooo/proxmarchy",
-        "pluginIds": [
-          "io.github.boyoyooo.proxmarchy"
-        ],
-        "commit": "5ba6e6171e98e03ccb743d02e9a6d3ccd5bd7578",
-        "checkedAt": "2026-08-19T15:24:02.638Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "io.github.boyoyooo.proxmarchy": {
-          "category": "System",
-          "tags": [
-            "system",
-            "bar",
-            "power-management"
           ],
           "manifestPath": "manifest.json"
         }
@@ -32929,44 +32389,6 @@
       }
     },
     {
-      "repo": "https://github.com/hegjon/omarchy-passwordstore",
-      "type": "plugin-source",
-      "addedAt": "2026-08-19",
-      "listedAt": "2026-08-19T22:10:38.764Z",
-      "listingValidatedCommit": "1e166efc5729c8cd3af7dc9cfcb9a45ec86fccac",
-      "listingValidatedAt": "2026-08-19T22:10:38.764Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "hegjon/omarchy-passwordstore",
-        "pluginIds": [
-          "hegjon.passwordstore"
-        ],
-        "commit": "1e166efc5729c8cd3af7dc9cfcb9a45ec86fccac",
-        "checkedAt": "2026-08-19T21:45:45.791Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "plugins": {
-        "hegjon.passwordstore": {
-          "category": "System",
-          "tags": [
-            "security"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/benekuehn/omarchy.mac-fans",
       "type": "plugin-source",
       "addedAt": "2026-08-19",
@@ -34432,44 +33854,6 @@
         "requestedAt": "2026-08-21T09:18:11Z",
         "reviewedAt": "2026-08-21T09:22:16.211Z",
         "reviewer": "HANCORE-linux"
-      }
-    },
-    {
-      "repo": "https://github.com/jvlianodorneles/omapod",
-      "type": "plugin-source",
-      "addedAt": "2026-08-20",
-      "listedAt": "2026-08-20T03:13:48.866Z",
-      "listingValidatedCommit": "2bd08e431765809fc3318fd968c4388783cc018a",
-      "listingValidatedAt": "2026-08-20T03:13:48.866Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jvlianodorneles/omapod",
-        "pluginIds": [
-          "dorneles.omapod"
-        ],
-        "commit": "2bd08e431765809fc3318fd968c4388783cc018a",
-        "checkedAt": "2026-08-20T02:42:10.327Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build"
-        ]
-      },
-      "plugins": {
-        "dorneles.omapod": {
-          "category": "Widgets",
-          "tags": [
-            "media",
-            "quickshell",
-            "bar"
-          ],
-          "manifestPath": "manifest.json"
-        }
       }
     },
     {
@@ -37914,42 +37298,6 @@
       }
     },
     {
-      "repo": "https://github.com/jvlianodorneles/omameet",
-      "type": "plugin-source",
-      "addedAt": "2026-08-20",
-      "listedAt": "2026-08-20T19:08:49.349Z",
-      "listingValidatedCommit": "f5772abc1c87873b44f19931c864de6dede3fe59",
-      "listingValidatedAt": "2026-08-20T19:08:49.349Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "jvlianodorneles/omameet",
-        "pluginIds": [
-          "dorneles.omameet"
-        ],
-        "commit": "f5772abc1c87873b44f19931c864de6dede3fe59",
-        "checkedAt": "2026-08-20T15:19:26.653Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer"
-        ]
-      },
-      "plugins": {
-        "dorneles.omameet": {
-          "category": "Productivity",
-          "tags": [
-            "quickshell",
-            "bar"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/RandaZraik/omarchy-zikr",
       "type": "plugin-source",
       "addedAt": "2026-08-20",
@@ -39870,42 +39218,6 @@
           }
         }
       ]
-    },
-    {
-      "repo": "https://github.com/bodhiblues/omarchy-idle-toggle",
-      "type": "plugin-source",
-      "addedAt": "2026-08-20",
-      "listedAt": "2026-08-20T20:32:40.994Z",
-      "listingValidatedCommit": "9ef4485b93cd6ecce8dd3f8a0dba8d806450481e",
-      "listingValidatedAt": "2026-08-20T20:32:40.994Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "bodhiblues/omarchy-idle-toggle",
-        "pluginIds": [
-          "io.github.bodhiblues.idle-toggle"
-        ],
-        "commit": "9ef4485b93cd6ecce8dd3f8a0dba8d806450481e",
-        "checkedAt": "2026-08-20T20:02:19.177Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "plugins": {
-        "io.github.bodhiblues.idle-toggle": {
-          "category": "System",
-          "tags": [
-            "quickshell",
-            "bar",
-            "power-management"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
     },
     {
       "repo": "https://github.com/sahzudin/omamemo",
