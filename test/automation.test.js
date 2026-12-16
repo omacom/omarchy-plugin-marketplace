@@ -4525,6 +4525,28 @@ test("animated GIF previews produce a static card thumbnail and an animated WebP
   assert.equal(optimized.metadata.previewThumbnailHeight, 405);
   assert.equal(optimized.metadata.previewSourceWidth, width);
   assert.equal(optimized.metadata.previewSourceHeight, height);
+  assert.equal(optimized.metadata.previewAnimated, true);
+
+  const staticPng = await sharp({
+    create: { width: 160, height: 90, channels: 4, background: { r: 10, g: 20, b: 30, alpha: 1 } },
+  }).png().toBuffer();
+  const staticOptimized = await optimizePreviewBuffer(staticPng, {
+    owner: "example",
+    repository: "static-plugin",
+    slug: "example/static-plugin",
+  });
+  assert.equal(staticOptimized.metadata.previewAnimated, undefined);
+
+  const [buildCatalogJs, appJs, styleCss] = await Promise.all([
+    readFile(new URL("../scripts/build-catalog.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/js/app.js", import.meta.url), "utf8"),
+    readFile(new URL("../site/assets/css/style.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(buildCatalogJs, /const priority = \["preview\.gif", "preview\.png", "preview\.webp"/);
+  assert.match(appJs, /function setupAnimatedPreviews\(root\)/);
+  assert.match(appJs, /if \(plugin\.previewAnimated && plugin\.previewImage && plugin\.previewThumbnail\) return "";/);
+  assert.match(styleCss, /\.preview-gif-badge\s*\{/);
+  assert.match(styleCss, /\.plugin-preview\.has-animated-preview\.is-playing \.preview-gif-badge \{ opacity: 0; \}/);
 });
 
 test("submission checker requires a root preview image for new listings and accepts preview.gif", async () => {

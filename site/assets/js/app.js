@@ -1222,8 +1222,9 @@ function pluginCard(plugin, { showNew = false, previewBack = "", gemTimes = null
     ? `<div class="card-status-line">${activityState}${compatState}${verificationState}</div>`
     : "";
   const previewSource = plugin.previewThumbnail || plugin.previewImage;
+  const animatedPreview = Boolean(plugin.previewAnimated && plugin.previewImage && plugin.previewThumbnail);
   const preview = previewSource
-    ? `<div class="plugin-preview image-preview"><img src="${escapeHtml(previewSource)}" alt="" width="${Number(plugin.previewThumbnailWidth || plugin.previewWidth) || 720}" height="${Number(plugin.previewThumbnailHeight || plugin.previewHeight) || 405}" loading="lazy"></div>`
+    ? `<div class="plugin-preview image-preview${animatedPreview ? " has-animated-preview" : ""}"${animatedPreview ? ` data-animated-src="${escapeHtml(plugin.previewImage)}" data-static-src="${escapeHtml(plugin.previewThumbnail)}"` : ""}><img src="${escapeHtml(previewSource)}" alt="" width="${Number(plugin.previewThumbnailWidth || plugin.previewWidth) || 720}" height="${Number(plugin.previewThumbnailHeight || plugin.previewHeight) || 405}" loading="lazy">${animatedPreview ? '<span class="preview-gif-badge" aria-hidden="true">GIF</span>' : ""}</div>`
     : `<div class="plugin-preview" aria-hidden="true">
         <span class="plugin-preview-mark">${escapeHtml(plugin.initials)}</span>
       </div>`;
@@ -1268,8 +1269,38 @@ function pluginCard(plugin, { showNew = false, previewBack = "", gemTimes = null
     </article>`;
 }
 
+function setupAnimatedPreviews(root) {
+  root.querySelectorAll(".plugin-preview.has-animated-preview").forEach((preview) => {
+    const card = preview.closest(".plugin-card");
+    const img = preview.querySelector("img");
+    if (!card || !img || card.dataset.animatedPreviewReady === "true") return;
+    card.dataset.animatedPreviewReady = "true";
+    const animatedSrc = preview.dataset.animatedSrc;
+    const staticSrc = preview.dataset.staticSrc;
+    if (!animatedSrc || !staticSrc) return;
+    const play = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (img.getAttribute("src") !== animatedSrc) img.setAttribute("src", animatedSrc);
+      preview.classList.add("is-playing");
+    };
+    const pause = () => {
+      if (img.getAttribute("src") !== staticSrc) img.setAttribute("src", staticSrc);
+      preview.classList.remove("is-playing");
+    };
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") play();
+    });
+    card.addEventListener("pointerleave", pause);
+    card.addEventListener("focusin", play);
+    card.addEventListener("focusout", (event) => {
+      if (!card.contains(event.relatedTarget)) pause();
+    });
+  });
+}
+
 function bindCardActions(root) {
   setupControlTooltips(root);
+  setupAnimatedPreviews(root);
   root.querySelectorAll("[data-verification-tooltip]").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
@@ -1395,6 +1426,7 @@ function landedCard(plugin, now, duplicate = false, updated = false) {
 // Back of a card preview (Recently added and the Cards view): the full description and the detail
 // page's Version, License, and Owner.
 function cardPreviewBack(plugin) {
+  if (plugin.previewAnimated && plugin.previewImage && plugin.previewThumbnail) return "";
   const versionLabel = pluginVersionLabel(plugin);
   const meta = [versionLabel ? versionLabel.replace(/^manifest\s+/, "") : "—", plugin.license || "Unknown", plugin.author]
     .map((value) => escapeHtml(value))

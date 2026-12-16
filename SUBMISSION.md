@@ -13,7 +13,7 @@ Before submitting, confirm that the repository:
 - Uses a globally unique plugin ID outside the reserved `omarchy.*` namespace
 - Contains one root preview image named `preview.png`, `preview.jpg`, `preview.jpeg`, `preview.webp`, `preview.avif`, or `preview.gif`
 
-The marketplace removes preview metadata and generates optimized card and detail images automatically (animated GIFs become an animated WebP detail preview with a static first-frame card thumbnail). Normal screenshots need no manual resizing or compression. Preview input is limited to 50 MB and 40 megapixels per frame (up to 300 frames / 120 megapixels total for animated GIFs) to protect the build runner from malformed or exceptionally large images.
+The marketplace removes preview metadata and generates optimized card and detail images automatically. If both `preview.gif` and a static preview exist in the repository root, `preview.gif` takes priority; animated GIFs play on card hover (respecting reduced-motion preferences) and automatically on detail and Discover views. Normal screenshots need no manual resizing or compression. Preview input is limited to 50 MB and 40 megapixels per frame (up to 300 frames / 120 megapixels total for animated GIFs) to protect the build runner from malformed or exceptionally large images.
 
 Marketplace validation checks repository structure and Omarchy Quattro compatibility. It is not a security review, and plugins run as unsandboxed upstream code.
 

@@ -1076,7 +1076,7 @@ function previewPathFor(source, context) {
   const candidates = context.tree
     .filter((entry) => !entry.path.includes("/") && isBlob(entry) && defaultPreviewPattern.test(entry.path))
     .map((entry) => entry.path);
-  const priority = ["preview.png", "preview.webp", "preview.jpg", "preview.jpeg", "preview.avif", "preview.gif"];
+  const priority = ["preview.gif", "preview.png", "preview.webp", "preview.jpg", "preview.jpeg", "preview.avif"];
   return candidates.sort((left, right) => {
     const leftIndex = priority.indexOf(left.toLowerCase());
     const rightIndex = priority.indexOf(right.toLowerCase());
@@ -1198,6 +1198,7 @@ export async function optimizePreviewBuffer(buffer, repository) {
         previewThumbnailHeight: card.info.height,
         previewSourceWidth: metadata.width,
         previewSourceHeight: sourceHeight,
+        ...(isAnimatedGif ? { previewAnimated: true } : {}),
       },
     };
   } catch (error) {
