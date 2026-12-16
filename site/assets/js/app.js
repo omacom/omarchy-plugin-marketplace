@@ -47,14 +47,14 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261216-03";
+} from "./shared.js?v=20261216-04";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261216-03";
+} from "./engagement.js?v=20261216-04";
 import {
   appendSearchState,
   committedTermsFromDraft,
@@ -83,18 +83,18 @@ import {
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261216-03";
+} from "./search.js?v=20261216-04";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261216-03";
+} from "./taxonomy.js?v=20261216-04";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261216-03";
+} from "./intent-search.js?v=20261216-04";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -123,7 +123,7 @@ const categoryTooltipDescriptions = new Map([
   ["Desktop", "Category: Desktop — windows, docks, and desktop environment"],
   ["Developer Tools", "Category: Developer Tools — Git, editors, and coding utilities"],
   ["Hardware", "Category: Hardware — peripherals, displays, audio, and sensors"],
-  ["Kids", "Category: Kids — child-friendly and learning plugins"],
+  ["Kids", "Category: Kids — child-friendly plugins"],
   ["Menus", "Category: Menus — launcher and action menus"],
   ["Other", "Category: Other — utilities and miscellaneous plugins"],
   ["Overlays", "Category: Overlays — screen overlays and HUDs"],
@@ -203,7 +203,7 @@ function cardTaxonomyTooltip(label, plugin) {
 
 const engagementSorts = new Set(["views", "copies", "hearts", "rank", "installRate"]);
 const verificationFilters = new Set(["verified", "unverified"]);
-const taxonomyFilterTags = ["ai", "finance", "games", "security"];
+const taxonomyFilterTags = ["ai", "education", "finance", "games", "security"];
 const taxonomyCatalogFilters = [
   ["VPN", matchesVpnTaxonomy],
   ["Bar", matchesBarTaxonomy],
