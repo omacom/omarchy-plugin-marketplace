@@ -315591,8 +315591,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-25",
       "listedAt": "2026-10-25T23:11:47.380Z",
-      "listingValidatedCommit": "bb55072e0bd3f1f3e86273dcb7b230ec15755eec",
-      "listingValidatedAt": "2026-12-12T02:47:24.380Z",
+      "listingValidatedCommit": "a790bd788c04fbc64f6dbd30d9a84bb09b9c3280",
+      "listingValidatedAt": "2026-12-16T15:41:52.849Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -315601,12 +315601,16 @@
         "pluginIds": [
           "io.github.avillagran.omarchy-task-manager"
         ],
-        "commit": "bb55072e0bd3f1f3e86273dcb7b230ec15755eec",
-        "checkedAt": "2026-12-12T02:47:24.379Z",
-        "outcome": "passed",
+        "commit": "a790bd788c04fbc64f6dbd30d9a84bb09b9c3280",
+        "checkedAt": "2026-12-16T15:41:52.849Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege",
+          "installer",
+          "service-management"
+        ]
       },
       "plugins": {
         "io.github.avillagran.omarchy-task-manager": {
@@ -315679,8 +315683,51 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "bb55072e0bd3f1f3e86273dcb7b230ec15755eec",
+          "validatedAt": "2026-12-12T02:47:24.380Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T15:41:52.849Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "avillagran/omarchy-task-manager",
+            "pluginIds": [
+              "io.github.avillagran.omarchy-task-manager"
+            ],
+            "commit": "bb55072e0bd3f1f3e86273dcb7b230ec15755eec",
+            "checkedAt": "2026-12-12T02:47:24.379Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "avillagran/omarchy-task-manager",
+        "pluginIds": [
+          "io.github.avillagran.omarchy-task-manager"
+        ],
+        "commit": "a790bd788c04fbc64f6dbd30d9a84bb09b9c3280",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T15:41:52.849Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T15:30:48.085Z",
+        "requestEventId": 39599271220,
+        "requestedAt": "2026-12-16T15:36:48Z",
+        "reviewedAt": "2026-12-16T15:41:52.849Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/vaccaroraul-afk/omarchy-chess",
