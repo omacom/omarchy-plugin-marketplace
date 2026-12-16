@@ -375447,8 +375447,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T22:40:03.994Z",
-      "listingValidatedCommit": "20ac4175bc3470c9934bd94dd45210af579f361c",
-      "listingValidatedAt": "2026-12-05T17:21:22.239Z",
+      "listingValidatedCommit": "3af552239b71ff3fc998f0df198974dc12cd846f",
+      "listingValidatedAt": "2026-12-16T09:44:29.625Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -375457,8 +375457,8 @@
         "pluginIds": [
           "io.github.tonciz.live-wpm"
         ],
-        "commit": "20ac4175bc3470c9934bd94dd45210af579f361c",
-        "checkedAt": "2026-12-05T17:21:22.239Z",
+        "commit": "3af552239b71ff3fc998f0df198974dc12cd846f",
+        "checkedAt": "2026-12-16T09:44:29.625Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -375478,27 +375478,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tonciz/omarchy-live-wpm",
-        "pluginIds": [
-          "io.github.tonciz.live-wpm"
-        ],
-        "commit": "20ac4175bc3470c9934bd94dd45210af579f361c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T17:21:22.239Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T16:18:15.519Z",
-        "requestEventId": 38329151193,
-        "requestedAt": "2026-12-05T17:04:56Z",
-        "reviewedAt": "2026-12-05T17:21:22.239Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -375543,8 +375522,72 @@
             "reviewedAt": "2026-11-20T22:40:03.846Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "20ac4175bc3470c9934bd94dd45210af579f361c",
+          "validatedAt": "2026-12-05T17:21:22.239Z",
+          "branch": "main",
+          "supersededAt": "2026-12-16T09:44:29.625Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tonciz/omarchy-live-wpm",
+            "pluginIds": [
+              "io.github.tonciz.live-wpm"
+            ],
+            "commit": "20ac4175bc3470c9934bd94dd45210af579f361c",
+            "checkedAt": "2026-12-05T17:21:22.239Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "tonciz/omarchy-live-wpm",
+            "pluginIds": [
+              "io.github.tonciz.live-wpm"
+            ],
+            "commit": "20ac4175bc3470c9934bd94dd45210af579f361c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T17:21:22.239Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T16:18:15.519Z",
+            "requestEventId": 38329151193,
+            "requestedAt": "2026-12-05T17:04:56Z",
+            "reviewedAt": "2026-12-05T17:21:22.239Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tonciz/omarchy-live-wpm",
+        "pluginIds": [
+          "io.github.tonciz.live-wpm"
+        ],
+        "commit": "3af552239b71ff3fc998f0df198974dc12cd846f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-16T09:44:29.625Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-16T09:37:01.679Z",
+        "requestEventId": 39558593971,
+        "requestedAt": "2026-12-16T09:42:40Z",
+        "reviewedAt": "2026-12-16T09:44:29.625Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/AventurineDream/Ohm-My-Usage-archy-Pi",
