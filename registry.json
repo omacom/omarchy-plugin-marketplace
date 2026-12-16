@@ -436589,6 +436589,39 @@
           }
         }
       ]
+    },
+    {
+      "repo": "https://github.com/flipelunico/omarchy-send-to-device",
+      "type": "plugin-source",
+      "addedAt": "2026-12-16",
+      "listedAt": "2026-12-16T16:42:03.275Z",
+      "listingValidatedCommit": "67f979b6f5063ad698525169d9d1ca532e72857e",
+      "listingValidatedAt": "2026-12-16T16:42:03.275Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "flipelunico/omarchy-send-to-device",
+        "pluginIds": [
+          "io.github.flipelunico.send-to-device"
+        ],
+        "commit": "67f979b6f5063ad698525169d9d1ca532e72857e",
+        "checkedAt": "2026-12-16T16:42:03.082Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.flipelunico.send-to-device": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
