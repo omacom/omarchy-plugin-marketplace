@@ -24,6 +24,7 @@
     "bt.codecs",
     "calendar-activity",
     "cantina.omarchy-context-menus",
+    "cody.barracuda-battery",
     "com.darkhorse-studios.mod3-bar-widget",
     "com.github.linuxgameruk.deepseek-harness-switch",
     "com.github.linuxgameruk.ollama-status",
@@ -48,6 +49,7 @@
     "esegnorelli.omacapy",
     "esegnorelli.privacy-pulse",
     "ess.enteauth",
+    "fans.omarchy.arcade",
     "felixzsh.rails",
     "foresight.ryzenadj",
     "fr.rvier.planova",
@@ -75,6 +77,7 @@
     "io.github.aayush9029.super-space",
     "io.github.abhishek-1804.drift-detector",
     "io.github.akton1.hub",
+    "io.github.alexdont.stereo-scope",
     "io.github.amitcpatel.elgato-control",
     "io.github.amitcpatel.homearchy",
     "io.github.amitcpatel.omabar-drawer",
@@ -107,6 +110,7 @@
     "io.github.jalv13.roku",
     "io.github.jccl1706.localsend",
     "io.github.jkro.miners",
+    "io.github.joejoeflyn.omacat",
     "io.github.ks7-10.pulse",
     "io.github.linus342010.firefox-keep-awake",
     "io.github.linuxgameruk.dual-monitor-workspaces",
@@ -115,6 +119,8 @@
     "io.github.lubabs770.gamut",
     "io.github.lukebest.omartwins",
     "io.github.maninthecity.omakiller",
+    "io.github.marko-builds.borealis",
+    "io.github.marko-builds.lodestar",
     "io.github.markoalleno.aerials",
     "io.github.minokai69.display-refresh-rate",
     "io.github.nathankramm.kanso",
@@ -149,6 +155,7 @@
     "io.github.thomasvez.proximity",
     "io.github.tonybeal40.fieldknown",
     "io.github.tymurbogach.any-monitor",
+    "io.github.uno88-byte.help-rune",
     "io.github.verified-human-42.rclone-cache-monitor",
     "io.github.weedwhitesandwine.plug",
     "io.github.younesdahdouh.leaf",
@@ -170,11 +177,13 @@
     "kiryuuki.oma-pulse",
     "kiryuuki.oma-taskvomi",
     "kitsuneforgering.fileorganizer",
+    "kravens.btclock",
     "leewynne.next-ufc",
     "local.omastat",
     "loxone",
     "m4rone.slicetab",
     "m4teo.omaspotify",
+    "manchunx7.ai-passport-voice",
     "marchybar.touchbar",
     "mathew.breathe",
     "mindwtr",
@@ -190,12 +199,17 @@
     "nagualcode.touchflow",
     "natto.hardware-monitor",
     "nertwork.drawer",
+    "net.dogdragon.homepage",
     "nick.somafm",
     "njpatel.omaherdr",
     "njpatel.omapager",
     "nobelc.hdmiaudio",
+    "nosignal.omarchyholdem",
+    "now-playing",
+    "nshkr.beam-deck",
     "oma.borg",
     "omaplug",
+    "omarchy-overview",
     "omarchy-wvkbd",
     "ompom.bar",
     "ompom.engine",
@@ -226,6 +240,7 @@
     "simple.dock",
     "sisyphus.papyrus",
     "somethim.browser-status",
+    "sonic.apex",
     "soup.airpods",
     "sphiment.omavcam",
     "subjektivdk.dr-lyd",
@@ -238,6 +253,7 @@
     "tim.omostrich",
     "tomstiani.netbird",
     "tsouth89.signal",
+    "tzglobic.vitals",
     "ubruckhaus.hue-lights",
     "ucmz851.omatorrent",
     "vitals",
@@ -1973,39 +1989,6 @@
           "accent": "coral",
           "initials": "CA"
         }
-      }
-    },
-    {
-      "repo": "https://github.com/AyushKr2003/omarchy-overview",
-      "type": "plugin-source",
-      "addedAt": "2026-07-28",
-      "listedAt": "2026-07-28T11:17:52.000Z",
-      "listingValidatedCommit": "b09c227ba43182bebf101e5882147029fdddf7f1",
-      "listingValidatedAt": "2026-07-28T12:24:24.000Z",
-      "listingValidatedBranch": "main",
-      "plugins": {
-        "omarchy-overview": {
-          "category": "Appearance",
-          "tags": [
-            "workspaces",
-            "hyprland",
-            "quickshell"
-          ]
-        }
-      },
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "ayushkr2003/omarchy-overview",
-        "pluginIds": [
-          "omarchy-overview"
-        ],
-        "commit": "b09c227ba43182bebf101e5882147029fdddf7f1",
-        "checkedAt": "2026-08-19T12:47:18.678Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
       }
     },
     {
@@ -19544,39 +19527,6 @@
       ]
     },
     {
-      "repo": "https://github.com/bscott/homepage-oma-plugin",
-      "type": "plugin-source",
-      "addedAt": "2026-08-17",
-      "listedAt": "2026-08-17T19:33:06.087Z",
-      "listingValidatedCommit": "733ed61a55587a75383ac1d6b17095fa82c1eda9",
-      "listingValidatedAt": "2026-08-17T19:33:06.087Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "bscott/homepage-oma-plugin",
-        "pluginIds": [
-          "net.dogdragon.homepage"
-        ],
-        "commit": "733ed61a55587a75383ac1d6b17095fa82c1eda9",
-        "checkedAt": "2026-08-17T19:32:17.848Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "net.dogdragon.homepage": {
-          "category": "Widgets",
-          "tags": [
-            "quickshell",
-            "launcher"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/sradetzky/omarchy-hermes-openrouter",
       "type": "plugin-source",
       "addedAt": "2026-08-17",
@@ -23179,40 +23129,6 @@
           "category": "Appearance",
           "tags": [
             "hyprland"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/bjarneo/omarchy-now-playing",
-      "type": "plugin-source",
-      "addedAt": "2026-08-18",
-      "listedAt": "2026-08-18T05:58:12.406Z",
-      "listingValidatedCommit": "1e04593dca3db01a2616a9ee61f2ba607c3dece6",
-      "listingValidatedAt": "2026-08-18T05:58:12.406Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "bjarneo/omarchy-now-playing",
-        "pluginIds": [
-          "now-playing"
-        ],
-        "commit": "1e04593dca3db01a2616a9ee61f2ba607c3dece6",
-        "checkedAt": "2026-08-17T06:44:00.635Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "now-playing": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "media",
-            "quickshell"
           ],
           "manifestPath": "manifest.json"
         }
@@ -36907,60 +36823,6 @@
           "manifestPath": "manifest.json"
         }
       }
-    },
-    {
-      "repo": "https://github.com/marko-builds/borealis",
-      "type": "plugin-source",
-      "addedAt": "2026-08-20",
-      "listedAt": "2026-08-20T17:56:18.811Z",
-      "listingValidatedCommit": "c0c0b95d74aed0a0b01029f5ab195e472d8761e4",
-      "listingValidatedAt": "2026-08-21T19:14:51.369Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "marko-builds/borealis",
-        "pluginIds": [
-          "io.github.marko-builds.borealis"
-        ],
-        "commit": "c0c0b95d74aed0a0b01029f5ab195e472d8761e4",
-        "checkedAt": "2026-08-21T19:14:51.369Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.marko-builds.borealis": {
-          "category": "Appearance",
-          "tags": [
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "fd81a9b25700e3c418aca1875b0a3a999f198467",
-          "validatedAt": "2026-08-20T17:56:18.811Z",
-          "branch": "main",
-          "supersededAt": "2026-08-21T19:14:51.369Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "marko-builds/borealis",
-            "pluginIds": [
-              "io.github.marko-builds.borealis"
-            ],
-            "commit": "fd81a9b25700e3c418aca1875b0a3a999f198467",
-            "checkedAt": "2026-08-20T08:34:50.434Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
     },
     {
       "repo": "https://github.com/Robindfuller/omarchy-dock",
@@ -55076,39 +54938,6 @@
             "bar",
             "hyprland",
             "workspaces"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/marko-builds/lodestar",
-      "type": "plugin-source",
-      "addedAt": "2026-08-22",
-      "listedAt": "2026-08-22T15:46:10.859Z",
-      "listingValidatedCommit": "334c1c93b15efdfd02f67708426e27cf6978fc4f",
-      "listingValidatedAt": "2026-08-22T15:46:10.859Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "marko-builds/lodestar",
-        "pluginIds": [
-          "io.github.marko-builds.lodestar"
-        ],
-        "commit": "334c1c93b15efdfd02f67708426e27cf6978fc4f",
-        "checkedAt": "2026-08-22T15:46:10.830Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.marko-builds.lodestar": {
-          "category": "Productivity",
-          "tags": [
-            "quickshell",
-            "hyprland"
           ],
           "manifestPath": "manifest.json"
         }
@@ -83155,39 +82984,6 @@
       ]
     },
     {
-      "repo": "https://github.com/JoeJoeflyn/omacat",
-      "type": "plugin-source",
-      "addedAt": "2026-08-25",
-      "listedAt": "2026-08-25T15:06:21.760Z",
-      "listingValidatedCommit": "275f533c52019b91dca4a1fa9ba381e30d1f6da2",
-      "listingValidatedAt": "2026-08-25T15:06:21.760Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "joejoeflyn/omacat",
-        "pluginIds": [
-          "io.github.joejoeflyn.omacat"
-        ],
-        "commit": "275f533c52019b91dca4a1fa9ba381e30d1f6da2",
-        "checkedAt": "2026-08-25T15:06:21.719Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.joejoeflyn.omacat": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/Sudhanshugtm/omarchy-scheduled-jobs",
       "type": "plugin-source",
       "addedAt": "2026-08-25",
@@ -89134,68 +88930,6 @@
           "category": "Widgets",
           "tags": [
             "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/alexdont/soundstage",
-      "type": "plugin-source",
-      "addedAt": "2026-08-25",
-      "listedAt": "2026-08-25T23:10:38.652Z",
-      "listingValidatedCommit": "d274a3280b58a749c2130b0beb62252bd0f0bdc9",
-      "listingValidatedAt": "2026-08-25T23:10:38.652Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "alexdont/soundstage",
-        "pluginIds": [
-          "io.github.alexdont.stereo-scope"
-        ],
-        "commit": "d274a3280b58a749c2130b0beb62252bd0f0bdc9",
-        "checkedAt": "2026-08-25T23:10:38.610Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "alexdont/soundstage",
-        "pluginIds": [
-          "io.github.alexdont.stereo-scope"
-        ],
-        "commit": "d274a3280b58a749c2130b0beb62252bd0f0bdc9",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-25T23:10:38.610Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-25T23:06:17.882Z",
-        "requestEventId": 30011072171,
-        "requestedAt": "2026-08-25T23:10:20Z",
-        "reviewedAt": "2026-08-25T23:10:38.610Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "io.github.alexdont.stereo-scope": {
-          "category": "Widgets",
-          "tags": [
-            "media",
             "quickshell"
           ],
           "manifestPath": "manifest.json",
@@ -161675,62 +161409,6 @@
       }
     },
     {
-      "repo": "https://github.com/nshkrdotcom/omarchy-beam-deck",
-      "type": "plugin-source",
-      "addedAt": "2026-09-06",
-      "listedAt": "2026-09-06T03:10:35.530Z",
-      "listingValidatedCommit": "987ffb4b71e37fdde7c1390d25803276c5f60a22",
-      "listingValidatedAt": "2026-09-07T23:14:07.305Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "nshkrdotcom/omarchy-beam-deck",
-        "pluginIds": [
-          "nshkr.beam-deck"
-        ],
-        "commit": "987ffb4b71e37fdde7c1390d25803276c5f60a22",
-        "checkedAt": "2026-09-07T23:14:07.305Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "nshkr.beam-deck": {
-          "category": "Developer Tools",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      },
-      "listingValidationHistory": [
-        {
-          "commit": "7de1424778f05c6f92b93f8dd4c6a00c9d104925",
-          "validatedAt": "2026-09-06T03:10:35.530Z",
-          "branch": "main",
-          "supersededAt": "2026-09-07T23:14:07.305Z",
-          "automatedSecurityBaseline": {
-            "schemaVersion": 1,
-            "version": "3",
-            "repository": "nshkrdotcom/omarchy-beam-deck",
-            "pluginIds": [
-              "nshkr.beam-deck"
-            ],
-            "commit": "7de1424778f05c6f92b93f8dd4c6a00c9d104925",
-            "checkedAt": "2026-09-06T03:10:35.463Z",
-            "outcome": "passed",
-            "enforcementMode": "selective",
-            "findings": [],
-            "capabilities": []
-          }
-        }
-      ]
-    },
-    {
       "repo": "https://github.com/iamcheyan/omarchy-lock-screen",
       "type": "plugin-source",
       "addedAt": "2026-09-06",
@@ -184886,40 +184564,6 @@
       }
     },
     {
-      "repo": "https://github.com/kravens/omarchy-btclock",
-      "type": "plugin-source",
-      "addedAt": "2026-09-10",
-      "listedAt": "2026-09-10T04:57:59.637Z",
-      "listingValidatedCommit": "18ee418c801122d6cdf597f7fe43cc36c9af79c3",
-      "listingValidatedAt": "2026-09-10T04:57:59.637Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "kravens/omarchy-btclock",
-        "pluginIds": [
-          "kravens.btclock"
-        ],
-        "commit": "18ee418c801122d6cdf597f7fe43cc36c9af79c3",
-        "checkedAt": "2026-09-10T04:57:59.558Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "kravens.btclock": {
-          "category": "Widgets",
-          "tags": [
-            "bar",
-            "quickshell",
-            "finance"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/Person1873/just-hyprtonation",
       "type": "plugin-source",
       "addedAt": "2026-09-10",
@@ -186274,70 +185918,6 @@
             "bar",
             "media",
             "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/davidzu/sonic.apex",
-      "type": "plugin-source",
-      "addedAt": "2026-09-10",
-      "listedAt": "2026-09-10T16:06:28.853Z",
-      "listingValidatedCommit": "d9cfbe873aceceb8f0848dbb04be40e0414def0a",
-      "listingValidatedAt": "2026-09-10T16:06:28.853Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "davidzu/sonic.apex",
-        "pluginIds": [
-          "sonic.apex"
-        ],
-        "commit": "d9cfbe873aceceb8f0848dbb04be40e0414def0a",
-        "checkedAt": "2026-09-10T16:06:28.781Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "remote-build",
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "davidzu/sonic.apex",
-        "pluginIds": [
-          "sonic.apex"
-        ],
-        "commit": "d9cfbe873aceceb8f0848dbb04be40e0414def0a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-10T16:06:28.781Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-10T11:36:57.746Z",
-        "requestEventId": 30915344014,
-        "requestedAt": "2026-09-10T16:05:21Z",
-        "reviewedAt": "2026-09-10T16:06:28.781Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "sonic.apex": {
-          "category": "Hardware",
-          "tags": [
-            "quickshell",
-            "media"
           ],
           "manifestPath": "manifest.json"
         }
@@ -266298,63 +265878,6 @@
       }
     },
     {
-      "repo": "https://github.com/tzglobic/omarchy-vitals",
-      "type": "plugin-source",
-      "addedAt": "2026-09-24",
-      "listedAt": "2026-09-24T20:36:20.900Z",
-      "listingValidatedCommit": "6618c3bdfc2f988f9eb2be9d31b7ed424117644b",
-      "listingValidatedAt": "2026-09-24T20:36:20.900Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "tzglobic/omarchy-vitals",
-        "pluginIds": [
-          "tzglobic.vitals"
-        ],
-        "commit": "6618c3bdfc2f988f9eb2be9d31b7ed424117644b",
-        "checkedAt": "2026-09-24T20:36:20.798Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "tzglobic/omarchy-vitals",
-        "pluginIds": [
-          "tzglobic.vitals"
-        ],
-        "commit": "6618c3bdfc2f988f9eb2be9d31b7ed424117644b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-24T20:36:20.798Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-24T20:15:08.833Z",
-        "requestEventId": 31788728978,
-        "requestedAt": "2026-09-24T20:32:38Z",
-        "reviewedAt": "2026-09-24T20:36:20.798Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "tzglobic.vitals": {
-          "category": "System",
-          "tags": [
-            "bar",
-            "quickshell",
-            "system"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/ryuhzk/omarchy-phone-photos",
       "type": "plugin-source",
       "addedAt": "2026-09-24",
@@ -271084,63 +270607,6 @@
         "mrmoe.ics-calendar": {
           "category": "Widgets",
           "tags": [
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/OmarchyFans/omarchy-fans-arcade",
-      "type": "plugin-source",
-      "addedAt": "2026-09-26",
-      "listedAt": "2026-09-26T06:38:26.084Z",
-      "listingValidatedCommit": "2ff6d680834868b4cd2a35c0112c39e38d59bedf",
-      "listingValidatedAt": "2026-09-26T06:38:26.084Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "omarchyfans/omarchy-fans-arcade",
-        "pluginIds": [
-          "fans.omarchy.arcade"
-        ],
-        "commit": "2ff6d680834868b4cd2a35c0112c39e38d59bedf",
-        "checkedAt": "2026-09-26T06:38:25.970Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "omarchyfans/omarchy-fans-arcade",
-        "pluginIds": [
-          "fans.omarchy.arcade"
-        ],
-        "commit": "2ff6d680834868b4cd2a35c0112c39e38d59bedf",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-26T06:38:25.970Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-26T01:13:52.412Z",
-        "requestEventId": 31881504665,
-        "requestedAt": "2026-09-26T06:24:22Z",
-        "reviewedAt": "2026-09-26T06:38:25.970Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "fans.omarchy.arcade": {
-          "category": "Other",
-          "tags": [
-            "games",
             "bar",
             "quickshell"
           ],
@@ -354823,38 +354289,6 @@
       }
     },
     {
-      "repo": "https://github.com/uno88-byte/omarchy-help-rune",
-      "type": "plugin-source",
-      "addedAt": "2026-10-08",
-      "listedAt": "2026-10-08T20:30:18.036Z",
-      "listingValidatedCommit": "6ba2248af68a6127e87c76117c1068ac22cb3c20",
-      "listingValidatedAt": "2026-10-08T20:30:18.036Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "uno88-byte/omarchy-help-rune",
-        "pluginIds": [
-          "io.github.uno88-byte.help-rune"
-        ],
-        "commit": "6ba2248af68a6127e87c76117c1068ac22cb3c20",
-        "checkedAt": "2026-10-08T20:30:17.945Z",
-        "outcome": "passed",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": []
-      },
-      "plugins": {
-        "io.github.uno88-byte.help-rune": {
-          "category": "System",
-          "tags": [
-            "hyprland"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/dragosol/omarchy-psywall",
       "type": "plugin-source",
       "addedAt": "2026-10-08",
@@ -398944,61 +398378,6 @@
       }
     },
     {
-      "repo": "https://github.com/cfryerdev/OmarchyPoker",
-      "type": "plugin-source",
-      "addedAt": "2026-10-21",
-      "listedAt": "2026-10-21T16:39:05.519Z",
-      "listingValidatedCommit": "e2a2d9ed36177eeba7ecb82cc109e774033eec7e",
-      "listingValidatedAt": "2026-10-21T16:39:05.519Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "cfryerdev/omarchypoker",
-        "pluginIds": [
-          "nosignal.omarchyholdem"
-        ],
-        "commit": "e2a2d9ed36177eeba7ecb82cc109e774033eec7e",
-        "checkedAt": "2026-10-21T16:39:05.362Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "cfryerdev/omarchypoker",
-        "pluginIds": [
-          "nosignal.omarchyholdem"
-        ],
-        "commit": "e2a2d9ed36177eeba7ecb82cc109e774033eec7e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-21T16:39:05.362Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-21T16:17:48.765Z",
-        "requestEventId": 33865964784,
-        "requestedAt": "2026-10-21T16:25:14Z",
-        "reviewedAt": "2026-10-21T16:39:05.362Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "nosignal.omarchyholdem": {
-          "category": "Other",
-          "tags": [
-            "games"
-          ],
-          "manifestPath": "manifest.json"
-        }
-      }
-    },
-    {
       "repo": "https://github.com/prostratepossum/omarchy-living-background",
       "type": "plugin-source",
       "addedAt": "2026-10-21",
@@ -414801,67 +414180,6 @@
       }
     },
     {
-      "repo": "https://github.com/dakai/omarchy-ai-passport-voice",
-      "type": "plugin-source",
-      "addedAt": "2026-10-28",
-      "listedAt": "2026-10-28T19:23:19.374Z",
-      "listingValidatedCommit": "7e0c5892fae4e41ed89fb0ca3de9477337350907",
-      "listingValidatedAt": "2026-10-28T19:23:19.374Z",
-      "listingValidatedBranch": "main",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "dakai/omarchy-ai-passport-voice",
-        "pluginIds": [
-          "manchunx7.ai-passport-voice"
-        ],
-        "commit": "7e0c5892fae4e41ed89fb0ca3de9477337350907",
-        "checkedAt": "2026-10-28T19:23:19.261Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dakai/omarchy-ai-passport-voice",
-        "pluginIds": [
-          "manchunx7.ai-passport-voice"
-        ],
-        "commit": "7e0c5892fae4e41ed89fb0ca3de9477337350907",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T19:23:19.261Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-28T17:14:26.737Z",
-        "requestEventId": 34511412964,
-        "requestedAt": "2026-10-28T19:17:18Z",
-        "reviewedAt": "2026-10-28T19:23:19.261Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "manchunx7.ai-passport-voice": {
-          "category": "Widgets",
-          "tags": [
-            "ai",
-            "bar",
-            "quickshell"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
       "repo": "https://github.com/apuyana/omarchy-companion-display",
       "type": "plugin-source",
       "addedAt": "2026-10-28",
@@ -427533,71 +426851,6 @@
           "tags": [
             "ai",
             "bar"
-          ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
-        }
-      }
-    },
-    {
-      "repo": "https://github.com/costerou/barracudabattery",
-      "type": "plugin-source",
-      "addedAt": "2026-11-02",
-      "listedAt": "2026-11-02T07:41:48.562Z",
-      "listingValidatedCommit": "4cd404614209fe3d78684a33bb0c6834ef87ee06",
-      "listingValidatedAt": "2026-11-02T07:41:48.562Z",
-      "listingValidatedBranch": "master",
-      "automatedSecurityBaseline": {
-        "schemaVersion": 1,
-        "version": "3",
-        "repository": "costerou/barracudabattery",
-        "pluginIds": [
-          "cody.barracuda-battery"
-        ],
-        "commit": "4cd404614209fe3d78684a33bb0c6834ef87ee06",
-        "checkedAt": "2026-11-02T07:41:48.374Z",
-        "outcome": "review-required",
-        "enforcementMode": "selective",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "installer"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "costerou/barracudabattery",
-        "pluginIds": [
-          "cody.barracuda-battery"
-        ],
-        "commit": "4cd404614209fe3d78684a33bb0c6834ef87ee06",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-02T07:41:48.374Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-02T00:30:25.879Z",
-        "requestEventId": 34885588066,
-        "requestedAt": "2026-11-02T07:41:15Z",
-        "reviewedAt": "2026-11-02T07:41:48.374Z",
-        "reviewer": "HANCORE-linux"
-      },
-      "plugins": {
-        "cody.barracuda-battery": {
-          "category": "Hardware",
-          "tags": [
-            "bar",
-            "power-management",
-            "quickshell"
           ],
           "manifestPath": "manifest.json",
           "installation": {
