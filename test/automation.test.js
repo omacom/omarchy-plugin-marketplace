@@ -35,6 +35,7 @@ import {
   manifestFieldLimits,
   maximumManifestVersionLength,
   optimizePreviewBuffer,
+  optimizeSecondaryPreviewBuffer,
   parseGitHubRepository,
   previewAnimatedDetailLimit,
   previewAnimatedMaxPages,
@@ -1504,15 +1505,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261216-05");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-05");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-05");
+  assert.equal(keys[0], "20261216-06");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-06");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-06");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261216-05");
+  assert.equal(styleKeys[0], "20261216-06");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -4537,16 +4538,39 @@ test("animated GIF previews produce a static card thumbnail and an animated WebP
   });
   assert.equal(staticOptimized.metadata.previewAnimated, undefined);
 
-  const [buildCatalogJs, appJs, styleCss] = await Promise.all([
+  const secondaryStill = await optimizeSecondaryPreviewBuffer(staticPng, {
+    owner: "example",
+    repository: "anim-plugin",
+    slug: "example/anim-plugin",
+  });
+  assert.equal(secondaryStill.fileName, "7-example-anim-plugin-still.webp");
+  assert.equal(secondaryStill.width, 160);
+  assert.equal(secondaryStill.height, 90);
+  await assert.rejects(
+    () => optimizeSecondaryPreviewBuffer(gifInput, {
+      owner: "example",
+      repository: "anim-plugin",
+      slug: "example/anim-plugin",
+    }),
+    /static image/,
+  );
+
+  const [buildCatalogJs, delistJs, migrateJs, appJs, styleCss] = await Promise.all([
     readFile(new URL("../scripts/build-catalog.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../scripts/delist-plugins.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../scripts/migrate-repositories.mjs", import.meta.url), "utf8"),
     readFile(new URL("../site/assets/js/app.js", import.meta.url), "utf8"),
     readFile(new URL("../site/assets/css/style.css", import.meta.url), "utf8"),
   ]);
   assert.match(buildCatalogJs, /const priority = \["preview\.gif", "preview\.png", "preview\.webp"/);
+  assert.match(buildCatalogJs, /"previewImage", "previewThumbnail", "previewSecondaryImage"/);
+  assert.match(delistJs, /"previewImage", "previewThumbnail", "previewSecondaryImage"/);
+  assert.match(migrateJs, /plugin\.previewSecondaryImage/);
   assert.match(appJs, /function setupAnimatedPreviews\(root\)/);
   assert.match(appJs, /if \(plugin\.previewAnimated && plugin\.previewImage && plugin\.previewThumbnail\) return "";/);
   assert.match(styleCss, /\.preview-gif-badge\s*\{/);
   assert.match(styleCss, /\.plugin-preview\.has-animated-preview\.is-playing \.preview-gif-badge \{ opacity: 0; \}/);
+  assert.match(styleCss, /\.detail-preview-switcher\s*\{/);
 });
 
 test("submission checker requires a root preview image for new listings and accepts preview.gif", async () => {

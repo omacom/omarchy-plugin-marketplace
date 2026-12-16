@@ -67,6 +67,8 @@ const builtInTaxonomyTags = Object.freeze({
   "omarchy.polkit": ["security"],
 });
 const defaultPreviewPattern = /^preview\.(?:png|jpe?g|webp|avif|gif)$/i;
+const staticPreviewPattern = /^preview\.(?:png|jpe?g|webp|avif)$/i;
+const staticPreviewPriority = ["preview.png", "preview.webp", "preview.jpg", "preview.jpeg", "preview.avif"];
 export const manifestFieldLimits = Object.freeze({
   id: 128,
   name: 120,
@@ -1084,6 +1086,19 @@ function previewPathFor(source, context) {
   })[0] || "";
 }
 
+function secondaryPreviewPathFor(source, context, primaryPath) {
+  if (source.previewPath || source.previewImage) return "";
+  if (!/\.gif$/i.test(primaryPath || "")) return "";
+  const candidates = context.tree
+    .filter((entry) => !entry.path.includes("/") && isBlob(entry) && staticPreviewPattern.test(entry.path))
+    .map((entry) => entry.path);
+  return candidates.sort((left, right) => {
+    const leftIndex = staticPreviewPriority.indexOf(left.toLowerCase());
+    const rightIndex = staticPreviewPriority.indexOf(right.toLowerCase());
+    return leftIndex - rightIndex || left.localeCompare(right);
+  })[0] || "";
+}
+
 function previewExtension(path) {
   const extension = extname(path).toLowerCase();
   if ([".png", ".webp", ".jpg", ".jpeg", ".avif", ".gif"].includes(extension)) return extension;
@@ -1207,6 +1222,44 @@ export async function optimizePreviewBuffer(buffer, repository) {
   }
 }
 
+export async function optimizeSecondaryPreviewBuffer(buffer, repository) {
+  try {
+    const image = sharp(buffer, {
+      failOn: "error",
+      limitInputPixels: previewPixelLimit,
+    });
+    const metadata = validatePreviewMetadata(
+      await image.metadata(),
+      `${repository.slug} secondary preview`,
+    );
+    if (metadata.format === "gif") {
+      checkError("preview-invalid", `${repository.slug}: secondary preview must be a static image`);
+    }
+    const still = await image
+      .clone()
+      .rotate()
+      .resize({
+        width: previewDetailLimit,
+        height: previewDetailLimit,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 82, alphaQuality: 90, effort: 4, smartSubsample: true })
+      .toBuffer({ resolveWithObject: true });
+    const fileBase = previewFileBase(repository);
+    const stillFileName = `${fileBase}-still.webp`;
+    return {
+      fileName: stillFileName,
+      buffer: still.data,
+      width: still.info.width,
+      height: still.info.height,
+    };
+  } catch (error) {
+    if (error instanceof CatalogCheckError) throw error;
+    checkError("preview-invalid", `${repository.slug}: secondary preview could not be decoded safely`);
+  }
+}
+
 async function loadSnapshotPreview(source, context) {
   const path = previewPathFor(source, context);
   if (!path) return null;
@@ -1222,7 +1275,34 @@ async function loadSnapshotPreview(source, context) {
     previewByteLimit,
     "preview-invalid",
   );
-  return optimizePreviewBuffer(buffer, context.repository);
+  const snapshot = await optimizePreviewBuffer(buffer, context.repository);
+  if (snapshot.metadata.previewAnimated) {
+    const secondaryPath = secondaryPreviewPathFor(source, context, path);
+    if (secondaryPath) {
+      const secondaryEntry = treeEntry(context, secondaryPath);
+      if (
+        isBlob(secondaryEntry)
+        && Number.isFinite(secondaryEntry.size)
+        && secondaryEntry.size >= 1
+        && secondaryEntry.size <= previewByteLimit
+      ) {
+        previewExtension(secondaryPath);
+        const secondaryBuffer = await readSnapshotBuffer(
+          context.repository,
+          secondaryPath,
+          context.commitSha,
+          previewByteLimit,
+          "preview-invalid",
+        );
+        const secondary = await optimizeSecondaryPreviewBuffer(secondaryBuffer, context.repository);
+        snapshot.outputs.push({ fileName: secondary.fileName, buffer: secondary.buffer });
+        snapshot.metadata.previewSecondaryImage = `assets/img/plugins/${secondary.fileName}`;
+        snapshot.metadata.previewSecondaryWidth = secondary.width;
+        snapshot.metadata.previewSecondaryHeight = secondary.height;
+      }
+    }
+  }
+  return snapshot;
 }
 
 async function stageSnapshotPreview(snapshot, stageDirectory) {
@@ -2059,7 +2139,7 @@ async function seedPreviewStage(stageDirectory, sourceDirectory = previewDirecto
 async function prunePreviewStage(stageDirectory, plugins) {
   const referenced = new Set();
   for (const plugin of plugins) {
-    for (const field of ["previewImage", "previewThumbnail"]) {
+    for (const field of ["previewImage", "previewThumbnail", "previewSecondaryImage"]) {
       const value = plugin[field];
       if (typeof value === "string" && value.startsWith("assets/img/plugins/")) {
         referenced.add(value.slice("assets/img/plugins/".length));
