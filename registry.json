@@ -440651,6 +440651,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/rndiaz-hash/omarchy-users",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T15:30:01.381Z",
+      "listingValidatedCommit": "068c3bd9069393a3677dc6c456628236f8612d71",
+      "listingValidatedAt": "2026-12-17T15:30:01.381Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rndiaz-hash/omarchy-users",
+        "pluginIds": [
+          "rndiaz.users"
+        ],
+        "commit": "068c3bd9069393a3677dc6c456628236f8612d71",
+        "checkedAt": "2026-12-17T15:30:01.218Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rndiaz-hash/omarchy-users",
+        "pluginIds": [
+          "rndiaz.users"
+        ],
+        "commit": "068c3bd9069393a3677dc6c456628236f8612d71",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T15:30:01.218Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T15:28:27.314Z",
+        "requestEventId": 39735493875,
+        "requestedAt": "2026-12-17T15:29:23Z",
+        "reviewedAt": "2026-12-17T15:30:01.218Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "rndiaz.users": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
