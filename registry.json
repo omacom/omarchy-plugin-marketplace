@@ -346490,8 +346490,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-05",
       "listedAt": "2026-11-05T23:34:59.693Z",
-      "listingValidatedCommit": "14d36e66539c99e70614e1378dfa2bb16c673c03",
-      "listingValidatedAt": "2026-11-05T23:34:59.693Z",
+      "listingValidatedCommit": "4eac078277a039eef5061ea9cb02a3689c344580",
+      "listingValidatedAt": "2026-12-17T03:32:11.061Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -346500,8 +346500,8 @@
         "pluginIds": [
           "yubikey.polkit"
         ],
-        "commit": "14d36e66539c99e70614e1378dfa2bb16c673c03",
-        "checkedAt": "2026-11-05T23:34:59.530Z",
+        "commit": "4eac078277a039eef5061ea9cb02a3689c344580",
+        "checkedAt": "2026-12-17T03:32:11.061Z",
         "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
@@ -346521,7 +346521,29 @@
             "note": "YubiKey Polkit Agent requires a separately configured Polkit PAM rule (/etc/pam.d/polkit-1) and security-key enrollment before enabling key-based authorization. Follow the upstream README or the Omarchy YubiKey guided setup instructions."
           }
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "14d36e66539c99e70614e1378dfa2bb16c673c03",
+          "validatedAt": "2026-11-05T23:34:59.693Z",
+          "branch": "main",
+          "supersededAt": "2026-12-17T03:32:11.061Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "marselnenaj/omarchy-yubikey-polkit",
+            "pluginIds": [
+              "yubikey.polkit"
+            ],
+            "commit": "14d36e66539c99e70614e1378dfa2bb16c673c03",
+            "checkedAt": "2026-11-05T23:34:59.530Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/swald54000/omarchy-klc-light",
