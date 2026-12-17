@@ -439395,8 +439395,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-16",
       "listedAt": "2026-12-16T22:18:29.755Z",
-      "listingValidatedCommit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
-      "listingValidatedAt": "2026-12-16T22:18:29.755Z",
+      "listingValidatedCommit": "8d6c71f96210bcebd4af21b18da53dced2d41b6b",
+      "listingValidatedAt": "2026-12-17T14:21:57.010Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -439405,35 +439405,14 @@
         "pluginIds": [
           "pomartel.iphone-webcam"
         ],
-        "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
-        "checkedAt": "2026-12-16T22:18:29.547Z",
+        "commit": "8d6c71f96210bcebd4af21b18da53dced2d41b6b",
+        "checkedAt": "2026-12-17T14:21:57.010Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "pomartel/omarchy-iphone-webcam",
-        "pluginIds": [
-          "pomartel.iphone-webcam"
-        ],
-        "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-16T22:18:29.547Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-16T22:09:39.213Z",
-        "requestEventId": 39643142121,
-        "requestedAt": "2026-12-16T22:17:21Z",
-        "reviewedAt": "2026-12-16T22:18:29.547Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "pomartel.iphone-webcam": {
@@ -439448,7 +439427,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pomartel/omarchy-iphone-webcam",
+        "pluginIds": [
+          "pomartel.iphone-webcam"
+        ],
+        "commit": "8d6c71f96210bcebd4af21b18da53dced2d41b6b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T14:21:57.010Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T14:05:57.225Z",
+        "requestEventId": 39726677110,
+        "requestedAt": "2026-12-17T14:16:46Z",
+        "reviewedAt": "2026-12-17T14:21:57.010Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+          "validatedAt": "2026-12-16T22:18:29.755Z",
+          "branch": "main",
+          "supersededAt": "2026-12-17T14:21:57.010Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pomartel/omarchy-iphone-webcam",
+            "pluginIds": [
+              "pomartel.iphone-webcam"
+            ],
+            "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+            "checkedAt": "2026-12-16T22:18:29.547Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pomartel/omarchy-iphone-webcam",
+            "pluginIds": [
+              "pomartel.iphone-webcam"
+            ],
+            "commit": "1906509073be93ab4f52eaeac9fd0dde2f372bb5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-16T22:18:29.547Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-16T22:09:39.213Z",
+            "requestEventId": 39643142121,
+            "requestedAt": "2026-12-16T22:17:21Z",
+            "reviewedAt": "2026-12-16T22:18:29.547Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/scrambletoolsdev/omarchy-bar-contrast",
