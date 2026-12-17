@@ -438868,6 +438868,70 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/rlimapro/omarchy-gcal-clock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T04:10:52.365Z",
+      "listingValidatedCommit": "47edfa61f5909ecfed9f5304c5194d6308695eac",
+      "listingValidatedAt": "2026-12-17T04:10:52.365Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rlimapro/omarchy-gcal-clock",
+        "pluginIds": [
+          "io.github.rlimapro.gcal-clock"
+        ],
+        "commit": "47edfa61f5909ecfed9f5304c5194d6308695eac",
+        "checkedAt": "2026-12-17T04:10:52.174Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rlimapro/omarchy-gcal-clock",
+        "pluginIds": [
+          "io.github.rlimapro.gcal-clock"
+        ],
+        "commit": "47edfa61f5909ecfed9f5304c5194d6308695eac",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T04:10:52.174Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T04:01:25.064Z",
+        "requestEventId": 39670581910,
+        "requestedAt": "2026-12-17T04:10:12Z",
+        "reviewedAt": "2026-12-17T04:10:52.174Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rlimapro.gcal-clock": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
