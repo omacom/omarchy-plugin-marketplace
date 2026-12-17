@@ -440002,6 +440002,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/tcballard/omarchy-noop",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T12:26:29.416Z",
+      "listingValidatedCommit": "d381a317fc8d9d31f56442aca1783cac8d00b903",
+      "listingValidatedAt": "2026-12-17T12:26:29.416Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tcballard/omarchy-noop",
+        "pluginIds": [
+          "tcballard.noop"
+        ],
+        "commit": "d381a317fc8d9d31f56442aca1783cac8d00b903",
+        "checkedAt": "2026-12-17T12:26:29.259Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "tcballard.noop": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
