@@ -438686,6 +438686,74 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/airenare/relayout",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T02:56:08.691Z",
+      "listingValidatedCommit": "8600a51576b04079ab51434f1718d39e9c28c7a1",
+      "listingValidatedAt": "2026-12-17T02:56:08.691Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "airenare/relayout",
+        "pluginIds": [
+          "air.relayout"
+        ],
+        "commit": "8600a51576b04079ab51434f1718d39e9c28c7a1",
+        "checkedAt": "2026-12-17T02:56:08.488Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "airenare/relayout",
+        "pluginIds": [
+          "air.relayout"
+        ],
+        "commit": "8600a51576b04079ab51434f1718d39e9c28c7a1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T02:56:08.488Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T02:49:43.311Z",
+        "requestEventId": 39665203780,
+        "requestedAt": "2026-12-17T02:55:30Z",
+        "reviewedAt": "2026-12-17T02:56:08.488Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "air.relayout": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
