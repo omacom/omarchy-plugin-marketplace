@@ -439578,6 +439578,72 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Maximilian-Maag/omarchy-thunderbird",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T10:29:18.322Z",
+      "listingValidatedCommit": "134d4eedb08d142e42deac08aed0d826f6674fa6",
+      "listingValidatedAt": "2026-12-17T10:29:18.322Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "maximilian-maag/omarchy-thunderbird",
+        "pluginIds": [
+          "maximilian-maag.thunderbird"
+        ],
+        "commit": "134d4eedb08d142e42deac08aed0d826f6674fa6",
+        "checkedAt": "2026-12-17T10:29:18.204Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "maximilian-maag/omarchy-thunderbird",
+        "pluginIds": [
+          "maximilian-maag.thunderbird"
+        ],
+        "commit": "134d4eedb08d142e42deac08aed0d826f6674fa6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T10:29:18.204Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T10:18:41.402Z",
+        "requestEventId": 39702174985,
+        "requestedAt": "2026-12-17T10:24:09Z",
+        "reviewedAt": "2026-12-17T10:29:18.204Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "maximilian-maag.thunderbird": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
