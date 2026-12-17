@@ -335377,8 +335377,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-31",
       "listedAt": "2026-10-31T01:12:18.857Z",
-      "listingValidatedCommit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
-      "listingValidatedAt": "2026-10-31T01:12:18.857Z",
+      "listingValidatedCommit": "83448f38c941676492155bb73909e501cdb387e9",
+      "listingValidatedAt": "2026-12-17T16:09:11.840Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -335387,8 +335387,8 @@
         "pluginIds": [
           "io.github.jeffcortez23.omarchy-zapfast"
         ],
-        "commit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
-        "checkedAt": "2026-10-31T01:12:18.670Z",
+        "commit": "83448f38c941676492155bb73909e501cdb387e9",
+        "checkedAt": "2026-12-17T16:09:11.840Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -335396,28 +335396,6 @@
           "package-manager",
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jeffcortez23/omarchy-zapfast",
-        "pluginIds": [
-          "io.github.jeffcortez23.omarchy-zapfast"
-        ],
-        "commit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-31T01:12:18.670Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-30T17:28:28.233Z",
-        "requestEventId": 34745640038,
-        "requestedAt": "2026-10-31T01:11:36Z",
-        "reviewedAt": "2026-10-31T01:12:18.670Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.jeffcortez23.omarchy-zapfast": {
@@ -335433,7 +335411,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeffcortez23/omarchy-zapfast",
+        "pluginIds": [
+          "io.github.jeffcortez23.omarchy-zapfast"
+        ],
+        "commit": "83448f38c941676492155bb73909e501cdb387e9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T16:09:11.840Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T15:54:31.083Z",
+        "requestEventId": 39739373482,
+        "requestedAt": "2026-12-17T16:06:38Z",
+        "reviewedAt": "2026-12-17T16:09:11.840Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
+          "validatedAt": "2026-10-31T01:12:18.857Z",
+          "branch": "main",
+          "supersededAt": "2026-12-17T16:09:11.840Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jeffcortez23/omarchy-zapfast",
+            "pluginIds": [
+              "io.github.jeffcortez23.omarchy-zapfast"
+            ],
+            "commit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
+            "checkedAt": "2026-10-31T01:12:18.670Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jeffcortez23/omarchy-zapfast",
+            "pluginIds": [
+              "io.github.jeffcortez23.omarchy-zapfast"
+            ],
+            "commit": "bed0fd88d9dbfd50aa86b2af630de64dfe83ab2d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-31T01:12:18.670Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-30T17:28:28.233Z",
+            "requestEventId": 34745640038,
+            "requestedAt": "2026-10-31T01:11:36Z",
+            "reviewedAt": "2026-10-31T01:12:18.670Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/EchoGrav/touchtype-qwertz",
