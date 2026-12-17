@@ -440141,6 +440141,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/clarkesp/omarchy-everything",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T12:59:07.061Z",
+      "listingValidatedCommit": "3a8cb6f88d0849b237aa2a7b65fbf630994de731",
+      "listingValidatedAt": "2026-12-17T12:59:07.061Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "clarkesp/omarchy-everything",
+        "pluginIds": [
+          "io.github.clarkesp.omarchy-everything"
+        ],
+        "commit": "3a8cb6f88d0849b237aa2a7b65fbf630994de731",
+        "checkedAt": "2026-12-17T12:59:06.903Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "clarkesp/omarchy-everything",
+        "pluginIds": [
+          "io.github.clarkesp.omarchy-everything"
+        ],
+        "commit": "3a8cb6f88d0849b237aa2a7b65fbf630994de731",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T12:59:06.903Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T12:47:24.053Z",
+        "requestEventId": 39717790661,
+        "requestedAt": "2026-12-17T12:57:58Z",
+        "reviewedAt": "2026-12-17T12:59:06.903Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.clarkesp.omarchy-everything": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
