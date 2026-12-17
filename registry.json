@@ -438576,6 +438576,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/xdn27/screenscan-qr",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T02:17:11.438Z",
+      "listingValidatedCommit": "e456ff1f558790c2f9600c947f3711adfdf58d97",
+      "listingValidatedAt": "2026-12-17T02:17:11.438Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xdn27/screenscan-qr",
+        "pluginIds": [
+          "io.github.xdn27.screenscan-qr"
+        ],
+        "commit": "e456ff1f558790c2f9600c947f3711adfdf58d97",
+        "checkedAt": "2026-12-17T02:17:11.318Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xdn27/screenscan-qr",
+        "pluginIds": [
+          "io.github.xdn27.screenscan-qr"
+        ],
+        "commit": "e456ff1f558790c2f9600c947f3711adfdf58d97",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T02:17:11.318Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T02:07:25.163Z",
+        "requestEventId": 39662382796,
+        "requestedAt": "2026-12-17T02:16:36Z",
+        "reviewedAt": "2026-12-17T02:17:11.318Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xdn27.screenscan-qr": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
