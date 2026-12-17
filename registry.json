@@ -440594,6 +440594,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Madmasx/madmasx-crosshair",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T15:18:37.803Z",
+      "listingValidatedCommit": "8ac4c33aa70dca00f786b632d0f76685fdb40239",
+      "listingValidatedAt": "2026-12-17T15:18:37.803Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "madmasx/madmasx-crosshair",
+        "pluginIds": [
+          "madmasx.crosshair"
+        ],
+        "commit": "8ac4c33aa70dca00f786b632d0f76685fdb40239",
+        "checkedAt": "2026-12-17T15:18:37.614Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "madmasx/madmasx-crosshair",
+        "pluginIds": [
+          "madmasx.crosshair"
+        ],
+        "commit": "8ac4c33aa70dca00f786b632d0f76685fdb40239",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T15:18:37.614Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T15:15:41.235Z",
+        "requestEventId": 39734110875,
+        "requestedAt": "2026-12-17T15:17:57Z",
+        "reviewedAt": "2026-12-17T15:18:37.615Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "madmasx.crosshair": {
+          "category": "Widgets",
+          "tags": [
+            "games",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
