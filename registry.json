@@ -438542,6 +438542,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/a-polle/omarchy-hw-monitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-17",
+      "listedAt": "2026-12-17T01:54:51.063Z",
+      "listingValidatedCommit": "b9031ca10682836538fb4070502574dda41ab521",
+      "listingValidatedAt": "2026-12-17T01:54:51.063Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "a-polle/omarchy-hw-monitor",
+        "pluginIds": [
+          "io.github.a-polle.hw-monitor"
+        ],
+        "commit": "b9031ca10682836538fb4070502574dda41ab521",
+        "checkedAt": "2026-12-17T01:54:50.903Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.a-polle.hw-monitor": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
