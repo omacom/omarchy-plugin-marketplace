@@ -356977,8 +356977,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-13",
       "listedAt": "2026-11-13T00:48:55.796Z",
-      "listingValidatedCommit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
-      "listingValidatedAt": "2026-12-08T07:52:05.858Z",
+      "listingValidatedCommit": "40ed62faad64c5573a7f0b7e2dd59882a691978b",
+      "listingValidatedAt": "2026-12-17T11:15:29.071Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -356987,8 +356987,8 @@
         "pluginIds": [
           "io.github.yassinesawahi.phone"
         ],
-        "commit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
-        "checkedAt": "2026-12-08T07:52:05.858Z",
+        "commit": "40ed62faad64c5573a7f0b7e2dd59882a691978b",
+        "checkedAt": "2026-12-17T11:15:29.071Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -357009,27 +357009,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "yassinesawahi/omarchy-phone",
-        "pluginIds": [
-          "io.github.yassinesawahi.phone"
-        ],
-        "commit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T07:52:05.858Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-08T07:47:26.591Z",
-        "requestEventId": 38590383132,
-        "requestedAt": "2026-12-08T07:51:07Z",
-        "reviewedAt": "2026-12-08T07:52:05.858Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -357074,8 +357053,72 @@
             "reviewedAt": "2026-11-13T00:48:55.642Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
+          "validatedAt": "2026-12-08T07:52:05.858Z",
+          "branch": "main",
+          "supersededAt": "2026-12-17T11:15:29.071Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "yassinesawahi/omarchy-phone",
+            "pluginIds": [
+              "io.github.yassinesawahi.phone"
+            ],
+            "commit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
+            "checkedAt": "2026-12-08T07:52:05.858Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "yassinesawahi/omarchy-phone",
+            "pluginIds": [
+              "io.github.yassinesawahi.phone"
+            ],
+            "commit": "167fb2669ca237f0d5287b6dcbd35f44fc1d9558",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T07:52:05.858Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T07:47:26.591Z",
+            "requestEventId": 38590383132,
+            "requestedAt": "2026-12-08T07:51:07Z",
+            "reviewedAt": "2026-12-08T07:52:05.858Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yassinesawahi/omarchy-phone",
+        "pluginIds": [
+          "io.github.yassinesawahi.phone"
+        ],
+        "commit": "40ed62faad64c5573a7f0b7e2dd59882a691978b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-17T11:15:29.071Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T11:13:05.039Z",
+        "requestEventId": 39707328920,
+        "requestedAt": "2026-12-17T11:15:02Z",
+        "reviewedAt": "2026-12-17T11:15:29.071Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/dtpietrzak/omarchy-dtp-workspace-control",
