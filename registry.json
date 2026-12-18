@@ -444151,6 +444151,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/TheMridul/leash",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T18:53:56.804Z",
+      "listingValidatedCommit": "8eafc373152506fb83c3d62c324c4fba2e40da4c",
+      "listingValidatedAt": "2026-12-18T18:53:56.804Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "themridul/leash",
+        "pluginIds": [
+          "io.github.themridul.leash"
+        ],
+        "commit": "8eafc373152506fb83c3d62c324c4fba2e40da4c",
+        "checkedAt": "2026-12-18T18:53:56.583Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "themridul/leash",
+        "pluginIds": [
+          "io.github.themridul.leash"
+        ],
+        "commit": "8eafc373152506fb83c3d62c324c4fba2e40da4c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T18:53:56.583Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T18:35:02.256Z",
+        "requestEventId": 39885468004,
+        "requestedAt": "2026-12-18T18:48:08Z",
+        "reviewedAt": "2026-12-18T18:53:56.584Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.themridul.leash": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
