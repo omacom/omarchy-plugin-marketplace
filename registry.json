@@ -424132,8 +424132,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-09",
       "listedAt": "2026-12-09T10:52:56.327Z",
-      "listingValidatedCommit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
-      "listingValidatedAt": "2026-12-09T19:07:31.681Z",
+      "listingValidatedCommit": "8c1118cce7bb9ad8771a1b5223f5fbc43151a39c",
+      "listingValidatedAt": "2026-12-18T10:55:25.885Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -424142,13 +424142,14 @@
         "pluginIds": [
           "io.github.kushalmeghani1644.island"
         ],
-        "commit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
-        "checkedAt": "2026-12-09T19:07:31.681Z",
+        "commit": "8c1118cce7bb9ad8771a1b5223f5fbc43151a39c",
+        "checkedAt": "2026-12-18T10:55:25.884Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege"
+          "privilege",
+          "package-manager"
         ]
       },
       "plugins": {
@@ -424159,27 +424160,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kushalmeghani1644/omaisland",
-        "pluginIds": [
-          "io.github.kushalmeghani1644.island"
-        ],
-        "commit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T19:07:31.681Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T18:48:23.628Z",
-        "requestEventId": 38797191227,
-        "requestedAt": "2026-12-09T19:06:47Z",
-        "reviewedAt": "2026-12-09T19:07:31.681Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -424224,8 +424204,73 @@
             "reviewedAt": "2026-12-09T10:52:56.100Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
+          "validatedAt": "2026-12-09T19:07:31.681Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T10:55:25.885Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kushalmeghani1644/omaisland",
+            "pluginIds": [
+              "io.github.kushalmeghani1644.island"
+            ],
+            "commit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
+            "checkedAt": "2026-12-09T19:07:31.681Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kushalmeghani1644/omaisland",
+            "pluginIds": [
+              "io.github.kushalmeghani1644.island"
+            ],
+            "commit": "bedde22355a571ef2bfad0ab1529ca6c2bd52b70",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T19:07:31.681Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T18:48:23.628Z",
+            "requestEventId": 38797191227,
+            "requestedAt": "2026-12-09T19:06:47Z",
+            "reviewedAt": "2026-12-09T19:07:31.681Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kushalmeghani1644/omaisland",
+        "pluginIds": [
+          "io.github.kushalmeghani1644.island"
+        ],
+        "commit": "8c1118cce7bb9ad8771a1b5223f5fbc43151a39c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:55:25.884Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T05:47:51.071Z",
+        "requestEventId": 39835553147,
+        "requestedAt": "2026-12-18T10:24:25Z",
+        "reviewedAt": "2026-12-18T10:55:25.885Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/a77lic7ion/omarchy-window-switcher",
