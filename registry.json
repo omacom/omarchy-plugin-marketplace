@@ -265709,8 +265709,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T22:34:47.260Z",
-      "listingValidatedCommit": "5441b146f0d4d5cf8259dad1269132e68088a780",
-      "listingValidatedAt": "2026-12-04T00:10:14.858Z",
+      "listingValidatedCommit": "0d59b97233db0d5f25af75f64fabfa44ed33b085",
+      "listingValidatedAt": "2026-12-18T17:57:03.054Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -265719,12 +265719,14 @@
         "pluginIds": [
           "io.github.tuland.ominous"
         ],
-        "commit": "5441b146f0d4d5cf8259dad1269132e68088a780",
-        "checkedAt": "2026-12-04T00:10:14.858Z",
-        "outcome": "passed",
+        "commit": "0d59b97233db0d5f25af75f64fabfa44ed33b085",
+        "checkedAt": "2026-12-18T17:57:03.054Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "installer"
+        ]
       },
       "plugins": {
         "io.github.tuland.ominous": {
@@ -265760,8 +265762,49 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "5441b146f0d4d5cf8259dad1269132e68088a780",
+          "validatedAt": "2026-12-04T00:10:14.858Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T17:57:03.054Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "tuland/ominous",
+            "pluginIds": [
+              "io.github.tuland.ominous"
+            ],
+            "commit": "5441b146f0d4d5cf8259dad1269132e68088a780",
+            "checkedAt": "2026-12-04T00:10:14.858Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tuland/ominous",
+        "pluginIds": [
+          "io.github.tuland.ominous"
+        ],
+        "commit": "0d59b97233db0d5f25af75f64fabfa44ed33b085",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T17:57:03.054Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T17:44:36.398Z",
+        "requestEventId": 39880291321,
+        "requestedAt": "2026-12-18T17:54:41Z",
+        "reviewedAt": "2026-12-18T17:57:03.054Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/ramselvaraj/omarchy-caps-indicator",
