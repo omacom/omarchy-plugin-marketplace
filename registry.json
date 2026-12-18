@@ -430611,8 +430611,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-12",
       "listedAt": "2026-12-12T17:55:11.871Z",
-      "listingValidatedCommit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
-      "listingValidatedAt": "2026-12-12T21:26:38.837Z",
+      "listingValidatedCommit": "292ec06d542c47232e6820b48016b436398e1564",
+      "listingValidatedAt": "2026-12-18T11:29:21.876Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -430621,8 +430621,8 @@
         "pluginIds": [
           "io.github.blizl.miru"
         ],
-        "commit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
-        "checkedAt": "2026-12-12T21:26:38.837Z",
+        "commit": "292ec06d542c47232e6820b48016b436398e1564",
+        "checkedAt": "2026-12-18T11:29:21.876Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -430647,30 +430647,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "blizl/omarchy-miru",
-        "pluginIds": [
-          "io.github.blizl.miru"
-        ],
-        "commit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-12T21:26:38.837Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-12T21:24:43.045Z",
-        "requestEventId": 39151621968,
-        "requestedAt": "2026-12-12T21:25:46Z",
-        "reviewedAt": "2026-12-12T21:26:38.837Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -430721,8 +430697,81 @@
             "reviewedAt": "2026-12-12T17:55:11.679Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
+          "validatedAt": "2026-12-12T21:26:38.837Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T11:29:21.876Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "blizl/omarchy-miru",
+            "pluginIds": [
+              "io.github.blizl.miru"
+            ],
+            "commit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
+            "checkedAt": "2026-12-12T21:26:38.837Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "blizl/omarchy-miru",
+            "pluginIds": [
+              "io.github.blizl.miru"
+            ],
+            "commit": "50db0a4d7391114e312bd5371fe87fef97eacf43",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-12T21:26:38.837Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-12T21:24:43.045Z",
+            "requestEventId": 39151621968,
+            "requestedAt": "2026-12-12T21:25:46Z",
+            "reviewedAt": "2026-12-12T21:26:38.837Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "blizl/omarchy-miru",
+        "pluginIds": [
+          "io.github.blizl.miru"
+        ],
+        "commit": "292ec06d542c47232e6820b48016b436398e1564",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T11:29:21.876Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T18:46:06.578Z",
+        "requestEventId": 39839215409,
+        "requestedAt": "2026-12-18T11:04:15Z",
+        "reviewedAt": "2026-12-18T11:29:21.876Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/lucasvllima/omshare",
