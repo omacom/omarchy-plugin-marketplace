@@ -129540,8 +129540,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-15",
       "listedAt": "2026-09-15T22:14:21.660Z",
-      "listingValidatedCommit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
-      "listingValidatedAt": "2026-09-15T22:14:21.660Z",
+      "listingValidatedCommit": "befd6de6322eaabd7cf88d227dbd0afe9365c922",
+      "listingValidatedAt": "2026-12-18T10:31:39.019Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -129550,35 +129550,14 @@
         "pluginIds": [
           "mush.workspaces"
         ],
-        "commit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
-        "checkedAt": "2026-09-15T22:14:21.576Z",
+        "commit": "befd6de6322eaabd7cf88d227dbd0afe9365c922",
+        "checkedAt": "2026-12-18T10:31:39.019Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "m7sh/mush.workspace",
-        "pluginIds": [
-          "mush.workspaces"
-        ],
-        "commit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-15T22:14:21.576Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-14T10:27:06.233Z",
-        "requestEventId": 31206791962,
-        "requestedAt": "2026-09-15T22:07:46Z",
-        "reviewedAt": "2026-09-15T22:14:21.576Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "mush.workspaces": {
@@ -129588,7 +129567,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "m7sh/mush.workspace",
+        "pluginIds": [
+          "mush.workspaces"
+        ],
+        "commit": "befd6de6322eaabd7cf88d227dbd0afe9365c922",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:31:39.019Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T16:05:00.090Z",
+        "requestEventId": 39834207615,
+        "requestedAt": "2026-12-18T10:09:59Z",
+        "reviewedAt": "2026-12-18T10:31:39.019Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
+          "validatedAt": "2026-09-15T22:14:21.660Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T10:31:39.019Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "m7sh/mush.workspace",
+            "pluginIds": [
+              "mush.workspaces"
+            ],
+            "commit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
+            "checkedAt": "2026-09-15T22:14:21.576Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "m7sh/mush.workspace",
+            "pluginIds": [
+              "mush.workspaces"
+            ],
+            "commit": "63cc3d9a35afd0effc10c828763c491545ebe32f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-15T22:14:21.576Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-14T10:27:06.233Z",
+            "requestEventId": 31206791962,
+            "requestedAt": "2026-09-15T22:07:46Z",
+            "reviewedAt": "2026-09-15T22:14:21.576Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/matteodevenuto/omarchy-corsair-cooling",
