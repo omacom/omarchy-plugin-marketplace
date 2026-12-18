@@ -186019,8 +186019,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-24",
       "listedAt": "2026-09-24T22:44:39.929Z",
-      "listingValidatedCommit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
-      "listingValidatedAt": "2026-09-29T17:54:19.614Z",
+      "listingValidatedCommit": "3d8dae19c1fa0f687dc45d87db5d56c398a833c6",
+      "listingValidatedAt": "2026-12-18T22:32:01.271Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -186029,8 +186029,8 @@
         "pluginIds": [
           "pinta365.ovpn"
         ],
-        "commit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
-        "checkedAt": "2026-09-29T17:54:19.614Z",
+        "commit": "3d8dae19c1fa0f687dc45d87db5d56c398a833c6",
+        "checkedAt": "2026-12-18T22:32:01.271Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -186048,27 +186048,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "pinta365/omarchy-ovpn",
-        "pluginIds": [
-          "pinta365.ovpn"
-        ],
-        "commit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-29T17:54:19.614Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-25T16:21:06.151Z",
-        "requestEventId": 32092504723,
-        "requestedAt": "2026-09-29T15:33:42Z",
-        "reviewedAt": "2026-09-29T17:54:19.614Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -186113,8 +186092,72 @@
             "reviewedAt": "2026-09-24T22:44:39.839Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
+          "validatedAt": "2026-09-29T17:54:19.614Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T22:32:01.271Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pinta365/omarchy-ovpn",
+            "pluginIds": [
+              "pinta365.ovpn"
+            ],
+            "commit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
+            "checkedAt": "2026-09-29T17:54:19.614Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pinta365/omarchy-ovpn",
+            "pluginIds": [
+              "pinta365.ovpn"
+            ],
+            "commit": "d742c3d03ab03b8e2ffb40b14b025e8f1b3ef73f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-29T17:54:19.614Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-25T16:21:06.151Z",
+            "requestEventId": 32092504723,
+            "requestedAt": "2026-09-29T15:33:42Z",
+            "reviewedAt": "2026-09-29T17:54:19.614Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pinta365/omarchy-ovpn",
+        "pluginIds": [
+          "pinta365.ovpn"
+        ],
+        "commit": "3d8dae19c1fa0f687dc45d87db5d56c398a833c6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T22:32:01.271Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T22:26:38.444Z",
+        "requestEventId": 39904379035,
+        "requestedAt": "2026-12-18T22:31:20Z",
+        "reviewedAt": "2026-12-18T22:32:01.271Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Athesias/omarchy-disks-plugin",
