@@ -444232,6 +444232,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/rlimapro/omaload",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T19:39:29.447Z",
+      "listingValidatedCommit": "4772d8f1c1181e39da955d5fdf701f616c59f4a0",
+      "listingValidatedAt": "2026-12-18T19:39:29.447Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rlimapro/omaload",
+        "pluginIds": [
+          "io.github.rlimapro.omaload"
+        ],
+        "commit": "4772d8f1c1181e39da955d5fdf701f616c59f4a0",
+        "checkedAt": "2026-12-18T19:39:29.227Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.rlimapro.omaload": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
