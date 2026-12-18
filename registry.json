@@ -441168,8 +441168,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-17",
       "listedAt": "2026-12-17T09:27:05.880Z",
-      "listingValidatedCommit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
-      "listingValidatedAt": "2026-12-17T09:27:05.880Z",
+      "listingValidatedCommit": "85e5422f472c033e7ea131caebdd0cffe73db385",
+      "listingValidatedAt": "2026-12-18T11:50:28.941Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -441178,35 +441178,12 @@
         "pluginIds": [
           "io.github.nhatsondinh.dynamic-island"
         ],
-        "commit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
-        "checkedAt": "2026-12-17T09:27:05.654Z",
-        "outcome": "review-required",
+        "commit": "85e5422f472c033e7ea131caebdd0cffe73db385",
+        "checkedAt": "2026-12-18T11:50:28.941Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "privilege"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "nhatsondinh/omarchy-dynamic-island",
-        "pluginIds": [
-          "io.github.nhatsondinh.dynamic-island"
-        ],
-        "commit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-17T09:27:05.654Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-17T09:25:29.848Z",
-        "requestEventId": 39696258103,
-        "requestedAt": "2026-12-17T09:26:21Z",
-        "reviewedAt": "2026-12-17T09:27:05.654Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "io.github.nhatsondinh.dynamic-island": {
@@ -441217,7 +441194,52 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
+          "validatedAt": "2026-12-17T09:27:05.880Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T11:50:28.941Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "nhatsondinh/omarchy-dynamic-island",
+            "pluginIds": [
+              "io.github.nhatsondinh.dynamic-island"
+            ],
+            "commit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
+            "checkedAt": "2026-12-17T09:27:05.654Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "nhatsondinh/omarchy-dynamic-island",
+            "pluginIds": [
+              "io.github.nhatsondinh.dynamic-island"
+            ],
+            "commit": "65a84eb2acbd134d5429c2f8ccb93fea47b9ec47",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-17T09:27:05.654Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-17T09:25:29.848Z",
+            "requestEventId": 39696258103,
+            "requestedAt": "2026-12-17T09:26:21Z",
+            "reviewedAt": "2026-12-17T09:27:05.654Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Maximilian-Maag/omarchy-thunderbird",
