@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:47:13.169Z",
+  "generatedAt": "2026-12-18T10:49:18.125Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -359027,6 +359027,73 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "2eb63a3cb4440165a8684771f45c9456a75c7ff78c6f4494a573bfdb51f430fd",
       "status": "Manual setup"
+    },
+    {
+      "id": "stewartjarod.wordtap",
+      "name": "Word Tap",
+      "description": "Three-finger tap any word for a macOS-style popup with its definition from the bundled Webster's 1913, offline. Optional Wiktionary and Wikipedia, sent when you confirm (or always, if you choose). Themed to Omarchy.",
+      "author": "stewartjarod",
+      "version": "0.6.0",
+      "repo": "https://github.com/stewartjarod/omarchy-wordtap",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "d637127cade127a41b73ae869cff27aeb33d1305",
+      "verificationCheckedAt": "2026-12-18T10:49:17.058Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-18T10:49:17.058Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T10:49:17.219Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/stewartjarod/omarchy-wordtap.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Productivity",
+      "tags": [
+        "education",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-17T17:01:27Z",
+      "repositoryRelease": {
+        "tag": "v0.6.0",
+        "url": "https://github.com/stewartjarod/omarchy-wordtap/releases/tag/v0.6.0",
+        "publishedAt": "2026-12-17T17:02:25Z"
+      },
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "cyan",
+      "initials": "WT",
+      "kind": "Overlay",
+      "previewImage": "assets/img/plugins/12-stewartjarod-omarchy-wordtap-detail.webp",
+      "previewWidth": 812,
+      "previewHeight": 636,
+      "previewThumbnail": "assets/img/plugins/12-stewartjarod-omarchy-wordtap-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 564,
+      "previewSourceWidth": 812,
+      "previewSourceHeight": 636,
+      "listingValidatedCommit": "d637127cade127a41b73ae869cff27aeb33d1305",
+      "listingValidatedAt": "2026-12-18T10:49:17.219Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "d637127cade127a41b73ae869cff27aeb33d1305",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-18T10:49:18.125Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "d637127cade127a41b73ae869cff27aeb33d1305",
+      "upstreamValidatedAt": "2026-12-18T10:49:18.125Z",
+      "upstreamValidationVersion": 1,
+      "upstreamSourceFingerprint": "817e85653006406295a67d9df454929b73fde221d5decf3b406add60e2c4f44a",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
