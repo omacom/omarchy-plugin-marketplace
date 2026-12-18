@@ -197331,9 +197331,9 @@
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T22:34:47.260Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/Tuland/ominous.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Productivity",
       "tags": [
         "quickshell",
@@ -197373,7 +197373,7 @@
       "upstreamValidationVersion": 1,
       "upstreamSourceFingerprint": "bcca176c8e5a83e55f1213ff49317a403bf43ec4269dacb757ffe0710fb32e37",
       "versionUpdatedAt": "2026-12-18T17:57:03.960Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "ramselvaraj.caps-indicator",
