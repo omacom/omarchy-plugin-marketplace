@@ -443784,6 +443784,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/piermark/omarchy-zabbix-problems",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T16:24:29.689Z",
+      "listingValidatedCommit": "519925134c1b883c2fe199428c472eb0cd0d3b24",
+      "listingValidatedAt": "2026-12-18T16:24:29.689Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "piermark/omarchy-zabbix-problems",
+        "pluginIds": [
+          "community.zabbix-problems"
+        ],
+        "commit": "519925134c1b883c2fe199428c472eb0cd0d3b24",
+        "checkedAt": "2026-12-18T16:24:29.502Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "community.zabbix-problems": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
