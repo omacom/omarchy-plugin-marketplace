@@ -139761,7 +139761,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Live agent monitoring requires an agent-side data source: load the bundled pi bridge in ~/.pi/agent/settings.json or configure an agent hook/wrapper that writes Muster records. Follow the upstream README to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
