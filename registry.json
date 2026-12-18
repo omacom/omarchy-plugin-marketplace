@@ -442772,6 +442772,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/bjorksander-netizen/Oma_HUD",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T12:52:10.347Z",
+      "listingValidatedCommit": "76f5eeb6f1037d17c580733a9bb5d82ae835ce6b",
+      "listingValidatedAt": "2026-12-18T12:52:10.347Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bjorksander-netizen/oma_hud",
+        "pluginIds": [
+          "bjorn.oma-hud"
+        ],
+        "commit": "76f5eeb6f1037d17c580733a9bb5d82ae835ce6b",
+        "checkedAt": "2026-12-18T12:52:10.139Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bjorksander-netizen/oma_hud",
+        "pluginIds": [
+          "bjorn.oma-hud"
+        ],
+        "commit": "76f5eeb6f1037d17c580733a9bb5d82ae835ce6b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T12:52:10.139Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T12:38:30.885Z",
+        "requestEventId": 39848914334,
+        "requestedAt": "2026-12-18T12:51:10Z",
+        "reviewedAt": "2026-12-18T12:52:10.139Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "bjorn.oma-hud": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
