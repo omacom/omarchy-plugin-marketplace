@@ -444983,6 +444983,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/mattlaughter/wayflow",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T23:16:43.623Z",
+      "listingValidatedCommit": "259c517a6c74699e873b809f4696556e2afe9f0e",
+      "listingValidatedAt": "2026-12-18T23:16:43.623Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mattlaughter/wayflow",
+        "pluginIds": [
+          "mattlaughter.wayflow"
+        ],
+        "commit": "259c517a6c74699e873b809f4696556e2afe9f0e",
+        "checkedAt": "2026-12-18T23:16:43.417Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "mattlaughter.wayflow": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "workspaces",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
