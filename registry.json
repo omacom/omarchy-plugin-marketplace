@@ -443937,6 +443937,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/anugrahvibi/LokiMultiverseScreensaver",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T16:48:40.815Z",
+      "listingValidatedCommit": "148f75e6a043d4d46425f898e427854aaa9d4112",
+      "listingValidatedAt": "2026-12-18T16:48:40.815Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "anugrahvibi/lokimultiversescreensaver",
+        "pluginIds": [
+          "io.github.anugrahvibi.loki-multiverse-screensaver"
+        ],
+        "commit": "148f75e6a043d4d46425f898e427854aaa9d4112",
+        "checkedAt": "2026-12-18T16:48:40.644Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "anugrahvibi/lokimultiversescreensaver",
+        "pluginIds": [
+          "io.github.anugrahvibi.loki-multiverse-screensaver"
+        ],
+        "commit": "148f75e6a043d4d46425f898e427854aaa9d4112",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T16:48:40.644Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T16:38:11.118Z",
+        "requestEventId": 39873524680,
+        "requestedAt": "2026-12-18T16:47:55Z",
+        "reviewedAt": "2026-12-18T16:48:40.644Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.anugrahvibi.loki-multiverse-screensaver": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell",
+            "hyprland",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
