@@ -441485,6 +441485,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ancelik/omarchy-facets",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T10:44:59.058Z",
+      "listingValidatedCommit": "2b3b8526d91a42aef21d5c4c349f17f643f0483e",
+      "listingValidatedAt": "2026-12-18T10:44:59.058Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ancelik/omarchy-facets",
+        "pluginIds": [
+          "io.github.ancelik.facets"
+        ],
+        "commit": "2b3b8526d91a42aef21d5c4c349f17f643f0483e",
+        "checkedAt": "2026-12-18T10:44:58.908Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ancelik/omarchy-facets",
+        "pluginIds": [
+          "io.github.ancelik.facets"
+        ],
+        "commit": "2b3b8526d91a42aef21d5c4c349f17f643f0483e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:44:58.908Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T04:52:37.199Z",
+        "requestEventId": 39834660552,
+        "requestedAt": "2026-12-18T10:14:56Z",
+        "reviewedAt": "2026-12-18T10:44:58.908Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ancelik.facets": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
