@@ -304416,8 +304416,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-19",
       "listedAt": "2026-10-19T22:46:09.205Z",
-      "listingValidatedCommit": "a65fdfd9ea29372053e92913668c465982e4013b",
-      "listingValidatedAt": "2026-10-19T22:46:09.205Z",
+      "listingValidatedCommit": "69f5d35203ded9f72cebe56297ee265da71b303e",
+      "listingValidatedAt": "2026-12-18T10:51:39.345Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -304426,37 +304426,14 @@
         "pluginIds": [
           "jmcanana.blood-pressure"
         ],
-        "commit": "a65fdfd9ea29372053e92913668c465982e4013b",
-        "checkedAt": "2026-10-19T22:46:09.091Z",
+        "commit": "69f5d35203ded9f72cebe56297ee265da71b303e",
+        "checkedAt": "2026-12-18T10:51:39.345Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
-          "remote-build"
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jmcanana/omarchy-blood-pressure",
-        "pluginIds": [
-          "jmcanana.blood-pressure"
-        ],
-        "commit": "a65fdfd9ea29372053e92913668c465982e4013b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-19T22:46:09.091Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-19T22:18:39.513Z",
-        "requestEventId": 33690722070,
-        "requestedAt": "2026-10-19T22:21:40Z",
-        "reviewedAt": "2026-10-19T22:46:09.091Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "jmcanana.blood-pressure": {
@@ -304471,7 +304448,75 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jmcanana/omarchy-blood-pressure",
+        "pluginIds": [
+          "jmcanana.blood-pressure"
+        ],
+        "commit": "69f5d35203ded9f72cebe56297ee265da71b303e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:51:39.345Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T18:27:21.625Z",
+        "requestEventId": 39835384709,
+        "requestedAt": "2026-12-18T10:22:43Z",
+        "reviewedAt": "2026-12-18T10:51:39.345Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a65fdfd9ea29372053e92913668c465982e4013b",
+          "validatedAt": "2026-10-19T22:46:09.205Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T10:51:39.345Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jmcanana/omarchy-blood-pressure",
+            "pluginIds": [
+              "jmcanana.blood-pressure"
+            ],
+            "commit": "a65fdfd9ea29372053e92913668c465982e4013b",
+            "checkedAt": "2026-10-19T22:46:09.091Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jmcanana/omarchy-blood-pressure",
+            "pluginIds": [
+              "jmcanana.blood-pressure"
+            ],
+            "commit": "a65fdfd9ea29372053e92913668c465982e4013b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-19T22:46:09.091Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-19T22:18:39.513Z",
+            "requestEventId": 33690722070,
+            "requestedAt": "2026-10-19T22:21:40Z",
+            "reviewedAt": "2026-10-19T22:46:09.091Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sanG-github/omarchy-camera-effects",
