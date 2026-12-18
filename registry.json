@@ -147710,8 +147710,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-19",
       "listedAt": "2026-09-19T10:54:14.529Z",
-      "listingValidatedCommit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
-      "listingValidatedAt": "2026-12-12T05:38:37.924Z",
+      "listingValidatedCommit": "bdacf3b6e72efd113de63b3b0f8077483c3b6fde",
+      "listingValidatedAt": "2026-12-18T10:53:28.628Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -147720,14 +147720,15 @@
         "pluginIds": [
           "netmojo.omdrop"
         ],
-        "commit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
-        "checkedAt": "2026-12-12T05:38:37.924Z",
+        "commit": "bdacf3b6e72efd113de63b3b0f8077483c3b6fde",
+        "checkedAt": "2026-12-18T10:53:28.628Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager",
+          "installer",
           "service-management"
         ]
       },
@@ -147839,6 +147840,53 @@
             "reviewedAt": "2026-10-03T07:42:28.627Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
+          "validatedAt": "2026-12-12T05:38:37.924Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T10:53:28.628Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "netmojo-systems/omdrop-plugin",
+            "pluginIds": [
+              "netmojo.omdrop"
+            ],
+            "commit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
+            "checkedAt": "2026-12-12T05:38:37.924Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "netmojo-systems/omdrop-plugin",
+            "pluginIds": [
+              "netmojo.omdrop"
+            ],
+            "commit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-12T05:38:37.924Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T23:31:02.645Z",
+            "requestEventId": 39100745403,
+            "requestedAt": "2026-12-12T05:22:29Z",
+            "reviewedAt": "2026-12-12T05:38:37.924Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -147847,21 +147895,22 @@
         "pluginIds": [
           "netmojo.omdrop"
         ],
-        "commit": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
+        "commit": "bdacf3b6e72efd113de63b3b0f8077483c3b6fde",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-12T05:38:37.924Z",
+        "baselineCheckedAt": "2026-12-18T10:53:28.628Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager",
+          "installer",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-06T23:31:02.645Z",
-        "requestEventId": 39100745403,
-        "requestedAt": "2026-12-12T05:22:29Z",
-        "reviewedAt": "2026-12-12T05:38:37.924Z",
+        "reviewedBaselineCheckedAt": "2026-12-17T17:02:01.000Z",
+        "requestEventId": 39835467776,
+        "requestedAt": "2026-12-18T10:23:35Z",
+        "reviewedAt": "2026-12-18T10:53:28.628Z",
         "reviewer": "HANCORE-linux"
       }
     },
