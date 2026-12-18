@@ -238850,8 +238850,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T19:43:43.817Z",
-      "listingValidatedCommit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
-      "listingValidatedAt": "2026-10-02T19:43:43.817Z",
+      "listingValidatedCommit": "096a3677c3a69d4c03f7a5439d906412c3ce5469",
+      "listingValidatedAt": "2026-12-18T10:11:01.490Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -238860,8 +238860,8 @@
         "pluginIds": [
           "techluddite.pxe-dust"
         ],
-        "commit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
-        "checkedAt": "2026-10-02T19:43:43.716Z",
+        "commit": "096a3677c3a69d4c03f7a5439d906412c3ce5469",
+        "checkedAt": "2026-12-18T10:11:01.489Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -238871,30 +238871,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "techluddite/luddite-pxe-dust",
-        "pluginIds": [
-          "techluddite.pxe-dust"
-        ],
-        "commit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T19:43:43.716Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T16:46:46.261Z",
-        "requestEventId": 32359297143,
-        "requestedAt": "2026-10-02T19:16:05Z",
-        "reviewedAt": "2026-10-02T19:43:43.716Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "techluddite.pxe-dust": {
@@ -238910,7 +238886,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "techluddite/luddite-pxe-dust",
+        "pluginIds": [
+          "techluddite.pxe-dust"
+        ],
+        "commit": "096a3677c3a69d4c03f7a5439d906412c3ce5469",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:11:01.489Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T07:06:43.445Z",
+        "requestEventId": 39833889055,
+        "requestedAt": "2026-12-18T10:06:34Z",
+        "reviewedAt": "2026-12-18T10:11:01.490Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
+          "validatedAt": "2026-10-02T19:43:43.817Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T10:11:01.490Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "techluddite/luddite-pxe-dust",
+            "pluginIds": [
+              "techluddite.pxe-dust"
+            ],
+            "commit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
+            "checkedAt": "2026-10-02T19:43:43.716Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "techluddite/luddite-pxe-dust",
+            "pluginIds": [
+              "techluddite.pxe-dust"
+            ],
+            "commit": "068bb99c76ffefe616f3091796a0a78ef6ddbcbe",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T19:43:43.716Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T16:46:46.261Z",
+            "requestEventId": 32359297143,
+            "requestedAt": "2026-10-02T19:16:05Z",
+            "reviewedAt": "2026-10-02T19:43:43.716Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/legibet/sing-box-bar",
