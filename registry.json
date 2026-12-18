@@ -442460,6 +442460,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/arthur-pbty/omarchy-ugreen-nas",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T11:52:24.709Z",
+      "listingValidatedCommit": "ae49e02471383b1d5d88ff9a8af4e50061a32bf4",
+      "listingValidatedAt": "2026-12-18T11:52:24.709Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "arthur-pbty/omarchy-ugreen-nas",
+        "pluginIds": [
+          "arthur-pbty.ugreen-nas"
+        ],
+        "commit": "ae49e02471383b1d5d88ff9a8af4e50061a32bf4",
+        "checkedAt": "2026-12-18T11:52:24.587Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "arthur-pbty/omarchy-ugreen-nas",
+        "pluginIds": [
+          "arthur-pbty.ugreen-nas"
+        ],
+        "commit": "ae49e02471383b1d5d88ff9a8af4e50061a32bf4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T11:52:24.587Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T11:06:59.275Z",
+        "requestEventId": 39842018444,
+        "requestedAt": "2026-12-18T11:35:29Z",
+        "reviewedAt": "2026-12-18T11:52:24.587Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "arthur-pbty.ugreen-nas": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
