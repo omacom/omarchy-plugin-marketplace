@@ -443395,6 +443395,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Al3xanderMakunin/omadeploy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T15:07:49.259Z",
+      "listingValidatedCommit": "756b976e0f61eb9d8b4c6e1f940ecd25e073e4ca",
+      "listingValidatedAt": "2026-12-18T15:07:49.259Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "al3xandermakunin/omadeploy",
+        "pluginIds": [
+          "makunin.omadeploy"
+        ],
+        "commit": "756b976e0f61eb9d8b4c6e1f940ecd25e073e4ca",
+        "checkedAt": "2026-12-18T15:07:49.099Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "al3xandermakunin/omadeploy",
+        "pluginIds": [
+          "makunin.omadeploy"
+        ],
+        "commit": "756b976e0f61eb9d8b4c6e1f940ecd25e073e4ca",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T15:07:49.099Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T14:55:43.210Z",
+        "requestEventId": 39862959524,
+        "requestedAt": "2026-12-18T15:06:33Z",
+        "reviewedAt": "2026-12-18T15:07:49.099Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "makunin.omadeploy": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
