@@ -443042,6 +443042,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nouseridz/omarchy-privatevpn",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T13:21:48.749Z",
+      "listingValidatedCommit": "3fb2f4547a8aa6dcc89b4b1db39e3661cceb391e",
+      "listingValidatedAt": "2026-12-18T13:21:48.749Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nouseridz/omarchy-privatevpn",
+        "pluginIds": [
+          "atiku.privatevpn"
+        ],
+        "commit": "3fb2f4547a8aa6dcc89b4b1db39e3661cceb391e",
+        "checkedAt": "2026-12-18T13:21:48.628Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nouseridz/omarchy-privatevpn",
+        "pluginIds": [
+          "atiku.privatevpn"
+        ],
+        "commit": "3fb2f4547a8aa6dcc89b4b1db39e3661cceb391e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T13:21:48.628Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T13:12:26.515Z",
+        "requestEventId": 39851725774,
+        "requestedAt": "2026-12-18T13:20:47Z",
+        "reviewedAt": "2026-12-18T13:21:48.628Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "atiku.privatevpn": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "security",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
