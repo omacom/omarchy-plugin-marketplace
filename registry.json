@@ -301326,8 +301326,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-18",
       "listedAt": "2026-10-18T11:03:24.815Z",
-      "listingValidatedCommit": "949c34b1d7afc485166708702b16f3da3d0aab05",
-      "listingValidatedAt": "2026-11-03T00:55:51.748Z",
+      "listingValidatedCommit": "ffcd0a1356ff5220c6437687cce477be167c813f",
+      "listingValidatedAt": "2026-12-18T11:56:06.270Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -301336,15 +301336,14 @@
         "pluginIds": [
           "io.github.techluddite.luddite-scout"
         ],
-        "commit": "949c34b1d7afc485166708702b16f3da3d0aab05",
-        "checkedAt": "2026-11-03T00:55:51.748Z",
+        "commit": "ffcd0a1356ff5220c6437687cce477be167c813f",
+        "checkedAt": "2026-12-18T11:56:06.270Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
           "privilege",
-          "installer"
+          "package-manager"
         ]
       },
       "plugins": {
@@ -301357,29 +301356,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "techluddite/luddite-scout",
-        "pluginIds": [
-          "io.github.techluddite.luddite-scout"
-        ],
-        "commit": "949c34b1d7afc485166708702b16f3da3d0aab05",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T00:55:51.748Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-02T04:27:05.551Z",
-        "requestEventId": 34970043816,
-        "requestedAt": "2026-11-03T00:33:47Z",
-        "reviewedAt": "2026-11-03T00:55:51.748Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -301428,8 +301404,77 @@
             "reviewedAt": "2026-10-18T11:03:24.666Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "949c34b1d7afc485166708702b16f3da3d0aab05",
+          "validatedAt": "2026-11-03T00:55:51.748Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T11:56:06.270Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "techluddite/luddite-scout",
+            "pluginIds": [
+              "io.github.techluddite.luddite-scout"
+            ],
+            "commit": "949c34b1d7afc485166708702b16f3da3d0aab05",
+            "checkedAt": "2026-11-03T00:55:51.748Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "techluddite/luddite-scout",
+            "pluginIds": [
+              "io.github.techluddite.luddite-scout"
+            ],
+            "commit": "949c34b1d7afc485166708702b16f3da3d0aab05",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T00:55:51.748Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-02T04:27:05.551Z",
+            "requestEventId": 34970043816,
+            "requestedAt": "2026-11-03T00:33:47Z",
+            "reviewedAt": "2026-11-03T00:55:51.748Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "techluddite/luddite-scout",
+        "pluginIds": [
+          "io.github.techluddite.luddite-scout"
+        ],
+        "commit": "ffcd0a1356ff5220c6437687cce477be167c813f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T11:56:06.270Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T07:04:20.604Z",
+        "requestEventId": 39842029257,
+        "requestedAt": "2026-12-18T11:35:36Z",
+        "reviewedAt": "2026-12-18T11:56:06.270Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/the0Kanu/omarchy-network-panel-plus-plugin",
