@@ -444646,6 +444646,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/JoaoGFarias/omarchy-security-scan",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T21:54:04.082Z",
+      "listingValidatedCommit": "25123cfd4bd7adb1b42907a95a422544be276601",
+      "listingValidatedAt": "2026-12-18T21:54:04.082Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "joaogfarias/omarchy-security-scan",
+        "pluginIds": [
+          "joao.secscan"
+        ],
+        "commit": "25123cfd4bd7adb1b42907a95a422544be276601",
+        "checkedAt": "2026-12-18T21:54:03.901Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "joaogfarias/omarchy-security-scan",
+        "pluginIds": [
+          "joao.secscan"
+        ],
+        "commit": "25123cfd4bd7adb1b42907a95a422544be276601",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T21:54:03.901Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T21:39:39.469Z",
+        "requestEventId": 39901351748,
+        "requestedAt": "2026-12-18T21:53:13Z",
+        "reviewedAt": "2026-12-18T21:54:03.901Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "joao.secscan": {
+          "category": "System",
+          "tags": [
+            "security",
+            "bar",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
