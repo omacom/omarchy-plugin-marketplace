@@ -443714,6 +443714,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/piermark/omarchy-osticket",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T16:20:06.389Z",
+      "listingValidatedCommit": "c09d50e4905da133391dd396926b42876973a064",
+      "listingValidatedAt": "2026-12-18T16:20:06.389Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "piermark/omarchy-osticket",
+        "pluginIds": [
+          "community.osticket"
+        ],
+        "commit": "c09d50e4905da133391dd396926b42876973a064",
+        "checkedAt": "2026-12-18T16:20:06.241Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "community.osticket": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
