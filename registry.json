@@ -441092,6 +441092,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/RobbieUK1/siliscope",
+      "type": "plugin-source",
+      "addedAt": "2026-12-18",
+      "listedAt": "2026-12-18T10:16:45.934Z",
+      "listingValidatedCommit": "0777e8b50034a0079f3efa685729f186e2ded272",
+      "listingValidatedAt": "2026-12-18T10:16:45.934Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "robbieuk1/siliscope",
+        "pluginIds": [
+          "robbie.siliscope"
+        ],
+        "commit": "0777e8b50034a0079f3efa685729f186e2ded272",
+        "checkedAt": "2026-12-18T10:16:45.805Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "robbieuk1/siliscope",
+        "pluginIds": [
+          "robbie.siliscope"
+        ],
+        "commit": "0777e8b50034a0079f3efa685729f186e2ded272",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T10:16:45.805Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-17T17:03:06.591Z",
+        "requestEventId": 39834033187,
+        "requestedAt": "2026-12-18T10:08:05Z",
+        "reviewedAt": "2026-12-18T10:16:45.805Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "robbie.siliscope": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
