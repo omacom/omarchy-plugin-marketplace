@@ -199830,8 +199830,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T14:34:59.054Z",
-      "listingValidatedCommit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
-      "listingValidatedAt": "2026-09-29T18:17:41.005Z",
+      "listingValidatedCommit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+      "listingValidatedAt": "2026-12-18T16:53:10.753Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -199840,17 +199840,17 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omacursor"
         ],
-        "commit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
-        "checkedAt": "2026-09-29T18:17:41.005Z",
+        "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+        "checkedAt": "2026-12-18T16:53:10.753Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
-          "package-manager",
-          "sudoers-modification",
+          "service-management",
           "installer",
-          "service-management"
+          "package-manager",
+          "sudoers-modification"
         ]
       },
       "plugins": {
@@ -199866,31 +199866,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "alxwolfenstein97/omacursor",
-        "pluginIds": [
-          "io.github.alxwolfenstein97.omacursor"
-        ],
-        "commit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-29T18:17:41.005Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "sudoers-modification",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-28T06:35:24.259Z",
-        "requestEventId": 32092671077,
-        "requestedAt": "2026-09-29T15:35:57Z",
-        "reviewedAt": "2026-09-29T18:17:41.005Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -199943,8 +199918,84 @@
             "reviewedAt": "2026-09-27T14:34:58.949Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
+          "validatedAt": "2026-09-29T18:17:41.005Z",
+          "branch": "main",
+          "supersededAt": "2026-12-18T16:53:10.753Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "alxwolfenstein97/omacursor",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omacursor"
+            ],
+            "commit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
+            "checkedAt": "2026-09-29T18:17:41.005Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "sudoers-modification",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "alxwolfenstein97/omacursor",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omacursor"
+            ],
+            "commit": "da8e82fc4b8d0132e388b3747cf47ceafde90f87",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-29T18:17:41.005Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "sudoers-modification",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-28T06:35:24.259Z",
+            "requestEventId": 32092671077,
+            "requestedAt": "2026-09-29T15:35:57Z",
+            "reviewedAt": "2026-09-29T18:17:41.005Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "alxwolfenstein97/omacursor",
+        "pluginIds": [
+          "io.github.alxwolfenstein97.omacursor"
+        ],
+        "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-18T16:53:10.753Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager",
+          "sudoers-modification"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-18T16:49:01.876Z",
+        "requestEventId": 39873780639,
+        "requestedAt": "2026-12-18T16:50:17Z",
+        "reviewedAt": "2026-12-18T16:53:10.753Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/kyllan16693/omarchy-plex-amp-plugin",
