@@ -444160,8 +444160,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-18",
       "listedAt": "2026-12-18T15:55:13.332Z",
-      "listingValidatedCommit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
-      "listingValidatedAt": "2026-12-18T15:55:13.332Z",
+      "listingValidatedCommit": "609cb4b4837079a38fc5c167136da0fb04fb2fc3",
+      "listingValidatedAt": "2026-12-19T01:06:21.165Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -444170,8 +444170,8 @@
         "pluginIds": [
           "smetak13.omadive"
         ],
-        "commit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
-        "checkedAt": "2026-12-18T15:55:13.159Z",
+        "commit": "609cb4b4837079a38fc5c167136da0fb04fb2fc3",
+        "checkedAt": "2026-12-19T01:06:21.165Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -444179,28 +444179,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "smetak13/omadive",
-        "pluginIds": [
-          "smetak13.omadive"
-        ],
-        "commit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-18T15:55:13.159Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-18T15:44:57.729Z",
-        "requestEventId": 39867986744,
-        "requestedAt": "2026-12-18T15:54:12Z",
-        "reviewedAt": "2026-12-18T15:55:13.160Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "smetak13.omadive": {
@@ -444216,7 +444194,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "smetak13/omadive",
+        "pluginIds": [
+          "smetak13.omadive"
+        ],
+        "commit": "609cb4b4837079a38fc5c167136da0fb04fb2fc3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-19T01:06:21.165Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-19T01:04:23.062Z",
+        "requestEventId": 39915266363,
+        "requestedAt": "2026-12-19T01:05:33Z",
+        "reviewedAt": "2026-12-19T01:06:21.165Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
+          "validatedAt": "2026-12-18T15:55:13.332Z",
+          "branch": "main",
+          "supersededAt": "2026-12-19T01:06:21.165Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "smetak13/omadive",
+            "pluginIds": [
+              "smetak13.omadive"
+            ],
+            "commit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
+            "checkedAt": "2026-12-18T15:55:13.159Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "smetak13/omadive",
+            "pluginIds": [
+              "smetak13.omadive"
+            ],
+            "commit": "2785e0dad4c7c0485cbac55e593d3e4bb0b82fb1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-18T15:55:13.159Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-18T15:44:57.729Z",
+            "requestEventId": 39867986744,
+            "requestedAt": "2026-12-18T15:54:12Z",
+            "reviewedAt": "2026-12-18T15:55:13.160Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/piermark/omarchy-osticket",
