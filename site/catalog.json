@@ -97203,9 +97203,9 @@
       "addedAt": "2026-09-17",
       "listedAt": "2026-09-17T07:35:20.907Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/77-223255/omarchy-muster.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Live agent monitoring requires an agent-side data source: load the bundled pi bridge in ~/.pi/agent/settings.json or configure an agent hook/wrapper that writes Muster records. Follow the upstream README to complete setup.",
       "category": "Developer Tools",
       "tags": [
         "ai",
@@ -97247,9 +97247,9 @@
       "upstreamValidatedCommit": "e2f0d4595719778972f115e2690a3341ca84b877",
       "upstreamValidatedAt": "2026-12-18T11:03:51.420Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "4bd2c8ef4b7da1144de1a7bdd5e82683e428d8ab229a85919905ba33936dae3b",
+      "upstreamSourceFingerprint": "2fbde0a978c92fb4c068545e3d77e2f34cc6f3240330ab5d17014e1cc562a54c",
       "versionUpdatedAt": "2026-12-03T22:25:30.367Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.silkvain.dockseid",
