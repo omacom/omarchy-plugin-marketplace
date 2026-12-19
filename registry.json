@@ -45160,7 +45160,11 @@
           "tags": [
             "security"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Vault access requires the Bitwarden CLI (bw), installed separately. Follow the upstream installation instructions to install it before enabling the plugin."
+          }
         }
       },
       "listingValidationHistory": [
