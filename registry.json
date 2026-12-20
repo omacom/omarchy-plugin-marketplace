@@ -424621,8 +424621,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-08",
       "listedAt": "2026-12-08T20:51:11.553Z",
-      "listingValidatedCommit": "9c03821a39304a659deadee216fee651c3ee7bdb",
-      "listingValidatedAt": "2026-12-09T00:28:16.246Z",
+      "listingValidatedCommit": "9135e23cf377e600db8aea350570ac4f52753f2d",
+      "listingValidatedAt": "2026-12-20T14:53:33.386Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -424631,8 +424631,8 @@
         "pluginIds": [
           "westfarthing.bar"
         ],
-        "commit": "9c03821a39304a659deadee216fee651c3ee7bdb",
-        "checkedAt": "2026-12-09T00:28:16.246Z",
+        "commit": "9135e23cf377e600db8aea350570ac4f52753f2d",
+        "checkedAt": "2026-12-20T14:53:33.386Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -424651,28 +424651,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "adammcintosh/westfarthing-bar",
-        "pluginIds": [
-          "westfarthing.bar"
-        ],
-        "commit": "9c03821a39304a659deadee216fee651c3ee7bdb",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T00:28:16.246Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-09T00:26:18.263Z",
-        "requestEventId": 38692306317,
-        "requestedAt": "2026-12-09T00:27:43Z",
-        "reviewedAt": "2026-12-09T00:28:16.246Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -424694,8 +424672,75 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "9c03821a39304a659deadee216fee651c3ee7bdb",
+          "validatedAt": "2026-12-09T00:28:16.246Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T14:53:33.386Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "adammcintosh/westfarthing-bar",
+            "pluginIds": [
+              "westfarthing.bar"
+            ],
+            "commit": "9c03821a39304a659deadee216fee651c3ee7bdb",
+            "checkedAt": "2026-12-09T00:28:16.246Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "adammcintosh/westfarthing-bar",
+            "pluginIds": [
+              "westfarthing.bar"
+            ],
+            "commit": "9c03821a39304a659deadee216fee651c3ee7bdb",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T00:28:16.246Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T00:26:18.263Z",
+            "requestEventId": 38692306317,
+            "requestedAt": "2026-12-09T00:27:43Z",
+            "reviewedAt": "2026-12-09T00:28:16.246Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "adammcintosh/westfarthing-bar",
+        "pluginIds": [
+          "westfarthing.bar"
+        ],
+        "commit": "9135e23cf377e600db8aea350570ac4f52753f2d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T14:53:33.386Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T14:31:25.406Z",
+        "requestEventId": 40026564098,
+        "requestedAt": "2026-12-20T14:49:10Z",
+        "reviewedAt": "2026-12-20T14:53:33.386Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Daankrol/omarchy-hide-my-email",
