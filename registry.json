@@ -447542,6 +447542,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/echothreellc/omarchy-omarpn",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T15:24:14.221Z",
+      "listingValidatedCommit": "cfc2d7354f4b546b846d3c420d6b758919b4dd4d",
+      "listingValidatedAt": "2026-12-20T15:24:14.221Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "echothreellc/omarchy-omarpn",
+        "pluginIds": [
+          "echothreellc.omarpn"
+        ],
+        "commit": "cfc2d7354f4b546b846d3c420d6b758919b4dd4d",
+        "checkedAt": "2026-12-20T15:24:14.073Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "echothreellc/omarchy-omarpn",
+        "pluginIds": [
+          "echothreellc.omarpn"
+        ],
+        "commit": "cfc2d7354f4b546b846d3c420d6b758919b4dd4d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T15:24:14.073Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:06:12.689Z",
+        "requestEventId": 40028022110,
+        "requestedAt": "2026-12-20T15:14:02Z",
+        "reviewedAt": "2026-12-20T15:24:14.073Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "echothreellc.omarpn": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "launcher",
+            "education"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
