@@ -445667,6 +445667,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/olandese/omapowerplan",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T12:47:39.734Z",
+      "listingValidatedCommit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+      "listingValidatedAt": "2026-12-20T12:47:39.734Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "olandese/omapowerplan",
+        "pluginIds": [
+          "olandese.omapowerplan"
+        ],
+        "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+        "checkedAt": "2026-12-20T12:47:39.604Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "olandese/omapowerplan",
+        "pluginIds": [
+          "olandese.omapowerplan"
+        ],
+        "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T12:47:39.604Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T11:54:43.861Z",
+        "requestEventId": 40017645794,
+        "requestedAt": "2026-12-20T12:02:23Z",
+        "reviewedAt": "2026-12-20T12:47:39.604Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "olandese.omapowerplan": {
+          "category": "System",
+          "tags": [
+            "power-management",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
