@@ -432485,8 +432485,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-12",
       "listedAt": "2026-12-12T13:54:00.203Z",
-      "listingValidatedCommit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
-      "listingValidatedAt": "2026-12-20T14:03:02.343Z",
+      "listingValidatedCommit": "50a5f91ae8d97227915b6ea35e999923ad2e1e11",
+      "listingValidatedAt": "2026-12-20T18:53:58.121Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -432495,8 +432495,8 @@
         "pluginIds": [
           "io.github.jwebgit.spacecube"
         ],
-        "commit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
-        "checkedAt": "2026-12-20T14:03:02.343Z",
+        "commit": "50a5f91ae8d97227915b6ea35e999923ad2e1e11",
+        "checkedAt": "2026-12-20T18:53:58.121Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -432517,27 +432517,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jwebgit/spacecube",
-        "pluginIds": [
-          "io.github.jwebgit.spacecube"
-        ],
-        "commit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T14:03:02.343Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-19T15:41:27.575Z",
-        "requestEventId": 40023224614,
-        "requestedAt": "2026-12-20T13:49:00Z",
-        "reviewedAt": "2026-12-20T14:03:02.343Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -432582,8 +432561,72 @@
             "reviewedAt": "2026-12-12T13:54:00.014Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
+          "validatedAt": "2026-12-20T14:03:02.343Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T18:53:58.121Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jwebgit/spacecube",
+            "pluginIds": [
+              "io.github.jwebgit.spacecube"
+            ],
+            "commit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
+            "checkedAt": "2026-12-20T14:03:02.343Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jwebgit/spacecube",
+            "pluginIds": [
+              "io.github.jwebgit.spacecube"
+            ],
+            "commit": "643e5e37a31e2d908cfc9985599dd68d66f9fedb",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T14:03:02.343Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-19T15:41:27.575Z",
+            "requestEventId": 40023224614,
+            "requestedAt": "2026-12-20T13:49:00Z",
+            "reviewedAt": "2026-12-20T14:03:02.343Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jwebgit/spacecube",
+        "pluginIds": [
+          "io.github.jwebgit.spacecube"
+        ],
+        "commit": "50a5f91ae8d97227915b6ea35e999923ad2e1e11",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T18:53:58.121Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T17:42:22.526Z",
+        "requestEventId": 40040435003,
+        "requestedAt": "2026-12-20T18:53:19Z",
+        "reviewedAt": "2026-12-20T18:53:58.121Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/apanic/omarchy-ssh-touch",
