@@ -448510,6 +448510,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/zachcantcode1/omarchy-quick-ask",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T17:31:57.672Z",
+      "listingValidatedCommit": "9eecb7adbd2ff9cc7e017487adf3a1a61cb45999",
+      "listingValidatedAt": "2026-12-20T17:31:57.672Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "zachcantcode1/omarchy-quick-ask",
+        "pluginIds": [
+          "io.github.zachcantcode1.quick-ask"
+        ],
+        "commit": "9eecb7adbd2ff9cc7e017487adf3a1a61cb45999",
+        "checkedAt": "2026-12-20T17:31:57.533Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.zachcantcode1.quick-ask": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
