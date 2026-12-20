@@ -378232,8 +378232,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-20",
       "listedAt": "2026-11-20T09:23:01.625Z",
-      "listingValidatedCommit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
-      "listingValidatedAt": "2026-11-20T09:23:01.625Z",
+      "listingValidatedCommit": "916121e74e79b579b35a9dbdfe84a030011b7851",
+      "listingValidatedAt": "2026-12-20T12:35:46.401Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -378242,8 +378242,8 @@
         "pluginIds": [
           "io.github.kuroge.topbar-plus"
         ],
-        "commit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
-        "checkedAt": "2026-11-20T09:23:01.494Z",
+        "commit": "916121e74e79b579b35a9dbdfe84a030011b7851",
+        "checkedAt": "2026-12-20T12:35:46.401Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -378251,28 +378251,6 @@
           "package-manager",
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kuroge/omarchy-topbar-plus",
-        "pluginIds": [
-          "io.github.kuroge.topbar-plus"
-        ],
-        "commit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-20T09:23:01.494Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-20T08:56:07.634Z",
-        "requestEventId": 36752416505,
-        "requestedAt": "2026-11-20T09:22:32Z",
-        "reviewedAt": "2026-11-20T09:23:01.494Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.kuroge.topbar-plus": {
@@ -378284,7 +378262,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kuroge/omarchy-topbar-plus",
+        "pluginIds": [
+          "io.github.kuroge.topbar-plus"
+        ],
+        "commit": "916121e74e79b579b35a9dbdfe84a030011b7851",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T12:35:46.401Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-11-20T12:24:43.710Z",
+        "requestEventId": 40017311619,
+        "requestedAt": "2026-12-20T11:55:37Z",
+        "reviewedAt": "2026-12-20T12:35:46.401Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
+          "validatedAt": "2026-11-20T09:23:01.625Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T12:35:46.401Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kuroge/omarchy-topbar-plus",
+            "pluginIds": [
+              "io.github.kuroge.topbar-plus"
+            ],
+            "commit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
+            "checkedAt": "2026-11-20T09:23:01.494Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kuroge/omarchy-topbar-plus",
+            "pluginIds": [
+              "io.github.kuroge.topbar-plus"
+            ],
+            "commit": "d79fa8fc6255f17b11075ef6a8d04a049d19fd51",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-20T09:23:01.494Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-20T08:56:07.634Z",
+            "requestEventId": 36752416505,
+            "requestedAt": "2026-11-20T09:22:32Z",
+            "reviewedAt": "2026-11-20T09:23:01.494Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/JoaoGFarias/omarchy-system-pulse",
