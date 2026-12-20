@@ -445515,6 +445515,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/taatzone/omarchy-shutdownreport",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T12:38:32.231Z",
+      "listingValidatedCommit": "ab4a9b76681d23004ea566c0815a7525c49aa3a9",
+      "listingValidatedAt": "2026-12-20T12:38:32.231Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "taatzone/omarchy-shutdownreport",
+        "pluginIds": [
+          "io.github.taatzone.shutdownreport"
+        ],
+        "commit": "ab4a9b76681d23004ea566c0815a7525c49aa3a9",
+        "checkedAt": "2026-12-20T12:38:32.105Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "taatzone/omarchy-shutdownreport",
+        "pluginIds": [
+          "io.github.taatzone.shutdownreport"
+        ],
+        "commit": "ab4a9b76681d23004ea566c0815a7525c49aa3a9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T12:38:32.105Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T11:53:22.938Z",
+        "requestEventId": 40017496373,
+        "requestedAt": "2026-12-20T11:59:20Z",
+        "reviewedAt": "2026-12-20T12:38:32.105Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.taatzone.shutdownreport": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
