@@ -437509,8 +437509,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T15:53:28.693Z",
-      "listingValidatedCommit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
-      "listingValidatedAt": "2026-12-14T15:53:28.693Z",
+      "listingValidatedCommit": "da85e19465f9f38330580b8fc1d2161a32402121",
+      "listingValidatedAt": "2026-12-20T16:24:52.584Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -437519,8 +437519,8 @@
         "pluginIds": [
           "io.github.sumoward.kids-spelling-bee"
         ],
-        "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
-        "checkedAt": "2026-12-14T15:53:28.530Z",
+        "commit": "da85e19465f9f38330580b8fc1d2161a32402121",
+        "checkedAt": "2026-12-20T16:24:52.583Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -437528,28 +437528,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sumoward/omarchy-kids-spelling-bee",
-        "pluginIds": [
-          "io.github.sumoward.kids-spelling-bee"
-        ],
-        "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T15:53:28.530Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T15:47:59.294Z",
-        "requestEventId": 39320466910,
-        "requestedAt": "2026-12-14T15:48:51Z",
-        "reviewedAt": "2026-12-14T15:53:28.530Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.sumoward.kids-spelling-bee": {
@@ -437565,7 +437543,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-kids-spelling-bee",
+        "pluginIds": [
+          "io.github.sumoward.kids-spelling-bee"
+        ],
+        "commit": "da85e19465f9f38330580b8fc1d2161a32402121",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T16:24:52.583Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:44:38.658Z",
+        "requestEventId": 40030407419,
+        "requestedAt": "2026-12-20T15:55:48Z",
+        "reviewedAt": "2026-12-20T16:24:52.584Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+          "validatedAt": "2026-12-14T15:53:28.693Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T16:24:52.584Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sumoward/omarchy-kids-spelling-bee",
+            "pluginIds": [
+              "io.github.sumoward.kids-spelling-bee"
+            ],
+            "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+            "checkedAt": "2026-12-14T15:53:28.530Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sumoward/omarchy-kids-spelling-bee",
+            "pluginIds": [
+              "io.github.sumoward.kids-spelling-bee"
+            ],
+            "commit": "5ec4ee4a3efab6006fe65842fe7672b319c042ef",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T15:53:28.530Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T15:47:59.294Z",
+            "requestEventId": 39320466910,
+            "requestedAt": "2026-12-14T15:48:51Z",
+            "reviewedAt": "2026-12-14T15:53:28.530Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tawman/omarchy-scansnap",
