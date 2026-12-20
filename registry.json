@@ -447326,8 +447326,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T14:49:20.323Z",
-      "listingValidatedCommit": "e5b4b66464682078c240367ffa994162daaa72e2",
-      "listingValidatedAt": "2026-12-20T14:49:20.323Z",
+      "listingValidatedCommit": "aa6bda43939957f31b504fb874f3db3792a173a4",
+      "listingValidatedAt": "2026-12-20T15:52:55.806Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -447336,35 +447336,14 @@
         "pluginIds": [
           "sumoward.release-notes"
         ],
-        "commit": "e5b4b66464682078c240367ffa994162daaa72e2",
-        "checkedAt": "2026-12-20T14:49:20.110Z",
+        "commit": "aa6bda43939957f31b504fb874f3db3792a173a4",
+        "checkedAt": "2026-12-20T15:52:55.806Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sumoward/omarchy-release-notes",
-        "pluginIds": [
-          "sumoward.release-notes"
-        ],
-        "commit": "e5b4b66464682078c240367ffa994162daaa72e2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T14:49:20.110Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-20T14:37:51.758Z",
-        "requestEventId": 40026160335,
-        "requestedAt": "2026-12-20T14:41:54Z",
-        "reviewedAt": "2026-12-20T14:49:20.110Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sumoward.release-notes": {
@@ -447376,7 +447355,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-release-notes",
+        "pluginIds": [
+          "sumoward.release-notes"
+        ],
+        "commit": "aa6bda43939957f31b504fb874f3db3792a173a4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T15:52:55.806Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:35:31.870Z",
+        "requestEventId": 40030013612,
+        "requestedAt": "2026-12-20T15:48:59Z",
+        "reviewedAt": "2026-12-20T15:52:55.806Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e5b4b66464682078c240367ffa994162daaa72e2",
+          "validatedAt": "2026-12-20T14:49:20.323Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T15:52:55.806Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sumoward/omarchy-release-notes",
+            "pluginIds": [
+              "sumoward.release-notes"
+            ],
+            "commit": "e5b4b66464682078c240367ffa994162daaa72e2",
+            "checkedAt": "2026-12-20T14:49:20.110Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sumoward/omarchy-release-notes",
+            "pluginIds": [
+              "sumoward.release-notes"
+            ],
+            "commit": "e5b4b66464682078c240367ffa994162daaa72e2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T14:49:20.110Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-20T14:37:51.758Z",
+            "requestEventId": 40026160335,
+            "requestedAt": "2026-12-20T14:41:54Z",
+            "reviewedAt": "2026-12-20T14:49:20.110Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sumoward/omarchy-profile-lock-guard",
