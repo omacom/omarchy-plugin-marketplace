@@ -21114,8 +21114,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-18",
       "listedAt": "2026-08-18T21:12:01.006Z",
-      "listingValidatedCommit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
-      "listingValidatedAt": "2026-11-03T22:11:41.411Z",
+      "listingValidatedCommit": "83ad2600208503c4b02863374a002de747e53741",
+      "listingValidatedAt": "2026-12-20T13:06:22.487Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -21124,8 +21124,8 @@
         "pluginIds": [
           "primo.global-menu"
         ],
-        "commit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
-        "checkedAt": "2026-11-03T22:11:41.411Z",
+        "commit": "83ad2600208503c4b02863374a002de747e53741",
+        "checkedAt": "2026-12-20T13:06:22.487Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -21145,27 +21145,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "primogamestudio/primo.global-menu",
-        "pluginIds": [
-          "primo.global-menu"
-        ],
-        "commit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T22:11:41.411Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-03T20:44:38.567Z",
-        "requestEventId": 35064804534,
-        "requestedAt": "2026-11-03T21:02:26Z",
-        "reviewedAt": "2026-11-03T22:11:41.411Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -21187,8 +21166,72 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
+          "validatedAt": "2026-11-03T22:11:41.411Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T13:06:22.487Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "primogamestudio/primo.global-menu",
+            "pluginIds": [
+              "primo.global-menu"
+            ],
+            "commit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
+            "checkedAt": "2026-11-03T22:11:41.411Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "primogamestudio/primo.global-menu",
+            "pluginIds": [
+              "primo.global-menu"
+            ],
+            "commit": "fa4ee2ede1994c57a71e6bc1a2c2a7e42a97c53d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T22:11:41.411Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-03T20:44:38.567Z",
+            "requestEventId": 35064804534,
+            "requestedAt": "2026-11-03T21:02:26Z",
+            "reviewedAt": "2026-11-03T22:11:41.411Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "primogamestudio/primo.global-menu",
+        "pluginIds": [
+          "primo.global-menu"
+        ],
+        "commit": "83ad2600208503c4b02863374a002de747e53741",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T13:06:22.487Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T12:26:30.175Z",
+        "requestEventId": 40020240260,
+        "requestedAt": "2026-12-20T12:52:41Z",
+        "reviewedAt": "2026-12-20T13:06:22.487Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/ak127a/thermals",
