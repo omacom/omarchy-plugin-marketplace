@@ -337577,8 +337577,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-31",
       "listedAt": "2026-10-31T07:55:16.306Z",
-      "listingValidatedCommit": "578c2624803efad07465990bfcff953687d0cebe",
-      "listingValidatedAt": "2026-10-31T07:55:16.306Z",
+      "listingValidatedCommit": "a7b4123a7cab9cee55e1c29e359fa349c2a122c6",
+      "listingValidatedAt": "2026-12-20T12:51:57.144Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -337587,35 +337587,14 @@
         "pluginIds": [
           "fbaroni.oma-hevy"
         ],
-        "commit": "578c2624803efad07465990bfcff953687d0cebe",
-        "checkedAt": "2026-10-31T07:55:16.203Z",
+        "commit": "a7b4123a7cab9cee55e1c29e359fa349c2a122c6",
+        "checkedAt": "2026-12-20T12:51:57.144Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "fbaroni/oma-hevy",
-        "pluginIds": [
-          "fbaroni.oma-hevy"
-        ],
-        "commit": "578c2624803efad07465990bfcff953687d0cebe",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-31T07:55:16.203Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-31T07:47:51.263Z",
-        "requestEventId": 34760723178,
-        "requestedAt": "2026-10-31T07:54:50Z",
-        "reviewedAt": "2026-10-31T07:55:16.203Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "fbaroni.oma-hevy": {
@@ -337626,7 +337605,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fbaroni/oma-hevy",
+        "pluginIds": [
+          "fbaroni.oma-hevy"
+        ],
+        "commit": "a7b4123a7cab9cee55e1c29e359fa349c2a122c6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T12:51:57.144Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T10:10:18.339Z",
+        "requestEventId": 40017828196,
+        "requestedAt": "2026-12-20T12:05:58Z",
+        "reviewedAt": "2026-12-20T12:51:57.144Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "578c2624803efad07465990bfcff953687d0cebe",
+          "validatedAt": "2026-10-31T07:55:16.306Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T12:51:57.144Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "fbaroni/oma-hevy",
+            "pluginIds": [
+              "fbaroni.oma-hevy"
+            ],
+            "commit": "578c2624803efad07465990bfcff953687d0cebe",
+            "checkedAt": "2026-10-31T07:55:16.203Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "fbaroni/oma-hevy",
+            "pluginIds": [
+              "fbaroni.oma-hevy"
+            ],
+            "commit": "578c2624803efad07465990bfcff953687d0cebe",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-31T07:55:16.203Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-31T07:47:51.263Z",
+            "requestEventId": 34760723178,
+            "requestedAt": "2026-10-31T07:54:50Z",
+            "reviewedAt": "2026-10-31T07:55:16.203Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Esegnorelli/omarchy-ilha",
