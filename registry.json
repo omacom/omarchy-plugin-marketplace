@@ -447052,6 +447052,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/lokeeee00/libre-bar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T14:32:00.449Z",
+      "listingValidatedCommit": "9f01b2002a8525bda63ab0f5a2e13092b6757715",
+      "listingValidatedAt": "2026-12-20T14:32:00.449Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lokeeee00/libre-bar",
+        "pluginIds": [
+          "io.github.lokeeee00.librelink"
+        ],
+        "commit": "9f01b2002a8525bda63ab0f5a2e13092b6757715",
+        "checkedAt": "2026-12-20T14:32:00.283Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.lokeeee00.librelink": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
