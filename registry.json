@@ -159014,8 +159014,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-21",
       "listedAt": "2026-09-21T17:55:44.466Z",
-      "listingValidatedCommit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
-      "listingValidatedAt": "2026-09-21T17:55:44.466Z",
+      "listingValidatedCommit": "3421fb92fcc007b1ebc88e63540d5f14f89ba2dd",
+      "listingValidatedAt": "2026-12-20T13:32:18.453Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -159024,35 +159024,14 @@
         "pluginIds": [
           "muellan.omababel"
         ],
-        "commit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
-        "checkedAt": "2026-09-21T17:55:44.387Z",
+        "commit": "3421fb92fcc007b1ebc88e63540d5f14f89ba2dd",
+        "checkedAt": "2026-12-20T13:32:18.453Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "muellan/omababel",
-        "pluginIds": [
-          "muellan.omababel"
-        ],
-        "commit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-21T17:55:44.387Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-20T12:30:20.166Z",
-        "requestEventId": 31548422438,
-        "requestedAt": "2026-09-21T17:54:19Z",
-        "reviewedAt": "2026-09-21T17:55:44.387Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "muellan.omababel": {
@@ -159063,7 +159042,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "muellan/omababel",
+        "pluginIds": [
+          "muellan.omababel"
+        ],
+        "commit": "3421fb92fcc007b1ebc88e63540d5f14f89ba2dd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T13:32:18.453Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-19T11:20:08.055Z",
+        "requestEventId": 40020745357,
+        "requestedAt": "2026-12-20T13:02:30Z",
+        "reviewedAt": "2026-12-20T13:32:18.453Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
+          "validatedAt": "2026-09-21T17:55:44.466Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T13:32:18.453Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "muellan/omababel",
+            "pluginIds": [
+              "muellan.omababel"
+            ],
+            "commit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
+            "checkedAt": "2026-09-21T17:55:44.387Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "muellan/omababel",
+            "pluginIds": [
+              "muellan.omababel"
+            ],
+            "commit": "f52016e2a65fa70a0adb5133e97c8961e953f950",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-21T17:55:44.387Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-20T12:30:20.166Z",
+            "requestEventId": 31548422438,
+            "requestedAt": "2026-09-21T17:54:19Z",
+            "reviewedAt": "2026-09-21T17:55:44.387Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/anavarre/omarchy-obsidian-focused-search",
