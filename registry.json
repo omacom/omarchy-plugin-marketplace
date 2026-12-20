@@ -446826,6 +446826,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/damiaojr/omarchy-foundryctl",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T14:12:17.277Z",
+      "listingValidatedCommit": "d34844b4d889a976745c1b7f93d3c596a15dab28",
+      "listingValidatedAt": "2026-12-20T14:12:17.277Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "damiaojr/omarchy-foundryctl",
+        "pluginIds": [
+          "anansi.foundryctl"
+        ],
+        "commit": "d34844b4d889a976745c1b7f93d3c596a15dab28",
+        "checkedAt": "2026-12-20T14:12:17.094Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "damiaojr/omarchy-foundryctl",
+        "pluginIds": [
+          "anansi.foundryctl"
+        ],
+        "commit": "d34844b4d889a976745c1b7f93d3c596a15dab28",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T14:12:17.094Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T12:48:59.272Z",
+        "requestEventId": 40023274589,
+        "requestedAt": "2026-12-20T13:49:54Z",
+        "reviewedAt": "2026-12-20T14:12:17.094Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "anansi.foundryctl": {
+          "category": "Widgets",
+          "tags": [
+            "games",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
