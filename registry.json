@@ -437452,8 +437452,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T15:51:38.091Z",
-      "listingValidatedCommit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
-      "listingValidatedAt": "2026-12-14T15:51:38.091Z",
+      "listingValidatedCommit": "24b201c38d5849dfb7068a618ab9200d696d5503",
+      "listingValidatedAt": "2026-12-20T16:35:58.850Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -437462,35 +437462,14 @@
         "pluginIds": [
           "sumoward.wifi-passwords"
         ],
-        "commit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
-        "checkedAt": "2026-12-14T15:51:37.930Z",
+        "commit": "24b201c38d5849dfb7068a618ab9200d696d5503",
+        "checkedAt": "2026-12-20T16:35:58.850Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sumoward/omarchy-wifi-passwords",
-        "pluginIds": [
-          "sumoward.wifi-passwords"
-        ],
-        "commit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T15:51:37.930Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T15:45:21.322Z",
-        "requestEventId": 39320285900,
-        "requestedAt": "2026-12-14T15:47:24Z",
-        "reviewedAt": "2026-12-14T15:51:37.930Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sumoward.wifi-passwords": {
@@ -437502,7 +437481,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-wifi-passwords",
+        "pluginIds": [
+          "sumoward.wifi-passwords"
+        ],
+        "commit": "24b201c38d5849dfb7068a618ab9200d696d5503",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T16:35:58.850Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:46:14.600Z",
+        "requestEventId": 40030691551,
+        "requestedAt": "2026-12-20T16:00:48Z",
+        "reviewedAt": "2026-12-20T16:35:58.850Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
+          "validatedAt": "2026-12-14T15:51:38.091Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T16:35:58.850Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sumoward/omarchy-wifi-passwords",
+            "pluginIds": [
+              "sumoward.wifi-passwords"
+            ],
+            "commit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
+            "checkedAt": "2026-12-14T15:51:37.930Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sumoward/omarchy-wifi-passwords",
+            "pluginIds": [
+              "sumoward.wifi-passwords"
+            ],
+            "commit": "6f15f26b8e69176b1f3bb1988ab8358376497bf3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T15:51:37.930Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T15:45:21.322Z",
+            "requestEventId": 39320285900,
+            "requestedAt": "2026-12-14T15:47:24Z",
+            "reviewedAt": "2026-12-14T15:51:37.930Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sumoward/omarchy-kids-spelling-bee",
