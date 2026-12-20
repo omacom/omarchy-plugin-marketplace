@@ -449581,6 +449581,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/invections/omarchy-spotify-card",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T23:16:53.664Z",
+      "listingValidatedCommit": "fd0883535db3a556bfbed32e4a2caf21ee987d70",
+      "listingValidatedAt": "2026-12-20T23:16:53.664Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "invections/omarchy-spotify-card",
+        "pluginIds": [
+          "invections.spotify-card"
+        ],
+        "commit": "fd0883535db3a556bfbed32e4a2caf21ee987d70",
+        "checkedAt": "2026-12-20T23:16:53.532Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "invections.spotify-card": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
