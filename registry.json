@@ -449095,6 +449095,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/webmatze/omadive",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T19:27:42.010Z",
+      "listingValidatedCommit": "57f6b9e4bd447b3b34d2359eac3e3510c6f2d328",
+      "listingValidatedAt": "2026-12-20T19:27:42.010Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "webmatze/omadive",
+        "pluginIds": [
+          "webmatze.omadive"
+        ],
+        "commit": "57f6b9e4bd447b3b34d2359eac3e3510c6f2d328",
+        "checkedAt": "2026-12-20T19:27:41.804Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "webmatze/omadive",
+        "pluginIds": [
+          "webmatze.omadive"
+        ],
+        "commit": "57f6b9e4bd447b3b34d2359eac3e3510c6f2d328",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T19:27:41.804Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T19:14:21.051Z",
+        "requestEventId": 40042156085,
+        "requestedAt": "2026-12-20T19:24:21Z",
+        "reviewedAt": "2026-12-20T19:27:41.804Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "webmatze.omadive": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
