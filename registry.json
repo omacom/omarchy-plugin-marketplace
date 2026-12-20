@@ -317268,8 +317268,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-25",
       "listedAt": "2026-10-25T21:46:40.114Z",
-      "listingValidatedCommit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
-      "listingValidatedAt": "2026-10-25T21:46:40.114Z",
+      "listingValidatedCommit": "cd55038e5375ce3a68261b1d5a0e45977f56be82",
+      "listingValidatedAt": "2026-12-20T17:42:52.313Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -317278,8 +317278,8 @@
         "pluginIds": [
           "io.github.smolamsk.sync"
         ],
-        "commit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
-        "checkedAt": "2026-10-25T21:46:40.011Z",
+        "commit": "cd55038e5375ce3a68261b1d5a0e45977f56be82",
+        "checkedAt": "2026-12-20T17:42:52.313Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -317287,28 +317287,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "smolamsk/omarchy-sync",
-        "pluginIds": [
-          "io.github.smolamsk.sync"
-        ],
-        "commit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-25T21:46:40.011Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-25T21:18:36.531Z",
-        "requestEventId": 34205156788,
-        "requestedAt": "2026-10-25T21:29:37Z",
-        "reviewedAt": "2026-10-25T21:46:40.011Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.smolamsk.sync": {
@@ -317320,7 +317298,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "smolamsk/omarchy-sync",
+        "pluginIds": [
+          "io.github.smolamsk.sync"
+        ],
+        "commit": "cd55038e5375ce3a68261b1d5a0e45977f56be82",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T17:42:52.313Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T16:47:10.566Z",
+        "requestEventId": 40034731776,
+        "requestedAt": "2026-12-20T17:11:25Z",
+        "reviewedAt": "2026-12-20T17:42:52.313Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
+          "validatedAt": "2026-10-25T21:46:40.114Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T17:42:52.313Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "smolamsk/omarchy-sync",
+            "pluginIds": [
+              "io.github.smolamsk.sync"
+            ],
+            "commit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
+            "checkedAt": "2026-10-25T21:46:40.011Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "smolamsk/omarchy-sync",
+            "pluginIds": [
+              "io.github.smolamsk.sync"
+            ],
+            "commit": "9cedab5ea12570ef98da19eeb6671bad98cc86fb",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-25T21:46:40.011Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-25T21:18:36.531Z",
+            "requestEventId": 34205156788,
+            "requestedAt": "2026-10-25T21:29:37Z",
+            "reviewedAt": "2026-10-25T21:46:40.011Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/juancasanueva/omarchy-peribattery",
