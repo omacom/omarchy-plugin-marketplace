@@ -447428,8 +447428,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T14:51:48.335Z",
-      "listingValidatedCommit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
-      "listingValidatedAt": "2026-12-20T14:51:48.335Z",
+      "listingValidatedCommit": "d2344c8da4ec823bdca925d8f6402d700f665949",
+      "listingValidatedAt": "2026-12-20T15:58:37.519Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -447438,8 +447438,8 @@
         "pluginIds": [
           "sumoward.profile-lock-guard"
         ],
-        "commit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
-        "checkedAt": "2026-12-20T14:51:48.190Z",
+        "commit": "d2344c8da4ec823bdca925d8f6402d700f665949",
+        "checkedAt": "2026-12-20T15:58:37.519Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -447448,29 +447448,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sumoward/omarchy-profile-lock-guard",
-        "pluginIds": [
-          "sumoward.profile-lock-guard"
-        ],
-        "commit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T14:51:48.190Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-20T14:37:48.414Z",
-        "requestEventId": 40026170783,
-        "requestedAt": "2026-12-20T14:42:05Z",
-        "reviewedAt": "2026-12-20T14:51:48.190Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sumoward.profile-lock-guard": {
@@ -447482,7 +447459,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-profile-lock-guard",
+        "pluginIds": [
+          "sumoward.profile-lock-guard"
+        ],
+        "commit": "d2344c8da4ec823bdca925d8f6402d700f665949",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T15:58:37.519Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:36:38.166Z",
+        "requestEventId": 40030112666,
+        "requestedAt": "2026-12-20T15:50:44Z",
+        "reviewedAt": "2026-12-20T15:58:37.519Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
+          "validatedAt": "2026-12-20T14:51:48.335Z",
+          "branch": "master",
+          "supersededAt": "2026-12-20T15:58:37.519Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sumoward/omarchy-profile-lock-guard",
+            "pluginIds": [
+              "sumoward.profile-lock-guard"
+            ],
+            "commit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
+            "checkedAt": "2026-12-20T14:51:48.190Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sumoward/omarchy-profile-lock-guard",
+            "pluginIds": [
+              "sumoward.profile-lock-guard"
+            ],
+            "commit": "0f123a75a8d9f0a9e0c96da1b4810c99585e5e67",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T14:51:48.190Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-20T14:37:48.414Z",
+            "requestEventId": 40026170783,
+            "requestedAt": "2026-12-20T14:42:05Z",
+            "reviewedAt": "2026-12-20T14:51:48.190Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Telchar-Works/paper",
