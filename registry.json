@@ -445391,6 +445391,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/mayankmohan1992/omarchy-videobg",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T12:29:57.914Z",
+      "listingValidatedCommit": "d6b579247162f079610594f593ad296ed420b3b6",
+      "listingValidatedAt": "2026-12-20T12:29:57.914Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mayankmohan1992/omarchy-videobg",
+        "pluginIds": [
+          "mayank.videobg"
+        ],
+        "commit": "d6b579247162f079610594f593ad296ed420b3b6",
+        "checkedAt": "2026-12-20T12:29:57.707Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mayankmohan1992/omarchy-videobg",
+        "pluginIds": [
+          "mayank.videobg"
+        ],
+        "commit": "d6b579247162f079610594f593ad296ed420b3b6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T12:29:57.707Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-19T13:49:06.240Z",
+        "requestEventId": 40017157623,
+        "requestedAt": "2026-12-20T11:52:34Z",
+        "reviewedAt": "2026-12-20T12:29:57.707Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "mayank.videobg": {
+          "category": "Appearance",
+          "tags": [
+            "media",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
