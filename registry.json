@@ -298950,7 +298950,11 @@
             "bar",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "OmaPlex requires installing Plex Media Server and its system service with administrator authorization. Follow the upstream README or choose Install Plex Media Server in the panel to complete setup."
+          }
         }
       }
     },
