@@ -278098,8 +278098,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-11",
       "listedAt": "2026-10-11T09:17:59.624Z",
-      "listingValidatedCommit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
-      "listingValidatedAt": "2026-12-06T16:21:25.982Z",
+      "listingValidatedCommit": "91652d3bfa06c82f65f277f80d4af04f68cce6a5",
+      "listingValidatedAt": "2026-12-20T13:03:06.895Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -278108,8 +278108,8 @@
         "pluginIds": [
           "nosignal.gliff-manager"
         ],
-        "commit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
-        "checkedAt": "2026-12-06T16:21:25.982Z",
+        "commit": "91652d3bfa06c82f65f277f80d4af04f68cce6a5",
+        "checkedAt": "2026-12-20T13:03:06.895Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -278132,28 +278132,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "28allday/gliff-manager",
-        "pluginIds": [
-          "nosignal.gliff-manager"
-        ],
-        "commit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-06T16:21:25.982Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-06T13:03:52.937Z",
-        "requestEventId": 38396079536,
-        "requestedAt": "2026-12-06T15:22:11Z",
-        "reviewedAt": "2026-12-06T16:21:25.982Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -278200,8 +278178,75 @@
             "reviewedAt": "2026-10-11T09:17:59.483Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
+          "validatedAt": "2026-12-06T16:21:25.982Z",
+          "branch": "main",
+          "supersededAt": "2026-12-20T13:03:06.895Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "28allday/gliff-manager",
+            "pluginIds": [
+              "nosignal.gliff-manager"
+            ],
+            "commit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
+            "checkedAt": "2026-12-06T16:21:25.982Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "28allday/gliff-manager",
+            "pluginIds": [
+              "nosignal.gliff-manager"
+            ],
+            "commit": "9ec0b087e6db81ea8356137561c01f62b735f83b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-06T16:21:25.982Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-06T13:03:52.937Z",
+            "requestEventId": 38396079536,
+            "requestedAt": "2026-12-06T15:22:11Z",
+            "reviewedAt": "2026-12-06T16:21:25.982Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "28allday/gliff-manager",
+        "pluginIds": [
+          "nosignal.gliff-manager"
+        ],
+        "commit": "91652d3bfa06c82f65f277f80d4af04f68cce6a5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T13:03:06.895Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T08:41:36.567Z",
+        "requestEventId": 40020102017,
+        "requestedAt": "2026-12-20T12:50:00Z",
+        "reviewedAt": "2026-12-20T13:03:06.895Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/brrrassica/omavrything",
