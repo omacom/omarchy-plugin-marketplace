@@ -449271,6 +449271,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Kairo-Askar/omarchy-auto-icons",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T21:27:14.606Z",
+      "listingValidatedCommit": "deea18cde13e19006d4368888f79ea6189ab6265",
+      "listingValidatedAt": "2026-12-20T21:27:14.606Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "kairo-askar/omarchy-auto-icons",
+        "pluginIds": [
+          "kerry.auto-icons"
+        ],
+        "commit": "deea18cde13e19006d4368888f79ea6189ab6265",
+        "checkedAt": "2026-12-20T21:27:14.440Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "kerry.auto-icons": {
+          "category": "Appearance",
+          "tags": [
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
