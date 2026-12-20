@@ -436499,8 +436499,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-14",
       "listedAt": "2026-12-14T08:15:45.712Z",
-      "listingValidatedCommit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
-      "listingValidatedAt": "2026-12-14T08:15:45.712Z",
+      "listingValidatedCommit": "b9062c5f9dc21dea49f6e01f9d87d4b064b0fe21",
+      "listingValidatedAt": "2026-12-20T16:07:36.853Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -436509,8 +436509,8 @@
         "pluginIds": [
           "sumoward.display-modes"
         ],
-        "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
-        "checkedAt": "2026-12-14T08:15:45.556Z",
+        "commit": "b9062c5f9dc21dea49f6e01f9d87d4b064b0fe21",
+        "checkedAt": "2026-12-20T16:07:36.853Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -436519,29 +436519,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sumoward/omarchy-display-modes",
-        "pluginIds": [
-          "sumoward.display-modes"
-        ],
-        "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-14T08:15:45.556Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-14T08:12:57.695Z",
-        "requestEventId": 39269300821,
-        "requestedAt": "2026-12-14T08:15:13Z",
-        "reviewedAt": "2026-12-14T08:15:45.556Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sumoward.display-modes": {
@@ -436553,7 +436530,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumoward/omarchy-display-modes",
+        "pluginIds": [
+          "sumoward.display-modes"
+        ],
+        "commit": "b9062c5f9dc21dea49f6e01f9d87d4b064b0fe21",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T16:07:36.853Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T15:38:13.535Z",
+        "requestEventId": 40030170873,
+        "requestedAt": "2026-12-20T15:51:46Z",
+        "reviewedAt": "2026-12-20T16:07:36.853Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+          "validatedAt": "2026-12-14T08:15:45.712Z",
+          "branch": "master",
+          "supersededAt": "2026-12-20T16:07:36.853Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sumoward/omarchy-display-modes",
+            "pluginIds": [
+              "sumoward.display-modes"
+            ],
+            "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+            "checkedAt": "2026-12-14T08:15:45.556Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sumoward/omarchy-display-modes",
+            "pluginIds": [
+              "sumoward.display-modes"
+            ],
+            "commit": "97ff800f41c30e4502e0e4565d92f0b29e281041",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-14T08:15:45.556Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-14T08:12:57.695Z",
+            "requestEventId": 39269300821,
+            "requestedAt": "2026-12-14T08:15:13Z",
+            "reviewedAt": "2026-12-14T08:15:45.556Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Dusec82/omarchy-coinpaper",
