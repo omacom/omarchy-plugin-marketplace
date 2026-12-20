@@ -448722,6 +448722,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/MobitoTg/omarchy-agentcorner",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T18:04:44.866Z",
+      "listingValidatedCommit": "3fcd693eb92ce2c446613b6af2985fe29204bdce",
+      "listingValidatedAt": "2026-12-20T18:04:44.866Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "mobitotg/omarchy-agentcorner",
+        "pluginIds": [
+          "mbito.agentcorner"
+        ],
+        "commit": "3fcd693eb92ce2c446613b6af2985fe29204bdce",
+        "checkedAt": "2026-12-20T18:04:44.712Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mobitotg/omarchy-agentcorner",
+        "pluginIds": [
+          "mbito.agentcorner"
+        ],
+        "commit": "3fcd693eb92ce2c446613b6af2985fe29204bdce",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T18:04:44.712Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T17:40:18.216Z",
+        "requestEventId": 40037632695,
+        "requestedAt": "2026-12-20T18:03:08Z",
+        "reviewedAt": "2026-12-20T18:04:44.712Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "mbito.agentcorner": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
