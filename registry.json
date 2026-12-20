@@ -446706,6 +446706,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Viper1d/omarchy-systemop-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-20",
+      "listedAt": "2026-12-20T14:05:03.205Z",
+      "listingValidatedCommit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+      "listingValidatedAt": "2026-12-20T14:05:03.205Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "viper1d/omarchy-systemop-plugin",
+        "pluginIds": [
+          "viper1d.systemop"
+        ],
+        "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+        "checkedAt": "2026-12-20T14:05:03.030Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "viper1d/omarchy-systemop-plugin",
+        "pluginIds": [
+          "viper1d.systemop"
+        ],
+        "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-20T14:05:03.030Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-20T13:31:08.194Z",
+        "requestEventId": 40023254317,
+        "requestedAt": "2026-12-20T13:49:32Z",
+        "reviewedAt": "2026-12-20T14:05:03.030Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "viper1d.systemop": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
