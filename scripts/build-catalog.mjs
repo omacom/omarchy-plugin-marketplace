@@ -1668,7 +1668,7 @@ function suitePlugin(source, context, preview) {
 
 const omarchyCompatMaxQmlFiles = 120;
 const omarchyCompatMaxNestedManifests = 50;
-const omarchyCompatMaxBytes = 256 * 1024;
+const omarchyCompatMaxBytes = 512 * 1024;
 
 export async function inspectPluginOmarchyCompat(context, manifest, manifestPath, {
   treeIncomplete = false,
