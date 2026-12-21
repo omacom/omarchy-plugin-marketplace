@@ -220328,8 +220328,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-30",
       "listedAt": "2026-09-30T19:20:52.363Z",
-      "listingValidatedCommit": "46b368799139e25d2962df8c890818b3666f92ef",
-      "listingValidatedAt": "2026-10-26T23:28:51.525Z",
+      "listingValidatedCommit": "dba53c023b23b20126ea94b19a9ee7f58ff57a93",
+      "listingValidatedAt": "2026-12-21T10:40:02.394Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -220338,13 +220338,14 @@
         "pluginIds": [
           "dandiccf.battery-care"
         ],
-        "commit": "46b368799139e25d2962df8c890818b3666f92ef",
-        "checkedAt": "2026-10-26T23:28:51.525Z",
+        "commit": "dba53c023b23b20126ea94b19a9ee7f58ff57a93",
+        "checkedAt": "2026-12-21T10:40:02.394Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager",
+          "privilege",
           "service-management",
           "installer"
         ]
@@ -220359,29 +220360,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dandiccf/omarchy-plugin-battery-care",
-        "pluginIds": [
-          "dandiccf.battery-care"
-        ],
-        "commit": "46b368799139e25d2962df8c890818b3666f92ef",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T23:28:51.525Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-26T18:40:21.058Z",
-        "requestEventId": 34314960389,
-        "requestedAt": "2026-10-26T23:28:22Z",
-        "reviewedAt": "2026-10-26T23:28:51.525Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -220430,8 +220408,79 @@
             "reviewedAt": "2026-09-30T19:20:52.253Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "46b368799139e25d2962df8c890818b3666f92ef",
+          "validatedAt": "2026-10-26T23:28:51.525Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T10:40:02.394Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dandiccf/omarchy-plugin-battery-care",
+            "pluginIds": [
+              "dandiccf.battery-care"
+            ],
+            "commit": "46b368799139e25d2962df8c890818b3666f92ef",
+            "checkedAt": "2026-10-26T23:28:51.525Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dandiccf/omarchy-plugin-battery-care",
+            "pluginIds": [
+              "dandiccf.battery-care"
+            ],
+            "commit": "46b368799139e25d2962df8c890818b3666f92ef",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T23:28:51.525Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-26T18:40:21.058Z",
+            "requestEventId": 34314960389,
+            "requestedAt": "2026-10-26T23:28:22Z",
+            "reviewedAt": "2026-10-26T23:28:51.525Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dandiccf/omarchy-plugin-battery-care",
+        "pluginIds": [
+          "dandiccf.battery-care"
+        ],
+        "commit": "dba53c023b23b20126ea94b19a9ee7f58ff57a93",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T10:40:02.394Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T10:31:56.053Z",
+        "requestEventId": 40104565246,
+        "requestedAt": "2026-12-21T10:39:14Z",
+        "reviewedAt": "2026-12-21T10:40:02.394Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/PuroDelphi/omarchy-automations",
