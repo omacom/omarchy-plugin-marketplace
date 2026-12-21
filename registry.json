@@ -450369,6 +450369,74 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/teriannetgit/omarchy_led_hp",
+      "type": "plugin-source",
+      "addedAt": "2026-12-21",
+      "listedAt": "2026-12-21T04:29:08.836Z",
+      "listingValidatedCommit": "feb940fa986ca299ba7a74d3f6779f99b7bfcb8b",
+      "listingValidatedAt": "2026-12-21T04:29:08.836Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "teriannetgit/omarchy_led_hp",
+        "pluginIds": [
+          "teriannet.rgblights"
+        ],
+        "commit": "feb940fa986ca299ba7a74d3f6779f99b7bfcb8b",
+        "checkedAt": "2026-12-21T04:29:08.669Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "sudoers-modification",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "teriannetgit/omarchy_led_hp",
+        "pluginIds": [
+          "teriannet.rgblights"
+        ],
+        "commit": "feb940fa986ca299ba7a74d3f6779f99b7bfcb8b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T04:29:08.669Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build",
+          "package-manager",
+          "sudoers-modification",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T04:22:20.129Z",
+        "requestEventId": 40073651676,
+        "requestedAt": "2026-12-21T04:28:11Z",
+        "reviewedAt": "2026-12-21T04:29:08.669Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "teriannet.rgblights": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
