@@ -448818,8 +448818,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T14:44:10.650Z",
-      "listingValidatedCommit": "e82ae5ff32775cfb30592dd85677481a2df13748",
-      "listingValidatedAt": "2026-12-20T14:44:10.650Z",
+      "listingValidatedCommit": "c0c63f27fce206a36cf0d9067205a00602af2d8f",
+      "listingValidatedAt": "2026-12-21T02:56:59.639Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -448828,37 +448828,17 @@
         "pluginIds": [
           "danidanz.ocypus-digital"
         ],
-        "commit": "e82ae5ff32775cfb30592dd85677481a2df13748",
-        "checkedAt": "2026-12-20T14:44:10.471Z",
+        "commit": "c0c63f27fce206a36cf0d9067205a00602af2d8f",
+        "checkedAt": "2026-12-21T02:56:59.639Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "bundled-executable-binary",
           "privilege",
-          "installer"
+          "installer",
+          "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "danidanz/omarchy-ocypus-digital",
-        "pluginIds": [
-          "danidanz.ocypus-digital"
-        ],
-        "commit": "e82ae5ff32775cfb30592dd85677481a2df13748",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T14:44:10.471Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-20T14:27:34.864Z",
-        "requestEventId": 40025691535,
-        "requestedAt": "2026-12-20T14:33:14Z",
-        "reviewedAt": "2026-12-20T14:44:10.471Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "danidanz.ocypus-digital": {
@@ -448874,7 +448854,78 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "danidanz/omarchy-ocypus-digital",
+        "pluginIds": [
+          "danidanz.ocypus-digital"
+        ],
+        "commit": "c0c63f27fce206a36cf0d9067205a00602af2d8f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T02:56:59.639Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T02:43:10.096Z",
+        "requestEventId": 40067995904,
+        "requestedAt": "2026-12-21T02:56:19Z",
+        "reviewedAt": "2026-12-21T02:56:59.639Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e82ae5ff32775cfb30592dd85677481a2df13748",
+          "validatedAt": "2026-12-20T14:44:10.650Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T02:56:59.639Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "danidanz/omarchy-ocypus-digital",
+            "pluginIds": [
+              "danidanz.ocypus-digital"
+            ],
+            "commit": "e82ae5ff32775cfb30592dd85677481a2df13748",
+            "checkedAt": "2026-12-20T14:44:10.471Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "danidanz/omarchy-ocypus-digital",
+            "pluginIds": [
+              "danidanz.ocypus-digital"
+            ],
+            "commit": "e82ae5ff32775cfb30592dd85677481a2df13748",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T14:44:10.471Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-20T14:27:34.864Z",
+            "requestEventId": 40025691535,
+            "requestedAt": "2026-12-20T14:33:14Z",
+            "reviewedAt": "2026-12-20T14:44:10.471Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/sumoward/omarchy-release-notes",
