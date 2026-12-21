@@ -407547,8 +407547,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-01",
       "listedAt": "2026-12-01T15:35:11.153Z",
-      "listingValidatedCommit": "1ef67b7923e6e21e852902005c40da261d823c6c",
-      "listingValidatedAt": "2026-12-01T15:35:11.153Z",
+      "listingValidatedCommit": "c03fe1cad0d702a1525e87079d6b7703afe8083b",
+      "listingValidatedAt": "2026-12-21T01:29:08.777Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -407557,35 +407557,14 @@
         "pluginIds": [
           "corner.bar"
         ],
-        "commit": "1ef67b7923e6e21e852902005c40da261d823c6c",
-        "checkedAt": "2026-12-01T15:35:10.989Z",
+        "commit": "c03fe1cad0d702a1525e87079d6b7703afe8083b",
+        "checkedAt": "2026-12-21T01:29:08.777Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "scottua25/corner",
-        "pluginIds": [
-          "corner.bar"
-        ],
-        "commit": "1ef67b7923e6e21e852902005c40da261d823c6c",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T15:35:10.989Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-29T05:10:17.325Z",
-        "requestEventId": 37843718779,
-        "requestedAt": "2026-12-01T15:10:25Z",
-        "reviewedAt": "2026-12-01T15:35:10.989Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "corner.bar": {
@@ -407597,7 +407576,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "scottua25/corner",
+        "pluginIds": [
+          "corner.bar"
+        ],
+        "commit": "c03fe1cad0d702a1525e87079d6b7703afe8083b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T01:29:08.777Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T01:19:03.912Z",
+        "requestEventId": 40062626518,
+        "requestedAt": "2026-12-21T01:28:07Z",
+        "reviewedAt": "2026-12-21T01:29:08.777Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1ef67b7923e6e21e852902005c40da261d823c6c",
+          "validatedAt": "2026-12-01T15:35:11.153Z",
+          "branch": "master",
+          "supersededAt": "2026-12-21T01:29:08.777Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "scottua25/corner",
+            "pluginIds": [
+              "corner.bar"
+            ],
+            "commit": "1ef67b7923e6e21e852902005c40da261d823c6c",
+            "checkedAt": "2026-12-01T15:35:10.989Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "scottua25/corner",
+            "pluginIds": [
+              "corner.bar"
+            ],
+            "commit": "1ef67b7923e6e21e852902005c40da261d823c6c",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T15:35:10.989Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-29T05:10:17.325Z",
+            "requestEventId": 37843718779,
+            "requestedAt": "2026-12-01T15:10:25Z",
+            "reviewedAt": "2026-12-01T15:35:10.989Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/cd-4/omameme",
