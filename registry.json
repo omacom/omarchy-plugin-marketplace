@@ -191582,8 +191582,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-26",
       "listedAt": "2026-09-26T07:33:57.053Z",
-      "listingValidatedCommit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
-      "listingValidatedAt": "2026-11-17T06:43:17.399Z",
+      "listingValidatedCommit": "05ae6fd58291350cc214d4d549e91e5c04acee39",
+      "listingValidatedAt": "2026-12-21T21:44:53.288Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -191592,15 +191592,19 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omaboot"
         ],
-        "commit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
-        "checkedAt": "2026-11-17T06:43:17.399Z",
-        "outcome": "review-required",
+        "commit": "05ae6fd58291350cc214d4d549e91e5c04acee39",
+        "checkedAt": "2026-12-21T21:44:53.288Z",
+        "outcome": "needs-fixes",
         "enforcementMode": "selective",
-        "findings": [],
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
         "capabilities": [
+          "service-management",
           "privilege",
+          "installer",
           "package-manager",
-          "installer"
+          "remote-build"
         ]
       },
       "plugins": {
@@ -191711,6 +191715,53 @@
             "reviewedAt": "2026-10-01T11:30:35.773Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
+          "validatedAt": "2026-11-17T06:43:17.399Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T21:44:53.288Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "alxwolfenstein97/omaboot",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omaboot"
+            ],
+            "commit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
+            "checkedAt": "2026-11-17T06:43:17.399Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "alxwolfenstein97/omaboot",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omaboot"
+            ],
+            "commit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-17T06:43:17.399Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-16T14:46:36.638Z",
+            "requestEventId": 36373430756,
+            "requestedAt": "2026-11-17T06:42:41Z",
+            "reviewedAt": "2026-11-17T06:43:17.399Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -191719,21 +191770,25 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omaboot"
         ],
-        "commit": "55da1705dc24e8c1f2e7f9e99dfe23ace301775d",
+        "commit": "05ae6fd58291350cc214d4d549e91e5c04acee39",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-17T06:43:17.399Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
+        "baselineCheckedAt": "2026-12-21T21:44:53.288Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
         ],
-        "reviewedBaselineCheckedAt": "2026-11-16T14:46:36.638Z",
-        "requestEventId": 36373430756,
-        "requestedAt": "2026-11-17T06:42:41Z",
-        "reviewedAt": "2026-11-17T06:43:17.399Z",
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "installer",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T21:26:21.820Z",
+        "requestEventId": 40176928019,
+        "requestedAt": "2026-12-21T21:44:15Z",
+        "reviewedAt": "2026-12-21T21:44:53.288Z",
         "reviewer": "HANCORE-linux"
       }
     },
