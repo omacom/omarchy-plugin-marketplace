@@ -199819,8 +199819,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T14:21:07.030Z",
-      "listingValidatedCommit": "860876fc7c1e743e5a1e1189043afac94251dac1",
-      "listingValidatedAt": "2026-12-08T21:57:12.197Z",
+      "listingValidatedCommit": "dc66b6907215a1021dfac3d6490c583ed7845b5d",
+      "listingValidatedAt": "2026-12-21T13:54:36.030Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -199829,8 +199829,8 @@
         "pluginIds": [
           "foamy.audio"
         ],
-        "commit": "860876fc7c1e743e5a1e1189043afac94251dac1",
-        "checkedAt": "2026-12-08T21:57:12.197Z",
+        "commit": "dc66b6907215a1021dfac3d6490c583ed7845b5d",
+        "checkedAt": "2026-12-21T13:54:36.030Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -200074,6 +200074,53 @@
             "reviewedAt": "2026-12-05T21:04:42.071Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "860876fc7c1e743e5a1e1189043afac94251dac1",
+          "validatedAt": "2026-12-08T21:57:12.197Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T13:54:36.030Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "foamrider/foamy-audio",
+            "pluginIds": [
+              "foamy.audio"
+            ],
+            "commit": "860876fc7c1e743e5a1e1189043afac94251dac1",
+            "checkedAt": "2026-12-08T21:57:12.197Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "foamrider/foamy-audio",
+            "pluginIds": [
+              "foamy.audio"
+            ],
+            "commit": "860876fc7c1e743e5a1e1189043afac94251dac1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-08T21:57:12.197Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-08T21:42:05.767Z",
+            "requestEventId": 38679592594,
+            "requestedAt": "2026-12-08T21:55:29Z",
+            "reviewedAt": "2026-12-08T21:57:12.197Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -200082,10 +200129,10 @@
         "pluginIds": [
           "foamy.audio"
         ],
-        "commit": "860876fc7c1e743e5a1e1189043afac94251dac1",
+        "commit": "dc66b6907215a1021dfac3d6490c583ed7845b5d",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-08T21:57:12.197Z",
+        "baselineCheckedAt": "2026-12-21T13:54:36.030Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -200093,10 +200140,10 @@
           "privilege",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-08T21:42:05.767Z",
-        "requestEventId": 38679592594,
-        "requestedAt": "2026-12-08T21:55:29Z",
-        "reviewedAt": "2026-12-08T21:57:12.197Z",
+        "reviewedBaselineCheckedAt": "2026-12-21T13:41:44.427Z",
+        "requestEventId": 40124564125,
+        "requestedAt": "2026-12-21T13:53:36Z",
+        "reviewedAt": "2026-12-21T13:54:36.030Z",
         "reviewer": "HANCORE-linux"
       }
     },
