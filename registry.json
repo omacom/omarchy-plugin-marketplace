@@ -201358,8 +201358,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T14:34:59.054Z",
-      "listingValidatedCommit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
-      "listingValidatedAt": "2026-12-18T16:53:10.753Z",
+      "listingValidatedCommit": "15b351d599e21bb6e074c3aff9a5e899db98d357",
+      "listingValidatedAt": "2026-12-21T21:52:55.820Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -201368,8 +201368,8 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omacursor"
         ],
-        "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
-        "checkedAt": "2026-12-18T16:53:10.753Z",
+        "commit": "15b351d599e21bb6e074c3aff9a5e899db98d357",
+        "checkedAt": "2026-12-21T21:52:55.820Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -201497,6 +201497,57 @@
             "reviewedAt": "2026-09-29T18:17:41.005Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+          "validatedAt": "2026-12-18T16:53:10.753Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T21:52:55.820Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "alxwolfenstein97/omacursor",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omacursor"
+            ],
+            "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+            "checkedAt": "2026-12-18T16:53:10.753Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager",
+              "sudoers-modification"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "alxwolfenstein97/omacursor",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omacursor"
+            ],
+            "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-18T16:53:10.753Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager",
+              "sudoers-modification"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-18T16:49:01.876Z",
+            "requestEventId": 39873780639,
+            "requestedAt": "2026-12-18T16:50:17Z",
+            "reviewedAt": "2026-12-18T16:53:10.753Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -201505,10 +201556,10 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omacursor"
         ],
-        "commit": "d43cf2fad7baaaed523d0bd781779b993f0f4512",
+        "commit": "15b351d599e21bb6e074c3aff9a5e899db98d357",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-18T16:53:10.753Z",
+        "baselineCheckedAt": "2026-12-21T21:52:55.820Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -201518,10 +201569,10 @@
           "package-manager",
           "sudoers-modification"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-18T16:49:01.876Z",
-        "requestEventId": 39873780639,
-        "requestedAt": "2026-12-18T16:50:17Z",
-        "reviewedAt": "2026-12-18T16:53:10.753Z",
+        "reviewedBaselineCheckedAt": "2026-12-21T21:26:22.540Z",
+        "requestEventId": 40177609216,
+        "requestedAt": "2026-12-21T21:50:18Z",
+        "reviewedAt": "2026-12-21T21:52:55.820Z",
         "reviewer": "HANCORE-linux"
       }
     },
