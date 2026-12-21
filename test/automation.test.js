@@ -1505,15 +1505,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261216-06");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261216-06");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261216-06");
+  assert.equal(keys[0], "20261221-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261221-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261221-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261216-06");
+  assert.equal(styleKeys[0], "20261221-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -5070,6 +5070,38 @@ test("catalog builder inspects Omarchy 4.5 / 4.6+ QML compatibility and backfill
       { status: "ready" },
     );
 
+    // 4d. Large QML files up to 512 KiB are scanned cleanly; files above 512 KiB stay omitted (null)
+    const largeCleanQml = `import QtQuick\nimport qs.Commons as Commons\nRectangle { color: Commons.Color.background }\n${"//".padEnd(300 * 1024, "x")}\n`;
+    globalThis.fetch = async () => new Response(largeCleanQml, { status: 200 });
+    assert.deepEqual(
+      await inspectPluginOmarchyCompat(
+        {
+          ...baseContext,
+          tree: [
+            { path: "manifest.json", type: "blob", mode: "100644", size: 120 },
+            { path: "BarWidget.qml", type: "blob", mode: "100644", size: Buffer.byteLength(largeCleanQml, "utf8") },
+          ],
+        },
+        manifest,
+        "manifest.json",
+      ),
+      { status: "ready" },
+    );
+    assert.equal(
+      await inspectPluginOmarchyCompat(
+        {
+          ...baseContext,
+          tree: [
+            { path: "manifest.json", type: "blob", mode: "100644", size: 120 },
+            { path: "BarWidget.qml", type: "blob", mode: "100644", size: 512 * 1024 + 1 },
+          ],
+        },
+        manifest,
+        "manifest.json",
+      ),
+      null,
+    );
+
     // 5. backfillOmarchyCompat updates catalog atomically without touching other fields
     const tempDir = await mkdtemp(join(tmpdir(), "omarchy-compat-backfill-"));
     const tempCatalogPath = join(tempDir, "catalog.json");
@@ -5242,6 +5274,31 @@ test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned
   });
   assert.equal(nestedReport.errors.length, 0);
   assert.notEqual(nestedReport.status, "incompatible");
+
+  const oversizedReport = checkRepositoryReadiness({
+    treeEntries: [
+      { path: "README.md", type: "blob", mode: "100644" },
+      { path: "LICENSE", type: "blob", mode: "100644" },
+      { path: "preview.png", type: "blob", mode: "100644" },
+      { path: "manifest.json", type: "blob", mode: "100644" },
+      { path: "AppWindow.qml", type: "blob", mode: "100644" },
+    ],
+    manifestPath: "manifest.json",
+    manifest: {
+      schemaVersion: 1,
+      id: "example.large",
+      name: "Large",
+      version: "1.0.0",
+      author: "example",
+      description: "Oversized QML scan limit test.",
+      kinds: ["bar-widget"],
+      entryPoints: { barWidget: "AppWindow.qml" },
+    },
+    qmlFiles: [],
+    scanMeta: { oversizedFiles: ["AppWindow.qml"] },
+  });
+  assert.equal(oversizedReport.status, "incomplete");
+  assert.match(oversizedReport.warnings.find((item) => item.id === "scan-omitted-files")?.detail || "", /512 KB browser scan limit/);
 
   const [indexHtml, appJs, pluginJs, publishJs] = await Promise.all([
     readFile(new URL("../site/index.html", import.meta.url), "utf8"),

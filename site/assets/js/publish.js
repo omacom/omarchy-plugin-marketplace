@@ -6,14 +6,14 @@ import {
   setupSectionNavigation,
   setupThemeToggle,
   showToast,
-} from "./shared.js?v=20261216-06";
+} from "./shared.js?v=20261221-01";
 import {
   buildFixPrompt,
   checkRepositoryReadiness,
   isExcludedCompatQmlPath,
   normalizeManifestPath,
   parseGitHubRepoInput,
-} from "./compat-check.js?v=20261216-06";
+} from "./compat-check.js?v=20261221-01";
 
 setupThemeToggle();
 setupCopyButtons();
@@ -29,7 +29,7 @@ setupSectionNavigation({
 const maxQmlFiles = 20;
 const maxNestedManifestFiles = 40;
 const maxScriptFiles = 4;
-const maxFetchedBytes = 256 * 1024;
+const maxFetchedBytes = 512 * 1024;
 let cachedCatalogIds = null;
 
 async function getCatalogIds() {

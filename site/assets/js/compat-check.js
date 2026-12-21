@@ -696,7 +696,7 @@ export function checkRepositoryReadiness({
   if (treeTruncated) omittedReasons.push("GitHub truncated the repository tree");
   if (omittedQmlCount > 0) omittedReasons.push(`${omittedQmlCount} additional QML file${omittedQmlCount === 1 ? "" : "s"} beyond the browser scan cap`);
   if (omittedScriptCount > 0) omittedReasons.push(`${omittedScriptCount} additional shell script${omittedScriptCount === 1 ? "" : "s"} beyond the browser scan cap`);
-  if (oversizedFiles.length > 0) omittedReasons.push(`${oversizedFiles.length} file${oversizedFiles.length === 1 ? "" : "s"} over the 256 KB browser scan limit`);
+  if (oversizedFiles.length > 0) omittedReasons.push(`${oversizedFiles.length} file${oversizedFiles.length === 1 ? "" : "s"} over the 512 KB browser scan limit`);
   if (omittedReasons.length > 0) {
     add(
       "warning",
