@@ -266663,8 +266663,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-07",
       "listedAt": "2026-10-07T19:12:15.054Z",
-      "listingValidatedCommit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
-      "listingValidatedAt": "2026-12-09T17:02:47.539Z",
+      "listingValidatedCommit": "0bbbdc5d4367bf87a28b50263ec4325d4a038de7",
+      "listingValidatedAt": "2026-12-21T20:16:42.097Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -266673,8 +266673,8 @@
         "pluginIds": [
           "io.github.arikisonfire.sbx-enclave"
         ],
-        "commit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
-        "checkedAt": "2026-12-09T17:02:47.539Z",
+        "commit": "0bbbdc5d4367bf87a28b50263ec4325d4a038de7",
+        "checkedAt": "2026-12-21T20:16:42.097Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -266808,6 +266808,51 @@
             "reviewedAt": "2026-12-03T21:48:07.682Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
+          "validatedAt": "2026-12-09T17:02:47.539Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T20:16:42.097Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "arikisonfire/omarchy-sbx-enclave",
+            "pluginIds": [
+              "io.github.arikisonfire.sbx-enclave"
+            ],
+            "commit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
+            "checkedAt": "2026-12-09T17:02:47.539Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "arikisonfire/omarchy-sbx-enclave",
+            "pluginIds": [
+              "io.github.arikisonfire.sbx-enclave"
+            ],
+            "commit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-09T17:02:47.539Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-09T16:56:58.169Z",
+            "requestEventId": 38783710002,
+            "requestedAt": "2026-12-09T17:00:56Z",
+            "reviewedAt": "2026-12-09T17:02:47.539Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -266816,20 +266861,20 @@
         "pluginIds": [
           "io.github.arikisonfire.sbx-enclave"
         ],
-        "commit": "2ae5c27710a06e6441011f68bc2fe13404b745fc",
+        "commit": "0bbbdc5d4367bf87a28b50263ec4325d4a038de7",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-09T17:02:47.539Z",
+        "baselineCheckedAt": "2026-12-21T20:16:42.097Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "package-manager",
           "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-09T16:56:58.169Z",
-        "requestEventId": 38783710002,
-        "requestedAt": "2026-12-09T17:00:56Z",
-        "reviewedAt": "2026-12-09T17:02:47.539Z",
+        "reviewedBaselineCheckedAt": "2026-12-21T20:10:51.190Z",
+        "requestEventId": 40167892573,
+        "requestedAt": "2026-12-21T20:15:51Z",
+        "reviewedAt": "2026-12-21T20:16:42.097Z",
         "reviewer": "HANCORE-linux"
       }
     },
