@@ -206562,8 +206562,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T19:41:47.858Z",
-      "listingValidatedCommit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
-      "listingValidatedAt": "2026-10-02T14:56:22.102Z",
+      "listingValidatedCommit": "96fcc31273225db9cff08d9e280719e3776a7a96",
+      "listingValidatedAt": "2026-12-21T16:38:34.434Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -206572,8 +206572,8 @@
         "pluginIds": [
           "jeffe747.cisco-vpn"
         ],
-        "commit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
-        "checkedAt": "2026-10-02T14:56:22.102Z",
+        "commit": "96fcc31273225db9cff08d9e280719e3776a7a96",
+        "checkedAt": "2026-12-21T16:38:34.434Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -206594,28 +206594,6 @@
             "note": "Cisco VPN requires the networkmanager-openconnect and python-gobject packages installed with administrator authorization. Follow the upstream README or use the widget’s Install packages prompt after enabling."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "jeffe747/omarchy-cisco-vpn",
-        "pluginIds": [
-          "jeffe747.cisco-vpn"
-        ],
-        "commit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T14:56:22.102Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-01T15:57:41.769Z",
-        "requestEventId": 32340658991,
-        "requestedAt": "2026-10-02T14:19:51Z",
-        "reviewedAt": "2026-10-02T14:56:22.102Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -206662,8 +206640,75 @@
             "reviewedAt": "2026-09-27T19:41:47.766Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
+          "validatedAt": "2026-10-02T14:56:22.102Z",
+          "branch": "main",
+          "supersededAt": "2026-12-21T16:38:34.434Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "jeffe747/omarchy-cisco-vpn",
+            "pluginIds": [
+              "jeffe747.cisco-vpn"
+            ],
+            "commit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
+            "checkedAt": "2026-10-02T14:56:22.102Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "jeffe747/omarchy-cisco-vpn",
+            "pluginIds": [
+              "jeffe747.cisco-vpn"
+            ],
+            "commit": "6e5adf576cd127d8dbb58a68f4b80616801857e7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T14:56:22.102Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-01T15:57:41.769Z",
+            "requestEventId": 32340658991,
+            "requestedAt": "2026-10-02T14:19:51Z",
+            "reviewedAt": "2026-10-02T14:56:22.102Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jeffe747/omarchy-cisco-vpn",
+        "pluginIds": [
+          "jeffe747.cisco-vpn"
+        ],
+        "commit": "96fcc31273225db9cff08d9e280719e3776a7a96",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T16:38:34.434Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T08:59:11.582Z",
+        "requestEventId": 40144151952,
+        "requestedAt": "2026-12-21T16:34:27Z",
+        "reviewedAt": "2026-12-21T16:38:34.434Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/woodenplastic/omarchy-information-wallpaper-overlay",
