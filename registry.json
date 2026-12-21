@@ -23797,8 +23797,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-19",
       "listedAt": "2026-08-19T18:34:13.368Z",
-      "listingValidatedCommit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
-      "listingValidatedAt": "2026-08-22T09:15:36.173Z",
+      "listingValidatedCommit": "4232631cbdc3c6847ba7adb4d55557e66641284b",
+      "listingValidatedAt": "2026-12-21T16:33:59.225Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -23807,13 +23807,11 @@
         "pluginIds": [
           "kshatriya-abhay.acer-keyboard"
         ],
-        "commit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
-        "checkedAt": "2026-08-22T09:15:36.172Z",
-        "outcome": "needs-fixes",
+        "commit": "4232631cbdc3c6847ba7adb4d55557e66641284b",
+        "checkedAt": "2026-12-21T16:33:59.225Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
-        "findings": [
-          "remote-git-execution-unpinned"
-        ],
+        "findings": [],
         "capabilities": [
           "privilege",
           "remote-build"
@@ -23832,30 +23830,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "kshatriya-abhay/omarchy-acer-keyboard-plugin",
-        "pluginIds": [
-          "kshatriya-abhay.acer-keyboard"
-        ],
-        "commit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-22T09:15:36.172Z",
-        "baselineOutcome": "needs-fixes",
-        "findings": [
-          "remote-git-execution-unpinned"
-        ],
-        "capabilities": [
-          "privilege",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-22T08:37:24.426Z",
-        "requestEventId": 29843595661,
-        "requestedAt": "2026-08-22T09:11:09Z",
-        "reviewedAt": "2026-08-22T09:15:36.173Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -23882,8 +23856,79 @@
               "remote-build"
             ]
           }
+        },
+        {
+          "commit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
+          "validatedAt": "2026-08-22T09:15:36.173Z",
+          "branch": "master",
+          "supersededAt": "2026-12-21T16:33:59.225Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "kshatriya-abhay/omarchy-acer-keyboard-plugin",
+            "pluginIds": [
+              "kshatriya-abhay.acer-keyboard"
+            ],
+            "commit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
+            "checkedAt": "2026-08-22T09:15:36.172Z",
+            "outcome": "needs-fixes",
+            "enforcementMode": "selective",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "privilege",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "kshatriya-abhay/omarchy-acer-keyboard-plugin",
+            "pluginIds": [
+              "kshatriya-abhay.acer-keyboard"
+            ],
+            "commit": "d04531e0b945ff3cbc81160a0d6d1d978cc7b2a6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-22T09:15:36.172Z",
+            "baselineOutcome": "needs-fixes",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "privilege",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-22T08:37:24.426Z",
+            "requestEventId": 29843595661,
+            "requestedAt": "2026-08-22T09:11:09Z",
+            "reviewedAt": "2026-08-22T09:15:36.173Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "kshatriya-abhay/omarchy-acer-keyboard-plugin",
+        "pluginIds": [
+          "kshatriya-abhay.acer-keyboard"
+        ],
+        "commit": "4232631cbdc3c6847ba7adb4d55557e66641284b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T16:33:59.225Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-07T05:02:40.213Z",
+        "requestEventId": 40144006990,
+        "requestedAt": "2026-12-21T16:33:15Z",
+        "reviewedAt": "2026-12-21T16:33:59.225Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/jwhall/omarchy-omanodes",
