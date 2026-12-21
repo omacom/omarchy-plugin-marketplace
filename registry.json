@@ -50169,7 +50169,11 @@
             "hyprland",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Wireless Miracast streaming requires installing GNOME Network Displays and allowing the Miracast firewall ports on the host. Follow the upstream README to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
