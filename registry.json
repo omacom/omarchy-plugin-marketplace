@@ -452899,6 +452899,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/acmccubbin/tabanarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-21",
+      "listedAt": "2026-12-21T20:44:30.987Z",
+      "listingValidatedCommit": "a75992f373dcbd49c56683ecfff98b0d94da33a0",
+      "listingValidatedAt": "2026-12-21T20:44:30.987Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "acmccubbin/tabanarchy",
+        "pluginIds": [
+          "tabanarchy"
+        ],
+        "commit": "a75992f373dcbd49c56683ecfff98b0d94da33a0",
+        "checkedAt": "2026-12-21T20:44:30.833Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "acmccubbin/tabanarchy",
+        "pluginIds": [
+          "tabanarchy"
+        ],
+        "commit": "a75992f373dcbd49c56683ecfff98b0d94da33a0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T20:44:30.833Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T20:30:39.718Z",
+        "requestEventId": 40170750673,
+        "requestedAt": "2026-12-21T20:43:27Z",
+        "reviewedAt": "2026-12-21T20:44:30.833Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "tabanarchy": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
