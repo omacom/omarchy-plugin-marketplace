@@ -452417,6 +452417,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Cause-of-a-Kind/omarchy-devout-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-21",
+      "listedAt": "2026-12-21T18:18:35.451Z",
+      "listingValidatedCommit": "2dd0ffa5986e6bd4e5e165eb5214f510c5c8bc15",
+      "listingValidatedAt": "2026-12-21T18:18:35.451Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cause-of-a-kind/omarchy-devout-plugin",
+        "pluginIds": [
+          "coak.devout"
+        ],
+        "commit": "2dd0ffa5986e6bd4e5e165eb5214f510c5c8bc15",
+        "checkedAt": "2026-12-21T18:18:35.297Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "coak.devout": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
