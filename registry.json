@@ -450535,6 +450535,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/il00k/omarchy-omakeel",
+      "type": "plugin-source",
+      "addedAt": "2026-12-21",
+      "listedAt": "2026-12-21T05:12:30.387Z",
+      "listingValidatedCommit": "ef779bd448456388c3228ce8dcc2835ef3fccdbe",
+      "listingValidatedAt": "2026-12-21T05:12:30.387Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "il00k/omarchy-omakeel",
+        "pluginIds": [
+          "io.github.il00k.omakeel"
+        ],
+        "commit": "ef779bd448456388c3228ce8dcc2835ef3fccdbe",
+        "checkedAt": "2026-12-21T05:12:30.191Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "il00k/omarchy-omakeel",
+        "pluginIds": [
+          "io.github.il00k.omakeel"
+        ],
+        "commit": "ef779bd448456388c3228ce8dcc2835ef3fccdbe",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-21T05:12:30.191Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T05:03:38.961Z",
+        "requestEventId": 40076387074,
+        "requestedAt": "2026-12-21T05:11:47Z",
+        "reviewedAt": "2026-12-21T05:12:30.191Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.il00k.omakeel": {
+          "category": "System",
+          "tags": [
+            "security",
+            "ai",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
