@@ -28002,9 +28002,9 @@
       "addedAt": "2026-08-24",
       "listedAt": "2026-08-24T00:59:55.063Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/Elevate08/qs-bitwarden-cli.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Vault access requires the Bitwarden CLI (bw), installed separately. Follow the upstream installation instructions to install it before enabling the plugin.",
       "category": "Productivity",
       "tags": [
         "security"
@@ -28038,9 +28038,9 @@
       "upstreamValidatedCommit": "3125ba9733c4c1008e0369f07476dddaaddef647",
       "upstreamValidatedAt": "2026-12-19T10:00:43.828Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "fc701365ea9bd9fe0259dcc40cb37583bd7951bfb97b83202e734a5b8057c9b8",
+      "upstreamSourceFingerprint": "fd8345d7bd3caf25a880f54aed3b668936cf8e1f7c9c7450c40d6387801dcbb9",
       "versionUpdatedAt": "2026-12-19T10:00:43.828Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "bottelet.standup",
@@ -97193,9 +97193,9 @@
       "addedAt": "2026-09-17",
       "listedAt": "2026-09-17T07:35:20.907Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/77-223255/omarchy-muster.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Live agent monitoring requires an agent-side data source: load the bundled pi bridge in ~/.pi/agent/settings.json or configure an agent hook/wrapper that writes Muster records. Follow the upstream README to complete setup.",
       "category": "Developer Tools",
       "tags": [
         "ai",
@@ -97237,9 +97237,9 @@
       "upstreamValidatedCommit": "e2f0d4595719778972f115e2690a3341ca84b877",
       "upstreamValidatedAt": "2026-12-18T11:03:51.420Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "4bd2c8ef4b7da1144de1a7bdd5e82683e428d8ab229a85919905ba33936dae3b",
+      "upstreamSourceFingerprint": "2fbde0a978c92fb4c068545e3d77e2f34cc6f3240330ab5d17014e1cc562a54c",
       "versionUpdatedAt": "2026-12-03T22:25:30.367Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.silkvain.dockseid",
@@ -102277,9 +102277,9 @@
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T19:40:19.244Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/chr0nzz/omarchy-alienware.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Alienware requires the alienwarectl helper, a root system service that drives the fans, power limits and lighting. Follow the upstream README to install the plugin and the helper together.",
       "category": "Hardware",
       "tags": [
         "power-management",
@@ -102318,9 +102318,9 @@
       "upstreamValidatedCommit": "733890a3b72da99768a1f397e016eebb8cb84726",
       "upstreamValidatedAt": "2026-12-17T10:57:17.156Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "f818677edc9a340f35d41e4022fe10bf7b1a03dc0d1214905302d8c35fe77324",
+      "upstreamSourceFingerprint": "2bbbbeb08a21932c84b01260ded40cbf0da353520b4269884901a6a9c28a02c0",
       "versionUpdatedAt": "2026-12-17T10:57:17.156Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "io.github.ehlxr.cliampui",
@@ -222599,9 +222599,9 @@
       "addedAt": "2026-10-17",
       "listedAt": "2026-10-17T21:05:59.224Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/28allday/omaplex.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "OmaPlex requires installing Plex Media Server and its system service with administrator authorization. Follow the upstream README or choose Install Plex Media Server in the panel to complete setup.",
       "category": "System",
       "tags": [
         "media",
@@ -222635,9 +222635,9 @@
       "upstreamValidatedCommit": "ab8c3d8927493482717e53295f7b18947883e1b6",
       "upstreamValidatedAt": "2026-12-07T15:16:33.580Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "3dcc7338f9d0a54d82eec4ac8753b0995327cd6e3c97f0a263f6876844b8198d",
+      "upstreamSourceFingerprint": "c767054293b6a8fa2a5140b2063de98391d0193efa5207fc1f8b5db5ebe37c7e",
       "versionUpdatedAt": "2026-12-07T15:16:33.580Z",
-      "status": "Available"
+      "status": "Manual setup"
     },
     {
       "id": "p0werj0int.powerbar",
@@ -356864,9 +356864,9 @@
       "addedAt": "2026-12-17",
       "listedAt": "2026-12-17T04:10:52.365Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/rlimapro/omarchy-gcal-clock.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Productivity",
       "tags": [
         "bar",
@@ -356899,9 +356899,9 @@
       "upstreamValidatedCommit": "fe3354ad080b8b43c4f0d64dccc51baf6339828c",
       "upstreamValidatedAt": "2026-12-18T11:33:41.277Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "a43cd4bd3fe30da65fd544ac91fc0a74ec08552a598f33f8b8dc5a8719ed01f8",
+      "upstreamSourceFingerprint": "28db180f69f2c38eb369506f19fa464b19aa87e43dc59705ff188af0db26f55a",
       "versionUpdatedAt": "2026-12-18T11:03:51.420Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "nb11b.shadows-v3",

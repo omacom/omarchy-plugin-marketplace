@@ -45495,7 +45495,11 @@
           "tags": [
             "security"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Vault access requires the Bitwarden CLI (bw), installed separately. Follow the upstream installation instructions to install it before enabling the plugin."
+          }
         }
       },
       "listingValidationHistory": [
@@ -140779,7 +140783,11 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Live agent monitoring requires an agent-side data source: load the bundled pi bridge in ~/.pi/agent/settings.json or configure an agent hook/wrapper that writes Muster records. Follow the upstream README to complete setup."
+          }
         }
       },
       "listingValidationHistory": [
@@ -146702,7 +146710,11 @@
             "system",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Alienware requires the alienwarectl helper, a root system service that drives the fans, power limits and lighting. Follow the upstream README to install the plugin and the helper together."
+          }
         }
       },
       "maintainerVerificationReview": {
@@ -300372,7 +300384,11 @@
             "bar",
             "system"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "OmaPlex requires installing Plex Media Server and its system service with administrator authorization. Follow the upstream README or choose Install Plex Media Server in the panel to complete setup."
+          }
         }
       }
     },
@@ -445300,11 +445316,7 @@
             "bar",
             "quickshell"
           ],
-          "manifestPath": "manifest.json",
-          "installation": {
-            "mode": "manual",
-            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
-          }
+          "manifestPath": "manifest.json"
         }
       },
       "listingValidationHistory": [
