@@ -5314,6 +5314,7 @@ test("shared Omarchy 4.5 / 4.6+ compatibility helpers and UI wiring stay aligned
   assert.match(pluginJs, /compatCheckerUrl\(plugin\)/);
   assert.match(publishJs, /urlParams\.get\("repo"\)/);
   assert.match(publishJs, /urlParams\.get\("manifest"\)/);
+  assert.match(publishJs, /const maxFetchedBytes = 512 \* 1024;/);
 });
 
 test("submission validation report includes machine-readable full commit SHA marker", async () => {
