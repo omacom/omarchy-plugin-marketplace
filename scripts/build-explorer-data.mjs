@@ -43,7 +43,7 @@ const clusterDefinitions = [
 const stopWords = new Set(`a an and are as at be been by can for from has have in into is it its of on or that the their this to with your you plugin plugins omarchy community bar widget widgets shows show lets using use`.split(" "));
 
 function normalizedText(plugin) {
-  return ` ${[plugin.name, plugin.id, plugin.category, plugin.description, ...(plugin.tags || [])].filter(Boolean).join(" ").toLowerCase()} `;
+  return ` ${[plugin.name, plugin.id, ...(plugin.aliases || []), plugin.category, plugin.description, ...(plugin.tags || [])].filter(Boolean).join(" ").toLowerCase()} `;
 }
 
 function tokens(plugin) {

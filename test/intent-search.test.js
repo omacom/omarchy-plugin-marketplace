@@ -225,6 +225,36 @@ test("isNaturalLanguageQuery distinguishes conversational questions from short k
   assert.equal(isNaturalLanguageQuery("minimize windows under app bar"), true);
 });
 
+test("intent search scores manifest aliases ahead of description-only mentions", () => {
+  const aliasIndex = buildIntentIndex([
+    {
+      id: "example.desktop-polish",
+      name: "Desktop Polish",
+      description: "Tweaks the stock workspace indicators across timezones.",
+      category: "Appearance",
+      kind: "Bar widget",
+      tags: ["bar", "theme"],
+      stars: 5,
+      previewImage: "assets/img/plugins/polish.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "omarchy.elsewhen",
+      name: "Elsewhen",
+      aliases: ["worldclock", "world clock", "timezones"],
+      description: "A world clock for the Omarchy shell.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["bar", "time"],
+      stars: 5,
+      previewImage: "assets/img/plugins/elsewhen.webp",
+      omarchyCompat: { status: "ready" },
+    },
+  ]);
+  const results = rankPluginsByIntent("widget for checking timezones", aliasIndex);
+  assert.equal(results[0]?.plugin.id, "omarchy.elsewhen");
+});
+
 test("pluginShareIntentUrl builds a safe X post intent without GitHub @ mentions", () => {
   const intent = new URL(pluginShareIntentUrl({
     id: "example.glassy-bar",

@@ -330,12 +330,17 @@ export function pluginSearchContext(plugin) {
 function buildPluginSearchContext(plugin) {
   const publisher = repositoryPublisher(plugin?.repo);
   const tags = Array.isArray(plugin?.tags) ? plugin.tags : [];
+  const aliases = Array.isArray(plugin?.aliases)
+    ? plugin.aliases.filter((alias) => typeof alias === "string" && alias.trim())
+    : [];
+  const aliasKeys = aliases.map(foldSearchTerm).filter(Boolean);
   const localId = localPluginId(plugin?.id);
   return {
     publisher,
-    primaryText: [plugin?.name, localId, ...tags].join(" "),
+    primaryText: [plugin?.name, localId, ...aliases, ...tags].join(" "),
     searchText: foldSearchTerm([
       plugin?.name,
+      ...aliases,
       plugin?.description,
       plugin?.author,
       publisher,
@@ -346,6 +351,8 @@ function buildPluginSearchContext(plugin) {
       ...tags,
     ].join(" ")),
     tags,
+    aliases,
+    aliasKeys,
     pluginName: plugin?.name,
     pluginId: plugin?.id,
     pluginKind: plugin?.kind,
@@ -486,9 +493,16 @@ export function searchRelevanceTier(context, query) {
     foldSearchTerm(context?.pluginId),
     foldSearchTerm(localPluginId(context?.pluginId)),
   ];
-  if (name === needle || pluginId === needle || localId === needle) return 0;
-  if (name.startsWith(needle) || pluginId.startsWith(needle) || localId.startsWith(needle)) return 1;
-  if (name.includes(needle)) return 2;
+  const aliases = context?.aliasKeys
+    || (Array.isArray(context?.aliases) ? context.aliases.map(foldSearchTerm).filter(Boolean) : []);
+  if (name === needle || pluginId === needle || localId === needle || aliases.includes(needle)) return 0;
+  if (
+    name.startsWith(needle)
+    || pluginId.startsWith(needle)
+    || localId.startsWith(needle)
+    || aliases.some((alias) => alias.startsWith(needle))
+  ) return 1;
+  if (name.includes(needle) || aliases.some((alias) => alias.includes(needle))) return 2;
   return 3;
 }
 
@@ -512,7 +526,11 @@ function completionTargetForInput(value, suggestion) {
 
 function completionReplacementStart(value, target, suggestion) {
   const tokens = normalizeSearchTerm(value).split(" ").filter(Boolean);
-  const rawCandidates = [target, suggestion?.matchValue].filter(Boolean);
+  const rawCandidates = [
+    target,
+    suggestion?.matchValue,
+    ...(Array.isArray(suggestion?.matchValues) ? suggestion.matchValues : []),
+  ].filter(Boolean);
   const foldedCandidates = rawCandidates.map(foldSearchTerm);
   const phraseCandidates = rawCandidates.map(searchPhraseKey).filter(Boolean);
   for (let index = 0; index < tokens.length; index += 1) {

@@ -32,6 +32,7 @@ import {
   discoveredPlugins,
   inspectPluginOmarchyCompat,
   isListedPlugin,
+  manifestAliases,
   manifestFieldLimits,
   maximumManifestVersionLength,
   optimizePreviewBuffer,
@@ -487,6 +488,54 @@ test("search relevance ranks exact names and IDs before prefixes and other match
   assert.equal(searchRelevanceTier(unrelatedName, "archy"), 3);
   assert.equal(searchRelevanceTier(archy, ""), 0);
   assert.equal(searchRelevanceTier(context("Müller Notes", "example.notes"), "muller notes"), 0);
+});
+
+test("manifest aliases normalize safely and participate in search relevance and completion replacement", () => {
+  assert.deepEqual(
+    manifestAliases({
+      aliases: ["  WorldClock ", "bad\u0007control", "bidi\u202ealias"],
+      barWidget: { aliases: ["worldclock", "world  clock", "timezones"] },
+      panel: { aliases: ["Timezones", "tz"] },
+    }),
+    ["WorldClock", "world clock", "timezones", "tz"],
+  );
+  assert.deepEqual(manifestAliases(null), []);
+
+  const elsewhen = pluginSearchContext({
+    id: "omarchy.elsewhen",
+    name: "Elsewhen",
+    aliases: ["worldclock", "world clock", "timezones"],
+    description: "A world clock for the Omarchy shell.",
+    tags: ["bar-widget"],
+  });
+  const descriptionOnly = pluginSearchContext({
+    id: "example.theme",
+    name: "Theme Pack",
+    description: "Works across timezones and bars.",
+    tags: ["themes"],
+  });
+  assert.equal(matchesDirectSearch("timezones", elsewhen), true);
+  assert.equal(matchesDirectSearch("tz", pluginSearchContext({
+    id: "omarchy.elsewhen",
+    name: "Elsewhen",
+    aliases: ["tz"],
+    tags: [],
+  })), true);
+  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 0);
+  assert.equal(searchRelevanceTier(elsewhen, "timez"), 1);
+  assert.equal(searchRelevanceTier(elsewhen, "clock"), 2);
+  assert.equal(searchRelevanceTier(descriptionOnly, "timezones"), 3);
+
+  const aliasSuggestion = {
+    type: "plugin",
+    value: "omarchy.elsewhen",
+    label: "Elsewhen",
+    insertValue: "Elsewhen",
+    matchValues: ["worldclock", "world clock", "timezones"],
+  };
+  assert.equal(inlineSearchCompletionSuffix(aliasSuggestion, "timez"), "");
+  assert.equal(applySearchCompletion("timez", aliasSuggestion), "Elsewhen");
+  assert.equal(applySearchCompletion("tag:bar-widget world cl", aliasSuggestion), "tag:bar-widget Elsewhen");
 });
 
 test("inline completion accepts genuine plugin, tag, and author prefixes", () => {
@@ -1505,15 +1554,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261221-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261221-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261221-01");
+  assert.equal(keys[0], "20261222-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261222-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261222-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261221-01");
+  assert.equal(styleKeys[0], "20261222-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]

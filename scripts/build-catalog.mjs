@@ -57,7 +57,7 @@ export const catalogRefreshGraphqlPointsPerBatchReserve = 10;
 const catalogRefreshGraphqlAttempts = 3;
 const catalogRefreshRestBudgetAttempts = 3;
 export const catalogRefreshRestBudgetReserve = 500;
-export const catalogSourceValidationVersion = 1;
+export const catalogSourceValidationVersion = 2;
 const accents = ["lime", "amber", "coral", "cyan", "violet", "rose"];
 const supportedKinds = new Set(["bar", "bar-widget", "menu", "overlay", "panel", "service"]);
 const supportedBarSections = ["left", "centerBegin", "center", "centerEnd", "tray", "right"];
@@ -768,6 +768,44 @@ function treeEntry(context, path) {
 
 function isBlob(entry) {
   return entry?.type === "blob" && entry.mode !== "120000";
+}
+
+const maximumManifestAliases = 24;
+const maximumManifestAliasLength = 64;
+
+export function manifestAliases(manifest) {
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) return [];
+  const sections = [
+    manifest.aliases,
+    manifest.barWidget?.aliases,
+    manifest.panel?.aliases,
+    manifest.overlay?.aliases,
+    manifest.menu?.aliases,
+    manifest.bar?.aliases,
+    manifest.service?.aliases,
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const list of sections) {
+    if (!Array.isArray(list)) continue;
+    for (const raw of list) {
+      if (out.length >= maximumManifestAliases) break;
+      if (typeof raw !== "string") continue;
+      const normalized = raw.normalize("NFC").trim().replace(/\s+/g, " ");
+      if (
+        !normalized
+        || normalized.length > maximumManifestAliasLength
+        || /[\u0000-\u001f\u007f-\u009f]/u.test(normalized)
+        || /[\ud800-\udfff]/u.test(normalized)
+        || /[\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(normalized)
+      ) continue;
+      const key = normalized.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(normalized);
+    }
+  }
+  return out;
 }
 
 function entryPointKey(kind) {
@@ -1833,9 +1871,11 @@ export async function discoveredPlugins(source, context, preview) {
       `${context.repository.slug}/${manifest.id}`,
     );
     const omarchyCompat = await inspectPluginOmarchyCompat(context, manifest, manifestPath);
+    const aliases = manifestAliases(manifest);
     plugins.push({
       id: manifest.id,
       name: manifest.name,
+      ...(aliases.length ? { aliases } : {}),
       description: manifest.description,
       author: manifest.author,
       version: manifest.version,
@@ -1980,9 +2020,11 @@ async function discoveredBuiltIns(source, context) {
     const kinds = manifest.kinds.map(String);
     const officialCommand = builtInCommand(manifest.id);
     const sourceDirectory = dirname(manifestPath);
+    const aliases = manifestAliases(manifest);
     return {
       id: manifest.id,
       name: manifest.name,
+      ...(aliases.length ? { aliases } : {}),
       description: manifest.description,
       author: manifest.author,
       version: manifest.version,
