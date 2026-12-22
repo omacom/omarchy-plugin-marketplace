@@ -283495,9 +283495,9 @@
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T09:42:46.710Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/thegoodkhiid/omarchy-msi-center.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Core hardware controls require administrator setup of the verified root-owned helper (/usr/local/libexec/oma-msi-center-helper) and its Polkit policy. Follow the upstream README to complete setup.",
       "category": "Hardware",
       "tags": [
         "power-management",
@@ -283531,8 +283531,8 @@
       "upstreamValidatedCommit": "faccf4dc152cb56495977821569b742bbb008d67",
       "upstreamValidatedAt": "2026-12-14T22:31:37.874Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "de7823c61992034fae9b76eac16c22502688ed189c581d84a770afbb9d60236c",
-      "status": "Available"
+      "upstreamSourceFingerprint": "59a25b1b908f1a56498cbc6285d9894ce7a2f48744aac44d835343e5861c99a7",
+      "status": "Manual setup"
     },
     {
       "id": "io.github.sayed-qutob-work.kokoro-read-aloud",
