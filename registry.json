@@ -461628,6 +461628,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ne0vo1d/omarchy-airplay",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T23:53:44.304Z",
+      "listingValidatedCommit": "bc3c9d0e19c380cc926971f23c3dfa4909dd7b49",
+      "listingValidatedAt": "2026-12-23T23:53:44.304Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ne0vo1d/omarchy-airplay",
+        "pluginIds": [
+          "io.github.ne0vo1d.omarchy-airplay"
+        ],
+        "commit": "bc3c9d0e19c380cc926971f23c3dfa4909dd7b49",
+        "checkedAt": "2026-12-23T23:53:44.175Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ne0vo1d/omarchy-airplay",
+        "pluginIds": [
+          "io.github.ne0vo1d.omarchy-airplay"
+        ],
+        "commit": "bc3c9d0e19c380cc926971f23c3dfa4909dd7b49",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T23:53:44.175Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T23:42:10.260Z",
+        "requestEventId": 40503569556,
+        "requestedAt": "2026-12-23T23:53:02Z",
+        "reviewedAt": "2026-12-23T23:53:44.175Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ne0vo1d.omarchy-airplay": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "hyprland",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
