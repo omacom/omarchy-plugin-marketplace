@@ -427662,8 +427662,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-07",
       "listedAt": "2026-12-07T17:17:34.585Z",
-      "listingValidatedCommit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
-      "listingValidatedAt": "2026-12-15T13:42:30.095Z",
+      "listingValidatedCommit": "65051c774786a49993f9d9bf31f652101d1594d8",
+      "listingValidatedAt": "2026-12-23T17:15:12.031Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -427672,8 +427672,8 @@
         "pluginIds": [
           "io.github.maq-miguel-quinteros.maq-google-drive-plugin"
         ],
-        "commit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
-        "checkedAt": "2026-12-15T13:42:30.095Z",
+        "commit": "65051c774786a49993f9d9bf31f652101d1594d8",
+        "checkedAt": "2026-12-23T17:15:12.031Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -427736,6 +427736,51 @@
             "findings": [],
             "capabilities": []
           }
+        },
+        {
+          "commit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
+          "validatedAt": "2026-12-15T13:42:30.095Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T17:15:12.031Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "maq-miguel-quinteros/maq-google-drive-plugin",
+            "pluginIds": [
+              "io.github.maq-miguel-quinteros.maq-google-drive-plugin"
+            ],
+            "commit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
+            "checkedAt": "2026-12-15T13:42:30.095Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "maq-miguel-quinteros/maq-google-drive-plugin",
+            "pluginIds": [
+              "io.github.maq-miguel-quinteros.maq-google-drive-plugin"
+            ],
+            "commit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T13:42:30.095Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T13:31:33.838Z",
+            "requestEventId": 39445208715,
+            "requestedAt": "2026-12-15T13:41:53Z",
+            "reviewedAt": "2026-12-15T13:42:30.095Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -427744,20 +427789,20 @@
         "pluginIds": [
           "io.github.maq-miguel-quinteros.maq-google-drive-plugin"
         ],
-        "commit": "cfc7e30364f1f3b3a7f90800b95f95d2ee5c183e",
+        "commit": "65051c774786a49993f9d9bf31f652101d1594d8",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T13:42:30.095Z",
+        "baselineCheckedAt": "2026-12-23T17:15:12.031Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-15T13:31:33.838Z",
-        "requestEventId": 39445208715,
-        "requestedAt": "2026-12-15T13:41:53Z",
-        "reviewedAt": "2026-12-15T13:42:30.095Z",
+        "reviewedBaselineCheckedAt": "2026-12-23T17:06:28.824Z",
+        "requestEventId": 40459997644,
+        "requestedAt": "2026-12-23T17:12:52Z",
+        "reviewedAt": "2026-12-23T17:15:12.031Z",
         "reviewer": "HANCORE-linux"
       }
     },
