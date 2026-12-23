@@ -271228,8 +271228,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-08",
       "listedAt": "2026-10-08T20:46:06.335Z",
-      "listingValidatedCommit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
-      "listingValidatedAt": "2026-10-09T20:55:44.416Z",
+      "listingValidatedCommit": "8c3342dd83ab97d008c8b7003936cfd3e0b9e6bd",
+      "listingValidatedAt": "2026-12-23T10:50:19.176Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -271238,8 +271238,8 @@
         "pluginIds": [
           "io.github.dragosol.psywall"
         ],
-        "commit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
-        "checkedAt": "2026-10-09T20:55:44.415Z",
+        "commit": "8c3342dd83ab97d008c8b7003936cfd3e0b9e6bd",
+        "checkedAt": "2026-12-23T10:50:19.176Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -271257,27 +271257,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dragosol/omarchy-psywall",
-        "pluginIds": [
-          "io.github.dragosol.psywall"
-        ],
-        "commit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-09T20:55:44.415Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-08T21:25:47.523Z",
-        "requestEventId": 32908628682,
-        "requestedAt": "2026-10-09T20:54:39Z",
-        "reviewedAt": "2026-10-09T20:55:44.416Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -271322,8 +271301,72 @@
             "reviewedAt": "2026-10-08T20:46:06.209Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
+          "validatedAt": "2026-10-09T20:55:44.416Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T10:50:19.176Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dragosol/omarchy-psywall",
+            "pluginIds": [
+              "io.github.dragosol.psywall"
+            ],
+            "commit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
+            "checkedAt": "2026-10-09T20:55:44.415Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dragosol/omarchy-psywall",
+            "pluginIds": [
+              "io.github.dragosol.psywall"
+            ],
+            "commit": "0ecbe1da92d34ae2d4ae81de8cdbd5e5afd94b76",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-09T20:55:44.415Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-08T21:25:47.523Z",
+            "requestEventId": 32908628682,
+            "requestedAt": "2026-10-09T20:54:39Z",
+            "reviewedAt": "2026-10-09T20:55:44.416Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dragosol/omarchy-psywall",
+        "pluginIds": [
+          "io.github.dragosol.psywall"
+        ],
+        "commit": "8c3342dd83ab97d008c8b7003936cfd3e0b9e6bd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:50:19.176Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T03:31:48.798Z",
+        "requestEventId": 40411264309,
+        "requestedAt": "2026-12-23T10:34:42Z",
+        "reviewedAt": "2026-12-23T10:50:19.176Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/cesarfilho/omakeylog",
