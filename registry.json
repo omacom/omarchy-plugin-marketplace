@@ -457586,8 +457586,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T08:55:07.461Z",
-      "listingValidatedCommit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
-      "listingValidatedAt": "2026-12-23T08:55:07.461Z",
+      "listingValidatedCommit": "9d44f7396083646db5393c9262d53cfe1a1106e9",
+      "listingValidatedAt": "2026-12-23T17:12:51.788Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -457596,8 +457596,8 @@
         "pluginIds": [
           "dockbeam"
         ],
-        "commit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
-        "checkedAt": "2026-12-23T08:55:07.331Z",
+        "commit": "9d44f7396083646db5393c9262d53cfe1a1106e9",
+        "checkedAt": "2026-12-23T17:12:51.788Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -457605,28 +457605,6 @@
           "privilege",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "adicodes270/dockbeam",
-        "pluginIds": [
-          "dockbeam"
-        ],
-        "commit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T08:55:07.331Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T08:32:33.585Z",
-        "requestEventId": 40397991982,
-        "requestedAt": "2026-12-23T08:38:20Z",
-        "reviewedAt": "2026-12-23T08:55:07.331Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "dockbeam": {
@@ -457641,7 +457619,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "adicodes270/dockbeam",
+        "pluginIds": [
+          "dockbeam"
+        ],
+        "commit": "9d44f7396083646db5393c9262d53cfe1a1106e9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T17:12:51.788Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T16:58:05.579Z",
+        "requestEventId": 40459472629,
+        "requestedAt": "2026-12-23T17:08:28Z",
+        "reviewedAt": "2026-12-23T17:12:51.788Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
+          "validatedAt": "2026-12-23T08:55:07.461Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T17:12:51.788Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "adicodes270/dockbeam",
+            "pluginIds": [
+              "dockbeam"
+            ],
+            "commit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
+            "checkedAt": "2026-12-23T08:55:07.331Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "adicodes270/dockbeam",
+            "pluginIds": [
+              "dockbeam"
+            ],
+            "commit": "db5e000c6d69da6094d9d6388f05f993d449ee5a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T08:55:07.331Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T08:32:33.585Z",
+            "requestEventId": 40397991982,
+            "requestedAt": "2026-12-23T08:38:20Z",
+            "reviewedAt": "2026-12-23T08:55:07.331Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/DhruvBawa/omarchy-chromaspaces",
