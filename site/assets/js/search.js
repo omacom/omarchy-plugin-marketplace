@@ -483,6 +483,8 @@ export function matchesDraftSearchTerm(term, {
 let lastRelevanceQuery = null;
 let lastRelevanceNeedle = "";
 
+export const searchRelevanceTierCount = 6;
+
 export function searchRelevanceTier(context, query) {
   if (query !== lastRelevanceQuery) {
     lastRelevanceQuery = query;
@@ -498,14 +500,11 @@ export function searchRelevanceTier(context, query) {
   const aliases = context?.aliasKeys
     || (Array.isArray(context?.aliases) ? context.aliases.map(foldSearchTerm).filter(Boolean) : []);
   if (name === needle || pluginId === needle || localId === needle) return 0;
-  if (
-    name.startsWith(needle)
-    || pluginId.startsWith(needle)
-    || localId.startsWith(needle)
-    || aliases.includes(needle)
-  ) return 1;
-  if (name.includes(needle) || aliases.some((alias) => alias.includes(needle))) return 2;
-  return 3;
+  if (name.startsWith(needle) || pluginId.startsWith(needle) || localId.startsWith(needle)) return 1;
+  if (name.includes(needle)) return 2;
+  if (aliases.includes(needle)) return 3;
+  if (aliases.some((alias) => alias.includes(needle))) return 4;
+  return 5;
 }
 
 export function completionTarget(suggestion) {

@@ -45,6 +45,7 @@ import {
   previewDetailLimit,
   previewFileBase,
   previewPixelLimit,
+  successfulState,
   validateManifest,
   validatePreviewMetadata,
 } from "../scripts/build-catalog.mjs";
@@ -486,7 +487,7 @@ test("search relevance ranks exact names and IDs before prefixes and other match
   assert.equal(searchRelevanceTier(archy, "io.github.example.archy"), 0);
   assert.equal(searchRelevanceTier(archyBar, "archy"), 1);
   assert.equal(searchRelevanceTier(omarchyClock, "archy"), 2);
-  assert.equal(searchRelevanceTier(unrelatedName, "archy"), 3);
+  assert.equal(searchRelevanceTier(unrelatedName, "archy"), 5);
   assert.equal(searchRelevanceTier(archy, ""), 0);
   assert.equal(searchRelevanceTier(context("Müller Notes", "example.notes"), "muller notes"), 0);
 });
@@ -494,7 +495,7 @@ test("search relevance ranks exact names and IDs before prefixes and other match
 test("manifest aliases normalize safely and participate in search relevance and completion replacement", () => {
   assert.deepEqual(
     manifestAliases({
-      aliases: ["  WorldClock ", "bad\u0007control", "bidi\u202ealias"],
+      aliases: ["  WorldClock ", "bad\u0007control", "bidi\u202ealias", "zero\u200bwidth", "bom\ufeffalias"],
       barWidget: { aliases: ["worldclock", "world  clock", "timezones", "a4", "a5", "a6", "a7", "a8", "a9"] },
       panel: { aliases: ["Timezones", "tz"] },
     }),
@@ -506,6 +507,19 @@ test("manifest aliases normalize safely and participate in search relevance and 
     id: "example.timezones",
     name: "Timezones",
     description: "Timezone table.",
+    tags: ["bar-widget"],
+  });
+  const systemMonitor = pluginSearchContext({
+    id: "example.sysmon",
+    name: "System Monitor",
+    description: "CPU and RAM monitor.",
+    tags: ["bar-widget"],
+  });
+  const aliasMonitor = pluginSearchContext({
+    id: "example.unrelated",
+    name: "Fancy Bar",
+    aliases: ["monitor"],
+    description: "Bar tweaks.",
     tags: ["bar-widget"],
   });
   const elsewhen = pluginSearchContext({
@@ -529,11 +543,13 @@ test("manifest aliases normalize safely and participate in search relevance and 
     tags: [],
   })), true);
   assert.equal(searchRelevanceTier(exactTimezones, "timezones"), 0);
-  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 1);
   assert.equal(searchRelevanceTier(exactTimezones, "timez"), 1);
-  assert.equal(searchRelevanceTier(elsewhen, "timez"), 2);
-  assert.equal(searchRelevanceTier(elsewhen, "clock"), 2);
-  assert.equal(searchRelevanceTier(descriptionOnly, "timezones"), 3);
+  assert.equal(searchRelevanceTier(systemMonitor, "monitor"), 2);
+  assert.equal(searchRelevanceTier(aliasMonitor, "monitor"), 3);
+  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 3);
+  assert.equal(searchRelevanceTier(elsewhen, "timez"), 4);
+  assert.equal(searchRelevanceTier(elsewhen, "clock"), 4);
+  assert.equal(searchRelevanceTier(descriptionOnly, "timezones"), 5);
 
   const aliasSuggestion = {
     type: "plugin",
@@ -552,6 +568,8 @@ test("manifest aliases normalize safely and participate in search relevance and 
   const shortAliasOnLongName = completionMatchMetrics(["Cloud Monitor"], ["cl"], "cl", ["cl"]);
   const shortClock = completionMatchMetrics(["Clock"], ["cl"], "cl");
   const tzMatch = completionMatchMetrics(["Clock Zones"], ["tz"], "tz", ["tz"]);
+  const primaryIdMatch = completionMatchMetrics(["System Monitor", "sysmon"], ["sysmon"], "sysmon", []);
+  const aliasIdMatch = completionMatchMetrics(["Other Widget", "other"], ["sysmon"], "sysmon", ["sysmon"]);
   assert.equal(exactClock.targetLength, 5);
   assert.equal(aliasClock.targetLength, 11);
   assert.equal(shortAliasOnLongName.targetLength, 13);
@@ -567,6 +585,11 @@ test("manifest aliases normalize safely and participate in search relevance and 
     { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...shortClock },
   ]);
   assert.deepEqual(shortRanked.map(({ label }) => label), ["Clock", "Cloud Monitor"]);
+  const idRanked = rankSearchCompletions([
+    { type: "plugin", value: "example.other", label: "Other Widget", count: 1, score: 0, ...aliasIdMatch },
+    { type: "plugin", value: "example.sysmon", label: "System Monitor", count: 1, score: 0, ...primaryIdMatch },
+  ]);
+  assert.deepEqual(idRanked.map(({ label }) => label), ["System Monitor", "Other Widget"]);
 });
 
 test("inline completion accepts genuine plugin, tag, and author prefixes", () => {
@@ -4357,6 +4380,95 @@ test("catalog discovery ignores manifests added after listing approval", async (
   try {
     const result = await discoveredPlugins(source, context, null);
     assert.deepEqual(result.map((plugin) => plugin.id), ["example.approved"]);
+    assert.equal(Object.hasOwn(result[0], "aliases"), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("catalog discovery writes normalized manifest aliases and successfulState preserves omarchyCompat on same-commit transient failures", async () => {
+  const manifest = {
+    schemaVersion: 1,
+    id: "example.elsewhen",
+    name: "Elsewhen",
+    aliases: ["  worldclock ", "timezones"],
+    version: "1.0.0",
+    author: "Example",
+    description: "World clock widget.",
+    kinds: ["bar-widget"],
+    entryPoints: { barWidget: "Widget.qml" },
+    barWidget: { aliases: ["world clock", "bad\u200balias"] },
+  };
+  const tree = [
+    { path: "manifest.json", type: "blob", mode: "100644" },
+    { path: "Widget.qml", type: "blob", mode: "100644" },
+  ];
+  const commitSha = "b".repeat(40);
+  const context = {
+    repository: { owner: "example", repository: "elsewhen", slug: "example/elsewhen" },
+    commitSha,
+    branch: "main",
+    tree,
+    treeByPath: new Map(tree.map((entry) => [entry.path, entry])),
+    metadata: {},
+  };
+  const source = {
+    repo: "https://github.com/example/elsewhen",
+    addedAt: "2026-07-28",
+    listedAt: "2026-07-28T12:00:00.000Z",
+    listingValidatedCommit: commitSha,
+    listingValidatedAt: "2026-07-28T12:00:00.000Z",
+    listingValidatedBranch: "main",
+    plugins: {
+      "example.elsewhen": { category: "Widgets", tags: ["bar-widget"] },
+    },
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith("manifest.json")) {
+      return new Response(JSON.stringify(manifest), { status: 200 });
+    }
+    return new Response("rate limited", { status: 429 });
+  };
+  try {
+    const discovered = await discoveredPlugins(source, context, null);
+    assert.equal(discovered.length, 1);
+    assert.deepEqual(discovered[0].aliases, ["worldclock", "timezones", "world clock"]);
+    assert.equal(discovered[0].omarchyCompat, undefined);
+
+    const priorSameCommit = {
+      id: "example.elsewhen",
+      version: "1.0.0",
+      upstreamCheckStatus: "passed",
+      upstreamValidatedCommit: commitSha,
+      omarchyCompat: { status: "ready" },
+    };
+    const preserved = successfulState(
+      discovered[0],
+      source,
+      context,
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.deepEqual(preserved.omarchyCompat, { status: "ready" });
+
+    const differentCommit = successfulState(
+      discovered[0],
+      source,
+      { ...context, commitSha: "c".repeat(40) },
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.equal(differentCommit.omarchyCompat, undefined);
+
+    const freshCompat = successfulState(
+      { ...discovered[0], omarchyCompat: { status: "needs-fixes", issues: ["legacy-import"] } },
+      source,
+      context,
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.deepEqual(freshCompat.omarchyCompat, { status: "needs-fixes", issues: ["legacy-import"] });
   } finally {
     globalThis.fetch = originalFetch;
   }

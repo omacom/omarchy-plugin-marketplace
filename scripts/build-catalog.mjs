@@ -791,14 +791,15 @@ export function manifestAliases(manifest) {
     for (const raw of list) {
       if (out.length >= maximumManifestAliases) break;
       if (typeof raw !== "string") continue;
-      const normalized = raw.normalize("NFC").trim().replace(/\s+/g, " ");
+      const nfc = raw.normalize("NFC");
       if (
-        !normalized
-        || normalized.length > maximumManifestAliasLength
-        || /[\u0000-\u001f\u007f-\u009f]/u.test(normalized)
-        || /[\ud800-\udfff]/u.test(normalized)
-        || /[\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(normalized)
+        /[\u0000-\u001f\u007f-\u009f]/u.test(nfc)
+        || /[\ud800-\udfff]/u.test(nfc)
+        || /[\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(nfc)
+        || /[\u200b-\u200d\u2060\ufeff]/u.test(nfc)
       ) continue;
+      const normalized = nfc.trim().replace(/\s+/g, " ");
+      if (!normalized || normalized.length > maximumManifestAliasLength) continue;
       const key = normalized.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
@@ -1643,8 +1644,18 @@ export function isListedPlugin(source, pluginId) {
 export function successfulState(plugin, source, context, previous, checkedAt) {
   const prior = previous?.id === plugin.id ? previous : null;
   const changedVersion = prior && prior.version !== plugin.version;
+  const sameValidatedCommit = Boolean(
+    prior
+    && prior.upstreamCheckStatus === "passed"
+    && context?.commitSha
+    && String(prior.upstreamValidatedCommit || "").toLowerCase() === String(context.commitSha).toLowerCase(),
+  );
+  const preservedOmarchyCompat = !plugin.omarchyCompat && sameValidatedCommit && prior?.omarchyCompat
+    ? prior.omarchyCompat
+    : null;
   const next = {
     ...plugin,
+    ...(preservedOmarchyCompat ? { omarchyCompat: preservedOmarchyCompat } : {}),
     ...requireListingProvenance(source),
     upstreamObservedCommit: context.commitSha,
     upstreamObservedBranch: context.branch,

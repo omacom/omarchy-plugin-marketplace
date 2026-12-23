@@ -148,11 +148,23 @@ function addConceptBigrams(target, rawTokens, bridgeStopWords = false) {
   }
 }
 
+function conceptPhrase(rawTokens) {
+  return rawTokens
+    .filter((token) => token.length >= 2 && !stopWords.has(token))
+    .map(stemToken)
+    .filter((root) => !stopWords.has(root))
+    .join(" ");
+}
+
 export function buildIntentIndex(plugins) {
   const df = new Map();
   const docs = plugins.map((plugin) => {
     const rawNameTokens = tokenizeText(plugin.name);
     const nameList = rawNameTokens.map(stemToken);
+    const normalizedName = rawNameTokens.join(" ");
+    const normalizedId = tokenizeText(plugin.id).join(" ");
+    const normalizedLocalId = tokenizeText(String(plugin.id || "").split(".").at(-1)).join(" ");
+    const nameConceptPhrase = conceptPhrase(rawNameTokens);
     const rawAliasLists = (plugin.aliases || [])
       .map((alias) => tokenizeText(alias))
       .filter((tokens) => tokens.length > 0);
@@ -170,7 +182,19 @@ export function buildIntentIndex(plugins) {
     addConceptBigrams(bigrams, rawDescTokens, false);
     const all = new Set([...nameTokens, ...aliasTokens, ...descTokens, ...tagTokens, ...kindTokens]);
     for (const term of all) df.set(term, (df.get(term) || 0) + 1);
-    return { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams };
+    return {
+      plugin,
+      nameTokens,
+      aliasTokens,
+      descTokens,
+      tagTokens,
+      kindTokens,
+      bigrams,
+      normalizedName,
+      normalizedId,
+      normalizedLocalId,
+      nameConceptPhrase,
+    };
   });
   return { docs, df, total: docs.length };
 }
@@ -219,10 +243,24 @@ export function rankPluginsByIntent(query, index, {
     queryBigrams.push(["float", "workspac"], ["float", "workspace"]);
   }
   const wantsAppearance = /\b(look|theme|themes|icon|icons|futuristic|cyberpunk|aesthetic|wallpaper|neon|matrix|style|visual)\b/i.test(query);
+  const normalizedQuery = tokenizeText(query).join(" ");
+  const queryConceptPhrase = groups.map((group) => group.root).join(" ");
   const results = [];
 
   for (const doc of index.docs) {
-    const { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams } = doc;
+    const {
+      plugin,
+      nameTokens,
+      aliasTokens,
+      descTokens,
+      tagTokens,
+      kindTokens,
+      bigrams,
+      normalizedName,
+      normalizedId,
+      normalizedLocalId,
+      nameConceptPhrase,
+    } = doc;
     if (compatOnly && plugin.omarchyCompat?.status !== "ready") continue;
     if (filter && !filter(plugin)) continue;
 
@@ -289,16 +327,27 @@ export function rankPluginsByIntent(query, index, {
     if (plugin.previewImage || plugin.previewThumbnail) score *= 1.06;
     score += Math.min(2.5, Math.log10(1 + (plugin.stars || 0)));
 
+    const exactNameMatch = Boolean(
+      (normalizedQuery && (
+        normalizedName === normalizedQuery
+        || normalizedId === normalizedQuery
+        || normalizedLocalId === normalizedQuery
+      ))
+      || (queryConceptPhrase && nameConceptPhrase && nameConceptPhrase === queryConceptPhrase)
+    );
+
     results.push({
       plugin,
       score,
       matched: matchedLabels.slice(0, 5),
       coverage,
+      exactNameMatch,
     });
   }
 
   results.sort((a, b) => (
-    b.score - a.score
+    Number(b.exactNameMatch) - Number(a.exactNameMatch)
+    || b.score - a.score
     || (b.plugin.stars || 0) - (a.plugin.stars || 0)
     || String(a.plugin.name || "").localeCompare(String(b.plugin.name || ""))
   ));

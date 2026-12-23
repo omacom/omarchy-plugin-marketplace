@@ -67,6 +67,7 @@ import {
   handleSearchEscape,
   hasFulltextSearchDraft,
   inlineSearchCompletionSuffix,
+  localPluginId,
   matchesDirectSearch,
   matchesSearchSelection,
   maximumSearchTerms,
@@ -80,6 +81,7 @@ import {
   searchKeyAction,
   searchPhraseKey,
   searchRelevanceTier,
+  searchRelevanceTierCount,
   searchTermDisplayValue,
   searchTermInputValue,
   searchTermKey,
@@ -559,15 +561,18 @@ function completionMatches(value) {
     label,
     insertValue,
     matchValue = "",
+    primaryMatchValues = [],
     matchValues = [],
     detail = "",
     count = 1,
   }) => {
+    const extraPrimaryMatches = Array.isArray(primaryMatchValues) ? primaryMatchValues : [];
     const extraMatches = Array.isArray(matchValues) ? matchValues : [];
+    const replacementMatches = [...extraPrimaryMatches, ...extraMatches];
     if (rawQuery.startsWith("@") && type !== "author") return;
     const candidates = type === "author"
-      ? [completionValue.replace(/^@/, ""), matchValue, ...extraMatches].filter(Boolean)
-      : [label, matchValue, ...extraMatches].filter(Boolean);
+      ? [completionValue.replace(/^@/, ""), matchValue, ...replacementMatches].filter(Boolean)
+      : [label, matchValue, ...replacementMatches].filter(Boolean);
     const completionQueries = ["plugin", "kind"].includes(type) ? pluginQueries : [query];
     const score = Math.min(...completionQueries.flatMap((candidateQuery) =>
       candidates.map((candidate) => fuzzyScore(candidateQuery, candidate))
@@ -580,11 +585,11 @@ function completionMatches(value) {
       label,
       insertValue,
       matchValue,
-      ...(extraMatches.length ? { matchValues: extraMatches } : {}),
+      ...(replacementMatches.length ? { matchValues: replacementMatches } : {}),
       detail,
     };
     const target = completionTarget(suggestion);
-    const primaryTargets = [target, matchValue].filter(Boolean);
+    const primaryTargets = [target, matchValue, ...extraPrimaryMatches].filter(Boolean);
     const {
       prefix,
       fullPrefix,
@@ -672,6 +677,10 @@ function completionMatches(value) {
       value: plugin.id,
       label: plugin.name,
       insertValue: plugin.name,
+      primaryMatchValues: [
+        localPluginId(plugin.id),
+        ...(rawQuery.includes(".") ? [plugin.id] : []),
+      ].filter(Boolean),
       matchValues: Array.isArray(plugin.aliases) ? plugin.aliases : [],
       detail: login ? `@${login}` : plugin.id,
     });
@@ -1014,7 +1023,7 @@ function computeFilteredPlugins() {
   const useRelevanceTiers = Boolean(rankingQuery)
     && (state.sort === sourceDefaultSort() || verificationFilters.has(state.sort));
   if (!useRelevanceTiers) return result.sort(sorter);
-  const tiers = [[], [], [], []];
+  const tiers = Array.from({ length: searchRelevanceTierCount }, () => []);
   for (const plugin of result) {
     tiers[searchRelevanceTier(pluginSearchContext(plugin), rankingQuery)].push(plugin);
   }

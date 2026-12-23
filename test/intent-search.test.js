@@ -311,6 +311,53 @@ test("intent search scores manifest aliases below exact plugin names and ahead o
     "omarchy.agents",
     "example.desc-only",
   ]);
+
+  const crossCategoryIndex = buildIntentIndex([
+    {
+      id: "example.omaicon",
+      name: "OmaIcon",
+      aliases: ["icon pack"],
+      description: "Custom shell icon themes.",
+      category: "Appearance",
+      kind: "Bar widget",
+      tags: ["appearance", "theme"],
+      stars: 500,
+      previewImage: "assets/img/plugins/omaicon.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.icon-pack",
+      name: "Icon Pack",
+      description: "Shows icons in a widget.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["widgets"],
+      stars: 2,
+    },
+    {
+      id: "example.chrono",
+      name: "Chrono",
+      aliases: ["visual clock"],
+      description: "Animated desktop timepiece.",
+      category: "Desktop",
+      kind: "Overlay",
+      tags: ["clock"],
+      stars: 200,
+      previewImage: "assets/img/plugins/chrono.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.visual-clock",
+      name: "Visual Clock",
+      description: "Minimal clock.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["clock"],
+      stars: 1,
+    },
+  ]);
+  assert.equal(rankPluginsByIntent("icon pack", crossCategoryIndex)[0].plugin.id, "example.icon-pack");
+  assert.equal(rankPluginsByIntent("visual clock", crossCategoryIndex)[0].plugin.id, "example.visual-clock");
 });
 
 test("pluginShareIntentUrl builds a safe X post intent without GitHub @ mentions", () => {
