@@ -453996,6 +453996,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/andrei141592/omarchy-google-drive-widget",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T08:53:03.895Z",
+      "listingValidatedCommit": "d45115ce020735bf0ba62855611ae54eb60e0675",
+      "listingValidatedAt": "2026-12-23T08:53:03.895Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "andrei141592/omarchy-google-drive-widget",
+        "pluginIds": [
+          "community.rclone"
+        ],
+        "commit": "d45115ce020735bf0ba62855611ae54eb60e0675",
+        "checkedAt": "2026-12-23T08:53:03.693Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "andrei141592/omarchy-google-drive-widget",
+        "pluginIds": [
+          "community.rclone"
+        ],
+        "commit": "d45115ce020735bf0ba62855611ae54eb60e0675",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T08:53:03.693Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T06:14:26.585Z",
+        "requestEventId": 40398009982,
+        "requestedAt": "2026-12-23T08:38:31Z",
+        "reviewedAt": "2026-12-23T08:53:03.693Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "community.rclone": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
