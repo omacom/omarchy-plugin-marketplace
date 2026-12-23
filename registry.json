@@ -460829,6 +460829,44 @@
           }
         }
       ]
+    },
+    {
+      "repo": "https://github.com/radimsem/omarchy-keek",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T18:52:45.953Z",
+      "listingValidatedCommit": "5ebb4ecaaf2b4a93b5e87ff3fe318dcf19caca9f",
+      "listingValidatedAt": "2026-12-23T18:52:45.953Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "radimsem/omarchy-keek",
+        "pluginIds": [
+          "radimsem.keek"
+        ],
+        "commit": "5ebb4ecaaf2b4a93b5e87ff3fe318dcf19caca9f",
+        "checkedAt": "2026-12-23T18:52:45.785Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "radimsem.keek": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
