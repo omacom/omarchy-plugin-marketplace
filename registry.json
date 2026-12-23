@@ -147601,8 +147601,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T19:57:06.611Z",
-      "listingValidatedCommit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
-      "listingValidatedAt": "2026-11-03T22:42:35.701Z",
+      "listingValidatedCommit": "eec2c6bdd8625018542bb08c22b3aa807ccebf7c",
+      "listingValidatedAt": "2026-12-23T15:35:20.173Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -147611,8 +147611,8 @@
         "pluginIds": [
           "io.github.hominluo.launcher"
         ],
-        "commit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
-        "checkedAt": "2026-11-03T22:42:35.701Z",
+        "commit": "eec2c6bdd8625018542bb08c22b3aa807ccebf7c",
+        "checkedAt": "2026-12-23T15:35:20.173Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -147633,30 +147633,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hominluo/omarchy-launcher",
-        "pluginIds": [
-          "io.github.hominluo.launcher"
-        ],
-        "commit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-03T22:42:35.701Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-03T19:40:14.818Z",
-        "requestEventId": 35069013768,
-        "requestedAt": "2026-11-03T21:55:47Z",
-        "reviewedAt": "2026-11-03T22:42:35.701Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -147707,8 +147683,81 @@
             "reviewedAt": "2026-09-18T19:57:06.545Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
+          "validatedAt": "2026-11-03T22:42:35.701Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T15:35:20.173Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "hominluo/omarchy-launcher",
+            "pluginIds": [
+              "io.github.hominluo.launcher"
+            ],
+            "commit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
+            "checkedAt": "2026-11-03T22:42:35.701Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "hominluo/omarchy-launcher",
+            "pluginIds": [
+              "io.github.hominluo.launcher"
+            ],
+            "commit": "a99c4f4c066b29eeb37d1206face429fdf3cf241",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-03T22:42:35.701Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-03T19:40:14.818Z",
+            "requestEventId": 35069013768,
+            "requestedAt": "2026-11-03T21:55:47Z",
+            "reviewedAt": "2026-11-03T22:42:35.701Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hominluo/omarchy-launcher",
+        "pluginIds": [
+          "io.github.hominluo.launcher"
+        ],
+        "commit": "eec2c6bdd8625018542bb08c22b3aa807ccebf7c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T15:35:20.173Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T03:26:00.201Z",
+        "requestEventId": 40447796476,
+        "requestedAt": "2026-12-23T15:34:30Z",
+        "reviewedAt": "2026-12-23T15:35:20.173Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/brenoperucchi/omabackup",
