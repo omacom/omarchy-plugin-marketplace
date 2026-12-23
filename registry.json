@@ -455285,6 +455285,64 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Adii9669/omarchy-device-battery",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:15:49.150Z",
+      "listingValidatedCommit": "e5703e562e72a88d57b38a199bb049f074adc1b7",
+      "listingValidatedAt": "2026-12-23T10:15:49.150Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "adii9669/omarchy-device-battery",
+        "pluginIds": [
+          "adii.device-battery"
+        ],
+        "commit": "e5703e562e72a88d57b38a199bb049f074adc1b7",
+        "checkedAt": "2026-12-23T10:15:48.926Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "adii9669/omarchy-device-battery",
+        "pluginIds": [
+          "adii.device-battery"
+        ],
+        "commit": "e5703e562e72a88d57b38a199bb049f074adc1b7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:15:48.926Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T09:20:20.299Z",
+        "requestEventId": 40406582920,
+        "requestedAt": "2026-12-23T09:54:17Z",
+        "reviewedAt": "2026-12-23T10:15:48.926Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "adii.device-battery": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
