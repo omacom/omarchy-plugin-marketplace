@@ -297607,8 +297607,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-16",
       "listedAt": "2026-10-16T14:26:29.368Z",
-      "listingValidatedCommit": "847eca985367b99db5430fb26ab6645e814c9b50",
-      "listingValidatedAt": "2026-10-16T14:26:29.368Z",
+      "listingValidatedCommit": "58c14aead271b09c8b600cbd55a5efd55aa6b5e6",
+      "listingValidatedAt": "2026-12-23T19:13:43.190Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -297617,8 +297617,8 @@
         "pluginIds": [
           "rog-helper"
         ],
-        "commit": "847eca985367b99db5430fb26ab6645e814c9b50",
-        "checkedAt": "2026-10-16T14:26:29.228Z",
+        "commit": "58c14aead271b09c8b600cbd55a5efd55aa6b5e6",
+        "checkedAt": "2026-12-23T19:13:43.189Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -297627,29 +297627,6 @@
           "installer",
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "austinwilkerson/omarchy-rog-helper",
-        "pluginIds": [
-          "rog-helper"
-        ],
-        "commit": "847eca985367b99db5430fb26ab6645e814c9b50",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-16T14:26:29.228Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-16T14:24:00.346Z",
-        "requestEventId": 33453723263,
-        "requestedAt": "2026-10-16T14:25:54Z",
-        "reviewedAt": "2026-10-16T14:26:29.228Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "rog-helper": {
@@ -297665,7 +297642,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "austinwilkerson/omarchy-rog-helper",
+        "pluginIds": [
+          "rog-helper"
+        ],
+        "commit": "58c14aead271b09c8b600cbd55a5efd55aa6b5e6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T19:13:43.189Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T19:06:04.341Z",
+        "requestEventId": 40474184366,
+        "requestedAt": "2026-12-23T19:12:42Z",
+        "reviewedAt": "2026-12-23T19:13:43.190Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "847eca985367b99db5430fb26ab6645e814c9b50",
+          "validatedAt": "2026-10-16T14:26:29.368Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T19:13:43.190Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "austinwilkerson/omarchy-rog-helper",
+            "pluginIds": [
+              "rog-helper"
+            ],
+            "commit": "847eca985367b99db5430fb26ab6645e814c9b50",
+            "checkedAt": "2026-10-16T14:26:29.228Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "austinwilkerson/omarchy-rog-helper",
+            "pluginIds": [
+              "rog-helper"
+            ],
+            "commit": "847eca985367b99db5430fb26ab6645e814c9b50",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-16T14:26:29.228Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-16T14:24:00.346Z",
+            "requestEventId": 33453723263,
+            "requestedAt": "2026-10-16T14:25:54Z",
+            "reviewedAt": "2026-10-16T14:26:29.228Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/austinwilkerson/omarchy-zones",
