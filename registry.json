@@ -454157,6 +454157,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/martiyanov/omarchy-lmon",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T09:00:25.355Z",
+      "listingValidatedCommit": "8fa428e32cbb102b9314b37e7e996039e87b42cb",
+      "listingValidatedAt": "2026-12-23T09:00:25.355Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "martiyanov/omarchy-lmon",
+        "pluginIds": [
+          "io.github.martiyanov.lmon"
+        ],
+        "commit": "8fa428e32cbb102b9314b37e7e996039e87b42cb",
+        "checkedAt": "2026-12-23T09:00:25.171Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.martiyanov.lmon": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
