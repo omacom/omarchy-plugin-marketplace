@@ -372993,8 +372993,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-14",
       "listedAt": "2026-11-14T17:11:57.314Z",
-      "listingValidatedCommit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
-      "listingValidatedAt": "2026-11-14T17:11:57.314Z",
+      "listingValidatedCommit": "2a27a03fc4433f5e152114bc8b1f9c308191c2de",
+      "listingValidatedAt": "2026-12-23T22:30:36.069Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -373003,37 +373003,15 @@
         "pluginIds": [
           "ricardo.rebuild"
         ],
-        "commit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
-        "checkedAt": "2026-11-14T17:11:57.119Z",
+        "commit": "2a27a03fc4433f5e152114bc8b1f9c308191c2de",
+        "checkedAt": "2026-12-23T22:30:36.069Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege",
-          "package-manager"
+          "service-management",
+          "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ricardozulian/omarchy-rebuild",
-        "pluginIds": [
-          "ricardo.rebuild"
-        ],
-        "commit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-14T17:11:57.119Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-14T17:07:13.933Z",
-        "requestEventId": 36139039816,
-        "requestedAt": "2026-11-14T17:11:25Z",
-        "reviewedAt": "2026-11-14T17:11:57.119Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "ricardo.rebuild": {
@@ -373045,7 +373023,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ricardozulian/omarchy-rebuild",
+        "pluginIds": [
+          "ricardo.rebuild"
+        ],
+        "commit": "2a27a03fc4433f5e152114bc8b1f9c308191c2de",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T22:30:36.069Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T22:26:48.461Z",
+        "requestEventId": 40495573039,
+        "requestedAt": "2026-12-23T22:29:50Z",
+        "reviewedAt": "2026-12-23T22:30:36.069Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
+          "validatedAt": "2026-11-14T17:11:57.314Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T22:30:36.069Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ricardozulian/omarchy-rebuild",
+            "pluginIds": [
+              "ricardo.rebuild"
+            ],
+            "commit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
+            "checkedAt": "2026-11-14T17:11:57.119Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ricardozulian/omarchy-rebuild",
+            "pluginIds": [
+              "ricardo.rebuild"
+            ],
+            "commit": "77302c62fd15db94dad3dcbf85e399cc42b0786b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-14T17:11:57.119Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-14T17:07:13.933Z",
+            "requestEventId": 36139039816,
+            "requestedAt": "2026-11-14T17:11:25Z",
+            "reviewedAt": "2026-11-14T17:11:57.119Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Adicodes270/sys-monitor",
