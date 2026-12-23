@@ -460498,6 +460498,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/rafaelnuansa/omarchy-power",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T18:17:15.814Z",
+      "listingValidatedCommit": "d8a8d36efebe8178b88f25730df9fc23aed72dae",
+      "listingValidatedAt": "2026-12-23T18:17:15.814Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rafaelnuansa/omarchy-power",
+        "pluginIds": [
+          "rafael.power"
+        ],
+        "commit": "d8a8d36efebe8178b88f25730df9fc23aed72dae",
+        "checkedAt": "2026-12-23T18:17:15.643Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "rafael.power": {
+          "category": "System",
+          "tags": [
+            "power-management",
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
