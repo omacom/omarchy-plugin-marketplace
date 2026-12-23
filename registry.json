@@ -451427,8 +451427,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T12:47:39.734Z",
-      "listingValidatedCommit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
-      "listingValidatedAt": "2026-12-20T12:47:39.734Z",
+      "listingValidatedCommit": "2900dd243476238d7d1eaaabe10f31f369f1abc2",
+      "listingValidatedAt": "2026-12-23T12:08:48.114Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -451437,43 +451437,18 @@
         "pluginIds": [
           "olandese.omapowerplan"
         ],
-        "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
-        "checkedAt": "2026-12-20T12:47:39.604Z",
+        "commit": "2900dd243476238d7d1eaaabe10f31f369f1abc2",
+        "checkedAt": "2026-12-23T12:08:48.114Z",
         "outcome": "needs-fixes",
         "enforcementMode": "selective",
         "findings": [
           "remote-git-execution-unpinned"
         ],
         "capabilities": [
-          "service-management",
           "privilege",
+          "service-management",
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "olandese/omapowerplan",
-        "pluginIds": [
-          "olandese.omapowerplan"
-        ],
-        "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T12:47:39.604Z",
-        "baselineOutcome": "needs-fixes",
-        "findings": [
-          "remote-git-execution-unpinned"
-        ],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-20T11:54:43.861Z",
-        "requestEventId": 40017645794,
-        "requestedAt": "2026-12-20T12:02:23Z",
-        "reviewedAt": "2026-12-20T12:47:39.604Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "olandese.omapowerplan": {
@@ -451484,7 +451459,85 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "olandese/omapowerplan",
+        "pluginIds": [
+          "olandese.omapowerplan"
+        ],
+        "commit": "2900dd243476238d7d1eaaabe10f31f369f1abc2",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T12:08:48.114Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T11:19:11.805Z",
+        "requestEventId": 40419149902,
+        "requestedAt": "2026-12-23T11:43:11Z",
+        "reviewedAt": "2026-12-23T12:08:48.114Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+          "validatedAt": "2026-12-20T12:47:39.734Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T12:08:48.114Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "olandese/omapowerplan",
+            "pluginIds": [
+              "olandese.omapowerplan"
+            ],
+            "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+            "checkedAt": "2026-12-20T12:47:39.604Z",
+            "outcome": "needs-fixes",
+            "enforcementMode": "selective",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "olandese/omapowerplan",
+            "pluginIds": [
+              "olandese.omapowerplan"
+            ],
+            "commit": "f804fce8ab2b8591c9d604353bdcfd9af7e9a23f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T12:47:39.604Z",
+            "baselineOutcome": "needs-fixes",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-20T11:54:43.861Z",
+            "requestEventId": 40017645794,
+            "requestedAt": "2026-12-20T12:02:23Z",
+            "reviewedAt": "2026-12-20T12:47:39.604Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Auxxed/omarchy-folder",
