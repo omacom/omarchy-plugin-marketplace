@@ -460365,6 +460365,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/TheEmi/OmaClicker",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T18:10:17.135Z",
+      "listingValidatedCommit": "c78e6b7bc5ac44ffe79ff971d63ae408f493d08b",
+      "listingValidatedAt": "2026-12-23T18:10:17.135Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "theemi/omaclicker",
+        "pluginIds": [
+          "armable.autoclick"
+        ],
+        "commit": "c78e6b7bc5ac44ffe79ff971d63ae408f493d08b",
+        "checkedAt": "2026-12-23T18:10:16.967Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "theemi/omaclicker",
+        "pluginIds": [
+          "armable.autoclick"
+        ],
+        "commit": "c78e6b7bc5ac44ffe79ff971d63ae408f493d08b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T18:10:16.967Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T18:01:54.457Z",
+        "requestEventId": 40466090033,
+        "requestedAt": "2026-12-23T18:04:19Z",
+        "reviewedAt": "2026-12-23T18:10:16.967Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "armable.autoclick": {
+          "category": "Developer Tools",
+          "tags": [
+            "games",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
