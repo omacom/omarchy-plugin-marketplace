@@ -461395,6 +461395,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/myxstream-dev/myxstream-bar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T21:38:21.461Z",
+      "listingValidatedCommit": "7cb2072989187bd8daae51e6bc881a7ddc6465ec",
+      "listingValidatedAt": "2026-12-23T21:38:21.461Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "myxstream-dev/myxstream-bar",
+        "pluginIds": [
+          "app.myxstream"
+        ],
+        "commit": "7cb2072989187bd8daae51e6bc881a7ddc6465ec",
+        "checkedAt": "2026-12-23T21:38:21.318Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "myxstream-dev/myxstream-bar",
+        "pluginIds": [
+          "app.myxstream"
+        ],
+        "commit": "7cb2072989187bd8daae51e6bc881a7ddc6465ec",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T21:38:21.318Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T21:31:01.403Z",
+        "requestEventId": 40490120390,
+        "requestedAt": "2026-12-23T21:37:27Z",
+        "reviewedAt": "2026-12-23T21:38:21.318Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "app.myxstream": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
