@@ -454375,6 +454375,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/andrei141592/activity-charts",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T09:22:37.286Z",
+      "listingValidatedCommit": "ee66135dcb079a6b8f37d7f52671da13f79a61e5",
+      "listingValidatedAt": "2026-12-23T09:22:37.286Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "andrei141592/activity-charts",
+        "pluginIds": [
+          "io.github.andrei141592.activity-charts"
+        ],
+        "commit": "ee66135dcb079a6b8f37d7f52671da13f79a61e5",
+        "checkedAt": "2026-12-23T09:22:37.103Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "andrei141592/activity-charts",
+        "pluginIds": [
+          "io.github.andrei141592.activity-charts"
+        ],
+        "commit": "ee66135dcb079a6b8f37d7f52671da13f79a61e5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T09:22:37.103Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T09:09:32.021Z",
+        "requestEventId": 40402624216,
+        "requestedAt": "2026-12-23T09:19:29Z",
+        "reviewedAt": "2026-12-23T09:22:37.103Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.andrei141592.activity-charts": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
