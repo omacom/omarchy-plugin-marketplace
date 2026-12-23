@@ -237749,8 +237749,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T03:22:03.660Z",
-      "listingValidatedCommit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
-      "listingValidatedAt": "2026-10-02T03:22:03.660Z",
+      "listingValidatedCommit": "53cf59e64cb2c3733e854fd6383b30f4b8cb96f9",
+      "listingValidatedAt": "2026-12-23T19:52:25.440Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -237759,35 +237759,14 @@
         "pluginIds": [
           "robbie.power-menu"
         ],
-        "commit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
-        "checkedAt": "2026-10-02T03:22:03.561Z",
+        "commit": "53cf59e64cb2c3733e854fd6383b30f4b8cb96f9",
+        "checkedAt": "2026-12-23T19:52:25.440Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "robbieuk1/omarchy-power-menu",
-        "pluginIds": [
-          "robbie.power-menu"
-        ],
-        "commit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T03:22:03.561Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T02:50:18.909Z",
-        "requestEventId": 32305282225,
-        "requestedAt": "2026-10-02T02:51:45Z",
-        "reviewedAt": "2026-10-02T03:22:03.561Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "robbie.power-menu": {
@@ -237798,7 +237777,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "robbieuk1/omarchy-power-menu",
+        "pluginIds": [
+          "robbie.power-menu"
+        ],
+        "commit": "53cf59e64cb2c3733e854fd6383b30f4b8cb96f9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T19:52:25.440Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T19:44:59.434Z",
+        "requestEventId": 40478158622,
+        "requestedAt": "2026-12-23T19:48:21Z",
+        "reviewedAt": "2026-12-23T19:52:25.440Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
+          "validatedAt": "2026-10-02T03:22:03.660Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T19:52:25.440Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "robbieuk1/omarchy-power-menu",
+            "pluginIds": [
+              "robbie.power-menu"
+            ],
+            "commit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
+            "checkedAt": "2026-10-02T03:22:03.561Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "robbieuk1/omarchy-power-menu",
+            "pluginIds": [
+              "robbie.power-menu"
+            ],
+            "commit": "78a2833bb49d7ad8910d134af0dfca5b99ea7acc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T03:22:03.561Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T02:50:18.909Z",
+            "requestEventId": 32305282225,
+            "requestedAt": "2026-10-02T02:51:45Z",
+            "reviewedAt": "2026-10-02T03:22:03.561Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/glvrr/Obscure",
