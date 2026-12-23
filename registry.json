@@ -459597,6 +459597,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/retrobyte01/countdown",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T16:04:58.568Z",
+      "listingValidatedCommit": "3cc87ef92dfafc33b11ce4af3c88e53a61c44c8f",
+      "listingValidatedAt": "2026-12-23T16:04:58.568Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "retrobyte01/countdown",
+        "pluginIds": [
+          "dih.countdown"
+        ],
+        "commit": "3cc87ef92dfafc33b11ce4af3c88e53a61c44c8f",
+        "checkedAt": "2026-12-23T16:04:58.428Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "dih.countdown": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
