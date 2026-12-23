@@ -455343,6 +455343,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/retrobyte01/bt-fastpair",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:17:58.382Z",
+      "listingValidatedCommit": "3df721aa1044cb0e42eb590f19d5cbe25ff77dba",
+      "listingValidatedAt": "2026-12-23T10:17:58.382Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "retrobyte01/bt-fastpair",
+        "pluginIds": [
+          "dih.bt-fastpair"
+        ],
+        "commit": "3df721aa1044cb0e42eb590f19d5cbe25ff77dba",
+        "checkedAt": "2026-12-23T10:17:58.186Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "retrobyte01/bt-fastpair",
+        "pluginIds": [
+          "dih.bt-fastpair"
+        ],
+        "commit": "3df721aa1044cb0e42eb590f19d5cbe25ff77dba",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:17:58.186Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T09:22:54.962Z",
+        "requestEventId": 40406790101,
+        "requestedAt": "2026-12-23T09:56:05Z",
+        "reviewedAt": "2026-12-23T10:17:58.186Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "dih.bt-fastpair": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
