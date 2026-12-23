@@ -8282,8 +8282,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-13",
       "listedAt": "2026-08-13T10:13:29.514Z",
-      "listingValidatedCommit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
-      "listingValidatedAt": "2026-08-27T18:44:37.680Z",
+      "listingValidatedCommit": "68e345032fbad446db0dddcf2e40c317e28d30eb",
+      "listingValidatedAt": "2026-12-23T13:10:54.413Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -8292,16 +8292,14 @@
         "pluginIds": [
           "quickshell.spotify"
         ],
-        "commit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
-        "checkedAt": "2026-08-27T18:44:37.680Z",
+        "commit": "68e345032fbad446db0dddcf2e40c317e28d30eb",
+        "checkedAt": "2026-12-23T13:10:54.413Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "package-manager",
-          "installer",
           "service-management",
-          "privilege"
+          "installer"
         ]
       },
       "plugins": {
@@ -8317,30 +8315,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "stappmus/omarchy-spotify",
-        "pluginIds": [
-          "quickshell.spotify"
-        ],
-        "commit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-27T18:44:37.680Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer",
-          "service-management",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-27T17:01:01.411Z",
-        "requestEventId": 30123508975,
-        "requestedAt": "2026-08-27T18:35:38Z",
-        "reviewedAt": "2026-08-27T18:44:37.680Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -8362,8 +8336,79 @@
               "package-manager"
             ]
           }
+        },
+        {
+          "commit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
+          "validatedAt": "2026-08-27T18:44:37.680Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T13:10:54.413Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "stappmus/omarchy-spotify",
+            "pluginIds": [
+              "quickshell.spotify"
+            ],
+            "commit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
+            "checkedAt": "2026-08-27T18:44:37.680Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer",
+              "service-management",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "stappmus/omarchy-spotify",
+            "pluginIds": [
+              "quickshell.spotify"
+            ],
+            "commit": "f93b2f9333b7450b96a4c7843a11a2dd508235f8",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-27T18:44:37.680Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer",
+              "service-management",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-27T17:01:01.411Z",
+            "requestEventId": 30123508975,
+            "requestedAt": "2026-08-27T18:35:38Z",
+            "reviewedAt": "2026-08-27T18:44:37.680Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "stappmus/omarchy-spotify",
+        "pluginIds": [
+          "quickshell.spotify"
+        ],
+        "commit": "68e345032fbad446db0dddcf2e40c317e28d30eb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T13:10:54.413Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T20:06:16.015Z",
+        "requestEventId": 40428106811,
+        "requestedAt": "2026-12-23T12:59:43Z",
+        "reviewedAt": "2026-12-23T13:10:54.413Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/crmne/omarchy-mpris",
