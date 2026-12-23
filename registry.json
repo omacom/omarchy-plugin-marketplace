@@ -208085,8 +208085,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T22:06:47.048Z",
-      "listingValidatedCommit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
-      "listingValidatedAt": "2026-09-27T22:06:47.048Z",
+      "listingValidatedCommit": "f1f99eb651bb0f3d9bb522b38458757d9ce06229",
+      "listingValidatedAt": "2026-12-23T09:35:41.447Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -208095,35 +208095,14 @@
         "pluginIds": [
           "brunosilveira.soundcloud"
         ],
-        "commit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
-        "checkedAt": "2026-09-27T22:06:46.930Z",
+        "commit": "f1f99eb651bb0f3d9bb522b38458757d9ce06229",
+        "checkedAt": "2026-12-23T09:35:41.447Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "brunossilveira/omarchy-plugin-soundcloud",
-        "pluginIds": [
-          "brunosilveira.soundcloud"
-        ],
-        "commit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-27T22:06:46.930Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-27T20:31:19.519Z",
-        "requestEventId": 31948626847,
-        "requestedAt": "2026-09-27T21:41:18Z",
-        "reviewedAt": "2026-09-27T22:06:46.930Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "brunosilveira.soundcloud": {
@@ -208138,7 +208117,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "brunossilveira/omarchy-plugin-soundcloud",
+        "pluginIds": [
+          "brunosilveira.soundcloud"
+        ],
+        "commit": "f1f99eb651bb0f3d9bb522b38458757d9ce06229",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T09:35:41.447Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T17:53:03.911Z",
+        "requestEventId": 40403531114,
+        "requestedAt": "2026-12-23T09:27:39Z",
+        "reviewedAt": "2026-12-23T09:35:41.447Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
+          "validatedAt": "2026-09-27T22:06:47.048Z",
+          "branch": "master",
+          "supersededAt": "2026-12-23T09:35:41.447Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "brunossilveira/omarchy-plugin-soundcloud",
+            "pluginIds": [
+              "brunosilveira.soundcloud"
+            ],
+            "commit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
+            "checkedAt": "2026-09-27T22:06:46.930Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "brunossilveira/omarchy-plugin-soundcloud",
+            "pluginIds": [
+              "brunosilveira.soundcloud"
+            ],
+            "commit": "88f3f6320337209828bc0e2c055c290d4df09ce2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-27T22:06:46.930Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-27T20:31:19.519Z",
+            "requestEventId": 31948626847,
+            "requestedAt": "2026-09-27T21:41:18Z",
+            "reviewedAt": "2026-09-27T22:06:46.930Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/gran-software-solutions/jumpy-omarchy-plugin",
