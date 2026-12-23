@@ -69,6 +69,7 @@ import {
   appendSearchState,
   applySearchCompletion,
   committedTermsFromDraft,
+  completionMatchMetrics,
   createSearchTerm,
   currentSearchToken,
   foldSearchTerm,
@@ -536,6 +537,18 @@ test("manifest aliases normalize safely and participate in search relevance and 
   assert.equal(inlineSearchCompletionSuffix(aliasSuggestion, "timez"), "");
   assert.equal(applySearchCompletion("timez", aliasSuggestion), "Elsewhen");
   assert.equal(applySearchCompletion("tag:bar-widget world cl", aliasSuggestion), "tag:bar-widget Elsewhen");
+
+  const exactClock = completionMatchMetrics(["Clock"], ["clock"], "clock");
+  const aliasClock = completionMatchMetrics(["Clock Zones", "tz"], ["clock"], "clock");
+  const tzMatch = completionMatchMetrics(["Clock Zones", "tz"], ["tz"], "tz");
+  assert.equal(exactClock.targetLength, 5);
+  assert.equal(aliasClock.targetLength, 11);
+  assert.equal(tzMatch.targetLength, 2);
+  const ranked = rankSearchCompletions([
+    { type: "plugin", value: "example.clock-zones", label: "Clock Zones", count: 1, score: 0, ...aliasClock },
+    { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...exactClock },
+  ]);
+  assert.deepEqual(ranked.map(({ label }) => label), ["Clock", "Clock Zones"]);
 });
 
 test("inline completion accepts genuine plugin, tag, and author prefixes", () => {

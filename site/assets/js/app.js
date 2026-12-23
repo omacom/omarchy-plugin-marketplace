@@ -58,6 +58,7 @@ import {
 import {
   appendSearchState,
   committedTermsFromDraft,
+  completionMatchMetrics,
   completionTarget,
   createSearchTerm,
   currentSearchToken,
@@ -584,19 +585,11 @@ function completionMatches(value) {
     };
     const target = completionTarget(suggestion);
     const rawTargets = [target, matchValue, ...extraMatches].filter(Boolean);
-    const targets = rawTargets.map(foldSearchTerm);
-    const targetKeys = rawTargets.map(searchPhraseKey).filter(Boolean);
-    const prefix = completionQueries.some((candidateQuery) => {
-      const candidateKey = searchPhraseKey(candidateQuery);
-      return targets.some((candidate) => candidate.startsWith(candidateQuery))
-        || (candidateKey && targetKeys.some((candidate) => candidate.startsWith(candidateKey)));
-    });
-    const normalizedInput = foldSearchTerm(value);
-    const normalizedInputKey = searchPhraseKey(value);
-    const fullPrefix = targets.some((candidate) => candidate.startsWith(normalizedInput))
-      || (normalizedInputKey
-        && targetKeys.some((candidate) => candidate.startsWith(normalizedInputKey)));
-    const targetLength = Math.min(...targets.map((candidate) => candidate.length));
+    const { prefix, fullPrefix, targetLength } = completionMatchMetrics(
+      rawTargets,
+      completionQueries,
+      value,
+    );
     const current = matches.get(key);
     if (current) {
       current.count += count;

@@ -512,6 +512,43 @@ export function completionTarget(suggestion) {
   return suggestion.insertValue || suggestion.label || suggestion.value;
 }
 
+export function completionMatchMetrics(rawTargets, queries, input) {
+  const entries = (Array.isArray(rawTargets) ? rawTargets : [])
+    .filter(Boolean)
+    .map((raw) => ({
+      text: foldSearchTerm(raw),
+      key: searchPhraseKey(raw),
+    }))
+    .filter(({ text }) => Boolean(text));
+  const candidateQueries = (Array.isArray(queries) ? queries : [])
+    .map((candidate) => ({
+      text: foldSearchTerm(candidate),
+      key: searchPhraseKey(candidate),
+    }))
+    .filter(({ text }) => Boolean(text));
+  const prefixMatches = entries.filter(({ text, key }) => candidateQueries.some(
+    (query) => text.startsWith(query.text) || (query.key && key.startsWith(query.key)),
+  ));
+  const normalizedInput = foldSearchTerm(input);
+  const normalizedInputKey = searchPhraseKey(input);
+  const fullPrefixMatches = normalizedInput
+    ? entries.filter(({ text, key }) => (
+      text.startsWith(normalizedInput)
+      || (normalizedInputKey && key.startsWith(normalizedInputKey))
+    ))
+    : [];
+  const lengthCandidates = fullPrefixMatches.length
+    ? fullPrefixMatches
+    : (prefixMatches.length ? prefixMatches : entries);
+  return {
+    prefix: prefixMatches.length > 0,
+    fullPrefix: fullPrefixMatches.length > 0,
+    targetLength: lengthCandidates.length
+      ? Math.min(...lengthCandidates.map(({ text }) => text.length))
+      : Number.POSITIVE_INFINITY,
+  };
+}
+
 function completionTargetForInput(value, suggestion) {
   const target = completionTarget(suggestion);
   const tokens = normalizeSearchTerm(value).split(" ").filter(Boolean);
