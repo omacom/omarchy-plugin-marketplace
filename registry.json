@@ -459361,6 +459361,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/gfaurobert/excalidraw-offline-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T15:49:18.645Z",
+      "listingValidatedCommit": "55b7f65fa6a602448c75480bfd661aee65a92a7a",
+      "listingValidatedAt": "2026-12-23T15:49:18.645Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gfaurobert/excalidraw-offline-plugin",
+        "pluginIds": [
+          "gfaurobert.excalidraw-offline"
+        ],
+        "commit": "55b7f65fa6a602448c75480bfd661aee65a92a7a",
+        "checkedAt": "2026-12-23T15:49:18.445Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gfaurobert/excalidraw-offline-plugin",
+        "pluginIds": [
+          "gfaurobert.excalidraw-offline"
+        ],
+        "commit": "55b7f65fa6a602448c75480bfd661aee65a92a7a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T15:49:18.445Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T15:38:33.268Z",
+        "requestEventId": 40449205359,
+        "requestedAt": "2026-12-23T15:45:38Z",
+        "reviewedAt": "2026-12-23T15:49:18.445Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "gfaurobert.excalidraw-offline": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
