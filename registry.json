@@ -458652,6 +458652,42 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/ninjaman0722/omarchy-web-theme",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T14:30:51.495Z",
+      "listingValidatedCommit": "98a33b787103aa53151d064e91205f094b4c4d14",
+      "listingValidatedAt": "2026-12-23T14:30:51.495Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ninjaman0722/omarchy-web-theme",
+        "pluginIds": [
+          "ninjaman0722.web-theme"
+        ],
+        "commit": "98a33b787103aa53151d064e91205f094b4c4d14",
+        "checkedAt": "2026-12-23T14:30:51.297Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "ninjaman0722.web-theme": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
