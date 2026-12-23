@@ -249422,49 +249422,26 @@
       "type": "plugin-source",
       "addedAt": "2026-10-04",
       "listedAt": "2026-10-04T01:35:41.654Z",
-      "listingValidatedCommit": "5d89ef915adc6fb34f834f56aad4674dee334900",
-      "listingValidatedAt": "2026-10-04T01:35:41.654Z",
+      "listingValidatedCommit": "6d5aead3a5698cbcf42376b3154f62eb182863a5",
+      "listingValidatedAt": "2026-12-23T09:25:17.411Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "twentylines/omarchy-daikin-control",
+        "repository": "twentylines/omarchy-ac",
         "pluginIds": [
           "sai.homeassistant-ac"
         ],
-        "commit": "5d89ef915adc6fb34f834f56aad4674dee334900",
-        "checkedAt": "2026-10-04T01:35:41.532Z",
+        "commit": "6d5aead3a5698cbcf42376b3154f62eb182863a5",
+        "checkedAt": "2026-12-23T09:25:17.410Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "privilege",
           "installer",
-          "service-management"
+          "service-management",
+          "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "twentylines/omarchy-daikin-control",
-        "pluginIds": [
-          "sai.homeassistant-ac"
-        ],
-        "commit": "5d89ef915adc6fb34f834f56aad4674dee334900",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-04T01:35:41.532Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-04T01:28:36.410Z",
-        "requestEventId": 32423449970,
-        "requestedAt": "2026-10-04T01:34:47Z",
-        "reviewedAt": "2026-10-04T01:35:41.532Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "sai.homeassistant-ac": {
@@ -249476,7 +249453,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "twentylines/omarchy-ac",
+        "pluginIds": [
+          "sai.homeassistant-ac"
+        ],
+        "commit": "6d5aead3a5698cbcf42376b3154f62eb182863a5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T09:25:17.410Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T07:50:31.860Z",
+        "requestEventId": 40402689265,
+        "requestedAt": "2026-12-23T09:20:04Z",
+        "reviewedAt": "2026-12-23T09:25:17.411Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "5d89ef915adc6fb34f834f56aad4674dee334900",
+          "validatedAt": "2026-10-04T01:35:41.654Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T09:25:17.411Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "twentylines/omarchy-daikin-control",
+            "pluginIds": [
+              "sai.homeassistant-ac"
+            ],
+            "commit": "5d89ef915adc6fb34f834f56aad4674dee334900",
+            "checkedAt": "2026-10-04T01:35:41.532Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "twentylines/omarchy-daikin-control",
+            "pluginIds": [
+              "sai.homeassistant-ac"
+            ],
+            "commit": "5d89ef915adc6fb34f834f56aad4674dee334900",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-04T01:35:41.532Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-04T01:28:36.410Z",
+            "requestEventId": 32423449970,
+            "requestedAt": "2026-10-04T01:34:47Z",
+            "reviewedAt": "2026-10-04T01:35:41.532Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/signaldirective/everytheme",
