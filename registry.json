@@ -236655,8 +236655,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T03:48:54.699Z",
-      "listingValidatedCommit": "9e068dec52ead10ca65f7363b493506a0e13d048",
-      "listingValidatedAt": "2026-10-02T03:48:54.699Z",
+      "listingValidatedCommit": "4f9264ad1d0df7b8f90ce6594b4f0b3a25afc72f",
+      "listingValidatedAt": "2026-12-23T09:17:58.960Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -236665,35 +236665,14 @@
         "pluginIds": [
           "hazem.battery.display"
         ],
-        "commit": "9e068dec52ead10ca65f7363b493506a0e13d048",
-        "checkedAt": "2026-10-02T03:48:54.585Z",
+        "commit": "4f9264ad1d0df7b8f90ce6594b4f0b3a25afc72f",
+        "checkedAt": "2026-12-23T09:17:58.960Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hazem-ahmed-salem/battery-display-profiles",
-        "pluginIds": [
-          "hazem.battery.display"
-        ],
-        "commit": "9e068dec52ead10ca65f7363b493506a0e13d048",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T03:48:54.585Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T03:16:41.392Z",
-        "requestEventId": 32306364734,
-        "requestedAt": "2026-10-02T03:18:45Z",
-        "reviewedAt": "2026-10-02T03:48:54.585Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "hazem.battery.display": {
@@ -236705,7 +236684,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hazem-ahmed-salem/battery-display-profiles",
+        "pluginIds": [
+          "hazem.battery.display"
+        ],
+        "commit": "4f9264ad1d0df7b8f90ce6594b4f0b3a25afc72f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T09:17:58.960Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T08:40:32.875Z",
+        "requestEventId": 40402343511,
+        "requestedAt": "2026-12-23T09:16:59Z",
+        "reviewedAt": "2026-12-23T09:17:58.960Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9e068dec52ead10ca65f7363b493506a0e13d048",
+          "validatedAt": "2026-10-02T03:48:54.699Z",
+          "branch": "master",
+          "supersededAt": "2026-12-23T09:17:58.960Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "hazem-ahmed-salem/battery-display-profiles",
+            "pluginIds": [
+              "hazem.battery.display"
+            ],
+            "commit": "9e068dec52ead10ca65f7363b493506a0e13d048",
+            "checkedAt": "2026-10-02T03:48:54.585Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "hazem-ahmed-salem/battery-display-profiles",
+            "pluginIds": [
+              "hazem.battery.display"
+            ],
+            "commit": "9e068dec52ead10ca65f7363b493506a0e13d048",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T03:48:54.585Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T03:16:41.392Z",
+            "requestEventId": 32306364734,
+            "requestedAt": "2026-10-02T03:18:45Z",
+            "reviewedAt": "2026-10-02T03:48:54.585Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/lunanoir21/desktop-widget-control-omarchy",
