@@ -455465,6 +455465,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/lxp-git/omarchy-vitals",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:26:19.585Z",
+      "listingValidatedCommit": "c338da5e3a55958b3d428944e8cca3cb317f0763",
+      "listingValidatedAt": "2026-12-23T10:26:19.585Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lxp-git/omarchy-vitals",
+        "pluginIds": [
+          "xuanping.vitals"
+        ],
+        "commit": "c338da5e3a55958b3d428944e8cca3cb317f0763",
+        "checkedAt": "2026-12-23T10:26:19.430Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "xuanping.vitals": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
