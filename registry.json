@@ -460331,6 +460331,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/rafaelnuansa/omarchy-now-playing",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T18:07:57.889Z",
+      "listingValidatedCommit": "99aa2238dfcc44e4b80e45d4eead99f98149c145",
+      "listingValidatedAt": "2026-12-23T18:07:57.889Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rafaelnuansa/omarchy-now-playing",
+        "pluginIds": [
+          "rafael.media"
+        ],
+        "commit": "99aa2238dfcc44e4b80e45d4eead99f98149c145",
+        "checkedAt": "2026-12-23T18:07:57.675Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "rafael.media": {
+          "category": "Widgets",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
