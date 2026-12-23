@@ -451188,8 +451188,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-18",
       "listedAt": "2026-12-18T10:16:45.934Z",
-      "listingValidatedCommit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
-      "listingValidatedAt": "2026-12-23T13:30:46.236Z",
+      "listingValidatedCommit": "333920a5e01062928320091f6c42f02ce0db9694",
+      "listingValidatedAt": "2026-12-23T19:48:16.321Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -451198,8 +451198,8 @@
         "pluginIds": [
           "robbie.siliscope"
         ],
-        "commit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
-        "checkedAt": "2026-12-23T13:30:46.236Z",
+        "commit": "333920a5e01062928320091f6c42f02ce0db9694",
+        "checkedAt": "2026-12-23T19:48:16.321Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -451221,31 +451221,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "robbieuk1/siliscope",
-        "pluginIds": [
-          "robbie.siliscope"
-        ],
-        "commit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T13:30:46.236Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T10:14:05.663Z",
-        "requestEventId": 40429278728,
-        "requestedAt": "2026-12-23T13:09:15Z",
-        "reviewedAt": "2026-12-23T13:30:46.236Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -451298,8 +451273,84 @@
             "reviewedAt": "2026-12-18T10:16:45.805Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
+          "validatedAt": "2026-12-23T13:30:46.236Z",
+          "branch": "master",
+          "supersededAt": "2026-12-23T19:48:16.321Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "robbieuk1/siliscope",
+            "pluginIds": [
+              "robbie.siliscope"
+            ],
+            "commit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
+            "checkedAt": "2026-12-23T13:30:46.236Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "robbieuk1/siliscope",
+            "pluginIds": [
+              "robbie.siliscope"
+            ],
+            "commit": "8f502f32559cae7dd4bee8cafef4af44d35c81f1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T13:30:46.236Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T10:14:05.663Z",
+            "requestEventId": 40429278728,
+            "requestedAt": "2026-12-23T13:09:15Z",
+            "reviewedAt": "2026-12-23T13:30:46.236Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "robbieuk1/siliscope",
+        "pluginIds": [
+          "robbie.siliscope"
+        ],
+        "commit": "333920a5e01062928320091f6c42f02ce0db9694",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T19:48:16.321Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T19:34:54.624Z",
+        "requestEventId": 40478058034,
+        "requestedAt": "2026-12-23T19:47:26Z",
+        "reviewedAt": "2026-12-23T19:48:16.321Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/MarcianoDeHolanda/omarchy-estilo-mac-media",
