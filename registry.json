@@ -349026,8 +349026,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-05",
       "listedAt": "2026-11-05T21:19:21.184Z",
-      "listingValidatedCommit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
-      "listingValidatedAt": "2026-11-16T08:03:01.089Z",
+      "listingValidatedCommit": "d9e45318678e6e98ab3cef72db66850bdbda45a5",
+      "listingValidatedAt": "2026-12-23T08:46:09.757Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -349036,8 +349036,8 @@
         "pluginIds": [
           "io.github.hominluo.lid"
         ],
-        "commit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
-        "checkedAt": "2026-11-16T08:03:01.089Z",
+        "commit": "d9e45318678e6e98ab3cef72db66850bdbda45a5",
+        "checkedAt": "2026-12-23T08:46:09.757Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -349056,28 +349056,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hominluo/omarchy-laptop-lid",
-        "pluginIds": [
-          "io.github.hominluo.lid"
-        ],
-        "commit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-16T08:03:01.089Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-05T23:31:46.333Z",
-        "requestEventId": 36251698865,
-        "requestedAt": "2026-11-16T08:02:25Z",
-        "reviewedAt": "2026-11-16T08:03:01.089Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -349124,8 +349102,75 @@
             "reviewedAt": "2026-11-05T21:19:21.067Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
+          "validatedAt": "2026-11-16T08:03:01.089Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T08:46:09.757Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "hominluo/omarchy-laptop-lid",
+            "pluginIds": [
+              "io.github.hominluo.lid"
+            ],
+            "commit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
+            "checkedAt": "2026-11-16T08:03:01.089Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "hominluo/omarchy-laptop-lid",
+            "pluginIds": [
+              "io.github.hominluo.lid"
+            ],
+            "commit": "51f60ad9d8f85e9e243d3f924e185a03a661eb79",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-16T08:03:01.089Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-05T23:31:46.333Z",
+            "requestEventId": 36251698865,
+            "requestedAt": "2026-11-16T08:02:25Z",
+            "reviewedAt": "2026-11-16T08:03:01.089Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hominluo/omarchy-laptop-lid",
+        "pluginIds": [
+          "io.github.hominluo.lid"
+        ],
+        "commit": "d9e45318678e6e98ab3cef72db66850bdbda45a5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T08:46:09.757Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T23:06:13.589Z",
+        "requestEventId": 40397560738,
+        "requestedAt": "2026-12-23T08:34:26Z",
+        "reviewedAt": "2026-12-23T08:46:09.757Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/noobyco/keycount",
