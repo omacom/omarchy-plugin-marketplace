@@ -455141,6 +455141,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Lacuna-Research/omaplay",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:08:41.584Z",
+      "listingValidatedCommit": "cbba1a6028487848dc3df2dd5fed30d6de1b3cf0",
+      "listingValidatedAt": "2026-12-23T10:08:41.584Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lacuna-research/omaplay",
+        "pluginIds": [
+          "lacuna.omaplay"
+        ],
+        "commit": "cbba1a6028487848dc3df2dd5fed30d6de1b3cf0",
+        "checkedAt": "2026-12-23T10:08:41.408Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lacuna-research/omaplay",
+        "pluginIds": [
+          "lacuna.omaplay"
+        ],
+        "commit": "cbba1a6028487848dc3df2dd5fed30d6de1b3cf0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:08:41.408Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T09:17:04.028Z",
+        "requestEventId": 40405886562,
+        "requestedAt": "2026-12-23T09:48:18Z",
+        "reviewedAt": "2026-12-23T10:08:41.408Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "lacuna.omaplay": {
+          "category": "Widgets",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
