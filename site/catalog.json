@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:17:59.722Z",
+  "generatedAt": "2026-12-23T09:20:10.676Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -287676,19 +287676,19 @@
     {
       "id": "io.github.shayanshahravi.omaclick",
       "name": "OmaClick",
-      "description": "Windows-style right-click context menu on the Omarchy desktop: terminal, files, wallpaper, theme, settings and lock screen. Double-clicking the wallpaper still switches it.",
+      "description": "Windows-style right-click context menu on the Omarchy desktop with nested submenus, keyboard navigation, live-reloaded user config, and English, Persian (RTL) and French translations.",
       "author": "Shayan Shahravi",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "repo": "https://github.com/shayanshahravi/OmaClick",
       "sourceType": "community",
       "verificationStatus": "verified",
       "verificationSnapshotStatus": "verified",
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
-      "verificationCommit": "b61166a19681275cfb1ec5d41258fdba8cbfc1a5",
-      "verificationCheckedAt": "2026-11-17T04:14:35.074Z",
+      "verificationCommit": "7368aaf009c60682ff452f204c55a0fc520a08e1",
+      "verificationCheckedAt": "2026-12-23T09:20:09.782Z",
       "verificationMethod": "maintainer-reviewed",
-      "verificationReviewedAt": "2026-11-17T04:14:35.074Z",
+      "verificationReviewedAt": "2026-12-23T09:20:09.782Z",
       "verificationReviewedBy": "HANCORE-linux",
       "manifestPath": "manifest.json",
       "addedAt": "2026-11-17",
@@ -287702,43 +287702,41 @@
         "quickshell",
         "hyprland"
       ],
-      "license": "MIT",
+      "license": "GPL-3.0-or-later",
       "stars": 1,
-      "repositoryUpdatedAt": "2026-11-16T22:01:46Z",
+      "repositoryUpdatedAt": "2026-12-23T02:18:27Z",
       "repositoryRelease": {
-        "tag": "v1.0.0",
-        "url": "https://github.com/shayanshahravi/OmaClick/releases/tag/v1.0.0",
-        "publishedAt": "2026-11-15T02:04:56Z"
+        "tag": "v2.0.0",
+        "url": "https://github.com/shayanshahravi/OmaClick/releases/tag/v2.0.0",
+        "publishedAt": "2026-12-23T02:19:46Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
       },
       "accent": "coral",
       "initials": "O",
       "kind": "Service",
       "previewImage": "assets/img/plugins/14-shayanshahravi-omaclick-detail.webp",
-      "previewWidth": 1000,
-      "previewHeight": 563,
+      "previewWidth": 864,
+      "previewHeight": 486,
       "previewThumbnail": "assets/img/plugins/14-shayanshahravi-omaclick-card.webp",
       "previewThumbnailWidth": 720,
       "previewThumbnailHeight": 405,
-      "previewSourceWidth": 1000,
-      "previewSourceHeight": 563,
-      "listingValidatedCommit": "b61166a19681275cfb1ec5d41258fdba8cbfc1a5",
-      "listingValidatedAt": "2026-11-17T04:14:35.218Z",
+      "previewSourceWidth": 864,
+      "previewSourceHeight": 486,
+      "listingValidatedCommit": "7368aaf009c60682ff452f204c55a0fc520a08e1",
+      "listingValidatedAt": "2026-12-23T09:20:09.782Z",
       "listingValidatedBranch": "main",
-      "upstreamObservedCommit": "b61166a19681275cfb1ec5d41258fdba8cbfc1a5",
+      "upstreamObservedCommit": "7368aaf009c60682ff452f204c55a0fc520a08e1",
       "upstreamObservedBranch": "main",
-      "upstreamCheckedAt": "2026-12-22T11:33:20.803Z",
+      "upstreamCheckedAt": "2026-12-23T09:20:10.676Z",
       "upstreamCheckStatus": "passed",
-      "upstreamValidatedCommit": "b61166a19681275cfb1ec5d41258fdba8cbfc1a5",
-      "upstreamValidatedAt": "2026-11-17T04:14:35.781Z",
+      "upstreamValidatedCommit": "7368aaf009c60682ff452f204c55a0fc520a08e1",
+      "upstreamValidatedAt": "2026-12-23T09:20:10.676Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "cb00e3d803cacae9de5bfd82ad755288985e364cb8603869ffce0512be6422bc",
-      "status": "Available",
-      "omarchyCompat": {
-        "status": "needs-fixes",
-        "issues": [
-          "qt612-unqualified-color"
-        ]
-      }
+      "upstreamSourceFingerprint": "392a20e6f5328fd8af8c79776bc665b21399afb2c7f0d7bbcbbf2541fd73a605",
+      "versionUpdatedAt": "2026-12-23T09:20:10.676Z",
+      "status": "Available"
     },
     {
       "id": "io.github.takatakatakatak.vxe-mouse-battery",
