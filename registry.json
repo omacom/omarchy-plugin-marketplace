@@ -456674,6 +456674,38 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/linuskelsey/egpu_monitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T12:11:24.937Z",
+      "listingValidatedCommit": "fc439ba54255c6faeb5c241cea5a7588a9af203a",
+      "listingValidatedAt": "2026-12-23T12:11:24.937Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "linuskelsey/egpu_monitor",
+        "pluginIds": [
+          "io.github.linuskelsey.egpu-monitor"
+        ],
+        "commit": "fc439ba54255c6faeb5c241cea5a7588a9af203a",
+        "checkedAt": "2026-12-23T12:11:24.719Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.linuskelsey.egpu-monitor": {
+          "category": "Hardware",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
