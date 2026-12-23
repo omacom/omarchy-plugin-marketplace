@@ -458688,6 +458688,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/spawulski/rex-remote",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T14:32:57.215Z",
+      "listingValidatedCommit": "18a1ed7e6616c3ec1630f71c106934bb847c96a9",
+      "listingValidatedAt": "2026-12-23T14:32:57.215Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "spawulski/rex-remote",
+        "pluginIds": [
+          "io.github.spawulski.rex-remote"
+        ],
+        "commit": "18a1ed7e6616c3ec1630f71c106934bb847c96a9",
+        "checkedAt": "2026-12-23T14:32:57.048Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "spawulski/rex-remote",
+        "pluginIds": [
+          "io.github.spawulski.rex-remote"
+        ],
+        "commit": "18a1ed7e6616c3ec1630f71c106934bb847c96a9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T14:32:57.048Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T14:18:36.559Z",
+        "requestEventId": 40439399569,
+        "requestedAt": "2026-12-23T14:30:07Z",
+        "reviewedAt": "2026-12-23T14:32:57.048Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.spawulski.rex-remote": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
