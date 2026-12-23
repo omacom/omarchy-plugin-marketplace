@@ -76340,7 +76340,11 @@
             "quickshell",
             "bar"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Omarchy OpenVPN Connect requires NetworkManager OpenVPN and desktop packages (networkmanager, networkmanager-openvpn, openvpn, python3, polkit, zenity), which adding the plugin does not install. Install those packages first, then follow the upstream README."
+          }
         }
       },
       "maintainerVerificationReview": {
