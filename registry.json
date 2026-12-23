@@ -319193,26 +319193,24 @@
       "type": "plugin-source",
       "addedAt": "2026-10-25",
       "listedAt": "2026-10-25T21:34:57.442Z",
-      "listingValidatedCommit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
-      "listingValidatedAt": "2026-10-28T13:35:04.779Z",
+      "listingValidatedCommit": "10bff7c08618a8b72cb44d948f697a9759d3ffad",
+      "listingValidatedAt": "2026-12-23T12:44:57.037Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "beyonddreadful/omarchy-aula-f75-max-accent",
+        "repository": "beyonddreadful/aula-f75-max-omarchy",
         "pluginIds": [
           "beyond.aula-f75"
         ],
-        "commit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
-        "checkedAt": "2026-10-28T13:35:04.779Z",
-        "outcome": "needs-fixes",
+        "commit": "10bff7c08618a8b72cb44d948f697a9759d3ffad",
+        "checkedAt": "2026-12-23T12:44:57.037Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
-        "findings": [
-          "remote-git-execution-unpinned"
-        ],
+        "findings": [],
         "capabilities": [
-          "privilege",
           "remote-build",
+          "privilege",
           "package-manager",
           "installer",
           "service-management"
@@ -319397,33 +319395,86 @@
             "reviewedAt": "2026-10-28T07:52:58.959Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
+          "validatedAt": "2026-10-28T13:35:04.779Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T12:44:57.037Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "beyonddreadful/omarchy-aula-f75-max-accent",
+            "pluginIds": [
+              "beyond.aula-f75"
+            ],
+            "commit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
+            "checkedAt": "2026-10-28T13:35:04.779Z",
+            "outcome": "needs-fixes",
+            "enforcementMode": "selective",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "beyonddreadful/omarchy-aula-f75-max-accent",
+            "pluginIds": [
+              "beyond.aula-f75"
+            ],
+            "commit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-28T13:35:04.779Z",
+            "baselineOutcome": "needs-fixes",
+            "findings": [
+              "remote-git-execution-unpinned"
+            ],
+            "capabilities": [
+              "privilege",
+              "remote-build",
+              "package-manager",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-28T08:46:53.183Z",
+            "requestEventId": 34479030389,
+            "requestedAt": "2026-10-28T13:34:29Z",
+            "reviewedAt": "2026-10-28T13:35:04.779Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
         "schemaVersion": 1,
-        "repository": "beyonddreadful/omarchy-aula-f75-max-accent",
+        "repository": "beyonddreadful/aula-f75-max-omarchy",
         "pluginIds": [
           "beyond.aula-f75"
         ],
-        "commit": "4339d6ff33fc12c68d72d3825aacf59c3b04d2e2",
+        "commit": "10bff7c08618a8b72cb44d948f697a9759d3ffad",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-28T13:35:04.779Z",
-        "baselineOutcome": "needs-fixes",
-        "findings": [
-          "remote-git-execution-unpinned"
-        ],
+        "baselineCheckedAt": "2026-12-23T12:44:57.037Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
         "capabilities": [
-          "privilege",
           "remote-build",
+          "privilege",
           "package-manager",
           "installer",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-28T08:46:53.183Z",
-        "requestEventId": 34479030389,
-        "requestedAt": "2026-10-28T13:34:29Z",
-        "reviewedAt": "2026-10-28T13:35:04.779Z",
+        "reviewedBaselineCheckedAt": "2026-12-22T19:34:15.701Z",
+        "requestEventId": 40423807141,
+        "requestedAt": "2026-12-23T12:23:39Z",
+        "reviewedAt": "2026-12-23T12:44:57.037Z",
         "reviewer": "HANCORE-linux"
       }
     },
