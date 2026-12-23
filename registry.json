@@ -455676,6 +455676,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/gabrielforster/omarchy-fleet",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:35:07.079Z",
+      "listingValidatedCommit": "ab0532006ce1735401ab1055c65392dd6a9d9d7e",
+      "listingValidatedAt": "2026-12-23T10:35:07.079Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gabrielforster/omarchy-fleet",
+        "pluginIds": [
+          "io.github.gabrielforster.fleet"
+        ],
+        "commit": "ab0532006ce1735401ab1055c65392dd6a9d9d7e",
+        "checkedAt": "2026-12-23T10:35:06.859Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gabrielforster/omarchy-fleet",
+        "pluginIds": [
+          "io.github.gabrielforster.fleet"
+        ],
+        "commit": "ab0532006ce1735401ab1055c65392dd6a9d9d7e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:35:06.859Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T00:12:31.264Z",
+        "requestEventId": 40409109596,
+        "requestedAt": "2026-12-23T10:15:59Z",
+        "reviewedAt": "2026-12-23T10:35:06.859Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.gabrielforster.fleet": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
