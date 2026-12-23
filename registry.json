@@ -147167,8 +147167,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T19:54:00.460Z",
-      "listingValidatedCommit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
-      "listingValidatedAt": "2026-09-18T19:54:00.460Z",
+      "listingValidatedCommit": "a04f11a69c6bf301ee41c31cbaf233a8b9395909",
+      "listingValidatedAt": "2026-12-23T12:16:34.928Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -147177,8 +147177,8 @@
         "pluginIds": [
           "io.github.hominluo.podcast"
         ],
-        "commit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
-        "checkedAt": "2026-09-18T19:54:00.364Z",
+        "commit": "a04f11a69c6bf301ee41c31cbaf233a8b9395909",
+        "checkedAt": "2026-12-23T12:16:34.928Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -147186,28 +147186,6 @@
           "package-manager",
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "hominluo/omarchy-podcast",
-        "pluginIds": [
-          "io.github.hominluo.podcast"
-        ],
-        "commit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-09-18T19:54:00.364Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-18T08:38:17.727Z",
-        "requestEventId": 31413989164,
-        "requestedAt": "2026-09-18T19:39:55Z",
-        "reviewedAt": "2026-09-18T19:54:00.364Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.hominluo.podcast": {
@@ -147219,7 +147197,76 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hominluo/omarchy-podcast",
+        "pluginIds": [
+          "io.github.hominluo.podcast"
+        ],
+        "commit": "a04f11a69c6bf301ee41c31cbaf233a8b9395909",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T12:16:34.928Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-21T03:26:11.461Z",
+        "requestEventId": 40419435057,
+        "requestedAt": "2026-12-23T11:45:39Z",
+        "reviewedAt": "2026-12-23T12:16:34.928Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
+          "validatedAt": "2026-09-18T19:54:00.460Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T12:16:34.928Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "hominluo/omarchy-podcast",
+            "pluginIds": [
+              "io.github.hominluo.podcast"
+            ],
+            "commit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
+            "checkedAt": "2026-09-18T19:54:00.364Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "hominluo/omarchy-podcast",
+            "pluginIds": [
+              "io.github.hominluo.podcast"
+            ],
+            "commit": "a787f070adfbf8768b20026c8978e4782f78f8c2",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-09-18T19:54:00.364Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-18T08:38:17.727Z",
+            "requestEventId": 31413989164,
+            "requestedAt": "2026-09-18T19:39:55Z",
+            "reviewedAt": "2026-09-18T19:54:00.364Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/hominluo/omarchy-launcher",
