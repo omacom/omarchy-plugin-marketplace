@@ -268,6 +268,49 @@ test("intent search scores manifest aliases below exact plugin names and ahead o
     "omarchy.elsewhen",
     "example.desktop-polish",
   ]);
+
+  const phraseIndex = buildIntentIndex([
+    {
+      id: "example.desc-only",
+      name: "Quota Bar",
+      description: "Displays model usage across sessions.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/quota.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "omarchy.agents",
+      name: "Agents",
+      aliases: ["model-usage"],
+      description: "Balances and rate limits.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/agents.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.exact-phrase",
+      name: "Model and Usage",
+      description: "Balances and rate limits.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/model-usage.webp",
+      omarchyCompat: { status: "ready" },
+    },
+  ]);
+  const phraseResults = rankPluginsByIntent("plugin for model usage", phraseIndex);
+  assert.deepEqual(phraseResults.slice(0, 3).map((entry) => entry.plugin.id), [
+    "example.exact-phrase",
+    "omarchy.agents",
+    "example.desc-only",
+  ]);
 });
 
 test("pluginShareIntentUrl builds a safe X post intent without GitHub @ mentions", () => {

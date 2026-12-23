@@ -133,29 +133,44 @@ const prettySynonymLabel = {
   til: "tiling",
 };
 
+function addConceptBigrams(target, rawTokens, bridgeStopWords = false) {
+  const stemmed = rawTokens.map(stemToken);
+  for (let i = 0; i < stemmed.length - 1; i += 1) {
+    target.add(`${stemmed[i]} ${stemmed[i + 1]}`);
+  }
+  if (!bridgeStopWords) return;
+  const filtered = rawTokens
+    .filter((token) => token.length >= 2 && !stopWords.has(token))
+    .map(stemToken)
+    .filter((root) => !stopWords.has(root));
+  for (let i = 0; i < filtered.length - 1; i += 1) {
+    target.add(`${filtered[i]} ${filtered[i + 1]}`);
+  }
+}
+
 export function buildIntentIndex(plugins) {
   const df = new Map();
   const docs = plugins.map((plugin) => {
-    const nameList = tokenizeText(plugin.name).map(stemToken);
-    const aliasLists = (plugin.aliases || [])
-      .map((alias) => tokenizeText(alias).map(stemToken))
+    const rawNameTokens = tokenizeText(plugin.name);
+    const nameList = rawNameTokens.map(stemToken);
+    const rawAliasLists = (plugin.aliases || [])
+      .map((alias) => tokenizeText(alias))
       .filter((tokens) => tokens.length > 0);
-    const descList = tokenizeText(plugin.description).map(stemToken);
+    const aliasLists = rawAliasLists.map((tokens) => tokens.map(stemToken));
+    const rawDescTokens = tokenizeText(plugin.description);
+    const descList = rawDescTokens.map(stemToken);
     const nameTokens = new Set(nameList);
     const aliasTokens = new Set(aliasLists.flat());
     const descTokens = new Set(descList);
     const tagTokens = new Set((plugin.tags || []).flatMap(tokenizeText).map(stemToken));
     const kindTokens = new Set(tokenizeText(`${plugin.kind || ""} ${plugin.category || ""}`).map(stemToken));
     const bigrams = new Set();
-    const aliasBigrams = new Set();
-    for (let i = 0; i < nameList.length - 1; i += 1) bigrams.add(`${nameList[i]} ${nameList[i + 1]}`);
-    for (const aliasList of aliasLists) {
-      for (let i = 0; i < aliasList.length - 1; i += 1) aliasBigrams.add(`${aliasList[i]} ${aliasList[i + 1]}`);
-    }
-    for (let i = 0; i < descList.length - 1; i += 1) bigrams.add(`${descList[i]} ${descList[i + 1]}`);
+    addConceptBigrams(bigrams, rawNameTokens, true);
+    for (const rawAlias of rawAliasLists) addConceptBigrams(bigrams, rawAlias, true);
+    addConceptBigrams(bigrams, rawDescTokens, false);
     const all = new Set([...nameTokens, ...aliasTokens, ...descTokens, ...tagTokens, ...kindTokens]);
     for (const term of all) df.set(term, (df.get(term) || 0) + 1);
-    return { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams, aliasBigrams };
+    return { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams };
   });
   return { docs, df, total: docs.length };
 }
@@ -207,7 +222,7 @@ export function rankPluginsByIntent(query, index, {
   const results = [];
 
   for (const doc of index.docs) {
-    const { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams, aliasBigrams } = doc;
+    const { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams } = doc;
     if (compatOnly && plugin.omarchyCompat?.status !== "ready") continue;
     if (filter && !filter(plugin)) continue;
 
@@ -264,7 +279,6 @@ export function rankPluginsByIntent(query, index, {
     // Strong boost when consecutive query concepts appear right next to each other (e.g. "icon pack", "floating workspace")
     for (const [left, right] of queryBigrams) {
       if (bigrams?.has(`${left} ${right}`) || bigrams?.has(`${right} ${left}`)) score += 14;
-      else if (aliasBigrams?.has(`${left} ${right}`) || aliasBigrams?.has(`${right} ${left}`)) score += 4;
     }
     if (wantsAppearance && (plugin.category === "Appearance" || plugin.category === "Desktop")) {
       score *= 1.35;
