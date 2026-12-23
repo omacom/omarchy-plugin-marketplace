@@ -147,14 +147,15 @@ export function buildIntentIndex(plugins) {
     const tagTokens = new Set((plugin.tags || []).flatMap(tokenizeText).map(stemToken));
     const kindTokens = new Set(tokenizeText(`${plugin.kind || ""} ${plugin.category || ""}`).map(stemToken));
     const bigrams = new Set();
+    const aliasBigrams = new Set();
     for (let i = 0; i < nameList.length - 1; i += 1) bigrams.add(`${nameList[i]} ${nameList[i + 1]}`);
     for (const aliasList of aliasLists) {
-      for (let i = 0; i < aliasList.length - 1; i += 1) bigrams.add(`${aliasList[i]} ${aliasList[i + 1]}`);
+      for (let i = 0; i < aliasList.length - 1; i += 1) aliasBigrams.add(`${aliasList[i]} ${aliasList[i + 1]}`);
     }
     for (let i = 0; i < descList.length - 1; i += 1) bigrams.add(`${descList[i]} ${descList[i + 1]}`);
     const all = new Set([...nameTokens, ...aliasTokens, ...descTokens, ...tagTokens, ...kindTokens]);
     for (const term of all) df.set(term, (df.get(term) || 0) + 1);
-    return { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams };
+    return { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams, aliasBigrams };
   });
   return { docs, df, total: docs.length };
 }
@@ -206,7 +207,7 @@ export function rankPluginsByIntent(query, index, {
   const results = [];
 
   for (const doc of index.docs) {
-    const { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams } = doc;
+    const { plugin, nameTokens, aliasTokens, descTokens, tagTokens, kindTokens, bigrams, aliasBigrams } = doc;
     if (compatOnly && plugin.omarchyCompat?.status !== "ready") continue;
     if (filter && !filter(plugin)) continue;
 
@@ -225,8 +226,12 @@ export function rankPluginsByIntent(query, index, {
         const mult = isExact ? 1.0 : 0.48;
         const w = isExact ? group.weight : Math.min(group.weight, idf(term));
         const displayHit = isExact ? group.raw : (prettySynonymLabel[term] || term);
-        if (nameTokens.has(term) || aliasTokens?.has(term)) {
+        if (nameTokens.has(term)) {
           const v = 4.2 * mult * w;
+          if (v > best) { best = v; hitLabel = displayHit; isHitExact = isExact; }
+        }
+        if (aliasTokens?.has(term)) {
+          const v = 3.0 * mult * w;
           if (v > best) { best = v; hitLabel = displayHit; isHitExact = isExact; }
         }
         if (tagTokens.has(term)) {
@@ -259,6 +264,7 @@ export function rankPluginsByIntent(query, index, {
     // Strong boost when consecutive query concepts appear right next to each other (e.g. "icon pack", "floating workspace")
     for (const [left, right] of queryBigrams) {
       if (bigrams?.has(`${left} ${right}`) || bigrams?.has(`${right} ${left}`)) score += 14;
+      else if (aliasBigrams?.has(`${left} ${right}`) || aliasBigrams?.has(`${right} ${left}`)) score += 4;
     }
     if (wantsAppearance && (plugin.category === "Appearance" || plugin.category === "Desktop")) {
       score *= 1.35;

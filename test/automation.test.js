@@ -495,13 +495,19 @@ test("manifest aliases normalize safely and participate in search relevance and 
   assert.deepEqual(
     manifestAliases({
       aliases: ["  WorldClock ", "bad\u0007control", "bidi\u202ealias"],
-      barWidget: { aliases: ["worldclock", "world  clock", "timezones"] },
+      barWidget: { aliases: ["worldclock", "world  clock", "timezones", "a4", "a5", "a6", "a7", "a8", "a9"] },
       panel: { aliases: ["Timezones", "tz"] },
     }),
-    ["WorldClock", "world clock", "timezones", "tz"],
+    ["WorldClock", "world clock", "timezones", "a4", "a5", "a6", "a7", "a8"],
   );
   assert.deepEqual(manifestAliases(null), []);
 
+  const exactTimezones = pluginSearchContext({
+    id: "example.timezones",
+    name: "Timezones",
+    description: "Timezone table.",
+    tags: ["bar-widget"],
+  });
   const elsewhen = pluginSearchContext({
     id: "omarchy.elsewhen",
     name: "Elsewhen",
@@ -522,8 +528,10 @@ test("manifest aliases normalize safely and participate in search relevance and 
     aliases: ["tz"],
     tags: [],
   })), true);
-  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 0);
-  assert.equal(searchRelevanceTier(elsewhen, "timez"), 1);
+  assert.equal(searchRelevanceTier(exactTimezones, "timezones"), 0);
+  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 1);
+  assert.equal(searchRelevanceTier(exactTimezones, "timez"), 1);
+  assert.equal(searchRelevanceTier(elsewhen, "timez"), 2);
   assert.equal(searchRelevanceTier(elsewhen, "clock"), 2);
   assert.equal(searchRelevanceTier(descriptionOnly, "timezones"), 3);
 
@@ -539,16 +547,26 @@ test("manifest aliases normalize safely and participate in search relevance and 
   assert.equal(applySearchCompletion("tag:bar-widget world cl", aliasSuggestion), "tag:bar-widget Elsewhen");
 
   const exactClock = completionMatchMetrics(["Clock"], ["clock"], "clock");
-  const aliasClock = completionMatchMetrics(["Clock Zones", "tz"], ["clock"], "clock");
-  const tzMatch = completionMatchMetrics(["Clock Zones", "tz"], ["tz"], "tz");
+  const aliasClock = completionMatchMetrics(["Clock Zones"], ["clock"], "clock", ["tz"]);
+  const stuffedClock = completionMatchMetrics(["Ahead Clock"], ["clock"], "clock", ["clock"]);
+  const shortAliasOnLongName = completionMatchMetrics(["Cloud Monitor"], ["cl"], "cl", ["cl"]);
+  const shortClock = completionMatchMetrics(["Clock"], ["cl"], "cl");
+  const tzMatch = completionMatchMetrics(["Clock Zones"], ["tz"], "tz", ["tz"]);
   assert.equal(exactClock.targetLength, 5);
   assert.equal(aliasClock.targetLength, 11);
+  assert.equal(shortAliasOnLongName.targetLength, 13);
   assert.equal(tzMatch.targetLength, 2);
   const ranked = rankSearchCompletions([
+    { type: "plugin", value: "example.ahead", label: "Ahead Clock", count: 1, score: 0, ...stuffedClock },
     { type: "plugin", value: "example.clock-zones", label: "Clock Zones", count: 1, score: 0, ...aliasClock },
     { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...exactClock },
   ]);
-  assert.deepEqual(ranked.map(({ label }) => label), ["Clock", "Clock Zones"]);
+  assert.deepEqual(ranked.map(({ label }) => label), ["Clock", "Clock Zones", "Ahead Clock"]);
+  const shortRanked = rankSearchCompletions([
+    { type: "plugin", value: "example.cloud", label: "Cloud Monitor", count: 1, score: 0, ...shortAliasOnLongName },
+    { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...shortClock },
+  ]);
+  assert.deepEqual(shortRanked.map(({ label }) => label), ["Clock", "Cloud Monitor"]);
 });
 
 test("inline completion accepts genuine plugin, tag, and author prefixes", () => {

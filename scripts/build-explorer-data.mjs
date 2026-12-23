@@ -309,6 +309,7 @@ const nodes = plugins.map((plugin, index) => ({
   index,
   id: plugin.id,
   name: plugin.name,
+  ...(Array.isArray(plugin.aliases) && plugin.aliases.length ? { aliases: plugin.aliases } : {}),
   author: plugin.author,
   description: plugin.description,
   category: plugin.category,

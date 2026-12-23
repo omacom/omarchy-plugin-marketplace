@@ -770,7 +770,7 @@ function isBlob(entry) {
   return entry?.type === "blob" && entry.mode !== "120000";
 }
 
-const maximumManifestAliases = 24;
+const maximumManifestAliases = 8;
 const maximumManifestAliasLength = 64;
 
 export function manifestAliases(manifest) {

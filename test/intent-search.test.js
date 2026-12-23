@@ -225,7 +225,7 @@ test("isNaturalLanguageQuery distinguishes conversational questions from short k
   assert.equal(isNaturalLanguageQuery("minimize windows under app bar"), true);
 });
 
-test("intent search scores manifest aliases ahead of description-only mentions", () => {
+test("intent search scores manifest aliases below exact plugin names and ahead of description-only mentions", () => {
   const aliasIndex = buildIntentIndex([
     {
       id: "example.desktop-polish",
@@ -250,9 +250,24 @@ test("intent search scores manifest aliases ahead of description-only mentions",
       previewImage: "assets/img/plugins/elsewhen.webp",
       omarchyCompat: { status: "ready" },
     },
+    {
+      id: "example.timezones",
+      name: "Timezones",
+      description: "Shows city offsets.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["bar", "time"],
+      stars: 5,
+      previewImage: "assets/img/plugins/timezones.webp",
+      omarchyCompat: { status: "ready" },
+    },
   ]);
   const results = rankPluginsByIntent("widget for checking timezones", aliasIndex);
-  assert.equal(results[0]?.plugin.id, "omarchy.elsewhen");
+  assert.deepEqual(results.slice(0, 3).map((entry) => entry.plugin.id), [
+    "example.timezones",
+    "omarchy.elsewhen",
+    "example.desktop-polish",
+  ]);
 });
 
 test("pluginShareIntentUrl builds a safe X post intent without GitHub @ mentions", () => {

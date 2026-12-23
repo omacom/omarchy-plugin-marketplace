@@ -584,20 +584,37 @@ function completionMatches(value) {
       detail,
     };
     const target = completionTarget(suggestion);
-    const rawTargets = [target, matchValue, ...extraMatches].filter(Boolean);
-    const { prefix, fullPrefix, targetLength } = completionMatchMetrics(
-      rawTargets,
+    const primaryTargets = [target, matchValue].filter(Boolean);
+    const {
+      prefix,
+      fullPrefix,
+      primaryPrefix,
+      primaryFullPrefix,
+      targetLength,
+    } = completionMatchMetrics(
+      primaryTargets,
       completionQueries,
       value,
+      extraMatches,
     );
     const current = matches.get(key);
     if (current) {
       current.count += count;
       current.prefix ||= prefix;
       current.fullPrefix ||= fullPrefix;
+      current.primaryPrefix ||= primaryPrefix;
+      current.primaryFullPrefix ||= primaryFullPrefix;
+      current.targetLength = Math.min(current.targetLength, targetLength);
     } else {
       matches.set(key, {
-        ...suggestion, count, score, prefix, fullPrefix, targetLength,
+        ...suggestion,
+        count,
+        score,
+        prefix,
+        fullPrefix,
+        primaryPrefix,
+        primaryFullPrefix,
+        targetLength,
       });
     }
   };

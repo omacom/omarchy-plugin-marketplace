@@ -17,7 +17,9 @@ export function fuzzyScore(query, candidate) {
 export function rankSearchCompletions(matches) {
   const typeOrder = { plugin: 0, kind: 1, author: 2, tag: 3, fulltext: 4 };
   return [...matches].sort((a, b) => (
-    Number(Boolean(b.fullPrefix)) - Number(Boolean(a.fullPrefix))
+    Number(Boolean(b.primaryFullPrefix ?? b.fullPrefix)) - Number(Boolean(a.primaryFullPrefix ?? a.fullPrefix))
+    || Number(Boolean(b.fullPrefix)) - Number(Boolean(a.fullPrefix))
+    || Number(Boolean(b.primaryPrefix ?? b.prefix)) - Number(Boolean(a.primaryPrefix ?? a.prefix))
     || Number(Boolean(b.prefix)) - Number(Boolean(a.prefix))
     || (a.prefix && b.prefix
       ? (a.targetLength ?? a.label.length) - (b.targetLength ?? b.label.length)
@@ -495,12 +497,12 @@ export function searchRelevanceTier(context, query) {
   ];
   const aliases = context?.aliasKeys
     || (Array.isArray(context?.aliases) ? context.aliases.map(foldSearchTerm).filter(Boolean) : []);
-  if (name === needle || pluginId === needle || localId === needle || aliases.includes(needle)) return 0;
+  if (name === needle || pluginId === needle || localId === needle) return 0;
   if (
     name.startsWith(needle)
     || pluginId.startsWith(needle)
     || localId.startsWith(needle)
-    || aliases.some((alias) => alias.startsWith(needle))
+    || aliases.includes(needle)
   ) return 1;
   if (name.includes(needle) || aliases.some((alias) => alias.includes(needle))) return 2;
   return 3;
@@ -512,37 +514,51 @@ export function completionTarget(suggestion) {
   return suggestion.insertValue || suggestion.label || suggestion.value;
 }
 
-export function completionMatchMetrics(rawTargets, queries, input) {
-  const entries = (Array.isArray(rawTargets) ? rawTargets : [])
+export function completionMatchMetrics(rawTargets, queries, input, extraTargets = []) {
+  const toEntries = (list) => (Array.isArray(list) ? list : [])
     .filter(Boolean)
     .map((raw) => ({
       text: foldSearchTerm(raw),
       key: searchPhraseKey(raw),
     }))
     .filter(({ text }) => Boolean(text));
+  const primaryEntries = toEntries(rawTargets);
+  const entries = [...primaryEntries, ...toEntries(extraTargets)];
   const candidateQueries = (Array.isArray(queries) ? queries : [])
     .map((candidate) => ({
       text: foldSearchTerm(candidate),
       key: searchPhraseKey(candidate),
     }))
     .filter(({ text }) => Boolean(text));
-  const prefixMatches = entries.filter(({ text, key }) => candidateQueries.some(
+  const matchesQueries = (pool) => pool.filter(({ text, key }) => candidateQueries.some(
     (query) => text.startsWith(query.text) || (query.key && key.startsWith(query.key)),
   ));
+  const prefixMatches = matchesQueries(entries);
+  const primaryPrefixMatches = matchesQueries(primaryEntries);
   const normalizedInput = foldSearchTerm(input);
   const normalizedInputKey = searchPhraseKey(input);
-  const fullPrefixMatches = normalizedInput
-    ? entries.filter(({ text, key }) => (
+  const matchesFullInput = (pool) => (normalizedInput
+    ? pool.filter(({ text, key }) => (
       text.startsWith(normalizedInput)
       || (normalizedInputKey && key.startsWith(normalizedInputKey))
     ))
-    : [];
-  const lengthCandidates = fullPrefixMatches.length
-    ? fullPrefixMatches
-    : (prefixMatches.length ? prefixMatches : entries);
+    : []);
+  const fullPrefixMatches = matchesFullInput(entries);
+  const primaryFullPrefixMatches = matchesFullInput(primaryEntries);
+  const lengthCandidates = primaryFullPrefixMatches.length
+    ? primaryFullPrefixMatches
+    : (primaryPrefixMatches.length
+      ? primaryPrefixMatches
+      : (fullPrefixMatches.length
+        ? fullPrefixMatches
+        : (prefixMatches.length
+          ? prefixMatches
+          : (primaryEntries.length ? primaryEntries : entries))));
   return {
     prefix: prefixMatches.length > 0,
     fullPrefix: fullPrefixMatches.length > 0,
+    primaryPrefix: primaryPrefixMatches.length > 0,
+    primaryFullPrefix: primaryFullPrefixMatches.length > 0,
     targetLength: lengthCandidates.length
       ? Math.min(...lengthCandidates.map(({ text }) => text.length))
       : Number.POSITIVE_INFINITY,
