@@ -225,6 +225,141 @@ test("isNaturalLanguageQuery distinguishes conversational questions from short k
   assert.equal(isNaturalLanguageQuery("minimize windows under app bar"), true);
 });
 
+test("intent search scores manifest aliases below exact plugin names and ahead of description-only mentions", () => {
+  const aliasIndex = buildIntentIndex([
+    {
+      id: "example.desktop-polish",
+      name: "Desktop Polish",
+      description: "Tweaks the stock workspace indicators across timezones.",
+      category: "Appearance",
+      kind: "Bar widget",
+      tags: ["bar", "theme"],
+      stars: 5,
+      previewImage: "assets/img/plugins/polish.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "omarchy.elsewhen",
+      name: "Elsewhen",
+      aliases: ["worldclock", "world clock", "timezones"],
+      description: "A world clock for the Omarchy shell.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["bar", "time"],
+      stars: 5,
+      previewImage: "assets/img/plugins/elsewhen.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.timezones",
+      name: "Timezones",
+      description: "Shows city offsets.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["bar", "time"],
+      stars: 5,
+      previewImage: "assets/img/plugins/timezones.webp",
+      omarchyCompat: { status: "ready" },
+    },
+  ]);
+  const results = rankPluginsByIntent("widget for checking timezones", aliasIndex);
+  assert.deepEqual(results.slice(0, 3).map((entry) => entry.plugin.id), [
+    "example.timezones",
+    "omarchy.elsewhen",
+    "example.desktop-polish",
+  ]);
+
+  const phraseIndex = buildIntentIndex([
+    {
+      id: "example.desc-only",
+      name: "Quota Bar",
+      description: "Displays model usage across sessions.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/quota.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "omarchy.agents",
+      name: "Agents",
+      aliases: ["model-usage"],
+      description: "Balances and rate limits.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/agents.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.exact-phrase",
+      name: "Model and Usage",
+      description: "Balances and rate limits.",
+      category: "AI",
+      kind: "Bar widget",
+      tags: ["bar"],
+      stars: 5,
+      previewImage: "assets/img/plugins/model-usage.webp",
+      omarchyCompat: { status: "ready" },
+    },
+  ]);
+  const phraseResults = rankPluginsByIntent("plugin for model usage", phraseIndex);
+  assert.deepEqual(phraseResults.slice(0, 3).map((entry) => entry.plugin.id), [
+    "example.exact-phrase",
+    "omarchy.agents",
+    "example.desc-only",
+  ]);
+
+  const crossCategoryIndex = buildIntentIndex([
+    {
+      id: "example.omaicon",
+      name: "OmaIcon",
+      aliases: ["icon pack"],
+      description: "Custom shell icon themes.",
+      category: "Appearance",
+      kind: "Bar widget",
+      tags: ["appearance", "theme"],
+      stars: 500,
+      previewImage: "assets/img/plugins/omaicon.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.icon-pack",
+      name: "Icon Pack",
+      description: "Shows icons in a widget.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["widgets"],
+      stars: 2,
+    },
+    {
+      id: "example.chrono",
+      name: "Chrono",
+      aliases: ["visual clock"],
+      description: "Animated desktop timepiece.",
+      category: "Desktop",
+      kind: "Overlay",
+      tags: ["clock"],
+      stars: 200,
+      previewImage: "assets/img/plugins/chrono.webp",
+      omarchyCompat: { status: "ready" },
+    },
+    {
+      id: "example.visual-clock",
+      name: "Visual Clock",
+      description: "Minimal clock.",
+      category: "Widgets",
+      kind: "Bar widget",
+      tags: ["clock"],
+      stars: 1,
+    },
+  ]);
+  assert.equal(rankPluginsByIntent("icon pack", crossCategoryIndex)[0].plugin.id, "example.icon-pack");
+  assert.equal(rankPluginsByIntent("visual clock", crossCategoryIndex)[0].plugin.id, "example.visual-clock");
+});
+
 test("pluginShareIntentUrl builds a safe X post intent without GitHub @ mentions", () => {
   const intent = new URL(pluginShareIntentUrl({
     id: "example.glassy-bar",

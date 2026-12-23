@@ -57,7 +57,7 @@ export const catalogRefreshGraphqlPointsPerBatchReserve = 10;
 const catalogRefreshGraphqlAttempts = 3;
 const catalogRefreshRestBudgetAttempts = 3;
 export const catalogRefreshRestBudgetReserve = 500;
-export const catalogSourceValidationVersion = 1;
+export const catalogSourceValidationVersion = 2;
 const accents = ["lime", "amber", "coral", "cyan", "violet", "rose"];
 const supportedKinds = new Set(["bar", "bar-widget", "menu", "overlay", "panel", "service"]);
 const supportedBarSections = ["left", "centerBegin", "center", "centerEnd", "tray", "right"];
@@ -768,6 +768,45 @@ function treeEntry(context, path) {
 
 function isBlob(entry) {
   return entry?.type === "blob" && entry.mode !== "120000";
+}
+
+const maximumManifestAliases = 8;
+const maximumManifestAliasLength = 64;
+
+export function manifestAliases(manifest) {
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) return [];
+  const sections = [
+    manifest.aliases,
+    manifest.barWidget?.aliases,
+    manifest.panel?.aliases,
+    manifest.overlay?.aliases,
+    manifest.menu?.aliases,
+    manifest.bar?.aliases,
+    manifest.service?.aliases,
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const list of sections) {
+    if (!Array.isArray(list)) continue;
+    for (const raw of list) {
+      if (out.length >= maximumManifestAliases) break;
+      if (typeof raw !== "string") continue;
+      const nfc = raw.normalize("NFC");
+      if (
+        /[\u0000-\u001f\u007f-\u009f]/u.test(nfc)
+        || /[\ud800-\udfff]/u.test(nfc)
+        || /[\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(nfc)
+        || /[\u200b-\u200d\u2060\ufeff]/u.test(nfc)
+      ) continue;
+      const normalized = nfc.trim().replace(/\s+/g, " ");
+      if (!normalized || normalized.length > maximumManifestAliasLength) continue;
+      const key = normalized.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(normalized);
+    }
+  }
+  return out;
 }
 
 function entryPointKey(kind) {
@@ -1605,8 +1644,18 @@ export function isListedPlugin(source, pluginId) {
 export function successfulState(plugin, source, context, previous, checkedAt) {
   const prior = previous?.id === plugin.id ? previous : null;
   const changedVersion = prior && prior.version !== plugin.version;
+  const sameValidatedCommit = Boolean(
+    prior
+    && prior.upstreamCheckStatus === "passed"
+    && context?.commitSha
+    && String(prior.upstreamValidatedCommit || "").toLowerCase() === String(context.commitSha).toLowerCase(),
+  );
+  const preservedOmarchyCompat = !plugin.omarchyCompat && sameValidatedCommit && prior?.omarchyCompat
+    ? prior.omarchyCompat
+    : null;
   const next = {
     ...plugin,
+    ...(preservedOmarchyCompat ? { omarchyCompat: preservedOmarchyCompat } : {}),
     ...requireListingProvenance(source),
     upstreamObservedCommit: context.commitSha,
     upstreamObservedBranch: context.branch,
@@ -1833,9 +1882,11 @@ export async function discoveredPlugins(source, context, preview) {
       `${context.repository.slug}/${manifest.id}`,
     );
     const omarchyCompat = await inspectPluginOmarchyCompat(context, manifest, manifestPath);
+    const aliases = manifestAliases(manifest);
     plugins.push({
       id: manifest.id,
       name: manifest.name,
+      ...(aliases.length ? { aliases } : {}),
       description: manifest.description,
       author: manifest.author,
       version: manifest.version,
@@ -1980,9 +2031,11 @@ async function discoveredBuiltIns(source, context) {
     const kinds = manifest.kinds.map(String);
     const officialCommand = builtInCommand(manifest.id);
     const sourceDirectory = dirname(manifestPath);
+    const aliases = manifestAliases(manifest);
     return {
       id: manifest.id,
       name: manifest.name,
+      ...(aliases.length ? { aliases } : {}),
       description: manifest.description,
       author: manifest.author,
       version: manifest.version,

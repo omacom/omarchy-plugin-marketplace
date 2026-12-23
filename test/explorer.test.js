@@ -900,7 +900,7 @@ test("all semantic communities remain available in a compact labeled rail", () =
   assert.match(page, /id="graph-match-count"[\s\S]*id="graph-analysis"[^>]+aria-label="Plugin landscape community filters"[\s\S]*id="community-list"/);
   assert.doesNotMatch(page, /id="landscape-title"|id="community-toggle"|id="anchor-list"/);
   assert.match(script, /const leadingClusters = \[\.\.\.explorer\.clusters\][\s\S]*communityFilters\.map\(\(cluster\) =>[\s\S]*community-name/);
-  assert.match(script, /import \{ matchesBarTaxonomy, matchesVpnTaxonomy \} from "\.\/taxonomy\.js\?v=20261221-01"/);
+  assert.match(script, /import \{ matchesBarTaxonomy, matchesVpnTaxonomy \} from "\.\/taxonomy\.js\?v=20261222-01"/);
   assert.match(script, /id: "taxonomy:vpn",\s*label: "VPN",[\s\S]*anchor: "security",\s*matches: matchesVpnTaxonomy,/);
   assert.match(script, /id: "taxonomy:bar",\s*label: "Bar",[\s\S]*anchor: "appearance",\s*matches: matchesBarTaxonomy,/);
   assert.match(script, /const taxonomyFilter = taxonomyCommunityFilters\.find\(\(filter\) => filter\.id === activeCluster\);\s*return taxonomyFilter \? taxonomyFilter\.matches\(node\) : node\.cluster === activeCluster/);
@@ -1119,4 +1119,51 @@ test("growth hover scrubs exact daily totals and dates inside the plot", () => {
   assert.match(script, /boxX = pointX \+ boxWidth \+ 16 > chart\.right[\s\S]*boxY = Math\.max\(chart\.top \+ 8/);
   assert.match(script, /data-chart-end-value[\s\S]*lineOverlapsEndValue[\s\S]*badgeOverlapsEndValue[\s\S]*classList\.toggle\("is-obscured"/);
   assert.match(styles, /\.chart-end-value\.is-obscured\s*\{\s*visibility:\s*hidden/);
+});
+
+test("explorer builder preserves manifest aliases on graph nodes for explorer search", () => {
+  const fixture = createExplorerBuilderFixture(
+    [{ date: "2026-08-28", total: 2, added: 2 }],
+    [
+      {
+        id: "example.elsewhen",
+        name: "Elsewhen",
+        aliases: ["worldclock", "timezones"],
+        author: "Alice",
+        description: "Shows city clocks.",
+        category: "Widgets",
+        kind: "Bar widget",
+        sourceType: "community",
+        repo: "https://github.com/example/elsewhen",
+        tags: ["bar-widget"],
+        stars: 3,
+        listedAt: "2026-08-28T08:00:00Z",
+      },
+      {
+        id: "example.plain",
+        name: "Plain",
+        author: "Bob",
+        description: "Scratchpad widget.",
+        category: "Widgets",
+        kind: "Bar widget",
+        sourceType: "community",
+        repo: "https://github.com/example/plain",
+        tags: ["bar-widget"],
+        stars: 1,
+        listedAt: "2026-08-28T08:00:00Z",
+      },
+    ],
+  );
+  try {
+    execFileSync(process.execPath, ["scripts/build-explorer-data.mjs"], { cwd: fixture });
+    const built = JSON.parse(fs.readFileSync(path.join(fixture, "site", "explorer-data.json"), "utf8"));
+    const elsewhenNode = built.nodes.find((node) => node.id === "example.elsewhen");
+    const plainNode = built.nodes.find((node) => node.id === "example.plain");
+    assert.deepEqual(elsewhenNode?.aliases, ["worldclock", "timezones"]);
+    assert.ok(plainNode);
+    assert.equal(Object.hasOwn(plainNode, "aliases"), false);
+    assert.equal(matchesExplorerSearch("timezones", elsewhenNode), true);
+  } finally {
+    fs.rmSync(fixture, { recursive: true, force: true });
+  }
 });

@@ -32,6 +32,7 @@ import {
   discoveredPlugins,
   inspectPluginOmarchyCompat,
   isListedPlugin,
+  manifestAliases,
   manifestFieldLimits,
   maximumManifestVersionLength,
   optimizePreviewBuffer,
@@ -44,6 +45,7 @@ import {
   previewDetailLimit,
   previewFileBase,
   previewPixelLimit,
+  successfulState,
   validateManifest,
   validatePreviewMetadata,
 } from "../scripts/build-catalog.mjs";
@@ -68,6 +70,7 @@ import {
   appendSearchState,
   applySearchCompletion,
   committedTermsFromDraft,
+  completionMatchMetrics,
   createSearchTerm,
   currentSearchToken,
   foldSearchTerm,
@@ -484,9 +487,109 @@ test("search relevance ranks exact names and IDs before prefixes and other match
   assert.equal(searchRelevanceTier(archy, "io.github.example.archy"), 0);
   assert.equal(searchRelevanceTier(archyBar, "archy"), 1);
   assert.equal(searchRelevanceTier(omarchyClock, "archy"), 2);
-  assert.equal(searchRelevanceTier(unrelatedName, "archy"), 3);
+  assert.equal(searchRelevanceTier(unrelatedName, "archy"), 5);
   assert.equal(searchRelevanceTier(archy, ""), 0);
   assert.equal(searchRelevanceTier(context("Müller Notes", "example.notes"), "muller notes"), 0);
+});
+
+test("manifest aliases normalize safely and participate in search relevance and completion replacement", () => {
+  assert.deepEqual(
+    manifestAliases({
+      aliases: ["  WorldClock ", "bad\u0007control", "bidi\u202ealias", "zero\u200bwidth", "bom\ufeffalias"],
+      barWidget: { aliases: ["worldclock", "world  clock", "timezones", "a4", "a5", "a6", "a7", "a8", "a9"] },
+      panel: { aliases: ["Timezones", "tz"] },
+    }),
+    ["WorldClock", "world clock", "timezones", "a4", "a5", "a6", "a7", "a8"],
+  );
+  assert.deepEqual(manifestAliases(null), []);
+
+  const exactTimezones = pluginSearchContext({
+    id: "example.timezones",
+    name: "Timezones",
+    description: "Timezone table.",
+    tags: ["bar-widget"],
+  });
+  const systemMonitor = pluginSearchContext({
+    id: "example.sysmon",
+    name: "System Monitor",
+    description: "CPU and RAM monitor.",
+    tags: ["bar-widget"],
+  });
+  const aliasMonitor = pluginSearchContext({
+    id: "example.unrelated",
+    name: "Fancy Bar",
+    aliases: ["monitor"],
+    description: "Bar tweaks.",
+    tags: ["bar-widget"],
+  });
+  const elsewhen = pluginSearchContext({
+    id: "omarchy.elsewhen",
+    name: "Elsewhen",
+    aliases: ["worldclock", "world clock", "timezones"],
+    description: "A world clock for the Omarchy shell.",
+    tags: ["bar-widget"],
+  });
+  const descriptionOnly = pluginSearchContext({
+    id: "example.theme",
+    name: "Theme Pack",
+    description: "Works across timezones and bars.",
+    tags: ["themes"],
+  });
+  assert.equal(matchesDirectSearch("timezones", elsewhen), true);
+  assert.equal(matchesDirectSearch("tz", pluginSearchContext({
+    id: "omarchy.elsewhen",
+    name: "Elsewhen",
+    aliases: ["tz"],
+    tags: [],
+  })), true);
+  assert.equal(searchRelevanceTier(exactTimezones, "timezones"), 0);
+  assert.equal(searchRelevanceTier(exactTimezones, "timez"), 1);
+  assert.equal(searchRelevanceTier(systemMonitor, "monitor"), 2);
+  assert.equal(searchRelevanceTier(aliasMonitor, "monitor"), 3);
+  assert.equal(searchRelevanceTier(elsewhen, "timezones"), 3);
+  assert.equal(searchRelevanceTier(elsewhen, "timez"), 4);
+  assert.equal(searchRelevanceTier(elsewhen, "clock"), 4);
+  assert.equal(searchRelevanceTier(descriptionOnly, "timezones"), 5);
+
+  const aliasSuggestion = {
+    type: "plugin",
+    value: "omarchy.elsewhen",
+    label: "Elsewhen",
+    insertValue: "Elsewhen",
+    matchValues: ["worldclock", "world clock", "timezones"],
+  };
+  assert.equal(inlineSearchCompletionSuffix(aliasSuggestion, "timez"), "");
+  assert.equal(applySearchCompletion("timez", aliasSuggestion), "Elsewhen");
+  assert.equal(applySearchCompletion("tag:bar-widget world cl", aliasSuggestion), "tag:bar-widget Elsewhen");
+
+  const exactClock = completionMatchMetrics(["Clock"], ["clock"], "clock");
+  const aliasClock = completionMatchMetrics(["Clock Zones"], ["clock"], "clock", ["tz"]);
+  const stuffedClock = completionMatchMetrics(["Ahead Clock"], ["clock"], "clock", ["clock"]);
+  const shortAliasOnLongName = completionMatchMetrics(["Cloud Monitor"], ["cl"], "cl", ["cl"]);
+  const shortClock = completionMatchMetrics(["Clock"], ["cl"], "cl");
+  const tzMatch = completionMatchMetrics(["Clock Zones"], ["tz"], "tz", ["tz"]);
+  const primaryIdMatch = completionMatchMetrics(["System Monitor", "sysmon"], ["sysmon"], "sysmon", []);
+  const aliasIdMatch = completionMatchMetrics(["Other Widget", "other"], ["sysmon"], "sysmon", ["sysmon"]);
+  assert.equal(exactClock.targetLength, 5);
+  assert.equal(aliasClock.targetLength, 11);
+  assert.equal(shortAliasOnLongName.targetLength, 13);
+  assert.equal(tzMatch.targetLength, 2);
+  const ranked = rankSearchCompletions([
+    { type: "plugin", value: "example.ahead", label: "Ahead Clock", count: 1, score: 0, ...stuffedClock },
+    { type: "plugin", value: "example.clock-zones", label: "Clock Zones", count: 1, score: 0, ...aliasClock },
+    { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...exactClock },
+  ]);
+  assert.deepEqual(ranked.map(({ label }) => label), ["Clock", "Clock Zones", "Ahead Clock"]);
+  const shortRanked = rankSearchCompletions([
+    { type: "plugin", value: "example.cloud", label: "Cloud Monitor", count: 1, score: 0, ...shortAliasOnLongName },
+    { type: "plugin", value: "example.clock", label: "Clock", count: 1, score: 0, ...shortClock },
+  ]);
+  assert.deepEqual(shortRanked.map(({ label }) => label), ["Clock", "Cloud Monitor"]);
+  const idRanked = rankSearchCompletions([
+    { type: "plugin", value: "example.other", label: "Other Widget", count: 1, score: 0, ...aliasIdMatch },
+    { type: "plugin", value: "example.sysmon", label: "System Monitor", count: 1, score: 0, ...primaryIdMatch },
+  ]);
+  assert.deepEqual(idRanked.map(({ label }) => label), ["System Monitor", "Other Widget"]);
 });
 
 test("inline completion accepts genuine plugin, tag, and author prefixes", () => {
@@ -1505,15 +1608,15 @@ test("entry modules and their shared dependency use one cache key", async () => 
   ];
   assert.ok(keys.every(Boolean));
   assert.equal(new Set(keys).size, 1);
-  assert.equal(keys[0], "20261221-01");
-  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261221-01");
-  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261221-01");
+  assert.equal(keys[0], "20261222-01");
+  assert.equal(files.explore.match(/explore\.js\?v=([^"']+)/)?.[1], "20261222-01");
+  assert.equal(files.exploreJs.match(/explore-search\.js\?v=([^"']+)/)?.[1], "20261222-01");
   assert.equal(files.exploreJs.match(/growth-range\.js\?v=([^"']+)/)?.[1], "20260828-18");
   const styleKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
     .map((html) => html.match(/style\.css\?v=([^"']+)/)?.[1]);
   assert.ok(styleKeys.every(Boolean));
   assert.equal(new Set(styleKeys).size, 1);
-  assert.equal(styleKeys[0], "20261221-01");
+  assert.equal(styleKeys[0], "20261222-01");
   assert.match(files.sharedJs, /from "\.\/themes\.js\?v=20261201-02"/);
   assert.match(files.exploreJs, /from "\.\/themes\.js\?v=20261201-02"/);
   const faviconKeys = [files.index, files.plugin, files.publish, files.develop, files.explore]
@@ -4277,6 +4380,95 @@ test("catalog discovery ignores manifests added after listing approval", async (
   try {
     const result = await discoveredPlugins(source, context, null);
     assert.deepEqual(result.map((plugin) => plugin.id), ["example.approved"]);
+    assert.equal(Object.hasOwn(result[0], "aliases"), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("catalog discovery writes normalized manifest aliases and successfulState preserves omarchyCompat on same-commit transient failures", async () => {
+  const manifest = {
+    schemaVersion: 1,
+    id: "example.elsewhen",
+    name: "Elsewhen",
+    aliases: ["  worldclock ", "timezones"],
+    version: "1.0.0",
+    author: "Example",
+    description: "World clock widget.",
+    kinds: ["bar-widget"],
+    entryPoints: { barWidget: "Widget.qml" },
+    barWidget: { aliases: ["world clock", "bad\u200balias"] },
+  };
+  const tree = [
+    { path: "manifest.json", type: "blob", mode: "100644" },
+    { path: "Widget.qml", type: "blob", mode: "100644" },
+  ];
+  const commitSha = "b".repeat(40);
+  const context = {
+    repository: { owner: "example", repository: "elsewhen", slug: "example/elsewhen" },
+    commitSha,
+    branch: "main",
+    tree,
+    treeByPath: new Map(tree.map((entry) => [entry.path, entry])),
+    metadata: {},
+  };
+  const source = {
+    repo: "https://github.com/example/elsewhen",
+    addedAt: "2026-07-28",
+    listedAt: "2026-07-28T12:00:00.000Z",
+    listingValidatedCommit: commitSha,
+    listingValidatedAt: "2026-07-28T12:00:00.000Z",
+    listingValidatedBranch: "main",
+    plugins: {
+      "example.elsewhen": { category: "Widgets", tags: ["bar-widget"] },
+    },
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith("manifest.json")) {
+      return new Response(JSON.stringify(manifest), { status: 200 });
+    }
+    return new Response("rate limited", { status: 429 });
+  };
+  try {
+    const discovered = await discoveredPlugins(source, context, null);
+    assert.equal(discovered.length, 1);
+    assert.deepEqual(discovered[0].aliases, ["worldclock", "timezones", "world clock"]);
+    assert.equal(discovered[0].omarchyCompat, undefined);
+
+    const priorSameCommit = {
+      id: "example.elsewhen",
+      version: "1.0.0",
+      upstreamCheckStatus: "passed",
+      upstreamValidatedCommit: commitSha,
+      omarchyCompat: { status: "ready" },
+    };
+    const preserved = successfulState(
+      discovered[0],
+      source,
+      context,
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.deepEqual(preserved.omarchyCompat, { status: "ready" });
+
+    const differentCommit = successfulState(
+      discovered[0],
+      source,
+      { ...context, commitSha: "c".repeat(40) },
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.equal(differentCommit.omarchyCompat, undefined);
+
+    const freshCompat = successfulState(
+      { ...discovered[0], omarchyCompat: { status: "needs-fixes", issues: ["legacy-import"] } },
+      source,
+      context,
+      priorSameCommit,
+      "2026-12-23T10:00:00.000Z",
+    );
+    assert.deepEqual(freshCompat.omarchyCompat, { status: "needs-fixes", issues: ["legacy-import"] });
   } finally {
     globalThis.fetch = originalFetch;
   }

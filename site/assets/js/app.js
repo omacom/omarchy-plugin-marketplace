@@ -47,17 +47,18 @@ import {
   updateEngagementSummary,
   updatePluginHeart,
   xMarkIcon
-} from "./shared.js?v=20261221-01";
+} from "./shared.js?v=20261222-01";
 import {
   engagementApiBaseUrl,
   hasPluginHeart,
   loadEngagementStats,
   recordPluginCopy,
   recordPluginHeart,
-} from "./engagement.js?v=20261221-01";
+} from "./engagement.js?v=20261222-01";
 import {
   appendSearchState,
   committedTermsFromDraft,
+  completionMatchMetrics,
   completionTarget,
   createSearchTerm,
   currentSearchToken,
@@ -66,6 +67,7 @@ import {
   handleSearchEscape,
   hasFulltextSearchDraft,
   inlineSearchCompletionSuffix,
+  localPluginId,
   matchesDirectSearch,
   matchesSearchSelection,
   maximumSearchTerms,
@@ -79,22 +81,23 @@ import {
   searchKeyAction,
   searchPhraseKey,
   searchRelevanceTier,
+  searchRelevanceTierCount,
   searchTermDisplayValue,
   searchTermInputValue,
   searchTermKey,
   selectSearchCompletions,
-} from "./search.js?v=20261221-01";
+} from "./search.js?v=20261222-01";
 import {
   catalogCategoryTotals,
   matchesBarTaxonomy,
   matchesKidsTaxonomy,
   matchesVpnTaxonomy,
-} from "./taxonomy.js?v=20261221-01";
+} from "./taxonomy.js?v=20261222-01";
 import {
   buildIntentIndex,
   isNaturalLanguageQuery,
   rankPluginsByIntent,
-} from "./intent-search.js?v=20261221-01";
+} from "./intent-search.js?v=20261222-01";
 
 const pluginsPerPage = 100;
 const loadingSkeletonCount = 9;
@@ -558,13 +561,18 @@ function completionMatches(value) {
     label,
     insertValue,
     matchValue = "",
+    primaryMatchValues = [],
+    matchValues = [],
     detail = "",
     count = 1,
   }) => {
+    const extraPrimaryMatches = Array.isArray(primaryMatchValues) ? primaryMatchValues : [];
+    const extraMatches = Array.isArray(matchValues) ? matchValues : [];
+    const replacementMatches = [...extraPrimaryMatches, ...extraMatches];
     if (rawQuery.startsWith("@") && type !== "author") return;
     const candidates = type === "author"
-      ? [completionValue.replace(/^@/, ""), matchValue].filter(Boolean)
-      : [label, matchValue].filter(Boolean);
+      ? [completionValue.replace(/^@/, ""), matchValue, ...replacementMatches].filter(Boolean)
+      : [label, matchValue, ...replacementMatches].filter(Boolean);
     const completionQueries = ["plugin", "kind"].includes(type) ? pluginQueries : [query];
     const score = Math.min(...completionQueries.flatMap((candidateQuery) =>
       candidates.map((candidate) => fuzzyScore(candidateQuery, candidate))
@@ -572,31 +580,46 @@ function completionMatches(value) {
     if (!Number.isFinite(score) || (score >= 100 && hasDirectPluginMatch)) return;
     const key = `${type}:${foldSearchTerm(completionValue)}`;
     const suggestion = {
-      type, value: completionValue, label, insertValue, matchValue, detail,
+      type,
+      value: completionValue,
+      label,
+      insertValue,
+      matchValue,
+      ...(replacementMatches.length ? { matchValues: replacementMatches } : {}),
+      detail,
     };
     const target = completionTarget(suggestion);
-    const rawTargets = [target, matchValue].filter(Boolean);
-    const targets = rawTargets.map(foldSearchTerm);
-    const targetKeys = rawTargets.map(searchPhraseKey).filter(Boolean);
-    const prefix = completionQueries.some((candidateQuery) => {
-      const candidateKey = searchPhraseKey(candidateQuery);
-      return targets.some((candidate) => candidate.startsWith(candidateQuery))
-        || (candidateKey && targetKeys.some((candidate) => candidate.startsWith(candidateKey)));
-    });
-    const normalizedInput = foldSearchTerm(value);
-    const normalizedInputKey = searchPhraseKey(value);
-    const fullPrefix = targets.some((candidate) => candidate.startsWith(normalizedInput))
-      || (normalizedInputKey
-        && targetKeys.some((candidate) => candidate.startsWith(normalizedInputKey)));
-    const targetLength = Math.min(...targets.map((candidate) => candidate.length));
+    const primaryTargets = [target, matchValue, ...extraPrimaryMatches].filter(Boolean);
+    const {
+      prefix,
+      fullPrefix,
+      primaryPrefix,
+      primaryFullPrefix,
+      targetLength,
+    } = completionMatchMetrics(
+      primaryTargets,
+      completionQueries,
+      value,
+      extraMatches,
+    );
     const current = matches.get(key);
     if (current) {
       current.count += count;
       current.prefix ||= prefix;
       current.fullPrefix ||= fullPrefix;
+      current.primaryPrefix ||= primaryPrefix;
+      current.primaryFullPrefix ||= primaryFullPrefix;
+      current.targetLength = Math.min(current.targetLength, targetLength);
     } else {
       matches.set(key, {
-        ...suggestion, count, score, prefix, fullPrefix, targetLength,
+        ...suggestion,
+        count,
+        score,
+        prefix,
+        fullPrefix,
+        primaryPrefix,
+        primaryFullPrefix,
+        targetLength,
       });
     }
   };
@@ -654,6 +677,11 @@ function completionMatches(value) {
       value: plugin.id,
       label: plugin.name,
       insertValue: plugin.name,
+      primaryMatchValues: [
+        localPluginId(plugin.id),
+        ...(rawQuery.includes(".") ? [plugin.id] : []),
+      ].filter(Boolean),
+      matchValues: Array.isArray(plugin.aliases) ? plugin.aliases : [],
       detail: login ? `@${login}` : plugin.id,
     });
     (plugin.tags || []).forEach((tag) => {
@@ -995,7 +1023,7 @@ function computeFilteredPlugins() {
   const useRelevanceTiers = Boolean(rankingQuery)
     && (state.sort === sourceDefaultSort() || verificationFilters.has(state.sort));
   if (!useRelevanceTiers) return result.sort(sorter);
-  const tiers = [[], [], [], []];
+  const tiers = Array.from({ length: searchRelevanceTierCount }, () => []);
   for (const plugin of result) {
     tiers[searchRelevanceTier(pluginSearchContext(plugin), rankingQuery)].push(plugin);
   }

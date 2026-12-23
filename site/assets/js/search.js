@@ -17,7 +17,9 @@ export function fuzzyScore(query, candidate) {
 export function rankSearchCompletions(matches) {
   const typeOrder = { plugin: 0, kind: 1, author: 2, tag: 3, fulltext: 4 };
   return [...matches].sort((a, b) => (
-    Number(Boolean(b.fullPrefix)) - Number(Boolean(a.fullPrefix))
+    Number(Boolean(b.primaryFullPrefix ?? b.fullPrefix)) - Number(Boolean(a.primaryFullPrefix ?? a.fullPrefix))
+    || Number(Boolean(b.fullPrefix)) - Number(Boolean(a.fullPrefix))
+    || Number(Boolean(b.primaryPrefix ?? b.prefix)) - Number(Boolean(a.primaryPrefix ?? a.prefix))
     || Number(Boolean(b.prefix)) - Number(Boolean(a.prefix))
     || (a.prefix && b.prefix
       ? (a.targetLength ?? a.label.length) - (b.targetLength ?? b.label.length)
@@ -330,12 +332,17 @@ export function pluginSearchContext(plugin) {
 function buildPluginSearchContext(plugin) {
   const publisher = repositoryPublisher(plugin?.repo);
   const tags = Array.isArray(plugin?.tags) ? plugin.tags : [];
+  const aliases = Array.isArray(plugin?.aliases)
+    ? plugin.aliases.filter((alias) => typeof alias === "string" && alias.trim())
+    : [];
+  const aliasKeys = aliases.map(foldSearchTerm).filter(Boolean);
   const localId = localPluginId(plugin?.id);
   return {
     publisher,
-    primaryText: [plugin?.name, localId, ...tags].join(" "),
+    primaryText: [plugin?.name, localId, ...aliases, ...tags].join(" "),
     searchText: foldSearchTerm([
       plugin?.name,
+      ...aliases,
       plugin?.description,
       plugin?.author,
       publisher,
@@ -346,6 +353,8 @@ function buildPluginSearchContext(plugin) {
       ...tags,
     ].join(" ")),
     tags,
+    aliases,
+    aliasKeys,
     pluginName: plugin?.name,
     pluginId: plugin?.id,
     pluginKind: plugin?.kind,
@@ -474,6 +483,8 @@ export function matchesDraftSearchTerm(term, {
 let lastRelevanceQuery = null;
 let lastRelevanceNeedle = "";
 
+export const searchRelevanceTierCount = 6;
+
 export function searchRelevanceTier(context, query) {
   if (query !== lastRelevanceQuery) {
     lastRelevanceQuery = query;
@@ -486,16 +497,71 @@ export function searchRelevanceTier(context, query) {
     foldSearchTerm(context?.pluginId),
     foldSearchTerm(localPluginId(context?.pluginId)),
   ];
+  const aliases = context?.aliasKeys
+    || (Array.isArray(context?.aliases) ? context.aliases.map(foldSearchTerm).filter(Boolean) : []);
   if (name === needle || pluginId === needle || localId === needle) return 0;
   if (name.startsWith(needle) || pluginId.startsWith(needle) || localId.startsWith(needle)) return 1;
   if (name.includes(needle)) return 2;
-  return 3;
+  if (aliases.includes(needle)) return 3;
+  if (aliases.some((alias) => alias.includes(needle))) return 4;
+  return 5;
 }
 
 export function completionTarget(suggestion) {
   if (!suggestion) return "";
   if (suggestion.type === "author") return `@${suggestion.value}`;
   return suggestion.insertValue || suggestion.label || suggestion.value;
+}
+
+export function completionMatchMetrics(rawTargets, queries, input, extraTargets = []) {
+  const toEntries = (list) => (Array.isArray(list) ? list : [])
+    .filter(Boolean)
+    .map((raw) => ({
+      text: foldSearchTerm(raw),
+      key: searchPhraseKey(raw),
+    }))
+    .filter(({ text }) => Boolean(text));
+  const primaryEntries = toEntries(rawTargets);
+  const entries = [...primaryEntries, ...toEntries(extraTargets)];
+  const candidateQueries = (Array.isArray(queries) ? queries : [])
+    .map((candidate) => ({
+      text: foldSearchTerm(candidate),
+      key: searchPhraseKey(candidate),
+    }))
+    .filter(({ text }) => Boolean(text));
+  const matchesQueries = (pool) => pool.filter(({ text, key }) => candidateQueries.some(
+    (query) => text.startsWith(query.text) || (query.key && key.startsWith(query.key)),
+  ));
+  const prefixMatches = matchesQueries(entries);
+  const primaryPrefixMatches = matchesQueries(primaryEntries);
+  const normalizedInput = foldSearchTerm(input);
+  const normalizedInputKey = searchPhraseKey(input);
+  const matchesFullInput = (pool) => (normalizedInput
+    ? pool.filter(({ text, key }) => (
+      text.startsWith(normalizedInput)
+      || (normalizedInputKey && key.startsWith(normalizedInputKey))
+    ))
+    : []);
+  const fullPrefixMatches = matchesFullInput(entries);
+  const primaryFullPrefixMatches = matchesFullInput(primaryEntries);
+  const lengthCandidates = primaryFullPrefixMatches.length
+    ? primaryFullPrefixMatches
+    : (primaryPrefixMatches.length
+      ? primaryPrefixMatches
+      : (fullPrefixMatches.length
+        ? fullPrefixMatches
+        : (prefixMatches.length
+          ? prefixMatches
+          : (primaryEntries.length ? primaryEntries : entries))));
+  return {
+    prefix: prefixMatches.length > 0,
+    fullPrefix: fullPrefixMatches.length > 0,
+    primaryPrefix: primaryPrefixMatches.length > 0,
+    primaryFullPrefix: primaryFullPrefixMatches.length > 0,
+    targetLength: lengthCandidates.length
+      ? Math.min(...lengthCandidates.map(({ text }) => text.length))
+      : Number.POSITIVE_INFINITY,
+  };
 }
 
 function completionTargetForInput(value, suggestion) {
@@ -512,7 +578,11 @@ function completionTargetForInput(value, suggestion) {
 
 function completionReplacementStart(value, target, suggestion) {
   const tokens = normalizeSearchTerm(value).split(" ").filter(Boolean);
-  const rawCandidates = [target, suggestion?.matchValue].filter(Boolean);
+  const rawCandidates = [
+    target,
+    suggestion?.matchValue,
+    ...(Array.isArray(suggestion?.matchValues) ? suggestion.matchValues : []),
+  ].filter(Boolean);
   const foldedCandidates = rawCandidates.map(foldSearchTerm);
   const phraseCandidates = rawCandidates.map(searchPhraseKey).filter(Boolean);
   for (let index = 0; index < tokens.length; index += 1) {

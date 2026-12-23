@@ -2,7 +2,7 @@ import {
   setupCopyButtons,
   setupSectionNavigation,
   setupThemeToggle,
-} from "./shared.js?v=20261221-01";
+} from "./shared.js?v=20261222-01";
 
 setupThemeToggle();
 setupCopyButtons();
