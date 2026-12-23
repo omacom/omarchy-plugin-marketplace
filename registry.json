@@ -456024,6 +456024,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/barad-io/barad-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T10:54:05.863Z",
+      "listingValidatedCommit": "be9e7f61675cbec2ae8bce85c59f2d2e57549466",
+      "listingValidatedAt": "2026-12-23T10:54:05.863Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "barad-io/barad-omarchy",
+        "pluginIds": [
+          "io.barad.omarchy"
+        ],
+        "commit": "be9e7f61675cbec2ae8bce85c59f2d2e57549466",
+        "checkedAt": "2026-12-23T10:54:05.696Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "barad-io/barad-omarchy",
+        "pluginIds": [
+          "io.barad.omarchy"
+        ],
+        "commit": "be9e7f61675cbec2ae8bce85c59f2d2e57549466",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:54:05.696Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-23T10:18:11.559Z",
+        "requestEventId": 40412031276,
+        "requestedAt": "2026-12-23T10:41:22Z",
+        "reviewedAt": "2026-12-23T10:54:05.696Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.barad.omarchy": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
