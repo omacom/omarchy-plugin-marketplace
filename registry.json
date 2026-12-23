@@ -460294,6 +460294,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Morfilio/snowdrift",
+      "type": "plugin-source",
+      "addedAt": "2026-12-23",
+      "listedAt": "2026-12-23T18:05:48.018Z",
+      "listingValidatedCommit": "83f0b996f173ce2ec3fa7e0ab275fa5640c9f398",
+      "listingValidatedAt": "2026-12-23T18:05:48.018Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "morfilio/snowdrift",
+        "pluginIds": [
+          "io.github.morfilio.snowdrift"
+        ],
+        "commit": "83f0b996f173ce2ec3fa7e0ab275fa5640c9f398",
+        "checkedAt": "2026-12-23T18:05:47.790Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.morfilio.snowdrift": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
