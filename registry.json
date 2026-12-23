@@ -115031,8 +115031,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-09",
       "listedAt": "2026-09-09T02:49:01.527Z",
-      "listingValidatedCommit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
-      "listingValidatedAt": "2026-12-01T02:49:10.052Z",
+      "listingValidatedCommit": "629b849bc055109b0c0255f239ae05a161c23e19",
+      "listingValidatedAt": "2026-12-23T10:00:07.645Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -115041,8 +115041,8 @@
         "pluginIds": [
           "xuanping.trackpad"
         ],
-        "commit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
-        "checkedAt": "2026-12-01T02:49:10.052Z",
+        "commit": "629b849bc055109b0c0255f239ae05a161c23e19",
+        "checkedAt": "2026-12-23T10:00:07.645Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -115060,27 +115060,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lxp-git/omarchy-trackpad",
-        "pluginIds": [
-          "xuanping.trackpad"
-        ],
-        "commit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-01T02:49:10.052Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-05T03:03:34.762Z",
-        "requestEventId": 37776650381,
-        "requestedAt": "2026-12-01T02:42:05Z",
-        "reviewedAt": "2026-12-01T02:49:10.052Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -115125,8 +115104,72 @@
             "reviewedAt": "2026-09-09T02:49:01.448Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
+          "validatedAt": "2026-12-01T02:49:10.052Z",
+          "branch": "main",
+          "supersededAt": "2026-12-23T10:00:07.645Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lxp-git/omarchy-trackpad",
+            "pluginIds": [
+              "xuanping.trackpad"
+            ],
+            "commit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
+            "checkedAt": "2026-12-01T02:49:10.052Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lxp-git/omarchy-trackpad",
+            "pluginIds": [
+              "xuanping.trackpad"
+            ],
+            "commit": "4bb6d83a5af65c162db9c4334236f9b3f9aac78a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-01T02:49:10.052Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-05T03:03:34.762Z",
+            "requestEventId": 37776650381,
+            "requestedAt": "2026-12-01T02:42:05Z",
+            "reviewedAt": "2026-12-01T02:49:10.052Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lxp-git/omarchy-trackpad",
+        "pluginIds": [
+          "xuanping.trackpad"
+        ],
+        "commit": "629b849bc055109b0c0255f239ae05a161c23e19",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-23T10:00:07.645Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-22T14:31:52.330Z",
+        "requestEventId": 40404711014,
+        "requestedAt": "2026-12-23T09:38:02Z",
+        "reviewedAt": "2026-12-23T10:00:07.645Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/jeremylanger/omaspotify",
