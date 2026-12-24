@@ -462873,6 +462873,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/gbordiga/netextender",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T09:07:14.719Z",
+      "listingValidatedCommit": "75470865cda29426115cf523142c36e8e2ec7bee",
+      "listingValidatedAt": "2026-12-24T09:07:14.719Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gbordiga/netextender",
+        "pluginIds": [
+          "io.github.gbordiga.nx-vpn-panel"
+        ],
+        "commit": "75470865cda29426115cf523142c36e8e2ec7bee",
+        "checkedAt": "2026-12-24T09:07:14.569Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gbordiga/netextender",
+        "pluginIds": [
+          "io.github.gbordiga.nx-vpn-panel"
+        ],
+        "commit": "75470865cda29426115cf523142c36e8e2ec7bee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T09:07:14.569Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T08:54:40.640Z",
+        "requestEventId": 40554194464,
+        "requestedAt": "2026-12-24T09:05:48Z",
+        "reviewedAt": "2026-12-24T09:07:14.569Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.gbordiga.nx-vpn-panel": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
