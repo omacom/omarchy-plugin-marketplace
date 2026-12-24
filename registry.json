@@ -461919,6 +461919,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/echothreellc/omarchy-omarpn-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T01:58:08.324Z",
+      "listingValidatedCommit": "b3a7da3fe4524ee54b6fb3977a4e4677846d923e",
+      "listingValidatedAt": "2026-12-24T01:58:08.324Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "echothreellc/omarchy-omarpn-plugin",
+        "pluginIds": [
+          "echothreellc.omarpn-launcher"
+        ],
+        "commit": "b3a7da3fe4524ee54b6fb3977a4e4677846d923e",
+        "checkedAt": "2026-12-24T01:58:08.132Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "echothreellc.omarpn-launcher": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
