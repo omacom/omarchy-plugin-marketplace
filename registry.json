@@ -463179,6 +463179,42 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nekrasovp/mandalac",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T10:22:43.331Z",
+      "listingValidatedCommit": "a65287cb5dee3a9735996c3065d9fe2272d6305f",
+      "listingValidatedAt": "2026-12-24T10:22:43.331Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nekrasovp/mandalac",
+        "pluginIds": [
+          "io.github.nekrasovp.mandalac"
+        ],
+        "commit": "a65287cb5dee3a9735996c3065d9fe2272d6305f",
+        "checkedAt": "2026-12-24T10:22:43.143Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.nekrasovp.mandalac": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
