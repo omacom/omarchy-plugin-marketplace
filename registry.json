@@ -462374,6 +462374,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jledesma44/omarchy-mighty-mouse",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T06:20:07.410Z",
+      "listingValidatedCommit": "c4fdd54a62efa4435de439bb97b776c53a53a29f",
+      "listingValidatedAt": "2026-12-24T06:20:07.410Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jledesma44/omarchy-mighty-mouse",
+        "pluginIds": [
+          "jledesma44.mighty-mouse"
+        ],
+        "commit": "c4fdd54a62efa4435de439bb97b776c53a53a29f",
+        "checkedAt": "2026-12-24T06:20:07.252Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jledesma44/omarchy-mighty-mouse",
+        "pluginIds": [
+          "jledesma44.mighty-mouse"
+        ],
+        "commit": "c4fdd54a62efa4435de439bb97b776c53a53a29f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T06:20:07.252Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T06:02:55.552Z",
+        "requestEventId": 40537983046,
+        "requestedAt": "2026-12-24T06:18:50Z",
+        "reviewedAt": "2026-12-24T06:20:07.252Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jledesma44.mighty-mouse": {
+          "category": "Productivity",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
