@@ -129199,7 +129199,11 @@
             "quickshell",
             "hyprland"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Konnectarchy needs KDE Connect, which adding the plugin does not install. After adding it, open the panel and choose Install Konnectarchy, or follow the upstream README. Setup asks before opening firewall ports."
+          }
         }
       },
       "maintainerVerificationReview": {
