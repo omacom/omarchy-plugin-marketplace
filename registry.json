@@ -462707,6 +462707,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/iliFalk/L1-omarchy-translator",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T07:05:33.329Z",
+      "listingValidatedCommit": "2f8d78c073d188910c63f170b6727bab6b700e75",
+      "listingValidatedAt": "2026-12-24T07:05:33.329Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ilifalk/l1-omarchy-translator",
+        "pluginIds": [
+          "io.github.ilifalk.l1-translator"
+        ],
+        "commit": "2f8d78c073d188910c63f170b6727bab6b700e75",
+        "checkedAt": "2026-12-24T07:05:33.130Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ilifalk/l1-omarchy-translator",
+        "pluginIds": [
+          "io.github.ilifalk.l1-translator"
+        ],
+        "commit": "2f8d78c073d188910c63f170b6727bab6b700e75",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T07:05:33.130Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T06:56:39.828Z",
+        "requestEventId": 40542029607,
+        "requestedAt": "2026-12-24T07:03:22Z",
+        "reviewedAt": "2026-12-24T07:05:33.130Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ilifalk.l1-translator": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
