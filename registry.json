@@ -462033,6 +462033,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dev-fcastro/omarchy-companion",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T02:18:09.822Z",
+      "listingValidatedCommit": "cbfe797715070a0eb9b0faa0d36deb29510924b9",
+      "listingValidatedAt": "2026-12-24T02:18:09.822Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dev-fcastro/omarchy-companion",
+        "pluginIds": [
+          "io.github.dev-fcastro.companion"
+        ],
+        "commit": "cbfe797715070a0eb9b0faa0d36deb29510924b9",
+        "checkedAt": "2026-12-24T02:18:09.649Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dev-fcastro/omarchy-companion",
+        "pluginIds": [
+          "io.github.dev-fcastro.companion"
+        ],
+        "commit": "cbfe797715070a0eb9b0faa0d36deb29510924b9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T02:18:09.649Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T02:09:49.011Z",
+        "requestEventId": 40516425279,
+        "requestedAt": "2026-12-24T02:15:48Z",
+        "reviewedAt": "2026-12-24T02:18:09.649Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dev-fcastro.companion": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "quickshell",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
