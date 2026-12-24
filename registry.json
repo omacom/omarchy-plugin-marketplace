@@ -461783,6 +461783,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/The-Cryptosquid/omarchy-wormhole-app",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T01:18:07.964Z",
+      "listingValidatedCommit": "16de6df91689d81722bbf80dbb7b03289bf0886f",
+      "listingValidatedAt": "2026-12-24T01:18:07.964Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "the-cryptosquid/omarchy-wormhole-app",
+        "pluginIds": [
+          "cryptosquid.wormhole"
+        ],
+        "commit": "16de6df91689d81722bbf80dbb7b03289bf0886f",
+        "checkedAt": "2026-12-24T01:18:07.839Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "the-cryptosquid/omarchy-wormhole-app",
+        "pluginIds": [
+          "cryptosquid.wormhole"
+        ],
+        "commit": "16de6df91689d81722bbf80dbb7b03289bf0886f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T01:18:07.839Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T01:15:35.629Z",
+        "requestEventId": 40511235108,
+        "requestedAt": "2026-12-24T01:17:28Z",
+        "reviewedAt": "2026-12-24T01:18:07.839Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "cryptosquid.wormhole": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
