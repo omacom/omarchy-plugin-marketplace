@@ -463215,6 +463215,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/clgelo/macbar",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T10:44:12.231Z",
+      "listingValidatedCommit": "c65d837c1c6ef051298f59f2e78e2894a8af6f5c",
+      "listingValidatedAt": "2026-12-24T10:44:12.231Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "clgelo/macbar",
+        "pluginIds": [
+          "clgelo.macbar"
+        ],
+        "commit": "c65d837c1c6ef051298f59f2e78e2894a8af6f5c",
+        "checkedAt": "2026-12-24T10:44:12.062Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "clgelo/macbar",
+        "pluginIds": [
+          "clgelo.macbar"
+        ],
+        "commit": "c65d837c1c6ef051298f59f2e78e2894a8af6f5c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T10:44:12.062Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T10:31:29.996Z",
+        "requestEventId": 40564159476,
+        "requestedAt": "2026-12-24T10:43:02Z",
+        "reviewedAt": "2026-12-24T10:44:12.062Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "clgelo.macbar": {
+          "category": "Appearance",
+          "tags": [
+            "bar",
+            "media",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
