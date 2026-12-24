@@ -456223,8 +456223,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T22:13:09.769Z",
-      "listingValidatedCommit": "28d00f4856c1568c8debe787b4698708b8a320d1",
-      "listingValidatedAt": "2026-12-23T23:48:12.365Z",
+      "listingValidatedCommit": "0e850e760927c5d57f10531a8429523eb308ec8d",
+      "listingValidatedAt": "2026-12-24T13:03:09.387Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -456233,8 +456233,8 @@
         "pluginIds": [
           "io.github.simonschubert.omaracle"
         ],
-        "commit": "28d00f4856c1568c8debe787b4698708b8a320d1",
-        "checkedAt": "2026-12-23T23:48:12.364Z",
+        "commit": "0e850e760927c5d57f10531a8429523eb308ec8d",
+        "checkedAt": "2026-12-24T13:03:09.387Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -456259,30 +456259,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "simonschubert/omaracle",
-        "pluginIds": [
-          "io.github.simonschubert.omaracle"
-        ],
-        "commit": "28d00f4856c1568c8debe787b4698708b8a320d1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T23:48:12.364Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T23:30:58.934Z",
-        "requestEventId": 40503068549,
-        "requestedAt": "2026-12-23T23:47:26Z",
-        "reviewedAt": "2026-12-23T23:48:12.365Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -456333,8 +456309,81 @@
             "reviewedAt": "2026-12-20T22:13:09.556Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "28d00f4856c1568c8debe787b4698708b8a320d1",
+          "validatedAt": "2026-12-23T23:48:12.365Z",
+          "branch": "main",
+          "supersededAt": "2026-12-24T13:03:09.387Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "simonschubert/omaracle",
+            "pluginIds": [
+              "io.github.simonschubert.omaracle"
+            ],
+            "commit": "28d00f4856c1568c8debe787b4698708b8a320d1",
+            "checkedAt": "2026-12-23T23:48:12.364Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "simonschubert/omaracle",
+            "pluginIds": [
+              "io.github.simonschubert.omaracle"
+            ],
+            "commit": "28d00f4856c1568c8debe787b4698708b8a320d1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T23:48:12.364Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T23:30:58.934Z",
+            "requestEventId": 40503068549,
+            "requestedAt": "2026-12-23T23:47:26Z",
+            "reviewedAt": "2026-12-23T23:48:12.365Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "simonschubert/omaracle",
+        "pluginIds": [
+          "io.github.simonschubert.omaracle"
+        ],
+        "commit": "0e850e760927c5d57f10531a8429523eb308ec8d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T13:03:09.387Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T11:36:52.030Z",
+        "requestEventId": 40570439191,
+        "requestedAt": "2026-12-24T11:43:31Z",
+        "reviewedAt": "2026-12-24T13:03:09.387Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Acid-hastam/omarchy-shamsi-clock",
