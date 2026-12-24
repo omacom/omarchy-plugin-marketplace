@@ -462538,6 +462538,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Himanshu-Koshti-lab/docktree",
+      "type": "plugin-source",
+      "addedAt": "2026-12-24",
+      "listedAt": "2026-12-24T06:36:05.460Z",
+      "listingValidatedCommit": "ca503007016c882e86e2cb3cf8b06e63264d2a8e",
+      "listingValidatedAt": "2026-12-24T06:36:05.460Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "himanshu-koshti-lab/docktree",
+        "pluginIds": [
+          "himanshu.docktree"
+        ],
+        "commit": "ca503007016c882e86e2cb3cf8b06e63264d2a8e",
+        "checkedAt": "2026-12-24T06:36:05.308Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "himanshu-koshti-lab/docktree",
+        "pluginIds": [
+          "himanshu.docktree"
+        ],
+        "commit": "ca503007016c882e86e2cb3cf8b06e63264d2a8e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-24T06:36:05.308Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T06:31:04.392Z",
+        "requestEventId": 40539431101,
+        "requestedAt": "2026-12-24T06:34:45Z",
+        "reviewedAt": "2026-12-24T06:36:05.308Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "himanshu.docktree": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
