@@ -372081,7 +372081,11 @@
             "system",
             "quickshell"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Core hardware controls require administrator setup of the verified root-owned helper (/usr/local/libexec/oma-msi-center-helper) and its Polkit policy. Follow the upstream README to complete setup."
+          }
         }
       }
     },
