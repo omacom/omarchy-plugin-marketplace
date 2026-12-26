@@ -465602,6 +465602,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Acid-hastam/omarchy-atk-a9",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T12:17:11.653Z",
+      "listingValidatedCommit": "448c87946f9ed7a39d5065f8c5a230ae9cbad7eb",
+      "listingValidatedAt": "2026-12-26T12:17:11.653Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "acid-hastam/omarchy-atk-a9",
+        "pluginIds": [
+          "io.github.acid-hastam.atk-a9"
+        ],
+        "commit": "448c87946f9ed7a39d5065f8c5a230ae9cbad7eb",
+        "checkedAt": "2026-12-26T12:17:11.444Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "acid-hastam/omarchy-atk-a9",
+        "pluginIds": [
+          "io.github.acid-hastam.atk-a9"
+        ],
+        "commit": "448c87946f9ed7a39d5065f8c5a230ae9cbad7eb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T12:17:11.444Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T12:10:37.998Z",
+        "requestEventId": 40784867508,
+        "requestedAt": "2026-12-26T12:16:20Z",
+        "reviewedAt": "2026-12-26T12:17:11.444Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.acid-hastam.atk-a9": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
