@@ -464947,6 +464947,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/HoTWinGs06/omarchy-ai-status",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T10:18:43.956Z",
+      "listingValidatedCommit": "871f9852d11c04348a96638029c238ff3e8f00de",
+      "listingValidatedAt": "2026-12-26T10:18:43.956Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "hotwings06/omarchy-ai-status",
+        "pluginIds": [
+          "io.github.hotwings06.ai-status"
+        ],
+        "commit": "871f9852d11c04348a96638029c238ff3e8f00de",
+        "checkedAt": "2026-12-26T10:18:43.773Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hotwings06/omarchy-ai-status",
+        "pluginIds": [
+          "io.github.hotwings06.ai-status"
+        ],
+        "commit": "871f9852d11c04348a96638029c238ff3e8f00de",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T10:18:43.773Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T10:05:19.001Z",
+        "requestEventId": 40777327984,
+        "requestedAt": "2026-12-26T10:12:47Z",
+        "reviewedAt": "2026-12-26T10:18:43.773Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.hotwings06.ai-status": {
+          "category": "Widgets",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
