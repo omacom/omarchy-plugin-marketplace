@@ -465211,6 +465211,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/tonydeagle/mac-stats-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T11:42:44.780Z",
+      "listingValidatedCommit": "cb387dccb8596e9f174e797058bb0455fbff2481",
+      "listingValidatedAt": "2026-12-26T11:42:44.780Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tonydeagle/mac-stats-omarchy",
+        "pluginIds": [
+          "tonydeagle.mac-stats"
+        ],
+        "commit": "cb387dccb8596e9f174e797058bb0455fbff2481",
+        "checkedAt": "2026-12-26T11:42:44.564Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tonydeagle/mac-stats-omarchy",
+        "pluginIds": [
+          "tonydeagle.mac-stats"
+        ],
+        "commit": "cb387dccb8596e9f174e797058bb0455fbff2481",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T11:42:44.564Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T01:13:14.887Z",
+        "requestEventId": 40782199904,
+        "requestedAt": "2026-12-26T11:33:06Z",
+        "reviewedAt": "2026-12-26T11:42:44.564Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "tonydeagle.mac-stats": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
