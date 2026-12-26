@@ -465436,6 +465436,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/zfrench661/omarchy-cliamp",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T11:53:30.603Z",
+      "listingValidatedCommit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
+      "listingValidatedAt": "2026-12-26T11:53:30.603Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "zfrench661/omarchy-cliamp",
+        "pluginIds": [
+          "io.github.zfrench661.cliamp"
+        ],
+        "commit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
+        "checkedAt": "2026-12-26T11:53:30.445Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.zfrench661.cliamp": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
