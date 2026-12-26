@@ -465537,6 +465537,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Acid-hastam/omarchy-vpn-spaces-widget",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T12:03:12.702Z",
+      "listingValidatedCommit": "0f69a8393ebbfe3ec262ba635a9d0a0b8fe5a40b",
+      "listingValidatedAt": "2026-12-26T12:03:12.702Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "acid-hastam/omarchy-vpn-spaces-widget",
+        "pluginIds": [
+          "io.github.acid-hastam.vpn-spaces"
+        ],
+        "commit": "0f69a8393ebbfe3ec262ba635a9d0a0b8fe5a40b",
+        "checkedAt": "2026-12-26T12:03:12.523Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "acid-hastam/omarchy-vpn-spaces-widget",
+        "pluginIds": [
+          "io.github.acid-hastam.vpn-spaces"
+        ],
+        "commit": "0f69a8393ebbfe3ec262ba635a9d0a0b8fe5a40b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T12:03:12.523Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "sudoers-modification",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T11:55:14.679Z",
+        "requestEventId": 40783980954,
+        "requestedAt": "2026-12-26T12:02:25Z",
+        "reviewedAt": "2026-12-26T12:03:12.524Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.acid-hastam.vpn-spaces": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell",
+            "vpn"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
