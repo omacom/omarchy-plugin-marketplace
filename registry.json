@@ -463963,6 +463963,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/k-kostin/oma-file-defaults",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T01:25:01.530Z",
+      "listingValidatedCommit": "a4f41b14bc69478ec60e28615dca753fb19cc673",
+      "listingValidatedAt": "2026-12-26T01:25:01.530Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "k-kostin/oma-file-defaults",
+        "pluginIds": [
+          "kdk.file-defaults"
+        ],
+        "commit": "a4f41b14bc69478ec60e28615dca753fb19cc673",
+        "checkedAt": "2026-12-26T01:25:01.294Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "kdk.file-defaults": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
