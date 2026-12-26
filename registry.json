@@ -465273,6 +465273,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/tombatron/tomarchy-app-switcher",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T11:44:41.498Z",
+      "listingValidatedCommit": "e7e6811832cbdfde23e7ea3d4314b849528abb81",
+      "listingValidatedAt": "2026-12-26T11:44:41.498Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tombatron/tomarchy-app-switcher",
+        "pluginIds": [
+          "tombatron.app-switcher"
+        ],
+        "commit": "e7e6811832cbdfde23e7ea3d4314b849528abb81",
+        "checkedAt": "2026-12-26T11:44:41.299Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "tombatron.app-switcher": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
