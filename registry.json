@@ -463814,6 +463814,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/govindggupta/quickswitch",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T01:13:40.562Z",
+      "listingValidatedCommit": "27bd67aca85c866aeb0da141e1ff9f38637aac66",
+      "listingValidatedAt": "2026-12-26T01:13:40.562Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "govindggupta/quickswitch",
+        "pluginIds": [
+          "io.github.govindggupta.quickswitch"
+        ],
+        "commit": "27bd67aca85c866aeb0da141e1ff9f38637aac66",
+        "checkedAt": "2026-12-26T01:13:40.346Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "govindggupta/quickswitch",
+        "pluginIds": [
+          "io.github.govindggupta.quickswitch"
+        ],
+        "commit": "27bd67aca85c866aeb0da141e1ff9f38637aac66",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T01:13:40.346Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T11:07:43.538Z",
+        "requestEventId": 40744056222,
+        "requestedAt": "2026-12-26T00:40:57Z",
+        "reviewedAt": "2026-12-26T01:13:40.347Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.govindggupta.quickswitch": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
