@@ -464322,6 +464322,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/agent2x0r/omarchy-share-connect",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T05:21:32.946Z",
+      "listingValidatedCommit": "2b0c11880d1e772373a3a5686670153cb55f9770",
+      "listingValidatedAt": "2026-12-26T05:21:32.946Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "agent2x0r/omarchy-share-connect",
+        "pluginIds": [
+          "io.github.agent2x0r.share-connect"
+        ],
+        "commit": "2b0c11880d1e772373a3a5686670153cb55f9770",
+        "checkedAt": "2026-12-26T05:21:32.777Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.agent2x0r.share-connect": {
+          "category": "System",
+          "tags": [
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
