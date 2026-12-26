@@ -465101,6 +465101,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/axadrn/omarchy-moin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T11:35:45.152Z",
+      "listingValidatedCommit": "06f4788328a10f536cfe734117ae38e27509ac10",
+      "listingValidatedAt": "2026-12-26T11:35:45.152Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "axadrn/omarchy-moin",
+        "pluginIds": [
+          "axadrn.moin"
+        ],
+        "commit": "06f4788328a10f536cfe734117ae38e27509ac10",
+        "checkedAt": "2026-12-26T11:35:44.991Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "axadrn.moin": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
