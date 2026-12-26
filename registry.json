@@ -465139,6 +465139,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Dandiccf/omarchy-dock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T11:38:06.813Z",
+      "listingValidatedCommit": "9af6f0005e88701da7231c0155054ba37e26d833",
+      "listingValidatedAt": "2026-12-26T11:38:06.813Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dandiccf/omarchy-dock",
+        "pluginIds": [
+          "dandiccf.dock"
+        ],
+        "commit": "9af6f0005e88701da7231c0155054ba37e26d833",
+        "checkedAt": "2026-12-26T11:38:06.643Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "dandiccf.dock": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
