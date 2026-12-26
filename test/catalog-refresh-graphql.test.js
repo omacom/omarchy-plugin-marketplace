@@ -29,6 +29,7 @@ import {
   securityBaselineEnforcementMode,
   securityBaselineVersion,
 } from "../scripts/security-baseline-policy.mjs";
+import { matchesBarTaxonomy } from "../site/assets/js/taxonomy.js";
 
 const commit = "a".repeat(40);
 const tree = "b".repeat(40);
@@ -1102,7 +1103,7 @@ test("an unchanged full refresh skips REST trees and raw files without refreshin
   }
 });
 
-async function refreshPolicyRevalidation({ sources, previousPlugins, remaining }) {
+async function refreshPolicyRevalidation({ sources, previousPlugins, remaining, manifests = null }) {
   const directory = await mkdtemp(join(tmpdir(), "marketplace-policy-revalidation-"));
   const registryPath = join(directory, "registry.json");
   const catalogPath = join(directory, "site/catalog.json");
@@ -1148,19 +1149,25 @@ async function refreshPolicyRevalidation({ sources, previousPlugins, remaining }
     const treeMatch = url.match(/^https:\/\/api\.github\.com\/repos\/(example\/[a-z]+)\/git\/trees\//);
     if (treeMatch) {
       trees.push(treeMatch[1]);
+      const slug = treeMatch[1];
+      const customManifest = manifests?.[slug];
+      const entryFiles = customManifest
+        ? [...new Set(Object.values(customManifest.entryPoints || {}))]
+        : ["Main.qml"];
       return jsonResponse({
         truncated: false,
         tree: [
           { path: "README.md", type: "blob", mode: "100644", size: 10 },
           { path: "LICENSE", type: "blob", mode: "100644", size: 10 },
           { path: "manifest.json", type: "blob", mode: "100644", size: 200 },
-          { path: "Main.qml", type: "blob", mode: "100644", size: 10 },
+          ...entryFiles.map((path) => ({ path, type: "blob", mode: "100644", size: 10 })),
         ],
       });
     }
     const rawMatch = url.match(/^https:\/\/raw\.githubusercontent\.com\/example\/([a-z]+)\/[a-f0-9]{40}\/manifest\.json$/);
     if (rawMatch) {
-      const manifest = JSON.stringify({
+      const slug = `example/${rawMatch[1]}`;
+      const manifest = JSON.stringify(manifests?.[slug] || {
         schemaVersion: 1,
         id: `example.${rawMatch[1]}`,
         name: `Example ${rawMatch[1]}`,
@@ -1322,4 +1329,56 @@ test("GraphQL identity waves parallelize within bounded concurrency and stop on 
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("full refresh revalidates unchanged v1 dual-kind bar plugins and updates kind and category", async () => {
+  assert.ok(catalogSourceValidationVersion >= 2);
+  const dualSource = source({
+    repo: "https://github.com/example/dualbar",
+    plugins: { "example.dualbar": {} },
+  });
+  const manifests = {
+    "example/dualbar": {
+      schemaVersion: 1,
+      id: "example.dualbar",
+      name: "Dual Shell",
+      version: "1.0.0",
+      author: "Example",
+      description: "Custom bar replacement with a companion bar widget button.",
+      license: "MIT",
+      kinds: ["bar", "bar-widget"],
+      entryPoints: { bar: "Bar.qml", barWidget: "BarWidget.qml" },
+    },
+  };
+  const stalePrevious = [priorPlugin(dualSource, {
+    id: "example.dualbar",
+    name: "Dual Shell",
+    kind: "Bar widget",
+    category: "Widgets",
+    upstreamValidationVersion: 1,
+  })];
+  assert.equal(matchesBarTaxonomy(stalePrevious[0]), false);
+
+  const refreshed = await refreshPolicyRevalidation({
+    sources: [dualSource],
+    previousPlugins: stalePrevious,
+    remaining: catalogRefreshRestBudgetReserve + 5,
+    manifests,
+  });
+  assert.deepEqual(refreshed.trees, ["example/dualbar"]);
+  const updated = refreshed.plugins.get("example.dualbar");
+  assert.equal(updated.kind, "Bar");
+  assert.equal(updated.category, "Desktop");
+  assert.equal(updated.upstreamValidationVersion, catalogSourceValidationVersion);
+  assert.equal(matchesBarTaxonomy(updated), true);
+
+  const reused = await refreshPolicyRevalidation({
+    sources: [dualSource],
+    previousPlugins: [...refreshed.plugins.values()],
+    remaining: catalogRefreshRestBudgetReserve + 5,
+    manifests,
+  });
+  assert.deepEqual(reused.trees, []);
+  assert.equal(reused.plugins.get("example.dualbar").kind, "Bar");
+  assert.equal(reused.plugins.get("example.dualbar").category, "Desktop");
 });
