@@ -47694,9 +47694,9 @@
       "addedAt": "2026-08-30",
       "listedAt": "2026-08-30T16:52:21.337Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": true,
-      "installCommand": "omarchy plugin add https://github.com/tug-benson/omarchy-openvpn.git --enable",
-      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "installAvailable": false,
+      "installCommand": "",
+      "installNote": "Omarchy OpenVPN Connect requires NetworkManager OpenVPN and desktop packages (networkmanager, networkmanager-openvpn, openvpn, python3, polkit, zenity), which adding the plugin does not install. Install those packages first, then follow the upstream README.",
       "category": "System",
       "tags": [
         "security",
@@ -47730,8 +47730,8 @@
       "upstreamValidatedCommit": "ff5800a3a4af0aaf725a7f1ee2e8247d317bbcb3",
       "upstreamValidatedAt": "2026-12-17T10:57:17.156Z",
       "upstreamValidationVersion": 1,
-      "upstreamSourceFingerprint": "e356f23a04feaf1a2fe7ad712191567526fa9f8faba79c84ab3c6904ebb11c63",
-      "status": "Available"
+      "upstreamSourceFingerprint": "400ea1b51e0e99ed7252ee9c2fcf10c13ca436d9cb59ec309b18c539b980e0b1",
+      "status": "Manual setup"
     },
     {
       "id": "dev.ilegna.xcompose",
