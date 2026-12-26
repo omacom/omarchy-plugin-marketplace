@@ -463545,6 +463545,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/BrendanTipney/omarchy-tray-folders",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T00:31:55.635Z",
+      "listingValidatedCommit": "17e8f2d8286fea782d3445fab1d0059ab158a411",
+      "listingValidatedAt": "2026-12-26T00:31:55.635Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "brendantipney/omarchy-tray-folders",
+        "pluginIds": [
+          "nullmoniker.tray"
+        ],
+        "commit": "17e8f2d8286fea782d3445fab1d0059ab158a411",
+        "checkedAt": "2026-12-26T00:31:55.431Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "nullmoniker.tray": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
