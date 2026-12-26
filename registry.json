@@ -463781,6 +463781,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/cgaray/omarchy-MBTA",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T01:07:52.668Z",
+      "listingValidatedCommit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+      "listingValidatedAt": "2026-12-26T01:07:52.668Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cgaray/omarchy-mbta",
+        "pluginIds": [
+          "io.github.cgaray.omarchy-mbta"
+        ],
+        "commit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+        "checkedAt": "2026-12-26T01:07:52.436Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.cgaray.omarchy-mbta": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [

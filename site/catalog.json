@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:04:39.687Z",
+  "generatedAt": "2026-12-26T01:07:53.753Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -376533,6 +376533,75 @@
       "upstreamValidatedAt": "2026-12-26T01:04:39.687Z",
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "c37510e7b0a8ea37a577a8c5e5a9df8dfaa436d12bab1d8088ec25bb5f59c268",
+      "status": "Available"
+    },
+    {
+      "id": "io.github.cgaray.omarchy-mbta",
+      "name": "MBTA",
+      "aliases": [
+        "mbta",
+        "transit",
+        "train",
+        "subway",
+        "t",
+        "commuter rail"
+      ],
+      "description": "Live MBTA arrival times for your stations in the Omarchy bar — subway, Silver Line, bus, commuter rail, and ferry countdowns with a departure-board panel and station picker (search by name or scan around any address).",
+      "author": "Christopher Garay",
+      "version": "1.4.0",
+      "repo": "https://github.com/cgaray/omarchy-MBTA",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+      "verificationCheckedAt": "2026-12-26T01:07:52.436Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T01:07:52.668Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/cgaray/omarchy-MBTA.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-24T22:53:01Z",
+      "repositoryRelease": {
+        "tag": "v1.0.1",
+        "url": "https://github.com/cgaray/omarchy-MBTA/releases/tag/v1.0.1",
+        "publishedAt": "2026-08-23T19:19:28Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "lime",
+      "initials": "M",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/6-cgaray-omarchy-mbta-detail.webp",
+      "previewWidth": 1600,
+      "previewHeight": 1095,
+      "previewThumbnail": "assets/img/plugins/6-cgaray-omarchy-mbta-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 493,
+      "previewSourceWidth": 1712,
+      "previewSourceHeight": 1172,
+      "listingValidatedCommit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+      "listingValidatedAt": "2026-12-26T01:07:52.668Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-26T01:07:53.753Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "41eca71584e13615ae19c92ef7a20e72ef4c3322",
+      "upstreamValidatedAt": "2026-12-26T01:07:53.753Z",
+      "upstreamValidationVersion": 2,
+      "upstreamSourceFingerprint": "3c54551e69f991df578b2ee7e526c44f933ae8e55b2c51467c8889c0ed44a729",
       "status": "Available"
     },
     {
