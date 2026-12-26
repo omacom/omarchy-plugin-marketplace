@@ -463905,6 +463905,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/beyondDREADFUL/omarchy-mochi",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T01:19:41.665Z",
+      "listingValidatedCommit": "738983c19d98ee0bf0559e352efd848fd118a7d7",
+      "listingValidatedAt": "2026-12-26T01:19:41.665Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "beyonddreadful/omarchy-mochi",
+        "pluginIds": [
+          "beyond.mochi"
+        ],
+        "commit": "738983c19d98ee0bf0559e352efd848fd118a7d7",
+        "checkedAt": "2026-12-26T01:19:41.510Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "beyonddreadful/omarchy-mochi",
+        "pluginIds": [
+          "beyond.mochi"
+        ],
+        "commit": "738983c19d98ee0bf0559e352efd848fd118a7d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T01:19:41.510Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T22:38:48.227Z",
+        "requestEventId": 40744539855,
+        "requestedAt": "2026-12-26T00:47:39Z",
+        "reviewedAt": "2026-12-26T01:19:41.510Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "beyond.mochi": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
