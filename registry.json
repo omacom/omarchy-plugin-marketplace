@@ -463480,6 +463480,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dakai/omarchy-tailremote",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T00:28:39.556Z",
+      "listingValidatedCommit": "bb55c58430adad5b51082a50b704a2066506c406",
+      "listingValidatedAt": "2026-12-26T00:28:39.556Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dakai/omarchy-tailremote",
+        "pluginIds": [
+          "io.github.dakai.tailremote"
+        ],
+        "commit": "bb55c58430adad5b51082a50b704a2066506c406",
+        "checkedAt": "2026-12-26T00:28:39.405Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dakai/omarchy-tailremote",
+        "pluginIds": [
+          "io.github.dakai.tailremote"
+        ],
+        "commit": "bb55c58430adad5b51082a50b704a2066506c406",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T00:28:39.405Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T00:16:10.487Z",
+        "requestEventId": 40743120882,
+        "requestedAt": "2026-12-26T00:26:58Z",
+        "reviewedAt": "2026-12-26T00:28:39.405Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dakai.tailremote": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "vpn",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
