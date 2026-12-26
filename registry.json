@@ -464508,6 +464508,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/sgruendel/omarchy-agents-history",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T07:12:35.543Z",
+      "listingValidatedCommit": "ec30b69a8d08a186f83348f96ff8b41c9eeaa6b5",
+      "listingValidatedAt": "2026-12-26T07:12:35.543Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sgruendel/omarchy-agents-history",
+        "pluginIds": [
+          "sgruendel.agents-history"
+        ],
+        "commit": "ec30b69a8d08a186f83348f96ff8b41c9eeaa6b5",
+        "checkedAt": "2026-12-26T07:12:35.323Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sgruendel/omarchy-agents-history",
+        "pluginIds": [
+          "sgruendel.agents-history"
+        ],
+        "commit": "ec30b69a8d08a186f83348f96ff8b41c9eeaa6b5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T07:12:35.323Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T07:05:10.445Z",
+        "requestEventId": 40766779175,
+        "requestedAt": "2026-12-26T07:11:38Z",
+        "reviewedAt": "2026-12-26T07:12:35.323Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sgruendel.agents-history": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
