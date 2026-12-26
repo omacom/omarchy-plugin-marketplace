@@ -465008,6 +465008,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/SumanShrestha14/emojix",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T10:20:42.099Z",
+      "listingValidatedCommit": "016beef9f97bfa84a4ab596087476f6e93928beb",
+      "listingValidatedAt": "2026-12-26T10:20:42.099Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sumanshrestha14/emojix",
+        "pluginIds": [
+          "io.github.sumanshrestha.emojix"
+        ],
+        "commit": "016beef9f97bfa84a4ab596087476f6e93928beb",
+        "checkedAt": "2026-12-26T10:20:41.898Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sumanshrestha14/emojix",
+        "pluginIds": [
+          "io.github.sumanshrestha.emojix"
+        ],
+        "commit": "016beef9f97bfa84a4ab596087476f6e93928beb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T10:20:41.898Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T10:13:22.023Z",
+        "requestEventId": 40777760293,
+        "requestedAt": "2026-12-26T10:19:57Z",
+        "reviewedAt": "2026-12-26T10:20:41.898Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.sumanshrestha.emojix": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
