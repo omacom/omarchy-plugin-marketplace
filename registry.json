@@ -464448,6 +464448,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/romixlab/omarchy-usbpeek",
+      "type": "plugin-source",
+      "addedAt": "2026-12-26",
+      "listedAt": "2026-12-26T07:03:50.132Z",
+      "listingValidatedCommit": "3b5431e66df8ee10687eb7c2b86581a063774bd6",
+      "listingValidatedAt": "2026-12-26T07:03:50.132Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "romixlab/omarchy-usbpeek",
+        "pluginIds": [
+          "io.github.romixlab.usbpeek"
+        ],
+        "commit": "3b5431e66df8ee10687eb7c2b86581a063774bd6",
+        "checkedAt": "2026-12-26T07:03:49.964Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "romixlab/omarchy-usbpeek",
+        "pluginIds": [
+          "io.github.romixlab.usbpeek"
+        ],
+        "commit": "3b5431e66df8ee10687eb7c2b86581a063774bd6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-26T07:03:49.964Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-26T06:57:11.562Z",
+        "requestEventId": 40766268414,
+        "requestedAt": "2026-12-26T07:02:39Z",
+        "reviewedAt": "2026-12-26T07:03:49.964Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.romixlab.usbpeek": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
