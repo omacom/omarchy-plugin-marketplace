@@ -471015,6 +471015,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/gabrielforster/omarchy-t3-code",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T19:48:32.893Z",
+      "listingValidatedCommit": "e63074d2e9e2166e8807d6202fa3edb2d057acee",
+      "listingValidatedAt": "2026-12-27T19:48:32.893Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gabrielforster/omarchy-t3-code",
+        "pluginIds": [
+          "io.github.gabrielforster.t3-code"
+        ],
+        "commit": "e63074d2e9e2166e8807d6202fa3edb2d057acee",
+        "checkedAt": "2026-12-27T19:48:32.716Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gabrielforster/omarchy-t3-code",
+        "pluginIds": [
+          "io.github.gabrielforster.t3-code"
+        ],
+        "commit": "e63074d2e9e2166e8807d6202fa3edb2d057acee",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T19:48:32.716Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T19:29:07.272Z",
+        "requestEventId": 40905888270,
+        "requestedAt": "2026-12-27T19:45:18Z",
+        "reviewedAt": "2026-12-27T19:48:32.716Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.gabrielforster.t3-code": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
