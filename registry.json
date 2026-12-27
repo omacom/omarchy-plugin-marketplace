@@ -39996,45 +39996,22 @@
       "type": "plugin-source",
       "addedAt": "2026-08-23",
       "listedAt": "2026-08-23T10:05:46.603Z",
-      "listingValidatedCommit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
-      "listingValidatedAt": "2026-08-23T10:05:46.603Z",
+      "listingValidatedCommit": "7429b183415cf244765203f2657d1a76b268572a",
+      "listingValidatedAt": "2026-12-27T03:42:30.970Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "ejuro/omamap",
+        "repository": "erikrjohansson/omamap",
         "pluginIds": [
           "io.github.ejuro.omamap"
         ],
-        "commit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
-        "checkedAt": "2026-08-23T10:05:46.578Z",
-        "outcome": "review-required",
+        "commit": "7429b183415cf244765203f2657d1a76b268572a",
+        "checkedAt": "2026-12-27T03:42:30.970Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "package-manager"
-        ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ejuro/omamap",
-        "pluginIds": [
-          "io.github.ejuro.omamap"
-        ],
-        "commit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-08-23T10:05:46.578Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-08-23T07:43:46.860Z",
-        "requestEventId": 29868662880,
-        "requestedAt": "2026-08-23T09:54:00Z",
-        "reviewedAt": "2026-08-23T10:05:46.578Z",
-        "reviewer": "HANCORE-linux"
+        "capabilities": []
       },
       "plugins": {
         "io.github.ejuro.omamap": {
@@ -40045,7 +40022,52 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
+          "validatedAt": "2026-08-23T10:05:46.603Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T03:42:30.970Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ejuro/omamap",
+            "pluginIds": [
+              "io.github.ejuro.omamap"
+            ],
+            "commit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
+            "checkedAt": "2026-08-23T10:05:46.578Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ejuro/omamap",
+            "pluginIds": [
+              "io.github.ejuro.omamap"
+            ],
+            "commit": "4c5413032ef23cda94f1f7a93da97f0f6400d581",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-08-23T10:05:46.578Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-08-23T07:43:46.860Z",
+            "requestEventId": 29868662880,
+            "requestedAt": "2026-08-23T09:54:00Z",
+            "reviewedAt": "2026-08-23T10:05:46.578Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/28allday/Quattroids",
