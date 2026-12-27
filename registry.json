@@ -362698,8 +362698,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-10",
       "listedAt": "2026-11-10T18:46:06.690Z",
-      "listingValidatedCommit": "556feedcb9a586101e5818eb027caa20bb2b868e",
-      "listingValidatedAt": "2026-11-10T18:46:06.690Z",
+      "listingValidatedCommit": "295f5522991c9f3ec0f4387cf8925a0954ae903d",
+      "listingValidatedAt": "2026-12-27T03:13:19.600Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -362708,35 +362708,14 @@
         "pluginIds": [
           "io.github.john-c-houser-tech.ollama-launcher"
         ],
-        "commit": "556feedcb9a586101e5818eb027caa20bb2b868e",
-        "checkedAt": "2026-11-10T18:46:06.488Z",
+        "commit": "295f5522991c9f3ec0f4387cf8925a0954ae903d",
+        "checkedAt": "2026-12-27T03:13:19.600Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "john-c-houser-tech/ollama-launcher",
-        "pluginIds": [
-          "io.github.john-c-houser-tech.ollama-launcher"
-        ],
-        "commit": "556feedcb9a586101e5818eb027caa20bb2b868e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-10T18:46:06.488Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-09T20:40:47.230Z",
-        "requestEventId": 35717016393,
-        "requestedAt": "2026-11-10T18:45:32Z",
-        "reviewedAt": "2026-11-10T18:46:06.488Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.john-c-houser-tech.ollama-launcher": {
@@ -362752,7 +362731,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "john-c-houser-tech/ollama-launcher",
+        "pluginIds": [
+          "io.github.john-c-houser-tech.ollama-launcher"
+        ],
+        "commit": "295f5522991c9f3ec0f4387cf8925a0954ae903d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T03:13:19.600Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T18:59:02.946Z",
+        "requestEventId": 40844375454,
+        "requestedAt": "2026-12-27T03:10:57Z",
+        "reviewedAt": "2026-12-27T03:13:19.600Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "556feedcb9a586101e5818eb027caa20bb2b868e",
+          "validatedAt": "2026-11-10T18:46:06.690Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T03:13:19.600Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "john-c-houser-tech/ollama-launcher",
+            "pluginIds": [
+              "io.github.john-c-houser-tech.ollama-launcher"
+            ],
+            "commit": "556feedcb9a586101e5818eb027caa20bb2b868e",
+            "checkedAt": "2026-11-10T18:46:06.488Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "john-c-houser-tech/ollama-launcher",
+            "pluginIds": [
+              "io.github.john-c-houser-tech.ollama-launcher"
+            ],
+            "commit": "556feedcb9a586101e5818eb027caa20bb2b868e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-10T18:46:06.488Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-09T20:40:47.230Z",
+            "requestEventId": 35717016393,
+            "requestedAt": "2026-11-10T18:45:32Z",
+            "reviewedAt": "2026-11-10T18:46:06.488Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/KrcBulve/omarchy-maze-muncher",
