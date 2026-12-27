@@ -470372,6 +470372,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/LeeBooth269/omarchy-pillbox",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T18:07:56.118Z",
+      "listingValidatedCommit": "eee17b7b7634878842257fe836f36e495652574c",
+      "listingValidatedAt": "2026-12-27T18:07:56.118Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "leebooth269/omarchy-pillbox",
+        "pluginIds": [
+          "leebooth269.pillbox"
+        ],
+        "commit": "eee17b7b7634878842257fe836f36e495652574c",
+        "checkedAt": "2026-12-27T18:07:55.897Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "leebooth269/omarchy-pillbox",
+        "pluginIds": [
+          "leebooth269.pillbox"
+        ],
+        "commit": "eee17b7b7634878842257fe836f36e495652574c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T18:07:55.897Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T17:56:32.062Z",
+        "requestEventId": 40899194556,
+        "requestedAt": "2026-12-27T18:06:53Z",
+        "reviewedAt": "2026-12-27T18:07:55.897Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "leebooth269.pillbox": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
