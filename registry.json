@@ -468693,6 +468693,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Omar-Ayman-Ali/omarchy-savesync",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T11:53:25.325Z",
+      "listingValidatedCommit": "696e22a266b6cb7975cf5b7e99e88dc7690bb3f5",
+      "listingValidatedAt": "2026-12-27T11:53:25.325Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "omar-ayman-ali/omarchy-savesync",
+        "pluginIds": [
+          "arslan.savesync"
+        ],
+        "commit": "696e22a266b6cb7975cf5b7e99e88dc7690bb3f5",
+        "checkedAt": "2026-12-27T11:53:25.118Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "omar-ayman-ali/omarchy-savesync",
+        "pluginIds": [
+          "arslan.savesync"
+        ],
+        "commit": "696e22a266b6cb7975cf5b7e99e88dc7690bb3f5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T11:53:25.118Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T11:50:21.096Z",
+        "requestEventId": 40873771503,
+        "requestedAt": "2026-12-27T11:52:40Z",
+        "reviewedAt": "2026-12-27T11:53:25.118Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "arslan.savesync": {
+          "category": "System",
+          "tags": [
+            "games",
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
