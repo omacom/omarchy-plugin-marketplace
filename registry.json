@@ -239551,8 +239551,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T04:19:58.057Z",
-      "listingValidatedCommit": "111921d91e69d351b73eca96452501631b293280",
-      "listingValidatedAt": "2026-10-02T04:19:58.057Z",
+      "listingValidatedCommit": "15141ae0585a555e9bdece0a56501f3405c33acd",
+      "listingValidatedAt": "2026-12-27T02:47:08.714Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -239561,39 +239561,16 @@
         "pluginIds": [
           "rushi.songbook"
         ],
-        "commit": "111921d91e69d351b73eca96452501631b293280",
-        "checkedAt": "2026-10-02T04:19:57.936Z",
+        "commit": "15141ae0585a555e9bdece0a56501f3405c33acd",
+        "checkedAt": "2026-12-27T02:47:08.713Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege",
           "package-manager",
-          "service-management"
+          "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rushisompurawork/songbook",
-        "pluginIds": [
-          "rushi.songbook"
-        ],
-        "commit": "111921d91e69d351b73eca96452501631b293280",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T04:19:57.936Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T03:36:36.776Z",
-        "requestEventId": 32308219080,
-        "requestedAt": "2026-10-02T04:07:58Z",
-        "reviewedAt": "2026-10-02T04:19:57.936Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "rushi.songbook": {
@@ -239609,7 +239586,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rushisompurawork/songbook",
+        "pluginIds": [
+          "rushi.songbook"
+        ],
+        "commit": "15141ae0585a555e9bdece0a56501f3405c33acd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T02:47:08.713Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T16:33:30.489Z",
+        "requestEventId": 40842713842,
+        "requestedAt": "2026-12-27T02:40:24Z",
+        "reviewedAt": "2026-12-27T02:47:08.714Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "111921d91e69d351b73eca96452501631b293280",
+          "validatedAt": "2026-10-02T04:19:58.057Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T02:47:08.714Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rushisompurawork/songbook",
+            "pluginIds": [
+              "rushi.songbook"
+            ],
+            "commit": "111921d91e69d351b73eca96452501631b293280",
+            "checkedAt": "2026-10-02T04:19:57.936Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rushisompurawork/songbook",
+            "pluginIds": [
+              "rushi.songbook"
+            ],
+            "commit": "111921d91e69d351b73eca96452501631b293280",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T04:19:57.936Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T03:36:36.776Z",
+            "requestEventId": 32308219080,
+            "requestedAt": "2026-10-02T04:07:58Z",
+            "reviewedAt": "2026-10-02T04:19:57.936Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Dankestrick/OmaRandom",
