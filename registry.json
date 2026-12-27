@@ -460682,8 +460682,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T10:32:43.716Z",
-      "listingValidatedCommit": "2f1be363206081d599665aa813131bc56baf7110",
-      "listingValidatedAt": "2026-12-23T10:32:43.716Z",
+      "listingValidatedCommit": "c568340b5efb0a2bbd32449ecd3f4ae0e02278b8",
+      "listingValidatedAt": "2026-12-27T03:17:59.514Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -460692,35 +460692,14 @@
         "pluginIds": [
           "io.github.marian8090.apple2-clock"
         ],
-        "commit": "2f1be363206081d599665aa813131bc56baf7110",
-        "checkedAt": "2026-12-23T10:32:43.568Z",
+        "commit": "c568340b5efb0a2bbd32449ecd3f4ae0e02278b8",
+        "checkedAt": "2026-12-27T03:17:59.514Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "marian8090/apple2-clock-screensaver",
-        "pluginIds": [
-          "io.github.marian8090.apple2-clock"
-        ],
-        "commit": "2f1be363206081d599665aa813131bc56baf7110",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T10:32:43.568Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T09:57:17.343Z",
-        "requestEventId": 40408793519,
-        "requestedAt": "2026-12-23T10:13:18Z",
-        "reviewedAt": "2026-12-23T10:32:43.568Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.marian8090.apple2-clock": {
@@ -460732,7 +460711,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "marian8090/apple2-clock-screensaver",
+        "pluginIds": [
+          "io.github.marian8090.apple2-clock"
+        ],
+        "commit": "c568340b5efb0a2bbd32449ecd3f4ae0e02278b8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T03:17:59.514Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T19:58:33.790Z",
+        "requestEventId": 40844527389,
+        "requestedAt": "2026-12-27T03:13:41Z",
+        "reviewedAt": "2026-12-27T03:17:59.514Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2f1be363206081d599665aa813131bc56baf7110",
+          "validatedAt": "2026-12-23T10:32:43.716Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T03:17:59.514Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "marian8090/apple2-clock-screensaver",
+            "pluginIds": [
+              "io.github.marian8090.apple2-clock"
+            ],
+            "commit": "2f1be363206081d599665aa813131bc56baf7110",
+            "checkedAt": "2026-12-23T10:32:43.568Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "marian8090/apple2-clock-screensaver",
+            "pluginIds": [
+              "io.github.marian8090.apple2-clock"
+            ],
+            "commit": "2f1be363206081d599665aa813131bc56baf7110",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T10:32:43.568Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T09:57:17.343Z",
+            "requestEventId": 40408793519,
+            "requestedAt": "2026-12-23T10:13:18Z",
+            "reviewedAt": "2026-12-23T10:32:43.568Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/gabrielforster/omarchy-fleet",
