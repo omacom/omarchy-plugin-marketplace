@@ -458983,8 +458983,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-21",
       "listedAt": "2026-12-21T16:08:47.626Z",
-      "listingValidatedCommit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
-      "listingValidatedAt": "2026-12-24T10:15:15.880Z",
+      "listingValidatedCommit": "0d7b0a029cfa1e3cf3bc2451eda9899688c7d2ce",
+      "listingValidatedAt": "2026-12-27T04:15:31.676Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -458993,8 +458993,8 @@
         "pluginIds": [
           "eudunitrwe.w-manager"
         ],
-        "commit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
-        "checkedAt": "2026-12-24T10:15:15.880Z",
+        "commit": "0d7b0a029cfa1e3cf3bc2451eda9899688c7d2ce",
+        "checkedAt": "2026-12-27T04:15:31.676Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -459019,30 +459019,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "eudunitrwe/omarchy-w-manager",
-        "pluginIds": [
-          "eudunitrwe.w-manager"
-        ],
-        "commit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T10:15:15.880Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-24T10:04:38.670Z",
-        "requestEventId": 40561204266,
-        "requestedAt": "2026-12-24T10:13:46Z",
-        "reviewedAt": "2026-12-24T10:15:15.880Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -459093,8 +459069,81 @@
             "reviewedAt": "2026-12-21T16:08:47.416Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
+          "validatedAt": "2026-12-24T10:15:15.880Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T04:15:31.676Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "eudunitrwe/omarchy-w-manager",
+            "pluginIds": [
+              "eudunitrwe.w-manager"
+            ],
+            "commit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
+            "checkedAt": "2026-12-24T10:15:15.880Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "eudunitrwe/omarchy-w-manager",
+            "pluginIds": [
+              "eudunitrwe.w-manager"
+            ],
+            "commit": "9ff9f35c9bc7a5c6284c4fa931a02bccd5cfe807",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T10:15:15.880Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T10:04:38.670Z",
+            "requestEventId": 40561204266,
+            "requestedAt": "2026-12-24T10:13:46Z",
+            "reviewedAt": "2026-12-24T10:15:15.880Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "eudunitrwe/omarchy-w-manager",
+        "pluginIds": [
+          "eudunitrwe.w-manager"
+        ],
+        "commit": "0d7b0a029cfa1e3cf3bc2451eda9899688c7d2ce",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T04:15:31.676Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-24T12:29:59.427Z",
+        "requestEventId": 40847083806,
+        "requestedAt": "2026-12-27T04:01:03Z",
+        "reviewedAt": "2026-12-27T04:15:31.676Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/advocu/black-hole-scope",
