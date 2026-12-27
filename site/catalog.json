@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:28:08.798Z",
+  "generatedAt": "2026-12-27T14:34:01.786Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -374829,14 +374829,14 @@
       "verificationCoverage": "snapshot-verified",
       "verificationBaselineVersion": "3",
       "verificationCommit": "d193e3d97f85087a6a9cad91182d60dd6cda6606",
-      "verificationCheckedAt": "2026-12-27T05:35:52.294Z",
+      "verificationCheckedAt": "2026-12-27T14:34:01.786Z",
       "manifestPath": "manifest.json",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T14:30:51.495Z",
       "repositoryLayout": "root-plugin",
-      "installAvailable": false,
-      "installCommand": "",
-      "installNote": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions.",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/ninjaman0722/omarchy-web-theme.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
       "category": "Appearance",
       "tags": [
         "quickshell"
@@ -374875,7 +374875,7 @@
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "c4c68db47bb0c4af4d7d3f846ee7845ec967d0bd17adfbab462cb5338f7e0c50",
       "versionUpdatedAt": "2026-12-27T05:35:53.217Z",
-      "status": "Manual setup"
+      "status": "Available"
     },
     {
       "id": "io.github.spawulski.rex-remote",
