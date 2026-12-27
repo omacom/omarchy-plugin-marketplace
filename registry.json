@@ -469550,6 +469550,75 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/moorgv/omarchy-protonvpn-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T14:47:26.440Z",
+      "listingValidatedCommit": "19f9a5c7cf81b7786c78071d97458691643b56ac",
+      "listingValidatedAt": "2026-12-27T14:47:26.440Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "moorgv/omarchy-protonvpn-plugin",
+        "pluginIds": [
+          "io.github.moorgv.protonvpn"
+        ],
+        "commit": "19f9a5c7cf81b7786c78071d97458691643b56ac",
+        "checkedAt": "2026-12-27T14:47:26.199Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "moorgv/omarchy-protonvpn-plugin",
+        "pluginIds": [
+          "io.github.moorgv.protonvpn"
+        ],
+        "commit": "19f9a5c7cf81b7786c78071d97458691643b56ac",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T14:47:26.199Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T14:41:45.224Z",
+        "requestEventId": 40884988990,
+        "requestedAt": "2026-12-27T14:43:04Z",
+        "reviewedAt": "2026-12-27T14:47:26.199Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.moorgv.protonvpn": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "security"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
