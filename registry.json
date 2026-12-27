@@ -221740,8 +221740,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-29",
       "listedAt": "2026-09-29T11:40:19.978Z",
-      "listingValidatedCommit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
-      "listingValidatedAt": "2026-12-23T11:52:40.221Z",
+      "listingValidatedCommit": "a7e3838d37dc607bb85eb77b47c95ce926546bde",
+      "listingValidatedAt": "2026-12-27T19:36:51.220Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -221750,8 +221750,8 @@
         "pluginIds": [
           "io.github.itsvoid-tv.command-chroma"
         ],
-        "commit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
-        "checkedAt": "2026-12-23T11:52:40.221Z",
+        "commit": "a7e3838d37dc607bb85eb77b47c95ce926546bde",
+        "checkedAt": "2026-12-27T19:36:51.220Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -221775,31 +221775,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "itsvoid-tv/omarchy-chroma",
-        "pluginIds": [
-          "io.github.itsvoid-tv.command-chroma"
-        ],
-        "commit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T11:52:40.221Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-22T21:40:36.210Z",
-        "requestEventId": 40416715743,
-        "requestedAt": "2026-12-23T11:21:26Z",
-        "reviewedAt": "2026-12-23T11:52:40.221Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -221856,8 +221831,84 @@
             "reviewedAt": "2026-09-29T11:40:19.871Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
+          "validatedAt": "2026-12-23T11:52:40.221Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T19:36:51.220Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "itsvoid-tv/omarchy-chroma",
+            "pluginIds": [
+              "io.github.itsvoid-tv.command-chroma"
+            ],
+            "commit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
+            "checkedAt": "2026-12-23T11:52:40.221Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "itsvoid-tv/omarchy-chroma",
+            "pluginIds": [
+              "io.github.itsvoid-tv.command-chroma"
+            ],
+            "commit": "898adf13c08818e709c2a6b8ff2ee5d1270cda01",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T11:52:40.221Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-22T21:40:36.210Z",
+            "requestEventId": 40416715743,
+            "requestedAt": "2026-12-23T11:21:26Z",
+            "reviewedAt": "2026-12-23T11:52:40.221Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "itsvoid-tv/omarchy-chroma",
+        "pluginIds": [
+          "io.github.itsvoid-tv.command-chroma"
+        ],
+        "commit": "a7e3838d37dc607bb85eb77b47c95ce926546bde",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T19:36:51.220Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T13:35:57.032Z",
+        "requestEventId": 40904928354,
+        "requestedAt": "2026-12-27T19:30:57Z",
+        "reviewedAt": "2026-12-27T19:36:51.220Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/HalmyLyseas/omarchy-mullvad-vpn",
