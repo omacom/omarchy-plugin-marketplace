@@ -28485,8 +28485,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-20",
       "listedAt": "2026-08-20T21:08:34.872Z",
-      "listingValidatedCommit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
-      "listingValidatedAt": "2026-10-02T11:35:10.672Z",
+      "listingValidatedCommit": "4646701b11be56a2777c1ab00d050363b11f4851",
+      "listingValidatedAt": "2026-12-27T21:00:01.105Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -28495,8 +28495,8 @@
         "pluginIds": [
           "seb-krz.omarchy-connect"
         ],
-        "commit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
-        "checkedAt": "2026-10-02T11:35:10.672Z",
+        "commit": "4646701b11be56a2777c1ab00d050363b11f4851",
+        "checkedAt": "2026-12-27T21:00:01.105Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -28521,30 +28521,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "seb-krz/omarchy-connect",
-        "pluginIds": [
-          "seb-krz.omarchy-connect"
-        ],
-        "commit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T11:35:10.672Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T06:56:12.113Z",
-        "requestEventId": 32327629600,
-        "requestedAt": "2026-10-02T10:47:28Z",
-        "reviewedAt": "2026-10-02T11:35:10.672Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -28593,8 +28569,81 @@
             "reviewedAt": "2026-10-02T10:27:11.689Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
+          "validatedAt": "2026-10-02T11:35:10.672Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T21:00:01.105Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "seb-krz/omarchy-connect",
+            "pluginIds": [
+              "seb-krz.omarchy-connect"
+            ],
+            "commit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
+            "checkedAt": "2026-10-02T11:35:10.672Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "seb-krz/omarchy-connect",
+            "pluginIds": [
+              "seb-krz.omarchy-connect"
+            ],
+            "commit": "9c5c82da00aab063506dd9e64391139e44d4f4f8",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T11:35:10.672Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T06:56:12.113Z",
+            "requestEventId": 32327629600,
+            "requestedAt": "2026-10-02T10:47:28Z",
+            "reviewedAt": "2026-10-02T11:35:10.672Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "seb-krz/omarchy-connect",
+        "pluginIds": [
+          "seb-krz.omarchy-connect"
+        ],
+        "commit": "4646701b11be56a2777c1ab00d050363b11f4851",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T21:00:01.105Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T20:55:46.392Z",
+        "requestEventId": 40910795551,
+        "requestedAt": "2026-12-27T20:59:01Z",
+        "reviewedAt": "2026-12-27T21:00:01.105Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/mpweaver/omarchy-trackpad-gestures",
