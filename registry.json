@@ -101325,8 +101325,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-06",
       "listedAt": "2026-09-06T17:51:41.020Z",
-      "listingValidatedCommit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
-      "listingValidatedAt": "2026-12-16T11:35:36.277Z",
+      "listingValidatedCommit": "2f0ec30e2a09f3ec362d4bc562c6e4f7f052c0fa",
+      "listingValidatedAt": "2026-12-27T21:41:58.476Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -101335,8 +101335,8 @@
         "pluginIds": [
           "crmne.omastats"
         ],
-        "commit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
-        "checkedAt": "2026-12-16T11:35:36.277Z",
+        "commit": "2f0ec30e2a09f3ec362d4bc562c6e4f7f052c0fa",
+        "checkedAt": "2026-12-27T21:41:58.476Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -101803,6 +101803,53 @@
             "reviewedAt": "2026-12-02T06:23:24.004Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
+          "validatedAt": "2026-12-16T11:35:36.277Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T21:41:58.476Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "crmne/omastats",
+            "pluginIds": [
+              "crmne.omastats"
+            ],
+            "commit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
+            "checkedAt": "2026-12-16T11:35:36.277Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "crmne/omastats",
+            "pluginIds": [
+              "crmne.omastats"
+            ],
+            "commit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-16T11:35:36.277Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary",
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-16T11:17:36.030Z",
+            "requestEventId": 39570920290,
+            "requestedAt": "2026-12-16T11:33:34Z",
+            "reviewedAt": "2026-12-16T11:35:36.277Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -101811,10 +101858,10 @@
         "pluginIds": [
           "crmne.omastats"
         ],
-        "commit": "9ef8233a8a5b9fb8df6d8c50340e18dff7b90d13",
+        "commit": "2f0ec30e2a09f3ec362d4bc562c6e4f7f052c0fa",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-16T11:35:36.277Z",
+        "baselineCheckedAt": "2026-12-27T21:41:58.476Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -101822,10 +101869,10 @@
           "privilege",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-16T11:17:36.030Z",
-        "requestEventId": 39570920290,
-        "requestedAt": "2026-12-16T11:33:34Z",
-        "reviewedAt": "2026-12-16T11:35:36.277Z",
+        "reviewedBaselineCheckedAt": "2026-12-27T21:21:27.538Z",
+        "requestEventId": 40913537600,
+        "requestedAt": "2026-12-27T21:39:49Z",
+        "reviewedAt": "2026-12-27T21:41:58.476Z",
         "reviewer": "HANCORE-linux"
       }
     },
