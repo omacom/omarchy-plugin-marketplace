@@ -461519,8 +461519,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T10:11:09.274Z",
-      "listingValidatedCommit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
-      "listingValidatedAt": "2026-12-24T10:05:40.661Z",
+      "listingValidatedCommit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+      "listingValidatedAt": "2026-12-27T12:21:28.364Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -461529,8 +461529,8 @@
         "pluginIds": [
           "local.gdrive-backup"
         ],
-        "commit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
-        "checkedAt": "2026-12-24T10:05:40.661Z",
+        "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+        "checkedAt": "2026-12-27T12:21:28.364Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -461553,30 +461553,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "pesam64-ai/omarchy-google-drive-backup",
-        "pluginIds": [
-          "local.gdrive-backup"
-        ],
-        "commit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T10:05:40.661Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-24T10:00:03.523Z",
-        "requestEventId": 40560250061,
-        "requestedAt": "2026-12-24T10:04:29Z",
-        "reviewedAt": "2026-12-24T10:05:40.661Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -461627,8 +461603,81 @@
             "reviewedAt": "2026-12-23T10:11:09.063Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
+          "validatedAt": "2026-12-24T10:05:40.661Z",
+          "branch": "master",
+          "supersededAt": "2026-12-27T12:21:28.364Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pesam64-ai/omarchy-google-drive-backup",
+            "pluginIds": [
+              "local.gdrive-backup"
+            ],
+            "commit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
+            "checkedAt": "2026-12-24T10:05:40.661Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pesam64-ai/omarchy-google-drive-backup",
+            "pluginIds": [
+              "local.gdrive-backup"
+            ],
+            "commit": "a6e9a208bf5700cbc93f2c57e26fa0895552c132",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T10:05:40.661Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T10:00:03.523Z",
+            "requestEventId": 40560250061,
+            "requestedAt": "2026-12-24T10:04:29Z",
+            "reviewedAt": "2026-12-24T10:05:40.661Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pesam64-ai/omarchy-google-drive-backup",
+        "pluginIds": [
+          "local.gdrive-backup"
+        ],
+        "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T12:21:28.364Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T12:08:08.920Z",
+        "requestEventId": 40875535672,
+        "requestedAt": "2026-12-27T12:20:29Z",
+        "reviewedAt": "2026-12-27T12:21:28.364Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/Adii9669/omarchy-device-battery",
