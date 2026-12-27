@@ -465189,8 +465189,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-24",
       "listedAt": "2026-12-24T06:22:35.079Z",
-      "listingValidatedCommit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
-      "listingValidatedAt": "2026-12-24T06:22:35.079Z",
+      "listingValidatedCommit": "545a152c02d166dda3e0b1718fac1e92c967c3b1",
+      "listingValidatedAt": "2026-12-27T18:38:09.380Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -465199,35 +465199,14 @@
         "pluginIds": [
           "io.github.quitefoundry.omakeycastr"
         ],
-        "commit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
-        "checkedAt": "2026-12-24T06:22:34.910Z",
+        "commit": "545a152c02d166dda3e0b1718fac1e92c967c3b1",
+        "checkedAt": "2026-12-27T18:38:09.380Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "quitefoundry/omakeycastr",
-        "pluginIds": [
-          "io.github.quitefoundry.omakeycastr"
-        ],
-        "commit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T06:22:34.910Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-24T06:09:15.055Z",
-        "requestEventId": 40537993291,
-        "requestedAt": "2026-12-24T06:18:57Z",
-        "reviewedAt": "2026-12-24T06:22:34.910Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.quitefoundry.omakeycastr": {
@@ -465243,7 +465222,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "quitefoundry/omakeycastr",
+        "pluginIds": [
+          "io.github.quitefoundry.omakeycastr"
+        ],
+        "commit": "545a152c02d166dda3e0b1718fac1e92c967c3b1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T18:38:09.380Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T18:29:59.813Z",
+        "requestEventId": 40901225728,
+        "requestedAt": "2026-12-27T18:36:21Z",
+        "reviewedAt": "2026-12-27T18:38:09.380Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
+          "validatedAt": "2026-12-24T06:22:35.079Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T18:38:09.380Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "quitefoundry/omakeycastr",
+            "pluginIds": [
+              "io.github.quitefoundry.omakeycastr"
+            ],
+            "commit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
+            "checkedAt": "2026-12-24T06:22:34.910Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "quitefoundry/omakeycastr",
+            "pluginIds": [
+              "io.github.quitefoundry.omakeycastr"
+            ],
+            "commit": "f18e0ab7252ccfd50bcf2acbfee48f6199ef3b54",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T06:22:34.910Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T06:09:15.055Z",
+            "requestEventId": 40537993291,
+            "requestedAt": "2026-12-24T06:18:57Z",
+            "reviewedAt": "2026-12-24T06:22:34.910Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Himanshu-Koshti-lab/docktree",
