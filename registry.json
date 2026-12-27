@@ -470753,8 +470753,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-27",
       "listedAt": "2026-12-27T14:43:23.881Z",
-      "listingValidatedCommit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
-      "listingValidatedAt": "2026-12-27T14:43:23.881Z",
+      "listingValidatedCommit": "77cc78fadd29f393e938060106ab214017881b40",
+      "listingValidatedAt": "2026-12-27T22:44:34.750Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -470763,8 +470763,8 @@
         "pluginIds": [
           "io.github.emirhuremcz.calendar-clock"
         ],
-        "commit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
-        "checkedAt": "2026-12-27T14:43:23.713Z",
+        "commit": "77cc78fadd29f393e938060106ab214017881b40",
+        "checkedAt": "2026-12-27T22:44:34.750Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -470772,28 +470772,6 @@
           "package-manager",
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "emirhuremcz/calendar-clock",
-        "pluginIds": [
-          "io.github.emirhuremcz.calendar-clock"
-        ],
-        "commit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T14:43:23.713Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-27T14:33:13.773Z",
-        "requestEventId": 40884922997,
-        "requestedAt": "2026-12-27T14:42:08Z",
-        "reviewedAt": "2026-12-27T14:43:23.713Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.emirhuremcz.calendar-clock": {
@@ -470808,7 +470786,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "emirhuremcz/calendar-clock",
+        "pluginIds": [
+          "io.github.emirhuremcz.calendar-clock"
+        ],
+        "commit": "77cc78fadd29f393e938060106ab214017881b40",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T22:44:34.750Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T22:40:05.565Z",
+        "requestEventId": 40917739424,
+        "requestedAt": "2026-12-27T22:43:49Z",
+        "reviewedAt": "2026-12-27T22:44:34.750Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
+          "validatedAt": "2026-12-27T14:43:23.881Z",
+          "branch": "master",
+          "supersededAt": "2026-12-27T22:44:34.750Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "emirhuremcz/calendar-clock",
+            "pluginIds": [
+              "io.github.emirhuremcz.calendar-clock"
+            ],
+            "commit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
+            "checkedAt": "2026-12-27T14:43:23.713Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "emirhuremcz/calendar-clock",
+            "pluginIds": [
+              "io.github.emirhuremcz.calendar-clock"
+            ],
+            "commit": "ce3f127002dbca3180cf2da732bd1233373bd7d5",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T14:43:23.713Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-27T14:33:13.773Z",
+            "requestEventId": 40884922997,
+            "requestedAt": "2026-12-27T14:42:08Z",
+            "reviewedAt": "2026-12-27T14:43:23.713Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/moorgv/omarchy-vantage-plugin",
