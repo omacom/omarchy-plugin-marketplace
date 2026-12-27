@@ -467769,8 +467769,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-26",
       "listedAt": "2026-12-26T10:13:31.378Z",
-      "listingValidatedCommit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
-      "listingValidatedAt": "2026-12-26T10:13:31.378Z",
+      "listingValidatedCommit": "987b3714a903d145fc1f96fedb70fbb1e931afa4",
+      "listingValidatedAt": "2026-12-27T19:39:22.625Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -467779,35 +467779,14 @@
         "pluginIds": [
           "io.github.beyonddreadful.smooth-fullscreen"
         ],
-        "commit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
-        "checkedAt": "2026-12-26T10:13:31.166Z",
+        "commit": "987b3714a903d145fc1f96fedb70fbb1e931afa4",
+        "checkedAt": "2026-12-27T19:39:22.625Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "beyonddreadful/omarchy-smooth-fullscreen",
-        "pluginIds": [
-          "io.github.beyonddreadful.smooth-fullscreen"
-        ],
-        "commit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-26T10:13:31.166Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-26T10:05:43.544Z",
-        "requestEventId": 40777315325,
-        "requestedAt": "2026-12-26T10:12:35Z",
-        "reviewedAt": "2026-12-26T10:13:31.166Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.beyonddreadful.smooth-fullscreen": {
@@ -467823,7 +467802,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "beyonddreadful/omarchy-smooth-fullscreen",
+        "pluginIds": [
+          "io.github.beyonddreadful.smooth-fullscreen"
+        ],
+        "commit": "987b3714a903d145fc1f96fedb70fbb1e931afa4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T19:39:22.625Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T19:33:14.441Z",
+        "requestEventId": 40905344208,
+        "requestedAt": "2026-12-27T19:37:07Z",
+        "reviewedAt": "2026-12-27T19:39:22.625Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
+          "validatedAt": "2026-12-26T10:13:31.378Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T19:39:22.625Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "beyonddreadful/omarchy-smooth-fullscreen",
+            "pluginIds": [
+              "io.github.beyonddreadful.smooth-fullscreen"
+            ],
+            "commit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
+            "checkedAt": "2026-12-26T10:13:31.166Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "beyonddreadful/omarchy-smooth-fullscreen",
+            "pluginIds": [
+              "io.github.beyonddreadful.smooth-fullscreen"
+            ],
+            "commit": "71d7bcbaddf7ca4c10a650f815d2bc016724ad9b",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-26T10:13:31.166Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-26T10:05:43.544Z",
+            "requestEventId": 40777315325,
+            "requestedAt": "2026-12-26T10:12:35Z",
+            "reviewedAt": "2026-12-26T10:13:31.166Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/beyondDREADFUL/omarchy-daifuku",
