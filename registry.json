@@ -296937,8 +296937,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-15",
       "listedAt": "2026-10-15T19:21:44.459Z",
-      "listingValidatedCommit": "70047885f11e849b60e92d405819446a7de79e33",
-      "listingValidatedAt": "2026-10-26T19:44:20.090Z",
+      "listingValidatedCommit": "56a178edf39e3ca6714a56ea83875733150e624f",
+      "listingValidatedAt": "2026-12-27T02:50:51.295Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -296947,15 +296947,13 @@
         "pluginIds": [
           "io.github.creolben.equalizer"
         ],
-        "commit": "70047885f11e849b60e92d405819446a7de79e33",
-        "checkedAt": "2026-10-26T19:44:20.090Z",
+        "commit": "56a178edf39e3ca6714a56ea83875733150e624f",
+        "checkedAt": "2026-12-27T02:50:51.295Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "remote-build",
-          "service-management",
-          "installer"
+          "service-management"
         ]
       },
       "plugins": {
@@ -297063,6 +297061,53 @@
             "reviewedAt": "2026-10-16T02:23:29.714Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "70047885f11e849b60e92d405819446a7de79e33",
+          "validatedAt": "2026-10-26T19:44:20.090Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T02:50:51.295Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "creolben/omarchy-equalizer",
+            "pluginIds": [
+              "io.github.creolben.equalizer"
+            ],
+            "commit": "70047885f11e849b60e92d405819446a7de79e33",
+            "checkedAt": "2026-10-26T19:44:20.090Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "creolben/omarchy-equalizer",
+            "pluginIds": [
+              "io.github.creolben.equalizer"
+            ],
+            "commit": "70047885f11e849b60e92d405819446a7de79e33",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T19:44:20.090Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-25T18:16:19.941Z",
+            "requestEventId": 34296674457,
+            "requestedAt": "2026-10-26T19:25:05Z",
+            "reviewedAt": "2026-10-26T19:44:20.090Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -297071,21 +297116,19 @@
         "pluginIds": [
           "io.github.creolben.equalizer"
         ],
-        "commit": "70047885f11e849b60e92d405819446a7de79e33",
+        "commit": "56a178edf39e3ca6714a56ea83875733150e624f",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T19:44:20.090Z",
+        "baselineCheckedAt": "2026-12-27T02:50:51.295Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "remote-build",
-          "service-management",
-          "installer"
+          "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-25T18:16:19.941Z",
-        "requestEventId": 34296674457,
-        "requestedAt": "2026-10-26T19:25:05Z",
-        "reviewedAt": "2026-10-26T19:44:20.090Z",
+        "reviewedBaselineCheckedAt": "2026-12-24T22:15:21.521Z",
+        "requestEventId": 40843203682,
+        "requestedAt": "2026-12-27T02:49:20Z",
+        "reviewedAt": "2026-12-27T02:50:51.295Z",
         "reviewer": "HANCORE-linux"
       }
     },
