@@ -467237,8 +467237,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-26",
       "listedAt": "2026-12-26T11:53:30.603Z",
-      "listingValidatedCommit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
-      "listingValidatedAt": "2026-12-26T11:53:30.603Z",
+      "listingValidatedCommit": "c7b1180a310d904b4af8eb5453c860d66cf809ca",
+      "listingValidatedAt": "2026-12-27T05:28:59.831Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -467247,12 +467247,15 @@
         "pluginIds": [
           "io.github.zfrench661.cliamp"
         ],
-        "commit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
-        "checkedAt": "2026-12-26T11:53:30.445Z",
-        "outcome": "passed",
+        "commit": "c7b1180a310d904b4af8eb5453c860d66cf809ca",
+        "checkedAt": "2026-12-27T05:28:59.831Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
       },
       "plugins": {
         "io.github.zfrench661.cliamp": {
@@ -467268,7 +467271,51 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "zfrench661/omarchy-cliamp",
+        "pluginIds": [
+          "io.github.zfrench661.cliamp"
+        ],
+        "commit": "c7b1180a310d904b4af8eb5453c860d66cf809ca",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T05:28:59.831Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T05:22:30.543Z",
+        "requestEventId": 40851741035,
+        "requestedAt": "2026-12-27T05:28:09Z",
+        "reviewedAt": "2026-12-27T05:28:59.831Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
+          "validatedAt": "2026-12-26T11:53:30.603Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T05:28:59.831Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "zfrench661/omarchy-cliamp",
+            "pluginIds": [
+              "io.github.zfrench661.cliamp"
+            ],
+            "commit": "8ea5a7aaa2f6d8048f27a3424d01084ee0fdc02f",
+            "checkedAt": "2026-12-26T11:53:30.445Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Acid-hastam/omarchy-vpn-spaces-widget",
