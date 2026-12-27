@@ -469180,6 +469180,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/HugoRC/mxconsole",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T13:44:13.469Z",
+      "listingValidatedCommit": "3e543bdd6b42b43003ca0ac834ca3762d48eb3a7",
+      "listingValidatedAt": "2026-12-27T13:44:13.469Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "hugorc/mxconsole",
+        "pluginIds": [
+          "hugorc.mxconsole"
+        ],
+        "commit": "3e543bdd6b42b43003ca0ac834ca3762d48eb3a7",
+        "checkedAt": "2026-12-27T13:44:13.335Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "privilege",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hugorc/mxconsole",
+        "pluginIds": [
+          "hugorc.mxconsole"
+        ],
+        "commit": "3e543bdd6b42b43003ca0ac834ca3762d48eb3a7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T13:44:13.335Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T13:42:25.806Z",
+        "requestEventId": 40880950385,
+        "requestedAt": "2026-12-27T13:43:35Z",
+        "reviewedAt": "2026-12-27T13:44:13.335Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "hugorc.mxconsole": {
+          "category": "Hardware",
+          "tags": [
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
