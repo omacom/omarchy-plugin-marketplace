@@ -469338,6 +469338,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/narmatoff/omarchy-amneziawg",
+      "type": "plugin-source",
+      "addedAt": "2026-12-27",
+      "listedAt": "2026-12-27T14:19:44.607Z",
+      "listingValidatedCommit": "0ad902c2c4b880f4a9d03bc90a4137ff7cc40095",
+      "listingValidatedAt": "2026-12-27T14:19:44.607Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "narmatoff/omarchy-amneziawg",
+        "pluginIds": [
+          "narmatoff.amneziawg"
+        ],
+        "commit": "0ad902c2c4b880f4a9d03bc90a4137ff7cc40095",
+        "checkedAt": "2026-12-27T14:19:44.432Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "narmatoff/omarchy-amneziawg",
+        "pluginIds": [
+          "narmatoff.amneziawg"
+        ],
+        "commit": "0ad902c2c4b880f4a9d03bc90a4137ff7cc40095",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T14:19:44.432Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T14:08:26.808Z",
+        "requestEventId": 40882958493,
+        "requestedAt": "2026-12-27T14:13:19Z",
+        "reviewedAt": "2026-12-27T14:19:44.432Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "narmatoff.amneziawg": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
