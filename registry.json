@@ -459940,8 +459940,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T09:00:25.355Z",
-      "listingValidatedCommit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
-      "listingValidatedAt": "2026-12-24T07:03:18.872Z",
+      "listingValidatedCommit": "95b7acf53582f065e8ebfaba341af08a80f79734",
+      "listingValidatedAt": "2026-12-27T03:58:14.766Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -459950,13 +459950,13 @@
         "pluginIds": [
           "io.github.martiyanov.lmon"
         ],
-        "commit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
-        "checkedAt": "2026-12-24T07:03:18.872Z",
+        "commit": "95b7acf53582f065e8ebfaba341af08a80f79734",
+        "checkedAt": "2026-12-27T03:58:14.766Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
-          "bundled-executable-binary"
+          "installer"
         ]
       },
       "plugins": {
@@ -460100,6 +460100,49 @@
             "reviewedAt": "2026-12-24T00:48:26.627Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
+          "validatedAt": "2026-12-24T07:03:18.872Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T03:58:14.766Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "martiyanov/omarchy-lmon",
+            "pluginIds": [
+              "io.github.martiyanov.lmon"
+            ],
+            "commit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
+            "checkedAt": "2026-12-24T07:03:18.872Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "martiyanov/omarchy-lmon",
+            "pluginIds": [
+              "io.github.martiyanov.lmon"
+            ],
+            "commit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T07:03:18.872Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "bundled-executable-binary"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T06:58:54.643Z",
+            "requestEventId": 40541965017,
+            "requestedAt": "2026-12-24T07:02:40Z",
+            "reviewedAt": "2026-12-24T07:03:18.872Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -460108,19 +460151,19 @@
         "pluginIds": [
           "io.github.martiyanov.lmon"
         ],
-        "commit": "6c9f800d6ad4ebe9fc0fc31b7256011fbb502bc0",
+        "commit": "95b7acf53582f065e8ebfaba341af08a80f79734",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T07:03:18.872Z",
+        "baselineCheckedAt": "2026-12-27T03:58:14.766Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
-          "bundled-executable-binary"
+          "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-24T06:58:54.643Z",
-        "requestEventId": 40541965017,
-        "requestedAt": "2026-12-24T07:02:40Z",
-        "reviewedAt": "2026-12-24T07:03:18.872Z",
+        "reviewedBaselineCheckedAt": "2026-12-24T12:35:29.046Z",
+        "requestEventId": 40846609899,
+        "requestedAt": "2026-12-27T03:52:14Z",
+        "reviewedAt": "2026-12-27T03:58:14.766Z",
         "reviewer": "HANCORE-linux"
       }
     },
