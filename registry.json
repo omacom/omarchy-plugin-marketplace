@@ -469147,8 +469147,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-27",
       "listedAt": "2026-12-27T13:30:43.609Z",
-      "listingValidatedCommit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
-      "listingValidatedAt": "2026-12-27T13:30:43.609Z",
+      "listingValidatedCommit": "b769022a2c961222f76c517eb9aa32bab63df205",
+      "listingValidatedAt": "2026-12-27T14:56:27.158Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -469157,35 +469157,14 @@
         "pluginIds": [
           "io.github.ahmed-zekry.cursor-picker"
         ],
-        "commit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
-        "checkedAt": "2026-12-27T13:30:43.447Z",
+        "commit": "b769022a2c961222f76c517eb9aa32bab63df205",
+        "checkedAt": "2026-12-27T14:56:27.158Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "service-management"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ahmed-zekry/omarchy-cursor-picker",
-        "pluginIds": [
-          "io.github.ahmed-zekry.cursor-picker"
-        ],
-        "commit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T13:30:43.447Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-27T13:25:01.945Z",
-        "requestEventId": 40879947020,
-        "requestedAt": "2026-12-27T13:28:37Z",
-        "reviewedAt": "2026-12-27T13:30:43.447Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.ahmed-zekry.cursor-picker": {
@@ -469195,7 +469174,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ahmed-zekry/omarchy-cursor-picker",
+        "pluginIds": [
+          "io.github.ahmed-zekry.cursor-picker"
+        ],
+        "commit": "b769022a2c961222f76c517eb9aa32bab63df205",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T14:56:27.158Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-27T14:43:57.806Z",
+        "requestEventId": 40885867296,
+        "requestedAt": "2026-12-27T14:55:48Z",
+        "reviewedAt": "2026-12-27T14:56:27.158Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
+          "validatedAt": "2026-12-27T13:30:43.609Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T14:56:27.158Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ahmed-zekry/omarchy-cursor-picker",
+            "pluginIds": [
+              "io.github.ahmed-zekry.cursor-picker"
+            ],
+            "commit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
+            "checkedAt": "2026-12-27T13:30:43.447Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ahmed-zekry/omarchy-cursor-picker",
+            "pluginIds": [
+              "io.github.ahmed-zekry.cursor-picker"
+            ],
+            "commit": "70644bf7a303d2fa95ee38bf20cac9f8d1584918",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T13:30:43.447Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-27T13:25:01.945Z",
+            "requestEventId": 40879947020,
+            "requestedAt": "2026-12-27T13:28:37Z",
+            "reviewedAt": "2026-12-27T13:30:43.447Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/HugoRC/mxconsole",
