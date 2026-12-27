@@ -463949,8 +463949,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-24",
       "listedAt": "2026-12-24T10:01:07.017Z",
-      "listingValidatedCommit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
-      "listingValidatedAt": "2026-12-24T10:01:07.017Z",
+      "listingValidatedCommit": "d64184ebebe3539e1276e88d55a34c392b8ebb38",
+      "listingValidatedAt": "2026-12-27T03:15:47.093Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -463959,35 +463959,14 @@
         "pluginIds": [
           "asura.bar"
         ],
-        "commit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
-        "checkedAt": "2026-12-24T10:01:06.874Z",
+        "commit": "d64184ebebe3539e1276e88d55a34c392b8ebb38",
+        "checkedAt": "2026-12-27T03:15:47.093Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "valo-asura/asura-notch",
-        "pluginIds": [
-          "asura.bar"
-        ],
-        "commit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T10:01:06.874Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-24T09:42:49.110Z",
-        "requestEventId": 40559825208,
-        "requestedAt": "2026-12-24T10:00:19Z",
-        "reviewedAt": "2026-12-24T10:01:06.875Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "asura.bar": {
@@ -463999,7 +463978,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "valo-asura/asura-notch",
+        "pluginIds": [
+          "asura.bar"
+        ],
+        "commit": "d64184ebebe3539e1276e88d55a34c392b8ebb38",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-27T03:15:47.093Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-25T16:00:12.902Z",
+        "requestEventId": 40844464592,
+        "requestedAt": "2026-12-27T03:12:35Z",
+        "reviewedAt": "2026-12-27T03:15:47.093Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
+          "validatedAt": "2026-12-24T10:01:07.017Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T03:15:47.093Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "valo-asura/asura-notch",
+            "pluginIds": [
+              "asura.bar"
+            ],
+            "commit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
+            "checkedAt": "2026-12-24T10:01:06.874Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "valo-asura/asura-notch",
+            "pluginIds": [
+              "asura.bar"
+            ],
+            "commit": "9484ed18197e19d2f834f1b056bc7b92cb33b0d7",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T10:01:06.874Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T09:42:49.110Z",
+            "requestEventId": 40559825208,
+            "requestedAt": "2026-12-24T10:00:19Z",
+            "reviewedAt": "2026-12-24T10:01:06.875Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/nekrasovp/mandalac",
