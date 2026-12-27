@@ -210852,8 +210852,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-27",
       "listedAt": "2026-09-27T23:26:09.193Z",
-      "listingValidatedCommit": "e3e6998fcfd583537710391172827dccd7a50146",
-      "listingValidatedAt": "2026-10-11T22:22:19.339Z",
+      "listingValidatedCommit": "7298f6e6a2fe516beddeb5db71ae04a6c49fa89e",
+      "listingValidatedAt": "2026-12-27T21:55:22.407Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -210862,8 +210862,8 @@
         "pluginIds": [
           "derekross.opal"
         ],
-        "commit": "e3e6998fcfd583537710391172827dccd7a50146",
-        "checkedAt": "2026-10-11T22:22:19.339Z",
+        "commit": "7298f6e6a2fe516beddeb5db71ae04a6c49fa89e",
+        "checkedAt": "2026-12-27T21:55:22.407Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -210992,6 +210992,57 @@
             "reviewedAt": "2026-10-02T20:36:06.519Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "e3e6998fcfd583537710391172827dccd7a50146",
+          "validatedAt": "2026-10-11T22:22:19.339Z",
+          "branch": "main",
+          "supersededAt": "2026-12-27T21:55:22.407Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "derekross/opal",
+            "pluginIds": [
+              "derekross.opal"
+            ],
+            "commit": "e3e6998fcfd583537710391172827dccd7a50146",
+            "checkedAt": "2026-10-11T22:22:19.339Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "derekross/opal",
+            "pluginIds": [
+              "derekross.opal"
+            ],
+            "commit": "e3e6998fcfd583537710391172827dccd7a50146",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-11T22:22:19.339Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "remote-build",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-11T19:48:54.553Z",
+            "requestEventId": 33006349107,
+            "requestedAt": "2026-10-11T22:21:50Z",
+            "reviewedAt": "2026-10-11T22:22:19.339Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -211000,10 +211051,10 @@
         "pluginIds": [
           "derekross.opal"
         ],
-        "commit": "e3e6998fcfd583537710391172827dccd7a50146",
+        "commit": "7298f6e6a2fe516beddeb5db71ae04a6c49fa89e",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-11T22:22:19.339Z",
+        "baselineCheckedAt": "2026-12-27T21:55:22.407Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -211013,10 +211064,10 @@
           "service-management",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-10-11T19:48:54.553Z",
-        "requestEventId": 33006349107,
-        "requestedAt": "2026-10-11T22:21:50Z",
-        "reviewedAt": "2026-10-11T22:22:19.339Z",
+        "reviewedBaselineCheckedAt": "2026-12-27T21:40:54.879Z",
+        "requestEventId": 40914509470,
+        "requestedAt": "2026-12-27T21:54:38Z",
+        "reviewedAt": "2026-12-27T21:55:22.407Z",
         "reviewer": "HANCORE-linux"
       }
     },
