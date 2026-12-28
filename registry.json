@@ -412310,8 +412310,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-01",
       "listedAt": "2026-12-01T06:41:56.135Z",
-      "listingValidatedCommit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
-      "listingValidatedAt": "2026-12-27T15:04:03.258Z",
+      "listingValidatedCommit": "a8bef56100bc57e5f595caa714d728b34a07fb93",
+      "listingValidatedAt": "2026-12-28T00:12:55.684Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -412320,14 +412320,12 @@
         "pluginIds": [
           "passport0819.sunshift"
         ],
-        "commit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
-        "checkedAt": "2026-12-27T15:04:03.258Z",
-        "outcome": "review-required",
+        "commit": "a8bef56100bc57e5f595caa714d728b34a07fb93",
+        "checkedAt": "2026-12-28T00:12:55.684Z",
+        "outcome": "passed",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": [
-          "service-management"
-        ]
+        "capabilities": []
       },
       "plugins": {
         "passport0819.sunshift": {
@@ -412571,29 +412569,51 @@
             "reviewedAt": "2026-12-27T12:50:42.641Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
+          "validatedAt": "2026-12-27T15:04:03.258Z",
+          "branch": "main",
+          "supersededAt": "2026-12-28T00:12:55.684Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "passport0819/sunshift",
+            "pluginIds": [
+              "passport0819.sunshift"
+            ],
+            "commit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
+            "checkedAt": "2026-12-27T15:04:03.258Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "passport0819/sunshift",
+            "pluginIds": [
+              "passport0819.sunshift"
+            ],
+            "commit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T15:04:03.258Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-27T15:00:05.881Z",
+            "requestEventId": 40886391999,
+            "requestedAt": "2026-12-27T15:03:21Z",
+            "reviewedAt": "2026-12-27T15:04:03.258Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ],
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "passport0819/sunshift",
-        "pluginIds": [
-          "passport0819.sunshift"
-        ],
-        "commit": "a4a49e6da73e337fd9d70fd44b020071d65e9792",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T15:04:03.258Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-27T15:00:05.881Z",
-        "requestEventId": 40886391999,
-        "requestedAt": "2026-12-27T15:03:21Z",
-        "reviewedAt": "2026-12-27T15:04:03.258Z",
-        "reviewer": "HANCORE-linux"
-      }
+      ]
     },
     {
       "repo": "https://github.com/casperstorm/ahprice-linux-widget",
