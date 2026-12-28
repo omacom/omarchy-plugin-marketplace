@@ -462649,8 +462649,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T10:11:09.274Z",
-      "listingValidatedCommit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
-      "listingValidatedAt": "2026-12-27T12:21:28.364Z",
+      "listingValidatedCommit": "90abc30ae139ace8b64205b212a4dbdbffb24918",
+      "listingValidatedAt": "2026-12-28T00:00:24.907Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -462659,8 +462659,8 @@
         "pluginIds": [
           "local.gdrive-backup"
         ],
-        "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
-        "checkedAt": "2026-12-27T12:21:28.364Z",
+        "commit": "90abc30ae139ace8b64205b212a4dbdbffb24918",
+        "checkedAt": "2026-12-28T00:00:24.907Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -462782,6 +462782,55 @@
             "reviewedAt": "2026-12-24T10:05:40.661Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+          "validatedAt": "2026-12-27T12:21:28.364Z",
+          "branch": "master",
+          "supersededAt": "2026-12-28T00:00:24.907Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pesam64-ai/omarchy-google-drive-backup",
+            "pluginIds": [
+              "local.gdrive-backup"
+            ],
+            "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+            "checkedAt": "2026-12-27T12:21:28.364Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "pesam64-ai/omarchy-google-drive-backup",
+            "pluginIds": [
+              "local.gdrive-backup"
+            ],
+            "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T12:21:28.364Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-27T12:08:08.920Z",
+            "requestEventId": 40875535672,
+            "requestedAt": "2026-12-27T12:20:29Z",
+            "reviewedAt": "2026-12-27T12:21:28.364Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -462790,10 +462839,10 @@
         "pluginIds": [
           "local.gdrive-backup"
         ],
-        "commit": "86afc8684fda0bac75bae87a7e94e18058c3c1d3",
+        "commit": "90abc30ae139ace8b64205b212a4dbdbffb24918",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T12:21:28.364Z",
+        "baselineCheckedAt": "2026-12-28T00:00:24.907Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
@@ -462802,10 +462851,10 @@
           "package-manager",
           "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-27T12:08:08.920Z",
-        "requestEventId": 40875535672,
-        "requestedAt": "2026-12-27T12:20:29Z",
-        "reviewedAt": "2026-12-27T12:21:28.364Z",
+        "reviewedBaselineCheckedAt": "2026-12-27T23:54:46.615Z",
+        "requestEventId": 40922553874,
+        "requestedAt": "2026-12-27T23:59:11Z",
+        "reviewedAt": "2026-12-28T00:00:24.907Z",
         "reviewer": "HANCORE-linux"
       }
     },
