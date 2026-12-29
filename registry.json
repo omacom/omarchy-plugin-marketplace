@@ -475670,6 +475670,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/sgruendel/omarchy-dyson",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T20:26:58.750Z",
+      "listingValidatedCommit": "909543bf9978e32776878c0a990f9a1bb2c3acba",
+      "listingValidatedAt": "2026-12-29T20:26:58.750Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sgruendel/omarchy-dyson",
+        "pluginIds": [
+          "sgruendel.dyson"
+        ],
+        "commit": "909543bf9978e32776878c0a990f9a1bb2c3acba",
+        "checkedAt": "2026-12-29T20:26:58.513Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sgruendel/omarchy-dyson",
+        "pluginIds": [
+          "sgruendel.dyson"
+        ],
+        "commit": "909543bf9978e32776878c0a990f9a1bb2c3acba",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T20:26:58.513Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T20:23:58.151Z",
+        "requestEventId": 41163145769,
+        "requestedAt": "2026-12-29T20:26:00Z",
+        "reviewedAt": "2026-12-29T20:26:58.513Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sgruendel.dyson": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
