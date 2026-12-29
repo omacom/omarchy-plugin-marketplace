@@ -472697,6 +472697,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/copy0401/omarchy-cleartype",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T03:31:31.878Z",
+      "listingValidatedCommit": "d7ac1647fccc8335289d93ab1a90b046642dcf9f",
+      "listingValidatedAt": "2026-12-29T03:31:31.878Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "copy0401/omarchy-cleartype",
+        "pluginIds": [
+          "copy0401.cleartype"
+        ],
+        "commit": "d7ac1647fccc8335289d93ab1a90b046642dcf9f",
+        "checkedAt": "2026-12-29T03:31:31.640Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "copy0401/omarchy-cleartype",
+        "pluginIds": [
+          "copy0401.cleartype"
+        ],
+        "commit": "d7ac1647fccc8335289d93ab1a90b046642dcf9f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T03:31:31.640Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T01:23:12.677Z",
+        "requestEventId": 41062827146,
+        "requestedAt": "2026-12-29T02:36:06Z",
+        "reviewedAt": "2026-12-29T03:31:31.640Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "copy0401.cleartype": {
+          "category": "System",
+          "tags": [
+            "system",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
