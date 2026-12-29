@@ -473299,6 +473299,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/RamiroVal/omachine",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T04:51:23.224Z",
+      "listingValidatedCommit": "5ec83aa0c9705208ccf91b349f1f05f49afb98c9",
+      "listingValidatedAt": "2026-12-29T04:51:23.224Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ramiroval/omachine",
+        "pluginIds": [
+          "ramiroval.omachine"
+        ],
+        "commit": "5ec83aa0c9705208ccf91b349f1f05f49afb98c9",
+        "checkedAt": "2026-12-29T04:51:23.054Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ramiroval/omachine",
+        "pluginIds": [
+          "ramiroval.omachine"
+        ],
+        "commit": "5ec83aa0c9705208ccf91b349f1f05f49afb98c9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T04:51:23.054Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T04:07:44.767Z",
+        "requestEventId": 41070458610,
+        "requestedAt": "2026-12-29T04:21:25Z",
+        "reviewedAt": "2026-12-29T04:51:23.054Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ramiroval.omachine": {
+          "category": "Desktop",
+          "tags": [
+            "games",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
