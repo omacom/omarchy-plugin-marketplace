@@ -473022,6 +473022,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Sojiroh/omarchy-macos-dock",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T04:25:12.448Z",
+      "listingValidatedCommit": "281b37b324bbedcfb6c6a5010782fe5f6bf1e9c1",
+      "listingValidatedAt": "2026-12-29T04:25:12.448Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sojiroh/omarchy-macos-dock",
+        "pluginIds": [
+          "sojiroh.dock"
+        ],
+        "commit": "281b37b324bbedcfb6c6a5010782fe5f6bf1e9c1",
+        "checkedAt": "2026-12-29T04:25:12.256Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sojiroh/omarchy-macos-dock",
+        "pluginIds": [
+          "sojiroh.dock"
+        ],
+        "commit": "281b37b324bbedcfb6c6a5010782fe5f6bf1e9c1",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T04:25:12.256Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T00:59:24.831Z",
+        "requestEventId": 41069162347,
+        "requestedAt": "2026-12-29T04:03:39Z",
+        "reviewedAt": "2026-12-29T04:25:12.256Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sojiroh.dock": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "launcher",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
