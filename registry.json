@@ -475806,6 +475806,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Skedar/omarchy-system-monitor-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T21:54:24.123Z",
+      "listingValidatedCommit": "eb691064916e5ce9ef9f7d589f9679f4b0fff7f8",
+      "listingValidatedAt": "2026-12-29T21:54:24.123Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "skedar/omarchy-system-monitor-plugin",
+        "pluginIds": [
+          "io.github.skedar.simple-system-monitor"
+        ],
+        "commit": "eb691064916e5ce9ef9f7d589f9679f4b0fff7f8",
+        "checkedAt": "2026-12-29T21:54:23.891Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.skedar.simple-system-monitor": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
