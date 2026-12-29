@@ -473490,6 +473490,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/a-polle/omarchy-cam",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T06:47:25.785Z",
+      "listingValidatedCommit": "1eafae98654e13441a8d6d124d26be2c06f1f457",
+      "listingValidatedAt": "2026-12-29T06:47:25.785Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "a-polle/omarchy-cam",
+        "pluginIds": [
+          "alex.cam"
+        ],
+        "commit": "1eafae98654e13441a8d6d124d26be2c06f1f457",
+        "checkedAt": "2026-12-29T06:47:25.564Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "a-polle/omarchy-cam",
+        "pluginIds": [
+          "alex.cam"
+        ],
+        "commit": "1eafae98654e13441a8d6d124d26be2c06f1f457",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T06:47:25.564Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T06:44:50.998Z",
+        "requestEventId": 41081268079,
+        "requestedAt": "2026-12-29T06:46:28Z",
+        "reviewedAt": "2026-12-29T06:47:25.564Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "alex.cam": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
