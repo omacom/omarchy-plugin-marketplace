@@ -473868,6 +473868,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/swapnasishg/omarchy-protonvpn",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T08:10:15.734Z",
+      "listingValidatedCommit": "e794896563e96e630101a713f6ab6329d0e83167",
+      "listingValidatedAt": "2026-12-29T08:10:15.734Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "swapnasishg/omarchy-protonvpn",
+        "pluginIds": [
+          "io.github.swapnasishg.protonvpn"
+        ],
+        "commit": "e794896563e96e630101a713f6ab6329d0e83167",
+        "checkedAt": "2026-12-29T08:10:15.559Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.swapnasishg.protonvpn": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "vpn",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
