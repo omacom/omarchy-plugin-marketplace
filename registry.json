@@ -474678,6 +474678,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jarohull-ai/omarchy-jfp-sensor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T13:47:55.976Z",
+      "listingValidatedCommit": "c6bea84a16d0feece57dc38057e3e5b805cb3b31",
+      "listingValidatedAt": "2026-12-29T13:47:55.976Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jarohull-ai/omarchy-jfp-sensor",
+        "pluginIds": [
+          "jarohull.jfp-sensor"
+        ],
+        "commit": "c6bea84a16d0feece57dc38057e3e5b805cb3b31",
+        "checkedAt": "2026-12-29T13:47:55.795Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jarohull-ai/omarchy-jfp-sensor",
+        "pluginIds": [
+          "jarohull.jfp-sensor"
+        ],
+        "commit": "c6bea84a16d0feece57dc38057e3e5b805cb3b31",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T13:47:55.795Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "remote-git-execution-unpinned"
+        ],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T13:41:39.777Z",
+        "requestEventId": 41120390647,
+        "requestedAt": "2026-12-29T13:46:58Z",
+        "reviewedAt": "2026-12-29T13:47:55.795Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jarohull.jfp-sensor": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "ai",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
