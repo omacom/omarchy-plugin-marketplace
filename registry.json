@@ -475040,6 +475040,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/WillemCR/nederradio",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T15:29:19.106Z",
+      "listingValidatedCommit": "9622b9762e8eafb297f36a49cacdadfe4c45b34f",
+      "listingValidatedAt": "2026-12-29T15:29:19.106Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "willemcr/nederradio",
+        "pluginIds": [
+          "willemcr.nederradio"
+        ],
+        "commit": "9622b9762e8eafb297f36a49cacdadfe4c45b34f",
+        "checkedAt": "2026-12-29T15:29:18.883Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "willemcr/nederradio",
+        "pluginIds": [
+          "willemcr.nederradio"
+        ],
+        "commit": "9622b9762e8eafb297f36a49cacdadfe4c45b34f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T15:29:18.883Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T15:27:39.681Z",
+        "requestEventId": 41131497737,
+        "requestedAt": "2026-12-29T15:28:32Z",
+        "reviewedAt": "2026-12-29T15:29:18.883Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "willemcr.nederradio": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
