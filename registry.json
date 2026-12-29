@@ -474447,6 +474447,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/timohubois/omavibetv",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T12:15:32.497Z",
+      "listingValidatedCommit": "dfc8ca7e6b7115ed3c52c0f13e54dc9520bc9f73",
+      "listingValidatedAt": "2026-12-29T12:15:32.497Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "timohubois/omavibetv",
+        "pluginIds": [
+          "omavibetv"
+        ],
+        "commit": "dfc8ca7e6b7115ed3c52c0f13e54dc9520bc9f73",
+        "checkedAt": "2026-12-29T12:15:32.312Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "timohubois/omavibetv",
+        "pluginIds": [
+          "omavibetv"
+        ],
+        "commit": "dfc8ca7e6b7115ed3c52c0f13e54dc9520bc9f73",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T12:15:32.312Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "bundled-executable-binary",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T12:08:20.061Z",
+        "requestEventId": 41111143214,
+        "requestedAt": "2026-12-29T12:14:28Z",
+        "reviewedAt": "2026-12-29T12:15:32.312Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "omavibetv": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
