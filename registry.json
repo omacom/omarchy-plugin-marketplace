@@ -475732,6 +475732,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/itsNintu/omarchy-beacn-control",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T21:22:31.538Z",
+      "listingValidatedCommit": "8a1afcb3aabcd2c1e35b579a13a2233143a94861",
+      "listingValidatedAt": "2026-12-29T21:22:31.538Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "itsnintu/omarchy-beacn-control",
+        "pluginIds": [
+          "beacn.control"
+        ],
+        "commit": "8a1afcb3aabcd2c1e35b579a13a2233143a94861",
+        "checkedAt": "2026-12-29T21:22:31.395Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "beacn.control": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
