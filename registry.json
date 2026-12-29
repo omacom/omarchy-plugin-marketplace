@@ -474948,6 +474948,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/J3ffJessie/Recall",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T15:20:10.276Z",
+      "listingValidatedCommit": "e3b9a436088965a5078abaf5926fe67cae5b5732",
+      "listingValidatedAt": "2026-12-29T15:20:10.276Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "j3ffjessie/recall",
+        "pluginIds": [
+          "io.github.j3ffjessie.recall"
+        ],
+        "commit": "e3b9a436088965a5078abaf5926fe67cae5b5732",
+        "checkedAt": "2026-12-29T15:20:10.098Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "j3ffjessie/recall",
+        "pluginIds": [
+          "io.github.j3ffjessie.recall"
+        ],
+        "commit": "e3b9a436088965a5078abaf5926fe67cae5b5732",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T15:20:10.098Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T15:17:53.098Z",
+        "requestEventId": 41130474688,
+        "requestedAt": "2026-12-29T15:19:17Z",
+        "reviewedAt": "2026-12-29T15:20:10.098Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.j3ffjessie.recall": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
