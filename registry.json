@@ -474540,6 +474540,42 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/copy0401/omarchy-font-mix",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T12:44:22.943Z",
+      "listingValidatedCommit": "69c1622dd8ab1393bc0be91bb9d844164b08ad58",
+      "listingValidatedAt": "2026-12-29T12:44:22.943Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "copy0401/omarchy-font-mix",
+        "pluginIds": [
+          "copy0401.font-mix"
+        ],
+        "commit": "69c1622dd8ab1393bc0be91bb9d844164b08ad58",
+        "checkedAt": "2026-12-29T12:44:22.734Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "copy0401.font-mix": {
+          "category": "Appearance",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
