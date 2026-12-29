@@ -1599,6 +1599,8 @@ test("a scan survives requests that GitHub refuses for a moment", async () => {
   assert.deepEqual(await scan("/git/trees/", 1, 502), { result: 1, requests: 2 });
   assert.deepEqual(await scan("Service.qml", 9, 429), { result: "security-baseline-unavailable", requests: 4 });
   assert.deepEqual(await scan("Service.qml", 1, 429, "3600"), { result: "security-baseline-unavailable", requests: 1 });
+  assert.deepEqual(await scan("/git/trees/", 1, 403), { result: 1, requests: 2 });
+  assert.deepEqual(await scan("/git/trees/", 1, 403, ""), { result: "security-baseline-unavailable", requests: 1 });
   assert.deepEqual(await scan("Service.qml", 1, 404), { result: "security-baseline-unavailable", requests: 1 });
 });
 

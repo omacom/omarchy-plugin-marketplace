@@ -47,8 +47,10 @@ async function fetchWithRetry(fetchImpl, url, options) {
     let wait = retryDelays[attempt];
     try {
       const response = await fetchWithDeadline(fetchImpl, url, options);
-      if (wait === undefined || (response.status !== 429 && response.status < 500)) return response;
       const retryAfter = response.headers.get("retry-after") || "";
+      // GitHub also answers 403 when it limits requests, and then says when to come back.
+      const refused = response.status === 429 || response.status >= 500 || (response.status === 403 && retryAfter);
+      if (wait === undefined || !refused) return response;
       if (/^\d+$/.test(retryAfter)) wait = Number(retryAfter) * 1_000;
       if (wait > longestRetryWait) return response;
       await cancelResponseBody(response);
