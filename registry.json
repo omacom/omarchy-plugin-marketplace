@@ -473623,6 +473623,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/swapnasishg/omarchy-presencelock-toggle",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T07:25:05.645Z",
+      "listingValidatedCommit": "f5823d37d4e101cbc71059c3a153bfe46a4e07fb",
+      "listingValidatedAt": "2026-12-29T07:25:05.645Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "swapnasishg/omarchy-presencelock-toggle",
+        "pluginIds": [
+          "io.github.swapnasishg.presencelock-toggle"
+        ],
+        "commit": "f5823d37d4e101cbc71059c3a153bfe46a4e07fb",
+        "checkedAt": "2026-12-29T07:25:05.405Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.swapnasishg.presencelock-toggle": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "security",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
