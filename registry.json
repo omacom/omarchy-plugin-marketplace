@@ -473358,6 +473358,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Sojiroh/omarchy-macvitals",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T04:53:33.813Z",
+      "listingValidatedCommit": "e1ebb447f6023ee015a8414cb78706700b951998",
+      "listingValidatedAt": "2026-12-29T04:53:33.813Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sojiroh/omarchy-macvitals",
+        "pluginIds": [
+          "sojiroh.macvitals"
+        ],
+        "commit": "e1ebb447f6023ee015a8414cb78706700b951998",
+        "checkedAt": "2026-12-29T04:53:33.646Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sojiroh/omarchy-macvitals",
+        "pluginIds": [
+          "sojiroh.macvitals"
+        ],
+        "commit": "e1ebb447f6023ee015a8414cb78706700b951998",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T04:53:33.646Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T04:12:39.635Z",
+        "requestEventId": 41070471283,
+        "requestedAt": "2026-12-29T04:21:36Z",
+        "reviewedAt": "2026-12-29T04:53:33.646Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "sojiroh.macvitals": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
