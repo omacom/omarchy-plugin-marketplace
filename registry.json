@@ -475528,6 +475528,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/pathogen-dev/omarchy-workspace-layouts",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T17:24:15.838Z",
+      "listingValidatedCommit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
+      "listingValidatedAt": "2026-12-29T17:24:15.838Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pathogen-dev/omarchy-workspace-layouts",
+        "pluginIds": [
+          "io.github.pathogen-dev.workspace-layouts"
+        ],
+        "commit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
+        "checkedAt": "2026-12-29T17:24:15.648Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.pathogen-dev.workspace-layouts": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
