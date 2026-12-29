@@ -474188,6 +474188,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/pjgeutjens/omarchy-voicenote",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T11:25:59.975Z",
+      "listingValidatedCommit": "cb85a0a3fd6ad80577686e859c5a1c4793a35be7",
+      "listingValidatedAt": "2026-12-29T11:25:59.975Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pjgeutjens/omarchy-voicenote",
+        "pluginIds": [
+          "pjgeutjens.voicenotes"
+        ],
+        "commit": "cb85a0a3fd6ad80577686e859c5a1c4793a35be7",
+        "checkedAt": "2026-12-29T11:25:59.757Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pjgeutjens/omarchy-voicenote",
+        "pluginIds": [
+          "pjgeutjens.voicenotes"
+        ],
+        "commit": "cb85a0a3fd6ad80577686e859c5a1c4793a35be7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T11:25:59.757Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T11:21:06.000Z",
+        "requestEventId": 41106477921,
+        "requestedAt": "2026-12-29T11:25:16Z",
+        "reviewedAt": "2026-12-29T11:25:59.757Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "pjgeutjens.voicenotes": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
