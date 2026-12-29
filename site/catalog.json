@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T07:25:06.828Z",
+  "generatedAt": "2026-12-29T07:33:40.736Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -386191,6 +386191,73 @@
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "13996ce219d20559d2c2ad0fbb0560fcec7867e070e7777808a56251817d738b",
       "status": "Manual setup"
+    },
+    {
+      "id": "pjgeutjens.omaplex",
+      "name": "Plex",
+      "aliases": [
+        "plex",
+        "movies",
+        "television"
+      ],
+      "description": "Plex activity lists, fullscreen library browsing, and mpv playback.",
+      "author": "Pieter Geutjens",
+      "version": "0.3.3",
+      "repo": "https://github.com/pjgeutjens/omarchy-omaplex",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "d40e57de7d31905bbb044b04c8d818e06d719ff3",
+      "verificationCheckedAt": "2026-12-29T07:33:39.459Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T07:33:39.686Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/pjgeutjens/omarchy-omaplex.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "media",
+        "bar",
+        "quickshell"
+      ],
+      "license": "MIT",
+      "stars": 2,
+      "repositoryUpdatedAt": "2026-12-29T07:23:12Z",
+      "repositoryRelease": {
+        "tag": "v0.2.0",
+        "url": "https://github.com/pjgeutjens/omarchy-omaplex/releases/tag/v0.2.0",
+        "publishedAt": "2026-08-29T09:09:13Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "cyan",
+      "initials": "P",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/10-pjgeutjens-omarchy-omaplex-detail.webp",
+      "previewWidth": 434,
+      "previewHeight": 436,
+      "previewThumbnail": "assets/img/plugins/10-pjgeutjens-omarchy-omaplex-card.webp",
+      "previewThumbnailWidth": 434,
+      "previewThumbnailHeight": 436,
+      "previewSourceWidth": 434,
+      "previewSourceHeight": 436,
+      "listingValidatedCommit": "d40e57de7d31905bbb044b04c8d818e06d719ff3",
+      "listingValidatedAt": "2026-12-29T07:33:39.686Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "d40e57de7d31905bbb044b04c8d818e06d719ff3",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-29T07:33:40.736Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "d40e57de7d31905bbb044b04c8d818e06d719ff3",
+      "upstreamValidatedAt": "2026-12-29T07:33:40.736Z",
+      "upstreamValidationVersion": 2,
+      "upstreamSourceFingerprint": "710149b7fd8ebdfc8d9eb12f6e0f6d4e784038c4e272609d014770537adbbeb5",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
