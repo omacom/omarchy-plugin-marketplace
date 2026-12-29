@@ -472759,6 +472759,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/codefriendly/omarchy-kagi-news",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T03:37:39.137Z",
+      "listingValidatedCommit": "0e3f1702d12d8535b804b9e0c118becb1ae3c4fd",
+      "listingValidatedAt": "2026-12-29T03:37:39.137Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "codefriendly/omarchy-kagi-news",
+        "pluginIds": [
+          "codefriendly.kagi-news"
+        ],
+        "commit": "0e3f1702d12d8535b804b9e0c118becb1ae3c4fd",
+        "checkedAt": "2026-12-29T03:37:38.911Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "codefriendly.kagi-news": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
