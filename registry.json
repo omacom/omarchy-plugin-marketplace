@@ -474132,6 +474132,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Omar-sv88/omarchy-vlans",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T11:13:54.462Z",
+      "listingValidatedCommit": "bb859dc41ee354e58eac6163342ef2a6e2be616a",
+      "listingValidatedAt": "2026-12-29T11:13:54.462Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "omar-sv88/omarchy-vlans",
+        "pluginIds": [
+          "io.github.omar-sv88.vlan-manager"
+        ],
+        "commit": "bb859dc41ee354e58eac6163342ef2a6e2be616a",
+        "checkedAt": "2026-12-29T11:13:54.239Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "omar-sv88/omarchy-vlans",
+        "pluginIds": [
+          "io.github.omar-sv88.vlan-manager"
+        ],
+        "commit": "bb859dc41ee354e58eac6163342ef2a6e2be616a",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T11:13:54.239Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T11:07:04.322Z",
+        "requestEventId": 41105134297,
+        "requestedAt": "2026-12-29T11:10:47Z",
+        "reviewedAt": "2026-12-29T11:13:54.239Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.omar-sv88.vlan-manager": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
