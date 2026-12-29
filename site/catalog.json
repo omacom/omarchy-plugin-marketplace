@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T00:34:43.900Z",
+  "generatedAt": "2026-12-29T00:46:43.867Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -384198,6 +384198,76 @@
       "upstreamValidatedAt": "2026-12-29T00:34:43.900Z",
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "275d9583ecddb76000adbedb6d291f3990f17b66e4c7b440c8493ad285adb9ae",
+      "status": "Available"
+    },
+    {
+      "id": "pjgeutjens.seismic-atlas",
+      "name": "Seismic Atlas",
+      "aliases": [
+        "earthquakes",
+        "volcanoes",
+        "geology"
+      ],
+      "description": "Track earthquakes, volcanoes, tsunami bulletins, plate boundaries, and monitoring stations on a rotatable globe.",
+      "author": "Pieter Geutjens",
+      "version": "0.4.2",
+      "repo": "https://github.com/pjgeutjens/omarchy-seismic-atlas",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "da2e60c7702bdbd02570765794e6456435405a51",
+      "verificationCheckedAt": "2026-12-29T00:46:42.636Z",
+      "verificationMethod": "maintainer-reviewed",
+      "verificationReviewedAt": "2026-12-29T00:46:42.636Z",
+      "verificationReviewedBy": "HANCORE-linux",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T00:46:42.881Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/pjgeutjens/omarchy-seismic-atlas.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Widgets",
+      "tags": [
+        "bar",
+        "quickshell",
+        "system"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-28T07:45:33Z",
+      "repositoryRelease": {
+        "tag": "v0.4.1",
+        "url": "https://github.com/pjgeutjens/omarchy-seismic-atlas/releases/tag/v0.4.1",
+        "publishedAt": "2026-09-11T10:17:57Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "coral",
+      "initials": "SA",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/10-pjgeutjens-omarchy-seismic-atlas-detail.webp",
+      "previewWidth": 1240,
+      "previewHeight": 800,
+      "previewThumbnail": "assets/img/plugins/10-pjgeutjens-omarchy-seismic-atlas-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 465,
+      "previewSourceWidth": 1240,
+      "previewSourceHeight": 800,
+      "listingValidatedCommit": "da2e60c7702bdbd02570765794e6456435405a51",
+      "listingValidatedAt": "2026-12-29T00:46:42.881Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "da2e60c7702bdbd02570765794e6456435405a51",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-29T00:46:43.867Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "da2e60c7702bdbd02570765794e6456435405a51",
+      "upstreamValidatedAt": "2026-12-29T00:46:43.867Z",
+      "upstreamValidationVersion": 2,
+      "upstreamSourceFingerprint": "85d206fe7dfac0adb72df4591e45e28ca695f35d8ba4e4566ba7bb4c17a9bc39",
       "status": "Available"
     },
     {

@@ -472148,6 +472148,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/pjgeutjens/omarchy-seismic-atlas",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T00:46:42.881Z",
+      "listingValidatedCommit": "da2e60c7702bdbd02570765794e6456435405a51",
+      "listingValidatedAt": "2026-12-29T00:46:42.881Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "pjgeutjens/omarchy-seismic-atlas",
+        "pluginIds": [
+          "pjgeutjens.seismic-atlas"
+        ],
+        "commit": "da2e60c7702bdbd02570765794e6456435405a51",
+        "checkedAt": "2026-12-29T00:46:42.636Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pjgeutjens/omarchy-seismic-atlas",
+        "pluginIds": [
+          "pjgeutjens.seismic-atlas"
+        ],
+        "commit": "da2e60c7702bdbd02570765794e6456435405a51",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T00:46:42.636Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-28T07:46:55.962Z",
+        "requestEventId": 41053617920,
+        "requestedAt": "2026-12-29T00:34:29Z",
+        "reviewedAt": "2026-12-29T00:46:42.636Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "pjgeutjens.seismic-atlas": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
