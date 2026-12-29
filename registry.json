@@ -473796,6 +473796,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/swapnasishg/omarchy-cloudstorage",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T07:46:19.181Z",
+      "listingValidatedCommit": "3accb210341c91d103bea948992b2b26520d8046",
+      "listingValidatedAt": "2026-12-29T07:46:19.181Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "swapnasishg/omarchy-cloudstorage",
+        "pluginIds": [
+          "io.github.swapnasishg.cloudstorage"
+        ],
+        "commit": "3accb210341c91d103bea948992b2b26520d8046",
+        "checkedAt": "2026-12-29T07:46:18.949Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.swapnasishg.cloudstorage": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
