@@ -472547,6 +472547,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/CyberZenSec/omarchy-opnsense",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T03:13:08.896Z",
+      "listingValidatedCommit": "f1ced215dd2cc1ed0126beed900823fbbec977fa",
+      "listingValidatedAt": "2026-12-29T03:13:08.896Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cyberzensec/omarchy-opnsense",
+        "pluginIds": [
+          "cyberzensec.opnsense"
+        ],
+        "commit": "f1ced215dd2cc1ed0126beed900823fbbec977fa",
+        "checkedAt": "2026-12-29T03:13:08.722Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "cyberzensec.opnsense": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
