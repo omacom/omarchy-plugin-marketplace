@@ -473974,6 +473974,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/manasharma486/omarchy-ytdlp-advanced",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T11:03:15.235Z",
+      "listingValidatedCommit": "c971208ffdce493e1d0354820b6f8a03ab0c8468",
+      "listingValidatedAt": "2026-12-29T11:03:15.235Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "manasharma486/omarchy-ytdlp-advanced",
+        "pluginIds": [
+          "madn.ytdlp"
+        ],
+        "commit": "c971208ffdce493e1d0354820b6f8a03ab0c8468",
+        "checkedAt": "2026-12-29T11:03:15.048Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "manasharma486/omarchy-ytdlp-advanced",
+        "pluginIds": [
+          "madn.ytdlp"
+        ],
+        "commit": "c971208ffdce493e1d0354820b6f8a03ab0c8468",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T11:03:15.048Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "service-management",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T10:59:21.464Z",
+        "requestEventId": 41104296586,
+        "requestedAt": "2026-12-29T11:02:17Z",
+        "reviewedAt": "2026-12-29T11:03:15.048Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "madn.ytdlp": {
+          "category": "Productivity",
+          "tags": [
+            "media",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
