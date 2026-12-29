@@ -473240,6 +473240,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/6-nine/omarchy-github-prs",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T04:47:46.305Z",
+      "listingValidatedCommit": "77b322deb54d23fda6adb2d84d69af1326c5d993",
+      "listingValidatedAt": "2026-12-29T04:47:46.305Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "6-nine/omarchy-github-prs",
+        "pluginIds": [
+          "io.github.6-nine.github-prs"
+        ],
+        "commit": "77b322deb54d23fda6adb2d84d69af1326c5d993",
+        "checkedAt": "2026-12-29T04:47:46.125Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "6-nine/omarchy-github-prs",
+        "pluginIds": [
+          "io.github.6-nine.github-prs"
+        ],
+        "commit": "77b322deb54d23fda6adb2d84d69af1326c5d993",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T04:47:46.125Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T03:59:36.962Z",
+        "requestEventId": 41070135605,
+        "requestedAt": "2026-12-29T04:16:57Z",
+        "reviewedAt": "2026-12-29T04:47:46.125Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.6-nine.github-prs": {
+          "category": "Developer Tools",
+          "tags": [
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
