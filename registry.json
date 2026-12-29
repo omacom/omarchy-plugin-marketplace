@@ -473415,6 +473415,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/07dcolem/omarchy-lightgun",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T04:59:33.408Z",
+      "listingValidatedCommit": "c56c718f6ac6a251db479ad9c4766d79fc2fcd60",
+      "listingValidatedAt": "2026-12-29T04:59:33.408Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "07dcolem/omarchy-lightgun",
+        "pluginIds": [
+          "io.github.07dcolem.lightgun"
+        ],
+        "commit": "c56c718f6ac6a251db479ad9c4766d79fc2fcd60",
+        "checkedAt": "2026-12-29T04:59:33.222Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.07dcolem.lightgun": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "games",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
