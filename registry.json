@@ -475202,6 +475202,40 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/CyberZenSec/omarchy-truenas",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T16:14:54.004Z",
+      "listingValidatedCommit": "fe45bb14d70faff2311d9d3ccc3f26a1c29f78e7",
+      "listingValidatedAt": "2026-12-29T16:14:54.004Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "cyberzensec/omarchy-truenas",
+        "pluginIds": [
+          "cyberzensec.truenas"
+        ],
+        "commit": "fe45bb14d70faff2311d9d3ccc3f26a1c29f78e7",
+        "checkedAt": "2026-12-29T16:14:53.769Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "cyberzensec.truenas": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
