@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:13:20.865Z",
+  "generatedAt": "2026-12-29T02:25:50.511Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -384678,6 +384678,66 @@
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "68b3033df77d565acae17d25ab9bd04b8f225a10126fa57d5faef966deafac11",
       "status": "Manual setup"
+    },
+    {
+      "id": "io.github.offback.oimmich",
+      "name": "oimmich",
+      "description": "Replaces the idle screensaver with photos from your Immich server: fitted to the screen, with a blurred copy of the same photo filling the space around them.",
+      "author": "offback",
+      "version": "1.0.0",
+      "repo": "https://github.com/offback/oimmich",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "1e00802f5bd5a49e44c55514164c20c2bc704bd3",
+      "verificationCheckedAt": "2026-12-29T02:25:49.562Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T02:25:49.717Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/offback/oimmich.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Appearance",
+      "tags": [
+        "media"
+      ],
+      "license": "MIT",
+      "stars": 2,
+      "repositoryUpdatedAt": "2026-12-28T13:22:07Z",
+      "repositoryRelease": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/offback/oimmich/releases/tag/v1.0.0",
+        "publishedAt": "2026-12-26T00:51:25Z"
+      },
+      "omarchyCompat": {
+        "status": "ready"
+      },
+      "accent": "cyan",
+      "initials": "O",
+      "kind": "Service",
+      "previewImage": "assets/img/plugins/7-offback-oimmich-detail.webp",
+      "previewWidth": 1600,
+      "previewHeight": 900,
+      "previewThumbnail": "assets/img/plugins/7-offback-oimmich-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 405,
+      "previewSourceWidth": 1600,
+      "previewSourceHeight": 900,
+      "listingValidatedCommit": "1e00802f5bd5a49e44c55514164c20c2bc704bd3",
+      "listingValidatedAt": "2026-12-29T02:25:49.717Z",
+      "listingValidatedBranch": "master",
+      "upstreamObservedCommit": "1e00802f5bd5a49e44c55514164c20c2bc704bd3",
+      "upstreamObservedBranch": "master",
+      "upstreamCheckedAt": "2026-12-29T02:25:50.511Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "1e00802f5bd5a49e44c55514164c20c2bc704bd3",
+      "upstreamValidatedAt": "2026-12-29T02:25:50.511Z",
+      "upstreamValidationVersion": 2,
+      "upstreamSourceFingerprint": "86eff42c0771dbcd180304c13507d9db83c13c3a520e6d329a4043a02ffed4b6",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",
