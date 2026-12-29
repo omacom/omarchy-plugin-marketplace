@@ -475130,6 +475130,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/lusor-ai/omarchy-phone-cli",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T15:41:18.439Z",
+      "listingValidatedCommit": "80ec4ab13f9a79270b49accdc26fa4531500b869",
+      "listingValidatedAt": "2026-12-29T15:41:18.439Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "lusor-ai/omarchy-phone-cli",
+        "pluginIds": [
+          "io.github.lusor-ai.phone-cli"
+        ],
+        "commit": "80ec4ab13f9a79270b49accdc26fa4531500b869",
+        "checkedAt": "2026-12-29T15:41:18.209Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.lusor-ai.phone-cli": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
