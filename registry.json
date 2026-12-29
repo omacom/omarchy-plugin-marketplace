@@ -473453,6 +473453,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/KoffForAll/skydeck-omarchy-plugin",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T05:40:46.218Z",
+      "listingValidatedCommit": "799e4544cf960cb4bd4e9cb65627e977d779f3cc",
+      "listingValidatedAt": "2026-12-29T05:40:46.218Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "koffforall/skydeck-omarchy-plugin",
+        "pluginIds": [
+          "antti.skydeck"
+        ],
+        "commit": "799e4544cf960cb4bd4e9cb65627e977d779f3cc",
+        "checkedAt": "2026-12-29T05:40:45.998Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "antti.skydeck": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
