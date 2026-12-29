@@ -475400,6 +475400,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/vahiidl/omarchy-nvidia-broadcast",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T17:19:44.653Z",
+      "listingValidatedCommit": "64cfa307c1d70fb3397bc07ee6330c24411b5667",
+      "listingValidatedAt": "2026-12-29T17:19:44.653Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "vahiidl/omarchy-nvidia-broadcast",
+        "pluginIds": [
+          "vahid.nvidia-broadcast"
+        ],
+        "commit": "64cfa307c1d70fb3397bc07ee6330c24411b5667",
+        "checkedAt": "2026-12-29T17:19:44.422Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "vahiidl/omarchy-nvidia-broadcast",
+        "pluginIds": [
+          "vahid.nvidia-broadcast"
+        ],
+        "commit": "64cfa307c1d70fb3397bc07ee6330c24411b5667",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T17:19:44.422Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T17:10:57.036Z",
+        "requestEventId": 41143385418,
+        "requestedAt": "2026-12-29T17:16:05Z",
+        "reviewedAt": "2026-12-29T17:19:44.422Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "vahid.nvidia-broadcast": {
+          "category": "Hardware",
+          "tags": [
+            "ai",
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
