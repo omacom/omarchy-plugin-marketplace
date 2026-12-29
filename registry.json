@@ -474249,6 +474249,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Omar-sv88/omarchy-pangolin-connect",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T11:28:35.808Z",
+      "listingValidatedCommit": "584caaffc86915d47b8d31667b7021a66ec91e37",
+      "listingValidatedAt": "2026-12-29T11:28:35.808Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "omar-sv88/omarchy-pangolin-connect",
+        "pluginIds": [
+          "io.github.omar-sv88.pangolin"
+        ],
+        "commit": "584caaffc86915d47b8d31667b7021a66ec91e37",
+        "checkedAt": "2026-12-29T11:28:35.570Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "omar-sv88/omarchy-pangolin-connect",
+        "pluginIds": [
+          "io.github.omar-sv88.pangolin"
+        ],
+        "commit": "584caaffc86915d47b8d31667b7021a66ec91e37",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T11:28:35.570Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T11:23:01.416Z",
+        "requestEventId": 41106488994,
+        "requestedAt": "2026-12-29T11:25:23Z",
+        "reviewedAt": "2026-12-29T11:28:35.570Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.omar-sv88.pangolin": {
+          "category": "System",
+          "tags": [
+            "vpn",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
