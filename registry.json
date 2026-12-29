@@ -475840,6 +475840,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/RolfKoenders/umarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T22:23:03.423Z",
+      "listingValidatedCommit": "707df3715c66bf6766263ab5e52f2eb6d99b44ef",
+      "listingValidatedAt": "2026-12-29T22:23:03.423Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rolfkoenders/umarchy",
+        "pluginIds": [
+          "io.github.rolfkoenders.umarchy-stats"
+        ],
+        "commit": "707df3715c66bf6766263ab5e52f2eb6d99b44ef",
+        "checkedAt": "2026-12-29T22:23:03.236Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.rolfkoenders.umarchy-stats": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
