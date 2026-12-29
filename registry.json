@@ -475769,6 +475769,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/itsNintu/omarchy-venus-control",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T21:39:14.980Z",
+      "listingValidatedCommit": "731036593aaecbdf84359b2db5eda0b0b5ab2e37",
+      "listingValidatedAt": "2026-12-29T21:39:14.980Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "itsnintu/omarchy-venus-control",
+        "pluginIds": [
+          "venus.control"
+        ],
+        "commit": "731036593aaecbdf84359b2db5eda0b0b5ab2e37",
+        "checkedAt": "2026-12-29T21:39:14.767Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "venus.control": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
