@@ -475633,6 +475633,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/guillaumevds/omarchy-cutecursor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T19:01:53.567Z",
+      "listingValidatedCommit": "a655816a2ace74df0f63a0d762814b7e13ab352e",
+      "listingValidatedAt": "2026-12-29T19:01:53.567Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "guillaumevds/omarchy-cutecursor",
+        "pluginIds": [
+          "guillaumevds.cutecursor"
+        ],
+        "commit": "a655816a2ace74df0f63a0d762814b7e13ab352e",
+        "checkedAt": "2026-12-29T19:01:53.351Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "guillaumevds.cutecursor": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
