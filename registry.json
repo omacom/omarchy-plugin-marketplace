@@ -474352,6 +474352,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/ahsuunn/ios-motion",
+      "type": "plugin-source",
+      "addedAt": "2026-12-29",
+      "listedAt": "2026-12-29T11:41:52.935Z",
+      "listingValidatedCommit": "e59b8da2e033d070559c7dbfc14d5a4d6c546108",
+      "listingValidatedAt": "2026-12-29T11:41:52.935Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ahsuunn/ios-motion",
+        "pluginIds": [
+          "ahsuunn.ios-motion"
+        ],
+        "commit": "e59b8da2e033d070559c7dbfc14d5a4d6c546108",
+        "checkedAt": "2026-12-29T11:41:52.749Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ahsuunn/ios-motion",
+        "pluginIds": [
+          "ahsuunn.ios-motion"
+        ],
+        "commit": "e59b8da2e033d070559c7dbfc14d5a4d6c546108",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-29T11:41:52.749Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T11:38:09.016Z",
+        "requestEventId": 41107963348,
+        "requestedAt": "2026-12-29T11:41:10Z",
+        "reviewedAt": "2026-12-29T11:41:52.749Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "ahsuunn.ios-motion": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
