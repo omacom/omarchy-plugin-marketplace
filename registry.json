@@ -477857,6 +477857,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/J3ffJessie/weeklog",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T16:53:30.490Z",
+      "listingValidatedCommit": "1bee2e6b016baff847d7bc9d861e873fe46a3897",
+      "listingValidatedAt": "2026-12-30T16:53:30.490Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "j3ffjessie/weeklog",
+        "pluginIds": [
+          "io.github.j3ffjessie.weeklog"
+        ],
+        "commit": "1bee2e6b016baff847d7bc9d861e873fe46a3897",
+        "checkedAt": "2026-12-30T16:53:30.278Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "j3ffjessie/weeklog",
+        "pluginIds": [
+          "io.github.j3ffjessie.weeklog"
+        ],
+        "commit": "1bee2e6b016baff847d7bc9d861e873fe46a3897",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T16:53:30.278Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T16:05:04.279Z",
+        "requestEventId": 41267191331,
+        "requestedAt": "2026-12-30T16:18:39Z",
+        "reviewedAt": "2026-12-30T16:53:30.278Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.j3ffjessie.weeklog": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
