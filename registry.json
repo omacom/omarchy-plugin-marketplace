@@ -312950,8 +312950,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-20",
       "listedAt": "2026-10-20T17:58:13.822Z",
-      "listingValidatedCommit": "b2579574836c661998beb3f39e9f46729a79ca1d",
-      "listingValidatedAt": "2026-10-20T17:58:13.822Z",
+      "listingValidatedCommit": "397931dd542f455d651259857f70e430491d147d",
+      "listingValidatedAt": "2026-12-30T14:41:31.057Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -312960,8 +312960,8 @@
         "pluginIds": [
           "io.github.mikeharrison-uk.dell-peripheral-battery"
         ],
-        "commit": "b2579574836c661998beb3f39e9f46729a79ca1d",
-        "checkedAt": "2026-10-20T17:58:13.702Z",
+        "commit": "397931dd542f455d651259857f70e430491d147d",
+        "checkedAt": "2026-12-30T14:41:31.057Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -312969,28 +312969,6 @@
           "privilege",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "mikeharrison-uk/omarchy-dell-peripheral-battery",
-        "pluginIds": [
-          "io.github.mikeharrison-uk.dell-peripheral-battery"
-        ],
-        "commit": "b2579574836c661998beb3f39e9f46729a79ca1d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-20T17:58:13.702Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-20T10:52:33.672Z",
-        "requestEventId": 33767398128,
-        "requestedAt": "2026-10-20T17:27:45Z",
-        "reviewedAt": "2026-10-20T17:58:13.702Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.mikeharrison-uk.dell-peripheral-battery": {
@@ -313006,7 +312984,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "mikeharrison-uk/omarchy-dell-peripheral-battery",
+        "pluginIds": [
+          "io.github.mikeharrison-uk.dell-peripheral-battery"
+        ],
+        "commit": "397931dd542f455d651259857f70e430491d147d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T14:41:31.057Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-28T16:15:48.667Z",
+        "requestEventId": 41255375670,
+        "requestedAt": "2026-12-30T14:29:34Z",
+        "reviewedAt": "2026-12-30T14:41:31.057Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "b2579574836c661998beb3f39e9f46729a79ca1d",
+          "validatedAt": "2026-10-20T17:58:13.822Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T14:41:31.057Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "mikeharrison-uk/omarchy-dell-peripheral-battery",
+            "pluginIds": [
+              "io.github.mikeharrison-uk.dell-peripheral-battery"
+            ],
+            "commit": "b2579574836c661998beb3f39e9f46729a79ca1d",
+            "checkedAt": "2026-10-20T17:58:13.702Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "mikeharrison-uk/omarchy-dell-peripheral-battery",
+            "pluginIds": [
+              "io.github.mikeharrison-uk.dell-peripheral-battery"
+            ],
+            "commit": "b2579574836c661998beb3f39e9f46729a79ca1d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-20T17:58:13.702Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-20T10:52:33.672Z",
+            "requestEventId": 33767398128,
+            "requestedAt": "2026-10-20T17:27:45Z",
+            "reviewedAt": "2026-10-20T17:58:13.702Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/JeoCrypto/omarchy-remote",
