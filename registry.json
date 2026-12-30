@@ -456002,8 +456002,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-18",
       "listedAt": "2026-12-18T21:54:04.082Z",
-      "listingValidatedCommit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
-      "listingValidatedAt": "2026-12-21T13:14:42.767Z",
+      "listingValidatedCommit": "afaf2e8ac524e7dcc81e2bb4b6895f9b804e6b5c",
+      "listingValidatedAt": "2026-12-30T15:58:13.575Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -456012,8 +456012,8 @@
         "pluginIds": [
           "joao.secscan"
         ],
-        "commit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
-        "checkedAt": "2026-12-21T13:14:42.767Z",
+        "commit": "afaf2e8ac524e7dcc81e2bb4b6895f9b804e6b5c",
+        "checkedAt": "2026-12-30T15:58:13.575Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -456038,30 +456038,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "joaogfarias/omarchy-security-scan",
-        "pluginIds": [
-          "joao.secscan"
-        ],
-        "commit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-21T13:14:42.767Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-21T13:03:50.843Z",
-        "requestEventId": 40120116597,
-        "requestedAt": "2026-12-21T13:14:04Z",
-        "reviewedAt": "2026-12-21T13:14:42.767Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -456112,8 +456088,81 @@
             "reviewedAt": "2026-12-18T21:54:03.901Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
+          "validatedAt": "2026-12-21T13:14:42.767Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T15:58:13.575Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "joaogfarias/omarchy-security-scan",
+            "pluginIds": [
+              "joao.secscan"
+            ],
+            "commit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
+            "checkedAt": "2026-12-21T13:14:42.767Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "joaogfarias/omarchy-security-scan",
+            "pluginIds": [
+              "joao.secscan"
+            ],
+            "commit": "6d80c011fb1f0c1806d5b861915671b8a2c83462",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-21T13:14:42.767Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-21T13:03:50.843Z",
+            "requestEventId": 40120116597,
+            "requestedAt": "2026-12-21T13:14:04Z",
+            "reviewedAt": "2026-12-21T13:14:42.767Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "joaogfarias/omarchy-security-scan",
+        "pluginIds": [
+          "joao.secscan"
+        ],
+        "commit": "afaf2e8ac524e7dcc81e2bb4b6895f9b804e6b5c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T15:58:13.575Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T14:56:03.404Z",
+        "requestEventId": 41263539929,
+        "requestedAt": "2026-12-30T15:43:57Z",
+        "reviewedAt": "2026-12-30T15:58:13.575Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/clarkesp/omarchy-listen-to-me-man",
