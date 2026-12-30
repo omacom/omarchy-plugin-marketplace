@@ -478997,6 +478997,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Sh-31/omarchy-tinyasr",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T20:57:52.594Z",
+      "listingValidatedCommit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+      "listingValidatedAt": "2026-12-30T20:57:52.594Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "sh-31/omarchy-tinyasr",
+        "pluginIds": [
+          "io.github.sh-31.tinyasr"
+        ],
+        "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+        "checkedAt": "2026-12-30T20:57:52.454Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sh-31/omarchy-tinyasr",
+        "pluginIds": [
+          "io.github.sh-31.tinyasr"
+        ],
+        "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T20:57:52.454Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T20:50:14.457Z",
+        "requestEventId": 41294198223,
+        "requestedAt": "2026-12-30T20:57:14Z",
+        "reviewedAt": "2026-12-30T20:57:52.454Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.sh-31.tinyasr": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
