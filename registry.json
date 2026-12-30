@@ -258392,8 +258392,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-05",
       "listedAt": "2026-10-05T07:09:41.085Z",
-      "listingValidatedCommit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
-      "listingValidatedAt": "2026-10-05T07:09:41.085Z",
+      "listingValidatedCommit": "f31c0fb9f9cd45efb7bd80cc667b30456f763a16",
+      "listingValidatedAt": "2026-12-30T19:31:59.512Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -258402,8 +258402,8 @@
         "pluginIds": [
           "rhakbari.openfortivpn"
         ],
-        "commit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
-        "checkedAt": "2026-10-05T07:09:40.973Z",
+        "commit": "f31c0fb9f9cd45efb7bd80cc667b30456f763a16",
+        "checkedAt": "2026-12-30T19:31:59.512Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -258413,30 +258413,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rhakbari/omarchy-openfortivpn",
-        "pluginIds": [
-          "rhakbari.openfortivpn"
-        ],
-        "commit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-05T07:09:40.973Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-05T06:47:00.146Z",
-        "requestEventId": 32484689187,
-        "requestedAt": "2026-10-05T07:09:11Z",
-        "reviewedAt": "2026-10-05T07:09:40.973Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "rhakbari.openfortivpn": {
@@ -258450,7 +258426,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rhakbari/omarchy-openfortivpn",
+        "pluginIds": [
+          "rhakbari.openfortivpn"
+        ],
+        "commit": "f31c0fb9f9cd45efb7bd80cc667b30456f763a16",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T19:31:59.512Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T15:32:09.736Z",
+        "requestEventId": 41286152338,
+        "requestedAt": "2026-12-30T19:31:07Z",
+        "reviewedAt": "2026-12-30T19:31:59.512Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
+          "validatedAt": "2026-10-05T07:09:41.085Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T19:31:59.512Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rhakbari/omarchy-openfortivpn",
+            "pluginIds": [
+              "rhakbari.openfortivpn"
+            ],
+            "commit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
+            "checkedAt": "2026-10-05T07:09:40.973Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rhakbari/omarchy-openfortivpn",
+            "pluginIds": [
+              "rhakbari.openfortivpn"
+            ],
+            "commit": "e3eb0f26acc25491f63f69cd3981d9c1fa8829a0",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-05T07:09:40.973Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-05T06:47:00.146Z",
+            "requestEventId": 32484689187,
+            "requestedAt": "2026-10-05T07:09:11Z",
+            "reviewedAt": "2026-10-05T07:09:40.973Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Sh3nron/omarchy-aura-titlebar",
