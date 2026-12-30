@@ -467741,8 +467741,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-27",
       "listedAt": "2026-12-27T02:14:02.821Z",
-      "listingValidatedCommit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
-      "listingValidatedAt": "2026-12-27T02:14:02.821Z",
+      "listingValidatedCommit": "bf5c5642bcd2d7b165e5306082d6f2a0b2e9e3dd",
+      "listingValidatedAt": "2026-12-30T13:58:41.851Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -467751,8 +467751,8 @@
         "pluginIds": [
           "ltm.workspace-launcher"
         ],
-        "commit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
-        "checkedAt": "2026-12-27T02:14:02.690Z",
+        "commit": "bf5c5642bcd2d7b165e5306082d6f2a0b2e9e3dd",
+        "checkedAt": "2026-12-30T13:58:41.851Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -467761,29 +467761,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "lucasthalesmaxi-hub/omarchy-workspace-launcher",
-        "pluginIds": [
-          "ltm.workspace-launcher"
-        ],
-        "commit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T02:14:02.690Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-26T15:00:18.896Z",
-        "requestEventId": 40841085058,
-        "requestedAt": "2026-12-27T02:11:24Z",
-        "reviewedAt": "2026-12-27T02:14:02.690Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "ltm.workspace-launcher": {
@@ -467795,7 +467772,79 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "lucasthalesmaxi-hub/omarchy-workspace-launcher",
+        "pluginIds": [
+          "ltm.workspace-launcher"
+        ],
+        "commit": "bf5c5642bcd2d7b165e5306082d6f2a0b2e9e3dd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T13:58:41.851Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T20:10:57.207Z",
+        "requestEventId": 41251084871,
+        "requestedAt": "2026-12-30T13:48:44Z",
+        "reviewedAt": "2026-12-30T13:58:41.851Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
+          "validatedAt": "2026-12-27T02:14:02.821Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T13:58:41.851Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "lucasthalesmaxi-hub/omarchy-workspace-launcher",
+            "pluginIds": [
+              "ltm.workspace-launcher"
+            ],
+            "commit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
+            "checkedAt": "2026-12-27T02:14:02.690Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "lucasthalesmaxi-hub/omarchy-workspace-launcher",
+            "pluginIds": [
+              "ltm.workspace-launcher"
+            ],
+            "commit": "2c426f5f5102671d4a0dddf03b5f9428aab0df59",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T02:14:02.690Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-26T15:00:18.896Z",
+            "requestEventId": 40841085058,
+            "requestedAt": "2026-12-27T02:11:24Z",
+            "reviewedAt": "2026-12-27T02:14:02.690Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/lizliz404/omarchy-pausey",
