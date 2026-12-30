@@ -477330,6 +477330,77 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/bteixeira691/omablade",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T09:16:09.859Z",
+      "listingValidatedCommit": "4a9f859ec71a7f826634aca590579aebf3ef332f",
+      "listingValidatedAt": "2026-12-30T09:16:09.859Z",
+      "listingValidatedBranch": "dev",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bteixeira691/omablade",
+        "pluginIds": [
+          "io.github.bteixeira691.omablade"
+        ],
+        "commit": "4a9f859ec71a7f826634aca590579aebf3ef332f",
+        "checkedAt": "2026-12-30T09:16:09.682Z",
+        "outcome": "needs-fixes",
+        "enforcementMode": "selective",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bteixeira691/omablade",
+        "pluginIds": [
+          "io.github.bteixeira691.omablade"
+        ],
+        "commit": "4a9f859ec71a7f826634aca590579aebf3ef332f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T09:16:09.682Z",
+        "baselineOutcome": "needs-fixes",
+        "findings": [
+          "curl-pipe-shell"
+        ],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T09:12:09.035Z",
+        "requestEventId": 41225451429,
+        "requestedAt": "2026-12-30T09:15:18Z",
+        "reviewedAt": "2026-12-30T09:16:09.682Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.bteixeira691.omablade": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
