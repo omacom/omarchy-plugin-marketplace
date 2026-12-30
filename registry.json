@@ -476402,6 +476402,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Keeply-link/keeply-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T04:19:07.025Z",
+      "listingValidatedCommit": "deaea4f70656dae32e99758162565fa02748eb03",
+      "listingValidatedAt": "2026-12-30T04:19:07.025Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "keeply-link/keeply-omarchy",
+        "pluginIds": [
+          "io.github.rolfkoenders.keeply-bookmarks"
+        ],
+        "commit": "deaea4f70656dae32e99758162565fa02748eb03",
+        "checkedAt": "2026-12-30T04:19:06.834Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "keeply-link/keeply-omarchy",
+        "pluginIds": [
+          "io.github.rolfkoenders.keeply-bookmarks"
+        ],
+        "commit": "deaea4f70656dae32e99758162565fa02748eb03",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T04:19:06.834Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T04:13:38.745Z",
+        "requestEventId": 41202223612,
+        "requestedAt": "2026-12-30T04:17:55Z",
+        "reviewedAt": "2026-12-30T04:19:06.835Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rolfkoenders.keeply-bookmarks": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
