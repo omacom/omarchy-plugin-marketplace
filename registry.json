@@ -476559,6 +476559,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/rohithrajasekharan/handsfree",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T05:56:21.714Z",
+      "listingValidatedCommit": "9398e4c0245d52ca03bfec0d1bb95a4d7557a9d7",
+      "listingValidatedAt": "2026-12-30T05:56:21.714Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rohithrajasekharan/handsfree",
+        "pluginIds": [
+          "rohith.handsfree"
+        ],
+        "commit": "9398e4c0245d52ca03bfec0d1bb95a4d7557a9d7",
+        "checkedAt": "2026-12-30T05:56:21.475Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rohithrajasekharan/handsfree",
+        "pluginIds": [
+          "rohith.handsfree"
+        ],
+        "commit": "9398e4c0245d52ca03bfec0d1bb95a4d7557a9d7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T05:56:21.475Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T05:50:32.061Z",
+        "requestEventId": 41208962207,
+        "requestedAt": "2026-12-30T05:52:59Z",
+        "reviewedAt": "2026-12-30T05:56:21.475Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "rohith.handsfree": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
