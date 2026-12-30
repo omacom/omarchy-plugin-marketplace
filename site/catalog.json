@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:39:09.204Z",
+  "generatedAt": "2026-12-30T19:42:08.775Z",
   "stateSchemaVersion": 2,
   "mode": "production",
   "plugins": [
@@ -389993,6 +389993,66 @@
       "upstreamValidationVersion": 2,
       "upstreamSourceFingerprint": "466e153c88ec7835f8cee70356e776ded9521bbea372d921328bfcd17071004d",
       "status": "Manual setup"
+    },
+    {
+      "id": "niteover.omadesks",
+      "name": "Omadesks",
+      "description": "Workspaces shown as the logos of the apps open on them",
+      "author": "niteover",
+      "version": "1.0.0",
+      "repo": "https://github.com/niteover/omadesks",
+      "sourceType": "community",
+      "verificationStatus": "verified",
+      "verificationSnapshotStatus": "verified",
+      "verificationCoverage": "snapshot-verified",
+      "verificationBaselineVersion": "3",
+      "verificationCommit": "34d020487ef267d221575d16782900c10f980b46",
+      "verificationCheckedAt": "2026-12-30T19:42:07.694Z",
+      "manifestPath": "manifest.json",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T19:42:07.879Z",
+      "repositoryLayout": "root-plugin",
+      "installAvailable": true,
+      "installCommand": "omarchy plugin add https://github.com/niteover/omadesks.git --enable",
+      "installNote": "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+      "category": "Desktop",
+      "tags": [
+        "workspaces",
+        "bar",
+        "hyprland"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "repositoryUpdatedAt": "2026-12-30T16:58:10Z",
+      "omarchyCompat": {
+        "status": "needs-fixes",
+        "issues": [
+          "qt612-unqualified-color"
+        ]
+      },
+      "accent": "cyan",
+      "initials": "O",
+      "kind": "Bar widget",
+      "previewImage": "assets/img/plugins/8-niteover-omadesks-detail.webp",
+      "previewWidth": 1600,
+      "previewHeight": 800,
+      "previewThumbnail": "assets/img/plugins/8-niteover-omadesks-card.webp",
+      "previewThumbnailWidth": 720,
+      "previewThumbnailHeight": 360,
+      "previewSourceWidth": 1600,
+      "previewSourceHeight": 800,
+      "listingValidatedCommit": "34d020487ef267d221575d16782900c10f980b46",
+      "listingValidatedAt": "2026-12-30T19:42:07.879Z",
+      "listingValidatedBranch": "main",
+      "upstreamObservedCommit": "34d020487ef267d221575d16782900c10f980b46",
+      "upstreamObservedBranch": "main",
+      "upstreamCheckedAt": "2026-12-30T19:42:08.775Z",
+      "upstreamCheckStatus": "passed",
+      "upstreamValidatedCommit": "34d020487ef267d221575d16782900c10f980b46",
+      "upstreamValidatedAt": "2026-12-30T19:42:08.775Z",
+      "upstreamValidationVersion": 2,
+      "upstreamSourceFingerprint": "56527e672ce8057c8f807553731a6b2e21da561c1f208c893d6f1828e07375e3",
+      "status": "Available"
     },
     {
       "id": "omarchy.active-window",

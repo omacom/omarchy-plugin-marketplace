@@ -478143,6 +478143,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/niteover/omadesks",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T19:42:07.879Z",
+      "listingValidatedCommit": "34d020487ef267d221575d16782900c10f980b46",
+      "listingValidatedAt": "2026-12-30T19:42:07.879Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "niteover/omadesks",
+        "pluginIds": [
+          "niteover.omadesks"
+        ],
+        "commit": "34d020487ef267d221575d16782900c10f980b46",
+        "checkedAt": "2026-12-30T19:42:07.694Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "niteover.omadesks": {
+          "category": "Desktop",
+          "tags": [
+            "workspaces",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
