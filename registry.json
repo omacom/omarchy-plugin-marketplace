@@ -477986,6 +477986,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/bitshaker/omarchy-plugin-ring-cam",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T19:34:24.724Z",
+      "listingValidatedCommit": "8bd4a096f6fdde3860a4e65f2dca5107d150d5cd",
+      "listingValidatedAt": "2026-12-30T19:34:24.724Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bitshaker/omarchy-plugin-ring-cam",
+        "pluginIds": [
+          "bitshaker.ring-cam"
+        ],
+        "commit": "8bd4a096f6fdde3860a4e65f2dca5107d150d5cd",
+        "checkedAt": "2026-12-30T19:34:24.486Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bitshaker/omarchy-plugin-ring-cam",
+        "pluginIds": [
+          "bitshaker.ring-cam"
+        ],
+        "commit": "8bd4a096f6fdde3860a4e65f2dca5107d150d5cd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T19:34:24.486Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T16:30:40.266Z",
+        "requestEventId": 41286383522,
+        "requestedAt": "2026-12-30T19:33:38Z",
+        "reviewedAt": "2026-12-30T19:34:24.486Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "bitshaker.ring-cam": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
