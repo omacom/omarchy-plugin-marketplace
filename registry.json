@@ -192876,8 +192876,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-26",
       "listedAt": "2026-09-26T07:38:12.184Z",
-      "listingValidatedCommit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
-      "listingValidatedAt": "2026-12-30T19:55:51.231Z",
+      "listingValidatedCommit": "74fa33d6f7bbd62511c79c3cccd171af2867a863",
+      "listingValidatedAt": "2026-12-30T20:07:40.364Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -192886,15 +192886,16 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omaobs"
         ],
-        "commit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
-        "checkedAt": "2026-12-30T19:55:51.231Z",
+        "commit": "74fa33d6f7bbd62511c79c3cccd171af2867a863",
+        "checkedAt": "2026-12-30T20:07:40.364Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager",
-          "installer",
-          "privilege"
+          "privilege",
+          "service-management",
+          "installer"
         ]
       },
       "plugins": {
@@ -193099,6 +193100,53 @@
             "reviewedAt": "2026-12-21T21:37:18.240Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
+          "validatedAt": "2026-12-30T19:55:51.231Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T20:07:40.364Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "alxwolfenstein97/omaobs",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omaobs"
+            ],
+            "commit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
+            "checkedAt": "2026-12-30T19:55:51.231Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "alxwolfenstein97/omaobs",
+            "pluginIds": [
+              "io.github.alxwolfenstein97.omaobs"
+            ],
+            "commit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-30T19:55:51.231Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-30T19:36:29.063Z",
+            "requestEventId": 41287597071,
+            "requestedAt": "2026-12-30T19:46:46Z",
+            "reviewedAt": "2026-12-30T19:55:51.231Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -193107,21 +193155,22 @@
         "pluginIds": [
           "io.github.alxwolfenstein97.omaobs"
         ],
-        "commit": "e3b50b2496768dfe8db0d9e5a2b06b3bbcf3d12e",
+        "commit": "74fa33d6f7bbd62511c79c3cccd171af2867a863",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-30T19:55:51.231Z",
+        "baselineCheckedAt": "2026-12-30T20:07:40.364Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "package-manager",
-          "installer",
-          "privilege"
+          "privilege",
+          "service-management",
+          "installer"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-30T19:36:29.063Z",
-        "requestEventId": 41287597071,
-        "requestedAt": "2026-12-30T19:46:46Z",
-        "reviewedAt": "2026-12-30T19:55:51.231Z",
+        "reviewedBaselineCheckedAt": "2026-12-30T20:01:47.726Z",
+        "requestEventId": 41289224854,
+        "requestedAt": "2026-12-30T20:04:21Z",
+        "reviewedAt": "2026-12-30T20:07:40.364Z",
         "reviewer": "HANCORE-linux"
       }
     },
