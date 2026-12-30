@@ -477560,6 +477560,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/madmax755/yptux",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T12:17:47.871Z",
+      "listingValidatedCommit": "089cf9d93f0760db30011a5f950b3a1fbf4fa000",
+      "listingValidatedAt": "2026-12-30T12:17:47.871Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "madmax755/yptux",
+        "pluginIds": [
+          "yptux.timer"
+        ],
+        "commit": "089cf9d93f0760db30011a5f950b3a1fbf4fa000",
+        "checkedAt": "2026-12-30T12:17:47.633Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "madmax755/yptux",
+        "pluginIds": [
+          "yptux.timer"
+        ],
+        "commit": "089cf9d93f0760db30011a5f950b3a1fbf4fa000",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T12:17:47.633Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T12:07:48.990Z",
+        "requestEventId": 41242221195,
+        "requestedAt": "2026-12-30T12:16:50Z",
+        "reviewedAt": "2026-12-30T12:17:47.633Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "yptux.timer": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "education",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
