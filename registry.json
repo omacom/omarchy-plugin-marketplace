@@ -476789,6 +476789,62 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jonaprieto/omarchy-purestats",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T06:27:44.143Z",
+      "listingValidatedCommit": "0d5487a44365c3605e05ea70e0fb7093a0a85085",
+      "listingValidatedAt": "2026-12-30T06:27:44.143Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jonaprieto/omarchy-purestats",
+        "pluginIds": [
+          "jonaprieto.purearch"
+        ],
+        "commit": "0d5487a44365c3605e05ea70e0fb7093a0a85085",
+        "checkedAt": "2026-12-30T06:27:43.969Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jonaprieto/omarchy-purestats",
+        "pluginIds": [
+          "jonaprieto.purearch"
+        ],
+        "commit": "0d5487a44365c3605e05ea70e0fb7093a0a85085",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T06:27:43.969Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T06:11:23.241Z",
+        "requestEventId": 41210637171,
+        "requestedAt": "2026-12-30T06:15:28Z",
+        "reviewedAt": "2026-12-30T06:27:43.969Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jonaprieto.purearch": {
+          "category": "System",
+          "tags": [
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
