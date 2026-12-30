@@ -477497,6 +477497,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/Dharaneesh20/omarchy-KMshare",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T11:12:05.388Z",
+      "listingValidatedCommit": "ce5e515820e4304594ed835850ca1956b344470e",
+      "listingValidatedAt": "2026-12-30T11:12:05.388Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dharaneesh20/omarchy-kmshare",
+        "pluginIds": [
+          "io.github.dharaneesh20.kmshare"
+        ],
+        "commit": "ce5e515820e4304594ed835850ca1956b344470e",
+        "checkedAt": "2026-12-30T11:12:05.159Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dharaneesh20/omarchy-kmshare",
+        "pluginIds": [
+          "io.github.dharaneesh20.kmshare"
+        ],
+        "commit": "ce5e515820e4304594ed835850ca1956b344470e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T11:12:05.159Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T11:04:20.896Z",
+        "requestEventId": 41236130234,
+        "requestedAt": "2026-12-30T11:11:10Z",
+        "reviewedAt": "2026-12-30T11:12:05.159Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dharaneesh20.kmshare": {
+          "category": "Productivity",
+          "tags": [
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
