@@ -475906,6 +475906,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jcperdomoybarra/omarchy-kessel",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T00:35:30.502Z",
+      "listingValidatedCommit": "3a6dee720d2e3e45f824a6239e98e58e4fe07ed0",
+      "listingValidatedAt": "2026-12-30T00:35:30.502Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jcperdomoybarra/omarchy-kessel",
+        "pluginIds": [
+          "jcperdomoybarra.kessel-cdp"
+        ],
+        "commit": "3a6dee720d2e3e45f824a6239e98e58e4fe07ed0",
+        "checkedAt": "2026-12-30T00:35:30.305Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jcperdomoybarra/omarchy-kessel",
+        "pluginIds": [
+          "jcperdomoybarra.kessel-cdp"
+        ],
+        "commit": "3a6dee720d2e3e45f824a6239e98e58e4fe07ed0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T00:35:30.305Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T00:27:34.717Z",
+        "requestEventId": 41185226118,
+        "requestedAt": "2026-12-30T00:34:18Z",
+        "reviewedAt": "2026-12-30T00:35:30.305Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jcperdomoybarra.kessel-cdp": {
+          "category": "Developer Tools",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
