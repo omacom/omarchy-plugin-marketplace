@@ -476909,6 +476909,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/jonaprieto/omarchy-touchpad",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T06:32:41.932Z",
+      "listingValidatedCommit": "4b0e6d6dffed8918e9825011f78099006c4af3ff",
+      "listingValidatedAt": "2026-12-30T06:32:41.932Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jonaprieto/omarchy-touchpad",
+        "pluginIds": [
+          "jonaprieto.trackpad"
+        ],
+        "commit": "4b0e6d6dffed8918e9825011f78099006c4af3ff",
+        "checkedAt": "2026-12-30T06:32:41.760Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jonaprieto/omarchy-touchpad",
+        "pluginIds": [
+          "jonaprieto.trackpad"
+        ],
+        "commit": "4b0e6d6dffed8918e9825011f78099006c4af3ff",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T06:32:41.760Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T06:11:23.483Z",
+        "requestEventId": 41210659383,
+        "requestedAt": "2026-12-30T06:15:45Z",
+        "reviewedAt": "2026-12-30T06:32:41.760Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jonaprieto.trackpad": {
+          "category": "Hardware",
+          "tags": [
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
