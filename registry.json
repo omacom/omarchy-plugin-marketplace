@@ -476244,6 +476244,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/yanntalhouarne/omarchy-nba-lens",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T01:32:15.433Z",
+      "listingValidatedCommit": "1c7e05355b55d38fb11d9c2f819d81fae274ccbe",
+      "listingValidatedAt": "2026-12-30T01:32:15.433Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yanntalhouarne/omarchy-nba-lens",
+        "pluginIds": [
+          "io.github.yanntalhouarne.nba-lens"
+        ],
+        "commit": "1c7e05355b55d38fb11d9c2f819d81fae274ccbe",
+        "checkedAt": "2026-12-30T01:32:15.285Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.yanntalhouarne.nba-lens": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "launcher"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
