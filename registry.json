@@ -476181,6 +476181,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/dosephjowney/omarchy-max",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T01:11:52.009Z",
+      "listingValidatedCommit": "3653170b51c3670d2b00f668f73306c21cc8d0dd",
+      "listingValidatedAt": "2026-12-30T01:11:52.009Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dosephjowney/omarchy-max",
+        "pluginIds": [
+          "dosephjowney.max"
+        ],
+        "commit": "3653170b51c3670d2b00f668f73306c21cc8d0dd",
+        "checkedAt": "2026-12-30T01:11:51.852Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dosephjowney/omarchy-max",
+        "pluginIds": [
+          "dosephjowney.max"
+        ],
+        "commit": "3653170b51c3670d2b00f668f73306c21cc8d0dd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T01:11:51.852Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T01:08:41.820Z",
+        "requestEventId": 41188124127,
+        "requestedAt": "2026-12-30T01:10:41Z",
+        "reviewedAt": "2026-12-30T01:11:51.852Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "dosephjowney.max": {
+          "category": "Desktop",
+          "tags": [
+            "ai",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
