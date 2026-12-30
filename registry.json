@@ -476484,6 +476484,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/doelemanrobert-wq/omarchy-daycal",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T14:52:57.489Z",
+      "listingValidatedCommit": "6f5e8f8871c1935f4a0e15b5b91be2bc0356f159",
+      "listingValidatedAt": "2026-12-30T14:52:57.489Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "doelemanrobert-wq/omarchy-daycal",
+        "pluginIds": [
+          "daycal.wallpaper"
+        ],
+        "commit": "6f5e8f8871c1935f4a0e15b5b91be2bc0356f159",
+        "checkedAt": "2026-12-30T14:52:57.318Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "doelemanrobert-wq/omarchy-daycal",
+        "pluginIds": [
+          "daycal.wallpaper"
+        ],
+        "commit": "6f5e8f8871c1935f4a0e15b5b91be2bc0356f159",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T14:52:57.318Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T14:09:21.310Z",
+        "requestEventId": 41256202194,
+        "requestedAt": "2026-12-30T14:36:55Z",
+        "reviewedAt": "2026-12-30T14:52:57.318Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "daycal.wallpaper": {
+          "category": "Appearance",
+          "tags": [
+            "media",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
