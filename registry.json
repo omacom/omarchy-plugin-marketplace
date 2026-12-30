@@ -476977,6 +476977,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Omar-sv88/omarchy-dustpan",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T15:40:23.384Z",
+      "listingValidatedCommit": "d336dc664bb95e4bd9f47f0032256fab3e10e8b8",
+      "listingValidatedAt": "2026-12-30T15:40:23.384Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "omar-sv88/omarchy-dustpan",
+        "pluginIds": [
+          "io.github.omar-sv88.dustpan"
+        ],
+        "commit": "d336dc664bb95e4bd9f47f0032256fab3e10e8b8",
+        "checkedAt": "2026-12-30T15:40:23.214Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "omar-sv88/omarchy-dustpan",
+        "pluginIds": [
+          "io.github.omar-sv88.dustpan"
+        ],
+        "commit": "d336dc664bb95e4bd9f47f0032256fab3e10e8b8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T15:40:23.214Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T14:43:09.772Z",
+        "requestEventId": 41263068623,
+        "requestedAt": "2026-12-30T15:39:30Z",
+        "reviewedAt": "2026-12-30T15:40:23.214Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.omar-sv88.dustpan": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
