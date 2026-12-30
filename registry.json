@@ -476122,6 +476122,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/betnbd/omarchy-three-stones",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T01:04:33.942Z",
+      "listingValidatedCommit": "a3b05667956d0ec441fa2423ed10820491f280d5",
+      "listingValidatedAt": "2026-12-30T01:04:33.942Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "betnbd/omarchy-three-stones",
+        "pluginIds": [
+          "io.github.betnbd.three-stones"
+        ],
+        "commit": "a3b05667956d0ec441fa2423ed10820491f280d5",
+        "checkedAt": "2026-12-30T01:04:33.769Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "betnbd/omarchy-three-stones",
+        "pluginIds": [
+          "io.github.betnbd.three-stones"
+        ],
+        "commit": "a3b05667956d0ec441fa2423ed10820491f280d5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T01:04:33.769Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T00:57:00.418Z",
+        "requestEventId": 41187542160,
+        "requestedAt": "2026-12-30T01:03:30Z",
+        "reviewedAt": "2026-12-30T01:04:33.769Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.betnbd.three-stones": {
+          "category": "Appearance",
+          "tags": [
+            "quickshell",
+            "hyprland",
+            "security"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
