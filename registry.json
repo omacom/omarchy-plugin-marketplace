@@ -475824,6 +475824,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Bulkhead-Studio/omarchy-legion",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T14:11:39.085Z",
+      "listingValidatedCommit": "085d2e5d813b50e08386c3f72af5a49a2b44733c",
+      "listingValidatedAt": "2026-12-30T14:11:39.085Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "bulkhead-studio/omarchy-legion",
+        "pluginIds": [
+          "studio.bulkhead.legion"
+        ],
+        "commit": "085d2e5d813b50e08386c3f72af5a49a2b44733c",
+        "checkedAt": "2026-12-30T14:11:38.855Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bulkhead-studio/omarchy-legion",
+        "pluginIds": [
+          "studio.bulkhead.legion"
+        ],
+        "commit": "085d2e5d813b50e08386c3f72af5a49a2b44733c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T14:11:38.855Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T13:43:54.965Z",
+        "requestEventId": 41251757662,
+        "requestedAt": "2026-12-30T13:55:30Z",
+        "reviewedAt": "2026-12-30T14:11:38.855Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "studio.bulkhead.legion": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
