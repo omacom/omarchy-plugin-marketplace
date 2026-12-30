@@ -444136,8 +444136,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-13",
       "listedAt": "2026-12-13T23:50:22.819Z",
-      "listingValidatedCommit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
-      "listingValidatedAt": "2026-12-13T23:50:22.819Z",
+      "listingValidatedCommit": "fc1715b291c611b98573ef02c1556b4d714b3b6e",
+      "listingValidatedAt": "2026-12-30T15:44:43.097Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -444146,12 +444146,15 @@
         "pluginIds": [
           "cyberzensec.npu"
         ],
-        "commit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
-        "checkedAt": "2026-12-13T23:50:22.613Z",
-        "outcome": "passed",
+        "commit": "fc1715b291c611b98573ef02c1556b4d714b3b6e",
+        "checkedAt": "2026-12-30T15:44:43.097Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
       },
       "plugins": {
         "cyberzensec.npu": {
@@ -444167,7 +444170,51 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "cyberzensec/omarchy-npu",
+        "pluginIds": [
+          "cyberzensec.npu"
+        ],
+        "commit": "fc1715b291c611b98573ef02c1556b4d714b3b6e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T15:44:43.097Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T15:02:24.356Z",
+        "requestEventId": 41263142614,
+        "requestedAt": "2026-12-30T15:40:12Z",
+        "reviewedAt": "2026-12-30T15:44:43.097Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
+          "validatedAt": "2026-12-13T23:50:22.819Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T15:44:43.097Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "cyberzensec/omarchy-npu",
+            "pluginIds": [
+              "cyberzensec.npu"
+            ],
+            "commit": "0fc0aa7ad43ce2c8ead909fe24fc5916db93311e",
+            "checkedAt": "2026-12-13T23:50:22.613Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Brunovski3/omarchy-mesh",
