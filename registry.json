@@ -476845,6 +476845,70 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/jonaprieto/omarchy-macmode",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T06:30:10.968Z",
+      "listingValidatedCommit": "eba41fd0d9387165b57eefa0490908584de53133",
+      "listingValidatedAt": "2026-12-30T06:30:10.968Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "jonaprieto/omarchy-macmode",
+        "pluginIds": [
+          "jonaprieto.macmode"
+        ],
+        "commit": "eba41fd0d9387165b57eefa0490908584de53133",
+        "checkedAt": "2026-12-30T06:30:10.796Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "jonaprieto/omarchy-macmode",
+        "pluginIds": [
+          "jonaprieto.macmode"
+        ],
+        "commit": "eba41fd0d9387165b57eefa0490908584de53133",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T06:30:10.796Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T06:11:24.493Z",
+        "requestEventId": 41210647963,
+        "requestedAt": "2026-12-30T06:15:37Z",
+        "reviewedAt": "2026-12-30T06:30:10.796Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "jonaprieto.macmode": {
+          "category": "Desktop",
+          "tags": [
+            "hyprland",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
