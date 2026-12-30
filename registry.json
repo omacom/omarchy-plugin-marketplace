@@ -478220,6 +478220,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/amanat361/omarchy-dualsense",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T19:46:30.254Z",
+      "listingValidatedCommit": "7ed942cd2c489c46a92025c71d90b7a2fdd589e5",
+      "listingValidatedAt": "2026-12-30T19:46:30.254Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "amanat361/omarchy-dualsense",
+        "pluginIds": [
+          "amanat361.dualsense"
+        ],
+        "commit": "7ed942cd2c489c46a92025c71d90b7a2fdd589e5",
+        "checkedAt": "2026-12-30T19:46:30.012Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "amanat361.dualsense": {
+          "category": "Hardware",
+          "tags": [
+            "hyprland",
+            "launcher",
+            "media"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
