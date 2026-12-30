@@ -448657,8 +448657,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-15",
       "listedAt": "2026-12-15T12:34:21.858Z",
-      "listingValidatedCommit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
-      "listingValidatedAt": "2026-12-15T12:34:21.858Z",
+      "listingValidatedCommit": "f01e6c9fe5d099e8a2fe088d2f4f01514f234395",
+      "listingValidatedAt": "2026-12-30T15:24:40.916Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -448667,35 +448667,14 @@
         "pluginIds": [
           "io.github.yinon-mitin.keybind"
         ],
-        "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
-        "checkedAt": "2026-12-15T12:34:21.593Z",
+        "commit": "f01e6c9fe5d099e8a2fe088d2f4f01514f234395",
+        "checkedAt": "2026-12-30T15:24:40.916Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "yinon-mitin/omarchy-key-bindings",
-        "pluginIds": [
-          "io.github.yinon-mitin.keybind"
-        ],
-        "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T12:34:21.593Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T12:28:25.163Z",
-        "requestEventId": 39437155884,
-        "requestedAt": "2026-12-15T12:29:38Z",
-        "reviewedAt": "2026-12-15T12:34:21.594Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.yinon-mitin.keybind": {
@@ -448710,7 +448689,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yinon-mitin/omarchy-key-bindings",
+        "pluginIds": [
+          "io.github.yinon-mitin.keybind"
+        ],
+        "commit": "f01e6c9fe5d099e8a2fe088d2f4f01514f234395",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T15:24:40.916Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T11:55:58.857Z",
+        "requestEventId": 41259125980,
+        "requestedAt": "2026-12-30T15:02:27Z",
+        "reviewedAt": "2026-12-30T15:24:40.916Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+          "validatedAt": "2026-12-15T12:34:21.858Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T15:24:40.916Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "yinon-mitin/omarchy-key-bindings",
+            "pluginIds": [
+              "io.github.yinon-mitin.keybind"
+            ],
+            "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+            "checkedAt": "2026-12-15T12:34:21.593Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "yinon-mitin/omarchy-key-bindings",
+            "pluginIds": [
+              "io.github.yinon-mitin.keybind"
+            ],
+            "commit": "0562359c3dd016cb2a19c6d0a73cebefb5d5b86d",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T12:34:21.593Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T12:28:25.163Z",
+            "requestEventId": 39437155884,
+            "requestedAt": "2026-12-15T12:29:38Z",
+            "reviewedAt": "2026-12-15T12:34:21.594Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/yinon-mitin/omarchy-key-checker",
