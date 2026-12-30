@@ -475967,6 +475967,66 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/dicebagstudios/vibetorrent",
+      "type": "plugin-source",
+      "addedAt": "2026-12-30",
+      "listedAt": "2026-12-30T00:38:04.491Z",
+      "listingValidatedCommit": "ddd75045c610035591817fab8014679d42d1255f",
+      "listingValidatedAt": "2026-12-30T00:38:04.491Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dicebagstudios/vibetorrent",
+        "pluginIds": [
+          "io.github.dicebagstudios.vibetorrent"
+        ],
+        "commit": "ddd75045c610035591817fab8014679d42d1255f",
+        "checkedAt": "2026-12-30T00:38:04.259Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dicebagstudios/vibetorrent",
+        "pluginIds": [
+          "io.github.dicebagstudios.vibetorrent"
+        ],
+        "commit": "ddd75045c610035591817fab8014679d42d1255f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T00:38:04.259Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T00:34:04.594Z",
+        "requestEventId": 41185316059,
+        "requestedAt": "2026-12-30T00:35:25Z",
+        "reviewedAt": "2026-12-30T00:38:04.259Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.dicebagstudios.vibetorrent": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
