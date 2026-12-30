@@ -463710,8 +463710,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T15:02:45.930Z",
-      "listingValidatedCommit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
-      "listingValidatedAt": "2026-12-23T15:02:45.930Z",
+      "listingValidatedCommit": "ae36b6268f1c116c8bd810e612c19ac25b5703ed",
+      "listingValidatedAt": "2026-12-30T16:33:27.499Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -463720,35 +463720,14 @@
         "pluginIds": [
           "selessi.omaflux"
         ],
-        "commit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
-        "checkedAt": "2026-12-23T15:02:45.723Z",
+        "commit": "ae36b6268f1c116c8bd810e612c19ac25b5703ed",
+        "checkedAt": "2026-12-30T16:33:27.498Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "selessi-dev/omaflux",
-        "pluginIds": [
-          "selessi.omaflux"
-        ],
-        "commit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T15:02:45.723Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T14:57:03.075Z",
-        "requestEventId": 40443352810,
-        "requestedAt": "2026-12-23T15:00:59Z",
-        "reviewedAt": "2026-12-23T15:02:45.723Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "selessi.omaflux": {
@@ -463760,7 +463739,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "selessi-dev/omaflux",
+        "pluginIds": [
+          "selessi.omaflux"
+        ],
+        "commit": "ae36b6268f1c116c8bd810e612c19ac25b5703ed",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-30T16:33:27.498Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T03:23:15.887Z",
+        "requestEventId": 41264975368,
+        "requestedAt": "2026-12-30T15:57:28Z",
+        "reviewedAt": "2026-12-30T16:33:27.499Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
+          "validatedAt": "2026-12-23T15:02:45.930Z",
+          "branch": "main",
+          "supersededAt": "2026-12-30T16:33:27.499Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "selessi-dev/omaflux",
+            "pluginIds": [
+              "selessi.omaflux"
+            ],
+            "commit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
+            "checkedAt": "2026-12-23T15:02:45.723Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "selessi-dev/omaflux",
+            "pluginIds": [
+              "selessi.omaflux"
+            ],
+            "commit": "fe051093b733de227fbc55575cd9d3eebf32c90a",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T15:02:45.723Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T14:57:03.075Z",
+            "requestEventId": 40443352810,
+            "requestedAt": "2026-12-23T15:00:59Z",
+            "reviewedAt": "2026-12-23T15:02:45.723Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/pouriaalmassi/omarchy-alt-tab",
