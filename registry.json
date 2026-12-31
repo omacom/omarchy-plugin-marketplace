@@ -479521,6 +479521,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/majjhima/omarchy-local-ai-monitor",
+      "type": "plugin-source",
+      "addedAt": "2026-12-31",
+      "listedAt": "2026-12-31T01:22:31.551Z",
+      "listingValidatedCommit": "47611fde4c5c3af38360609b8f47233b255c7923",
+      "listingValidatedAt": "2026-12-31T01:22:31.551Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "majjhima/omarchy-local-ai-monitor",
+        "pluginIds": [
+          "io.github.majjhima.local-ai-monitor"
+        ],
+        "commit": "47611fde4c5c3af38360609b8f47233b255c7923",
+        "checkedAt": "2026-12-31T01:22:31.327Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "majjhima/omarchy-local-ai-monitor",
+        "pluginIds": [
+          "io.github.majjhima.local-ai-monitor"
+        ],
+        "commit": "47611fde4c5c3af38360609b8f47233b255c7923",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-31T01:22:31.327Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T01:12:42.009Z",
+        "requestEventId": 41315962362,
+        "requestedAt": "2026-12-31T01:21:48Z",
+        "reviewedAt": "2026-12-31T01:22:31.327Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.majjhima.local-ai-monitor": {
+          "category": "System",
+          "tags": [
+            "ai",
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
