@@ -479162,6 +479162,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/nicholasnadel/omarchy-edge-mist",
+      "type": "plugin-source",
+      "addedAt": "2026-12-31",
+      "listedAt": "2026-12-31T00:01:41.451Z",
+      "listingValidatedCommit": "24ab5e48c7c68dd43e60870f81ef6e188fffd77c",
+      "listingValidatedAt": "2026-12-31T00:01:41.451Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nicholasnadel/omarchy-edge-mist",
+        "pluginIds": [
+          "io.github.nicholasnadel.edge-mist"
+        ],
+        "commit": "24ab5e48c7c68dd43e60870f81ef6e188fffd77c",
+        "checkedAt": "2026-12-31T00:01:41.214Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nicholasnadel/omarchy-edge-mist",
+        "pluginIds": [
+          "io.github.nicholasnadel.edge-mist"
+        ],
+        "commit": "24ab5e48c7c68dd43e60870f81ef6e188fffd77c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-31T00:01:41.214Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T22:34:45.859Z",
+        "requestEventId": 41309462780,
+        "requestedAt": "2026-12-30T23:56:57Z",
+        "reviewedAt": "2026-12-31T00:01:41.214Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.nicholasnadel.edge-mist": {
+          "category": "Appearance",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "workspaces"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
