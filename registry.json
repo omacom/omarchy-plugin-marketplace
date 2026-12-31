@@ -479314,6 +479314,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/niteover/omabrow",
+      "type": "plugin-source",
+      "addedAt": "2026-12-31",
+      "listedAt": "2026-12-31T00:10:54.600Z",
+      "listingValidatedCommit": "5d2e0ac5a5c89ab646595b19db1dd906c97c0c74",
+      "listingValidatedAt": "2026-12-31T00:10:54.600Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "niteover/omabrow",
+        "pluginIds": [
+          "niteover.omabrow"
+        ],
+        "commit": "5d2e0ac5a5c89ab646595b19db1dd906c97c0c74",
+        "checkedAt": "2026-12-31T00:10:54.461Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "niteover/omabrow",
+        "pluginIds": [
+          "niteover.omabrow"
+        ],
+        "commit": "5d2e0ac5a5c89ab646595b19db1dd906c97c0c74",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-31T00:10:54.461Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T23:57:49.118Z",
+        "requestEventId": 41310066204,
+        "requestedAt": "2026-12-31T00:04:39Z",
+        "reviewedAt": "2026-12-31T00:10:54.462Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "niteover.omabrow": {
+          "category": "Desktop",
+          "tags": [
+            "media",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
