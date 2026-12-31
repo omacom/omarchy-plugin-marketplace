@@ -479405,6 +479405,69 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/niteover/omamari",
+      "type": "plugin-source",
+      "addedAt": "2026-12-31",
+      "listedAt": "2026-12-31T00:15:30.380Z",
+      "listingValidatedCommit": "137556bdfac354bf208f08e36cf81b71dff48bfa",
+      "listingValidatedAt": "2026-12-31T00:15:30.380Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "niteover/omamari",
+        "pluginIds": [
+          "niteover.omamari"
+        ],
+        "commit": "137556bdfac354bf208f08e36cf81b71dff48bfa",
+        "checkedAt": "2026-12-31T00:15:30.164Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "niteover/omamari",
+        "pluginIds": [
+          "niteover.omamari"
+        ],
+        "commit": "137556bdfac354bf208f08e36cf81b71dff48bfa",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2026-12-31T00:15:30.164Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T23:59:36.366Z",
+        "requestEventId": 41310088640,
+        "requestedAt": "2026-12-31T00:04:56Z",
+        "reviewedAt": "2026-12-31T00:15:30.164Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "niteover.omamari": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
