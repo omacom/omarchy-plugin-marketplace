@@ -1573,6 +1573,37 @@ test("executable binaries become review capabilities without exhausting text lim
   );
 });
 
+test("a scan survives requests that GitHub refuses for a moment", async () => {
+  const manifest = JSON.stringify({ entryPoints: { service: "Service.qml" } });
+  const base = githubFixtureFetch({
+    tree: [
+      { path: "manifest.json", type: "blob", mode: "100644", size: Buffer.byteLength(manifest) },
+      { path: "Service.qml", type: "blob", mode: "100644", size: 7 },
+    ],
+    contents: { "manifest.json": manifest, "Service.qml": "Item {}" },
+  });
+  const scan = async (part, refusals, status, retryAfter = "0") => {
+    let requests = 0;
+    const fetchImpl = async (url, options) => {
+      if (!String(url).includes(part)) return base(url, options);
+      requests += 1;
+      return requests <= refusals
+        ? new Response("", { status, headers: { "retry-after": retryAfter } })
+        : base(url, options);
+    };
+    const result = await resolveSubmissionSnapshot("https://github.com/example/plugin", commit, { fetchImpl })
+      .then(({ files }) => files.length, (error) => error.code);
+    return { result, requests };
+  };
+  assert.deepEqual(await scan("Service.qml", 2, 429), { result: 1, requests: 3 });
+  assert.deepEqual(await scan("/git/trees/", 1, 502), { result: 1, requests: 2 });
+  assert.deepEqual(await scan("Service.qml", 9, 429), { result: "security-baseline-unavailable", requests: 4 });
+  assert.deepEqual(await scan("Service.qml", 1, 429, "3600"), { result: "security-baseline-unavailable", requests: 1 });
+  assert.deepEqual(await scan("/git/trees/", 1, 403), { result: 1, requests: 2 });
+  assert.deepEqual(await scan("/git/trees/", 1, 403, ""), { result: "security-baseline-unavailable", requests: 1 });
+  assert.deepEqual(await scan("Service.qml", 1, 404), { result: "security-baseline-unavailable", requests: 1 });
+});
+
 test("the snapshot file cap accommodates the existing large plugin suites", async () => {
   assert.equal(securitySnapshotFileLimit, 1000);
   const contents = { "manifest.json": JSON.stringify({ entryPoints: {} }) };

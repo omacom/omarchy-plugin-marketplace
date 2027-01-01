@@ -37,8 +37,32 @@ async function fetchWithDeadline(fetchImpl, url, options = {}) {
   }
 }
 
+const retryDelays = [1_000, 4_000, 10_000];
+const longestRetryWait = 30_000;
+
+// GitHub now and then refuses or drops one of a scan's many requests. Only that is tried again:
+// any other answer, such as a missing file, is final.
+async function fetchWithRetry(fetchImpl, url, options) {
+  for (let attempt = 0; ; attempt += 1) {
+    let wait = retryDelays[attempt];
+    try {
+      const response = await fetchWithDeadline(fetchImpl, url, options);
+      const retryAfter = response.headers.get("retry-after") || "";
+      // GitHub also answers 403 when it limits requests, and then says when to come back.
+      const refused = response.status === 429 || response.status >= 500 || (response.status === 403 && retryAfter);
+      if (wait === undefined || !refused) return response;
+      if (/^\d+$/.test(retryAfter)) wait = Number(retryAfter) * 1_000;
+      if (wait > longestRetryWait) return response;
+      await cancelResponseBody(response);
+    } catch (error) {
+      if (wait === undefined) throw error;
+    }
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, wait));
+  }
+}
+
 export async function githubJson(path, { fetchImpl, token }) {
-  const response = await fetchWithDeadline(fetchImpl, `https://api.github.com${path}`, {
+  const response = await fetchWithRetry(fetchImpl, `https://api.github.com${path}`, {
     headers: githubHeaders(token),
   });
   if (!response.ok) {
@@ -228,7 +252,7 @@ function binaryAssetFormat(buffer) {
 }
 
 async function readSnapshotResponse(repository, commitSha, entry, { fetchImpl }, range = "", probeLimit = securityBinaryProbeByteLimit) {
-  const response = await fetchWithDeadline(
+  const response = await fetchWithRetry(
     fetchImpl,
     rawSnapshotUrl(repository, commitSha, entry.path),
     {
