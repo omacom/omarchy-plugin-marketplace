@@ -484343,6 +484343,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/specSach/omarchy-language-switching-notification-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T10:04:00.873Z",
+      "listingValidatedCommit": "6008cc3ae196124bc4cdd679e1536c4f156976c9",
+      "listingValidatedAt": "2027-01-02T10:04:00.873Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "specsach/omarchy-language-switching-notification-plugin",
+        "pluginIds": [
+          "osd.language_nt"
+        ],
+        "commit": "6008cc3ae196124bc4cdd679e1536c4f156976c9",
+        "checkedAt": "2027-01-02T10:04:00.663Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "osd.language_nt": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
