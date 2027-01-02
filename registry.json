@@ -451691,8 +451691,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-15",
       "listedAt": "2026-12-15T13:10:58.149Z",
-      "listingValidatedCommit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
-      "listingValidatedAt": "2026-12-15T13:10:58.149Z",
+      "listingValidatedCommit": "52ef21b753d947904597c519929f1b01fa2b11b3",
+      "listingValidatedAt": "2027-01-02T09:48:10.470Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -451701,8 +451701,8 @@
         "pluginIds": [
           "io.github.xnn82.hypr-autoscroll"
         ],
-        "commit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
-        "checkedAt": "2026-12-15T13:10:57.921Z",
+        "commit": "52ef21b753d947904597c519929f1b01fa2b11b3",
+        "checkedAt": "2027-01-02T09:48:10.470Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -451712,30 +451712,6 @@
           "remote-build",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "xnn82/hypr-autoscroll",
-        "pluginIds": [
-          "io.github.xnn82.hypr-autoscroll"
-        ],
-        "commit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-15T13:10:57.921Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "privilege",
-          "remote-build",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-15T13:08:08.211Z",
-        "requestEventId": 39441581303,
-        "requestedAt": "2026-12-15T13:10:19Z",
-        "reviewedAt": "2026-12-15T13:10:57.921Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.xnn82.hypr-autoscroll": {
@@ -451751,7 +451727,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xnn82/hypr-autoscroll",
+        "pluginIds": [
+          "io.github.xnn82.hypr-autoscroll"
+        ],
+        "commit": "52ef21b753d947904597c519929f1b01fa2b11b3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T09:48:10.470Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "privilege",
+          "remote-build",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T09:25:44.669Z",
+        "requestEventId": 41535729989,
+        "requestedAt": "2027-01-02T09:45:34Z",
+        "reviewedAt": "2027-01-02T09:48:10.470Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
+          "validatedAt": "2026-12-15T13:10:58.149Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T09:48:10.470Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "xnn82/hypr-autoscroll",
+            "pluginIds": [
+              "io.github.xnn82.hypr-autoscroll"
+            ],
+            "commit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
+            "checkedAt": "2026-12-15T13:10:57.921Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "remote-build",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "xnn82/hypr-autoscroll",
+            "pluginIds": [
+              "io.github.xnn82.hypr-autoscroll"
+            ],
+            "commit": "ad18bd07aa8d39cc0043539511bbe64b6709a5c1",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-15T13:10:57.921Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege",
+              "remote-build",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-15T13:08:08.211Z",
+            "requestEventId": 39441581303,
+            "requestedAt": "2026-12-15T13:10:19Z",
+            "reviewedAt": "2026-12-15T13:10:57.921Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/SHoussam/omarchy-plan",
