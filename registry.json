@@ -479690,6 +479690,43 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/eiei114/omakana-panel",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T01:46:02.690Z",
+      "listingValidatedCommit": "8689440a145847544dba7bebaa3dcaa7f271a570",
+      "listingValidatedAt": "2027-01-02T01:46:02.690Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "eiei114/omakana-panel",
+        "pluginIds": [
+          "eiei114.omakana"
+        ],
+        "commit": "8689440a145847544dba7bebaa3dcaa7f271a570",
+        "checkedAt": "2027-01-02T01:46:02.456Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "eiei114.omakana": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "ai"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
