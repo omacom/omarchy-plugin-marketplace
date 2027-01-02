@@ -481362,8 +481362,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-30",
       "listedAt": "2026-12-30T20:57:52.594Z",
-      "listingValidatedCommit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
-      "listingValidatedAt": "2026-12-30T20:57:52.594Z",
+      "listingValidatedCommit": "d87e1ca3754f2371d6d3e03b841fb2102fb29831",
+      "listingValidatedAt": "2027-01-02T06:03:31.645Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -481372,8 +481372,8 @@
         "pluginIds": [
           "io.github.sh-31.tinyasr"
         ],
-        "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
-        "checkedAt": "2026-12-30T20:57:52.454Z",
+        "commit": "d87e1ca3754f2371d6d3e03b841fb2102fb29831",
+        "checkedAt": "2027-01-02T06:03:31.645Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -481382,29 +481382,6 @@
           "service-management",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "sh-31/omarchy-tinyasr",
-        "pluginIds": [
-          "io.github.sh-31.tinyasr"
-        ],
-        "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-30T20:57:52.454Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-30T20:50:14.457Z",
-        "requestEventId": 41294198223,
-        "requestedAt": "2026-12-30T20:57:14Z",
-        "reviewedAt": "2026-12-30T20:57:52.454Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.sh-31.tinyasr": {
@@ -481420,7 +481397,79 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "sh-31/omarchy-tinyasr",
+        "pluginIds": [
+          "io.github.sh-31.tinyasr"
+        ],
+        "commit": "d87e1ca3754f2371d6d3e03b841fb2102fb29831",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T06:03:31.645Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T05:48:12.575Z",
+        "requestEventId": 41524074777,
+        "requestedAt": "2027-01-02T06:02:58Z",
+        "reviewedAt": "2027-01-02T06:03:31.645Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+          "validatedAt": "2026-12-30T20:57:52.594Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T06:03:31.645Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "sh-31/omarchy-tinyasr",
+            "pluginIds": [
+              "io.github.sh-31.tinyasr"
+            ],
+            "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+            "checkedAt": "2026-12-30T20:57:52.454Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "sh-31/omarchy-tinyasr",
+            "pluginIds": [
+              "io.github.sh-31.tinyasr"
+            ],
+            "commit": "6d2f101b90ff2353812bd55d7e4dac61553001d6",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-30T20:57:52.454Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-30T20:50:14.457Z",
+            "requestEventId": 41294198223,
+            "requestedAt": "2026-12-30T20:57:14Z",
+            "reviewedAt": "2026-12-30T20:57:52.454Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/nicholasnadel/omarchy-edge-mist",
