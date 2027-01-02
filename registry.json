@@ -481042,6 +481042,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/leonlarsson/omarchy-kaj",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T03:02:15.451Z",
+      "listingValidatedCommit": "ae8a9b7adec2cd332d439a54f86c761b9ccd376d",
+      "listingValidatedAt": "2027-01-02T03:02:15.451Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "leonlarsson/omarchy-kaj",
+        "pluginIds": [
+          "leonlarsson.kaj"
+        ],
+        "commit": "ae8a9b7adec2cd332d439a54f86c761b9ccd376d",
+        "checkedAt": "2027-01-02T03:02:15.239Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "leonlarsson/omarchy-kaj",
+        "pluginIds": [
+          "leonlarsson.kaj"
+        ],
+        "commit": "ae8a9b7adec2cd332d439a54f86c761b9ccd376d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:02:15.239Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T02:26:55.347Z",
+        "requestEventId": 41513627088,
+        "requestedAt": "2027-01-02T02:45:29Z",
+        "reviewedAt": "2027-01-02T03:02:15.239Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "leonlarsson.kaj": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
