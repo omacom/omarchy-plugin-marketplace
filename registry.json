@@ -480164,6 +480164,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/rey4one6/power-menu",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:18:13.877Z",
+      "listingValidatedCommit": "21b8facad54fdcf2a52a2ea590969436f374e470",
+      "listingValidatedAt": "2027-01-02T02:18:13.877Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "rey4one6/power-menu",
+        "pluginIds": [
+          "io.github.rey4one6.power-menu"
+        ],
+        "commit": "21b8facad54fdcf2a52a2ea590969436f374e470",
+        "checkedAt": "2027-01-02T02:18:13.706Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rey4one6/power-menu",
+        "pluginIds": [
+          "io.github.rey4one6.power-menu"
+        ],
+        "commit": "21b8facad54fdcf2a52a2ea590969436f374e470",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:18:13.706Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T18:01:31.621Z",
+        "requestEventId": 41511537949,
+        "requestedAt": "2027-01-02T02:07:10Z",
+        "reviewedAt": "2027-01-02T02:18:13.706Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.rey4one6.power-menu": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "power-management",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
