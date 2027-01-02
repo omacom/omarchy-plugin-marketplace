@@ -469280,8 +469280,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-26",
       "listedAt": "2026-12-26T01:19:41.665Z",
-      "listingValidatedCommit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
-      "listingValidatedAt": "2026-12-27T17:43:28.425Z",
+      "listingValidatedCommit": "b343a684cb3987ae7eb926d3ee687c71cd0789b5",
+      "listingValidatedAt": "2027-01-02T04:29:13.615Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -469290,8 +469290,8 @@
         "pluginIds": [
           "beyond.mochi"
         ],
-        "commit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
-        "checkedAt": "2026-12-27T17:43:28.425Z",
+        "commit": "b343a684cb3987ae7eb926d3ee687c71cd0789b5",
+        "checkedAt": "2027-01-02T04:29:13.615Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -469308,27 +469308,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "beyonddreadful/omarchy-mochi",
-        "pluginIds": [
-          "beyond.mochi"
-        ],
-        "commit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T17:43:28.425Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-27T17:39:06.247Z",
-        "requestEventId": 40897537363,
-        "requestedAt": "2026-12-27T17:42:44Z",
-        "reviewedAt": "2026-12-27T17:43:28.425Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -469375,8 +469354,72 @@
             "reviewedAt": "2026-12-26T01:19:41.510Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
+          "validatedAt": "2026-12-27T17:43:28.425Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T04:29:13.615Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "beyonddreadful/omarchy-mochi",
+            "pluginIds": [
+              "beyond.mochi"
+            ],
+            "commit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
+            "checkedAt": "2026-12-27T17:43:28.425Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "beyonddreadful/omarchy-mochi",
+            "pluginIds": [
+              "beyond.mochi"
+            ],
+            "commit": "fe10d83b407d65cfc8c3b01f944fccf01a937f43",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T17:43:28.425Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-27T17:39:06.247Z",
+            "requestEventId": 40897537363,
+            "requestedAt": "2026-12-27T17:42:44Z",
+            "reviewedAt": "2026-12-27T17:43:28.425Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "beyonddreadful/omarchy-mochi",
+        "pluginIds": [
+          "beyond.mochi"
+        ],
+        "commit": "b343a684cb3987ae7eb926d3ee687c71cd0789b5",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:29:13.615Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T14:05:48.058Z",
+        "requestEventId": 41518298801,
+        "requestedAt": "2027-01-02T04:11:39Z",
+        "reviewedAt": "2027-01-02T04:29:13.615Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/k-kostin/oma-file-defaults",
