@@ -467408,8 +467408,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-23",
       "listedAt": "2026-12-23T19:55:21.455Z",
-      "listingValidatedCommit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
-      "listingValidatedAt": "2026-12-23T19:55:21.455Z",
+      "listingValidatedCommit": "d0b45983fe82620f286a9ae6068f5435ebfdf619",
+      "listingValidatedAt": "2027-01-02T06:55:58.999Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -467418,8 +467418,8 @@
         "pluginIds": [
           "dataforxyz.qr-handler"
         ],
-        "commit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
-        "checkedAt": "2026-12-23T19:55:21.234Z",
+        "commit": "d0b45983fe82620f286a9ae6068f5435ebfdf619",
+        "checkedAt": "2027-01-02T06:55:58.999Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -467429,30 +467429,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "dataforxyz/qr-handler",
-        "pluginIds": [
-          "dataforxyz.qr-handler"
-        ],
-        "commit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-23T19:55:21.234Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build",
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-23T19:47:50.968Z",
-        "requestEventId": 40478802912,
-        "requestedAt": "2026-12-23T19:54:18Z",
-        "reviewedAt": "2026-12-23T19:55:21.235Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "dataforxyz.qr-handler": {
@@ -467467,7 +467443,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dataforxyz/qr-handler",
+        "pluginIds": [
+          "dataforxyz.qr-handler"
+        ],
+        "commit": "d0b45983fe82620f286a9ae6068f5435ebfdf619",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T06:55:58.999Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T06:47:20.607Z",
+        "requestEventId": 41526757689,
+        "requestedAt": "2027-01-02T06:55:27Z",
+        "reviewedAt": "2027-01-02T06:55:58.999Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
+          "validatedAt": "2026-12-23T19:55:21.455Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T06:55:58.999Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "dataforxyz/qr-handler",
+            "pluginIds": [
+              "dataforxyz.qr-handler"
+            ],
+            "commit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
+            "checkedAt": "2026-12-23T19:55:21.234Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "dataforxyz/qr-handler",
+            "pluginIds": [
+              "dataforxyz.qr-handler"
+            ],
+            "commit": "0d9f8104519edf3fb2143e91f89b0d7dbb413afe",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-23T19:55:21.234Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-23T19:47:50.968Z",
+            "requestEventId": 40478802912,
+            "requestedAt": "2026-12-23T19:54:18Z",
+            "reviewedAt": "2026-12-23T19:55:21.235Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/myxstream-dev/myxstream-bar",
