@@ -375255,8 +375255,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-15",
       "listedAt": "2026-11-15T01:00:54.724Z",
-      "listingValidatedCommit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
-      "listingValidatedAt": "2026-11-15T01:00:54.724Z",
+      "listingValidatedCommit": "5ed6379ff25ddf043dc6db49fb4b721160d59248",
+      "listingValidatedAt": "2027-01-02T02:40:11.628Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -375265,8 +375265,8 @@
         "pluginIds": [
           "io.github.arikisonfire.pod"
         ],
-        "commit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
-        "checkedAt": "2026-11-15T01:00:54.533Z",
+        "commit": "5ed6379ff25ddf043dc6db49fb4b721160d59248",
+        "checkedAt": "2027-01-02T02:40:11.628Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -375276,30 +375276,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "arikisonfire/omapod",
-        "pluginIds": [
-          "io.github.arikisonfire.pod"
-        ],
-        "commit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-15T01:00:54.533Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer",
-          "service-management",
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-14T21:07:12.497Z",
-        "requestEventId": 36162371682,
-        "requestedAt": "2026-11-15T01:00:25Z",
-        "reviewedAt": "2026-11-15T01:00:54.533Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.arikisonfire.pod": {
@@ -375311,7 +375287,82 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "arikisonfire/omapod",
+        "pluginIds": [
+          "io.github.arikisonfire.pod"
+        ],
+        "commit": "5ed6379ff25ddf043dc6db49fb4b721160d59248",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:40:11.628Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T12:52:41.552Z",
+        "requestEventId": 41512436669,
+        "requestedAt": "2027-01-02T02:23:26Z",
+        "reviewedAt": "2027-01-02T02:40:11.628Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
+          "validatedAt": "2026-11-15T01:00:54.724Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T02:40:11.628Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "arikisonfire/omapod",
+            "pluginIds": [
+              "io.github.arikisonfire.pod"
+            ],
+            "commit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
+            "checkedAt": "2026-11-15T01:00:54.533Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management",
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "arikisonfire/omapod",
+            "pluginIds": [
+              "io.github.arikisonfire.pod"
+            ],
+            "commit": "cbd1fd870f6a2ce6cbfd1a509862aa4703b4eafe",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-15T01:00:54.533Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer",
+              "service-management",
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-14T21:07:12.497Z",
+            "requestEventId": 36162371682,
+            "requestedAt": "2026-11-15T01:00:25Z",
+            "reviewedAt": "2026-11-15T01:00:54.533Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/GrendelRTG/omarchy-displays",
