@@ -484752,6 +484752,69 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/v1nd1c7/omarchy-thinkpad-dual-battery-tlp",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T12:06:26.278Z",
+      "listingValidatedCommit": "215a52ef4a3dc296f30f27a3d3594ab8e8609129",
+      "listingValidatedAt": "2027-01-02T12:06:26.278Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "v1nd1c7/omarchy-thinkpad-dual-battery-tlp",
+        "pluginIds": [
+          "thinkpad-dual-battery-tlp"
+        ],
+        "commit": "215a52ef4a3dc296f30f27a3d3594ab8e8609129",
+        "checkedAt": "2027-01-02T12:06:26.064Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "v1nd1c7/omarchy-thinkpad-dual-battery-tlp",
+        "pluginIds": [
+          "thinkpad-dual-battery-tlp"
+        ],
+        "commit": "215a52ef4a3dc296f30f27a3d3594ab8e8609129",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T12:06:26.064Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T12:00:28.355Z",
+        "requestEventId": 41543530818,
+        "requestedAt": "2027-01-02T12:03:50Z",
+        "reviewedAt": "2027-01-02T12:06:26.064Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "thinkpad-dual-battery-tlp": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "power-management",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
