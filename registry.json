@@ -482047,6 +482047,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/tsluder8/omarchy-openwrt-watchdog",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T04:02:27.214Z",
+      "listingValidatedCommit": "1945beba3995393306d8c8e13e761e06961718b9",
+      "listingValidatedAt": "2027-01-02T04:02:27.214Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tsluder8/omarchy-openwrt-watchdog",
+        "pluginIds": [
+          "tsluder8.openwrt-watchdog"
+        ],
+        "commit": "1945beba3995393306d8c8e13e761e06961718b9",
+        "checkedAt": "2027-01-02T04:02:27.045Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "tsluder8.openwrt-watchdog": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
