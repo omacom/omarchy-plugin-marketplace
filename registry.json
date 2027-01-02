@@ -482973,6 +482973,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/tahayvr/omarchy-flows-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T05:07:30.574Z",
+      "listingValidatedCommit": "6dda3f76b84642d8dc57010a7e79ae9d3ddc4bc4",
+      "listingValidatedAt": "2027-01-02T05:07:30.574Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tahayvr/omarchy-flows-plugin",
+        "pluginIds": [
+          "tahayvr.flows"
+        ],
+        "commit": "6dda3f76b84642d8dc57010a7e79ae9d3ddc4bc4",
+        "checkedAt": "2027-01-02T05:07:30.417Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "tahayvr/omarchy-flows-plugin",
+        "pluginIds": [
+          "tahayvr.flows"
+        ],
+        "commit": "6dda3f76b84642d8dc57010a7e79ae9d3ddc4bc4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T05:07:30.417Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T04:59:55.624Z",
+        "requestEventId": 41520937129,
+        "requestedAt": "2027-01-02T05:02:12Z",
+        "reviewedAt": "2027-01-02T05:07:30.417Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "tahayvr.flows": {
+          "category": "Productivity",
+          "tags": [
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
