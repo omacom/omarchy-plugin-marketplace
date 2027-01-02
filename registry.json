@@ -249196,8 +249196,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-03",
       "listedAt": "2026-10-03T13:42:31.532Z",
-      "listingValidatedCommit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
-      "listingValidatedAt": "2026-10-03T13:42:31.532Z",
+      "listingValidatedCommit": "7d3dd5a6f044415de920c6e6dc12fa269dd85c39",
+      "listingValidatedAt": "2027-01-02T02:53:39.719Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -249206,35 +249206,14 @@
         "pluginIds": [
           "predator-turbo"
         ],
-        "commit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
-        "checkedAt": "2026-10-03T13:42:31.412Z",
+        "commit": "7d3dd5a6f044415de920c6e6dc12fa269dd85c39",
+        "checkedAt": "2027-01-02T02:53:39.719Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "privilege"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "aniket1995/omarchy-predator-turbo",
-        "pluginIds": [
-          "predator-turbo"
-        ],
-        "commit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-03T13:42:31.412Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-03T13:40:07.732Z",
-        "requestEventId": 32398982490,
-        "requestedAt": "2026-10-03T13:42:02Z",
-        "reviewedAt": "2026-10-03T13:42:31.412Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "predator-turbo": {
@@ -249250,7 +249229,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "aniket1995/omarchy-predator-turbo",
+        "pluginIds": [
+          "predator-turbo"
+        ],
+        "commit": "7d3dd5a6f044415de920c6e6dc12fa269dd85c39",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:53:39.719Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T05:40:54.930Z",
+        "requestEventId": 41513117623,
+        "requestedAt": "2027-01-02T02:35:59Z",
+        "reviewedAt": "2027-01-02T02:53:39.719Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
+          "validatedAt": "2026-10-03T13:42:31.532Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T02:53:39.719Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "aniket1995/omarchy-predator-turbo",
+            "pluginIds": [
+              "predator-turbo"
+            ],
+            "commit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
+            "checkedAt": "2026-10-03T13:42:31.412Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "aniket1995/omarchy-predator-turbo",
+            "pluginIds": [
+              "predator-turbo"
+            ],
+            "commit": "65d2d59771710b6b0f7b86e9d8fe3d292441f696",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-03T13:42:31.412Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-03T13:40:07.732Z",
+            "requestEventId": 32398982490,
+            "requestedAt": "2026-10-03T13:42:02Z",
+            "reviewedAt": "2026-10-03T13:42:31.412Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/mechurisr/omarchy-asteroid-radar",
