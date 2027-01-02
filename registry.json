@@ -480867,8 +480867,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-30",
       "listedAt": "2026-12-30T09:16:09.859Z",
-      "listingValidatedCommit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
-      "listingValidatedAt": "2027-01-02T11:46:50.379Z",
+      "listingValidatedCommit": "0abfbb117284f0bcb44f3305376509aa48d383b8",
+      "listingValidatedAt": "2027-01-02T13:16:52.275Z",
       "listingValidatedBranch": "dev",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -480877,19 +480877,13 @@
         "pluginIds": [
           "io.github.bteixeira691.omablade"
         ],
-        "commit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
-        "checkedAt": "2027-01-02T11:46:50.379Z",
-        "outcome": "needs-fixes",
+        "commit": "0abfbb117284f0bcb44f3305376509aa48d383b8",
+        "checkedAt": "2027-01-02T13:16:52.275Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
-        "findings": [
-          "curl-pipe-shell"
-        ],
+        "findings": [],
         "capabilities": [
-          "package-manager",
-          "remote-build",
-          "privilege",
-          "installer",
-          "service-management"
+          "installer"
         ]
       },
       "plugins": {
@@ -480906,33 +480900,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bteixeira691/omablade",
-        "pluginIds": [
-          "io.github.bteixeira691.omablade"
-        ],
-        "commit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2027-01-02T11:46:50.379Z",
-        "baselineOutcome": "needs-fixes",
-        "findings": [
-          "curl-pipe-shell"
-        ],
-        "capabilities": [
-          "package-manager",
-          "remote-build",
-          "privilege",
-          "installer",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2027-01-02T11:38:39.173Z",
-        "requestEventId": 41542486690,
-        "requestedAt": "2027-01-02T11:45:34Z",
-        "reviewedAt": "2027-01-02T11:46:50.379Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -480987,8 +480954,84 @@
             "reviewedAt": "2026-12-30T09:16:09.682Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
+          "validatedAt": "2027-01-02T11:46:50.379Z",
+          "branch": "dev",
+          "supersededAt": "2027-01-02T13:16:52.275Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bteixeira691/omablade",
+            "pluginIds": [
+              "io.github.bteixeira691.omablade"
+            ],
+            "commit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
+            "checkedAt": "2027-01-02T11:46:50.379Z",
+            "outcome": "needs-fixes",
+            "enforcementMode": "selective",
+            "findings": [
+              "curl-pipe-shell"
+            ],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "privilege",
+              "installer",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bteixeira691/omablade",
+            "pluginIds": [
+              "io.github.bteixeira691.omablade"
+            ],
+            "commit": "844d8e02533c7aa8622faa7f907ddd86114819e4",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2027-01-02T11:46:50.379Z",
+            "baselineOutcome": "needs-fixes",
+            "findings": [
+              "curl-pipe-shell"
+            ],
+            "capabilities": [
+              "package-manager",
+              "remote-build",
+              "privilege",
+              "installer",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2027-01-02T11:38:39.173Z",
+            "requestEventId": 41542486690,
+            "requestedAt": "2027-01-02T11:45:34Z",
+            "reviewedAt": "2027-01-02T11:46:50.379Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bteixeira691/omablade",
+        "pluginIds": [
+          "io.github.bteixeira691.omablade"
+        ],
+        "commit": "0abfbb117284f0bcb44f3305376509aa48d383b8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T13:16:52.275Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T13:09:01.932Z",
+        "requestEventId": 41547688683,
+        "requestedAt": "2027-01-02T13:13:14Z",
+        "reviewedAt": "2027-01-02T13:16:52.275Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/JoaoGFarias/omarchy-wallpaper-rotate",
