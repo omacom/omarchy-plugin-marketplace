@@ -480255,6 +480255,39 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/tigefa4u/omarchy-bmkg-weather",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:22:59.020Z",
+      "listingValidatedCommit": "f350cee8c2c5f070ca026d7f147c49a524819263",
+      "listingValidatedAt": "2027-01-02T02:22:59.020Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "tigefa4u/omarchy-bmkg-weather",
+        "pluginIds": [
+          "bmkg.weather"
+        ],
+        "commit": "f350cee8c2c5f070ca026d7f147c49a524819263",
+        "checkedAt": "2027-01-02T02:22:58.795Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "bmkg.weather": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
