@@ -479791,6 +479791,40 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/taatzone/omarchy-scopewatch",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T01:50:54.097Z",
+      "listingValidatedCommit": "ac3e45a966e7aab954692df242916bd4e5c8efb1",
+      "listingValidatedAt": "2027-01-02T01:50:54.097Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "taatzone/omarchy-scopewatch",
+        "pluginIds": [
+          "io.github.taatzone.scopewatch"
+        ],
+        "commit": "ac3e45a966e7aab954692df242916bd4e5c8efb1",
+        "checkedAt": "2027-01-02T01:50:53.909Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.taatzone.scopewatch": {
+          "category": "Developer Tools",
+          "tags": [
+            "security",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
