@@ -483750,6 +483750,68 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/nicklee-coder/omarock-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T08:39:47.967Z",
+      "listingValidatedCommit": "6a9068ad417ca2af42033eca8963ffa65b5554d4",
+      "listingValidatedAt": "2027-01-02T08:39:47.967Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "nicklee-coder/omarock-plugin",
+        "pluginIds": [
+          "io.github.nicklee-coder.omarock"
+        ],
+        "commit": "6a9068ad417ca2af42033eca8963ffa65b5554d4",
+        "checkedAt": "2027-01-02T08:39:47.795Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "nicklee-coder/omarock-plugin",
+        "pluginIds": [
+          "io.github.nicklee-coder.omarock"
+        ],
+        "commit": "6a9068ad417ca2af42033eca8963ffa65b5554d4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T08:39:47.795Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T08:36:23.164Z",
+        "requestEventId": 41532106069,
+        "requestedAt": "2027-01-02T08:38:42Z",
+        "reviewedAt": "2027-01-02T08:39:47.795Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.nicklee-coder.omarock": {
+          "category": "Widgets",
+          "tags": [
+            "media",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
