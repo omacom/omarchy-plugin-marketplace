@@ -483030,6 +483030,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/AbdulrahmanHR/omarchy-focusguard",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T05:11:58.156Z",
+      "listingValidatedCommit": "24c1368d0bfba41436417c3af3010f547c7c3a7b",
+      "listingValidatedAt": "2027-01-02T05:11:58.156Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "abdulrahmanhr/omarchy-focusguard",
+        "pluginIds": [
+          "io.github.abdulrahmanhr.focusguard"
+        ],
+        "commit": "24c1368d0bfba41436417c3af3010f547c7c3a7b",
+        "checkedAt": "2027-01-02T05:11:57.964Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "abdulrahmanhr/omarchy-focusguard",
+        "pluginIds": [
+          "io.github.abdulrahmanhr.focusguard"
+        ],
+        "commit": "24c1368d0bfba41436417c3af3010f547c7c3a7b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T05:11:57.964Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T05:09:52.627Z",
+        "requestEventId": 41521427098,
+        "requestedAt": "2027-01-02T05:11:24Z",
+        "reviewedAt": "2027-01-02T05:11:57.964Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.abdulrahmanhr.focusguard": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
