@@ -480708,6 +480708,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/robby-seventeen/omarchy-terppilot",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:45:16.931Z",
+      "listingValidatedCommit": "943c7054d94b5f86eb92390f63eedd7caf961a59",
+      "listingValidatedAt": "2027-01-02T02:45:16.931Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "robby-seventeen/omarchy-terppilot",
+        "pluginIds": [
+          "io.github.robby-seventeen.terppilot"
+        ],
+        "commit": "943c7054d94b5f86eb92390f63eedd7caf961a59",
+        "checkedAt": "2027-01-02T02:45:16.720Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.robby-seventeen.terppilot": {
+          "category": "Widgets",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
