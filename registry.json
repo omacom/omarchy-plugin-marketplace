@@ -482289,6 +482289,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/SiskoYU/omargo-omarchy-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T04:16:42.952Z",
+      "listingValidatedCommit": "51c1125c3461f6c6e352e6c8a149e6d45d53468e",
+      "listingValidatedAt": "2027-01-02T04:16:42.952Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "siskoyu/omargo-omarchy-plugin",
+        "pluginIds": [
+          "omargo.status"
+        ],
+        "commit": "51c1125c3461f6c6e352e6c8a149e6d45d53468e",
+        "checkedAt": "2027-01-02T04:16:42.735Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "omargo.status": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
