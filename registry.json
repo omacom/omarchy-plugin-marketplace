@@ -483668,6 +483668,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/RuffBudda/omarchy-print-jobs",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T07:55:58.738Z",
+      "listingValidatedCommit": "c69dade7e9873edaf189fe574e8680d390842a3e",
+      "listingValidatedAt": "2027-01-02T07:55:58.738Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ruffbudda/omarchy-print-jobs",
+        "pluginIds": [
+          "io.github.ruffbudda.print-jobs"
+        ],
+        "commit": "c69dade7e9873edaf189fe574e8680d390842a3e",
+        "checkedAt": "2027-01-02T07:55:58.542Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ruffbudda/omarchy-print-jobs",
+        "pluginIds": [
+          "io.github.ruffbudda.print-jobs"
+        ],
+        "commit": "c69dade7e9873edaf189fe574e8680d390842a3e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T07:55:58.542Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T07:42:44.755Z",
+        "requestEventId": 41529811289,
+        "requestedAt": "2027-01-02T07:55:04Z",
+        "reviewedAt": "2027-01-02T07:55:58.542Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ruffbudda.print-jobs": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
