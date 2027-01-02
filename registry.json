@@ -485217,6 +485217,65 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/open-audioctl/ui-omarchy",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T13:26:22.293Z",
+      "listingValidatedCommit": "082af1bfa5c8e514ec5b63f33a4f1778c3965d7c",
+      "listingValidatedAt": "2027-01-02T13:26:22.293Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "open-audioctl/ui-omarchy",
+        "pluginIds": [
+          "io.github.open-audioctl.omarchy"
+        ],
+        "commit": "082af1bfa5c8e514ec5b63f33a4f1778c3965d7c",
+        "checkedAt": "2027-01-02T13:26:22.124Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "open-audioctl/ui-omarchy",
+        "pluginIds": [
+          "io.github.open-audioctl.omarchy"
+        ],
+        "commit": "082af1bfa5c8e514ec5b63f33a4f1778c3965d7c",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T13:26:22.124Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T13:23:08.787Z",
+        "requestEventId": 41548397827,
+        "requestedAt": "2027-01-02T13:24:59Z",
+        "reviewedAt": "2027-01-02T13:26:22.124Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.open-audioctl.omarchy": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
