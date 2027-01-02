@@ -480516,6 +480516,66 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Auxxed/omarchy-qbittorrent",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:36:00.229Z",
+      "listingValidatedCommit": "812206ec439f2b3f523e324c4435d721ed0a0602",
+      "listingValidatedAt": "2027-01-02T02:36:00.229Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "auxxed/omarchy-qbittorrent",
+        "pluginIds": [
+          "auxxed.qbittorrent"
+        ],
+        "commit": "812206ec439f2b3f523e324c4435d721ed0a0602",
+        "checkedAt": "2027-01-02T02:35:59.997Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "auxxed/omarchy-qbittorrent",
+        "pluginIds": [
+          "auxxed.qbittorrent"
+        ],
+        "commit": "812206ec439f2b3f523e324c4435d721ed0a0602",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:35:59.997Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T01:49:20.366Z",
+        "requestEventId": 41512126962,
+        "requestedAt": "2027-01-02T02:17:47Z",
+        "reviewedAt": "2027-01-02T02:35:59.998Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "auxxed.qbittorrent": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
