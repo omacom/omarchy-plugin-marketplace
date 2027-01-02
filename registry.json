@@ -485387,6 +485387,73 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/FabioCuccaro/unixlogic_mx",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T13:58:23.187Z",
+      "listingValidatedCommit": "3626c08ef170169e1886c6ce58e141c16d14bba7",
+      "listingValidatedAt": "2027-01-02T13:58:23.187Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "fabiocuccaro/unixlogic_mx",
+        "pluginIds": [
+          "io.github.fabiocuccaro.unixlogic-mx"
+        ],
+        "commit": "3626c08ef170169e1886c6ce58e141c16d14bba7",
+        "checkedAt": "2027-01-02T13:58:22.972Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "fabiocuccaro/unixlogic_mx",
+        "pluginIds": [
+          "io.github.fabiocuccaro.unixlogic-mx"
+        ],
+        "commit": "3626c08ef170169e1886c6ce58e141c16d14bba7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T13:58:22.972Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "service-management",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T13:55:29.416Z",
+        "requestEventId": 41550410449,
+        "requestedAt": "2027-01-02T13:57:24Z",
+        "reviewedAt": "2027-01-02T13:58:22.972Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.fabiocuccaro.unixlogic-mx": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "hyprland",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
