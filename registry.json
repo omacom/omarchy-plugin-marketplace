@@ -474037,8 +474037,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-27",
       "listedAt": "2026-12-27T14:43:23.881Z",
-      "listingValidatedCommit": "ee2c609dc74f599512bacf722418db1b71b275c3",
-      "listingValidatedAt": "2026-12-30T20:36:56.366Z",
+      "listingValidatedCommit": "69c62778033ac52a74eb3c788f8454cbb44bb0c9",
+      "listingValidatedAt": "2027-01-02T11:44:10.795Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -474047,13 +474047,14 @@
         "pluginIds": [
           "io.github.emirhuremcz.calendar-clock"
         ],
-        "commit": "ee2c609dc74f599512bacf722418db1b71b275c3",
-        "checkedAt": "2026-12-30T20:36:56.366Z",
+        "commit": "69c62778033ac52a74eb3c788f8454cbb44bb0c9",
+        "checkedAt": "2027-01-02T11:44:10.795Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "package-manager",
+          "installer",
           "privilege"
         ]
       },
@@ -474161,6 +474162,51 @@
             "reviewedAt": "2026-12-27T22:44:34.750Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "ee2c609dc74f599512bacf722418db1b71b275c3",
+          "validatedAt": "2026-12-30T20:36:56.366Z",
+          "branch": "master",
+          "supersededAt": "2027-01-02T11:44:10.795Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "emirhuremcz/calendar-clock",
+            "pluginIds": [
+              "io.github.emirhuremcz.calendar-clock"
+            ],
+            "commit": "ee2c609dc74f599512bacf722418db1b71b275c3",
+            "checkedAt": "2026-12-30T20:36:56.366Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "emirhuremcz/calendar-clock",
+            "pluginIds": [
+              "io.github.emirhuremcz.calendar-clock"
+            ],
+            "commit": "ee2c609dc74f599512bacf722418db1b71b275c3",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-30T20:36:56.366Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "privilege"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-30T20:30:51.982Z",
+            "requestEventId": 41292176828,
+            "requestedAt": "2026-12-30T20:36:02Z",
+            "reviewedAt": "2026-12-30T20:36:56.366Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -474169,20 +474215,21 @@
         "pluginIds": [
           "io.github.emirhuremcz.calendar-clock"
         ],
-        "commit": "ee2c609dc74f599512bacf722418db1b71b275c3",
+        "commit": "69c62778033ac52a74eb3c788f8454cbb44bb0c9",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-30T20:36:56.366Z",
+        "baselineCheckedAt": "2027-01-02T11:44:10.795Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
           "package-manager",
+          "installer",
           "privilege"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-30T20:30:51.982Z",
-        "requestEventId": 41292176828,
-        "requestedAt": "2026-12-30T20:36:02Z",
-        "reviewedAt": "2026-12-30T20:36:56.366Z",
+        "reviewedBaselineCheckedAt": "2027-01-02T11:39:10.115Z",
+        "requestEventId": 41542376404,
+        "requestedAt": "2027-01-02T11:43:36Z",
+        "reviewedAt": "2027-01-02T11:44:10.795Z",
         "reviewer": "HANCORE-linux"
       }
     },
