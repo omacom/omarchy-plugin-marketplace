@@ -77495,8 +77495,8 @@
       "type": "plugin-source",
       "addedAt": "2026-08-30",
       "listedAt": "2026-08-30T22:37:41.883Z",
-      "listingValidatedCommit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
-      "listingValidatedAt": "2026-12-27T03:08:50.399Z",
+      "listingValidatedCommit": "b1b6722befc73b06944092df1bfac2fb25954780",
+      "listingValidatedAt": "2027-01-02T03:00:14.280Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -77505,12 +77505,13 @@
         "pluginIds": [
           "io.github.x3me.nexthop"
         ],
-        "commit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
-        "checkedAt": "2026-12-27T03:08:50.399Z",
+        "commit": "b1b6722befc73b06944092df1bfac2fb25954780",
+        "checkedAt": "2027-01-02T03:00:14.280Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
+          "installer",
           "service-management"
         ]
       },
@@ -77955,6 +77956,49 @@
             "reviewedAt": "2026-12-05T13:56:45.818Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
+          "validatedAt": "2026-12-27T03:08:50.399Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T03:00:14.280Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "x3me/omarchy-nexthop",
+            "pluginIds": [
+              "io.github.x3me.nexthop"
+            ],
+            "commit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
+            "checkedAt": "2026-12-27T03:08:50.399Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "x3me/omarchy-nexthop",
+            "pluginIds": [
+              "io.github.x3me.nexthop"
+            ],
+            "commit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-27T03:08:50.399Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-25T07:48:49.341Z",
+            "requestEventId": 40844115834,
+            "requestedAt": "2026-12-27T03:06:14Z",
+            "reviewedAt": "2026-12-27T03:08:50.399Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
       ],
       "maintainerVerificationReview": {
@@ -77963,19 +78007,20 @@
         "pluginIds": [
           "io.github.x3me.nexthop"
         ],
-        "commit": "db96e8fb04e2499555de0062385d9ec0c4b630db",
+        "commit": "b1b6722befc73b06944092df1bfac2fb25954780",
         "baselineVersion": "3",
         "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-27T03:08:50.399Z",
+        "baselineCheckedAt": "2027-01-02T03:00:14.280Z",
         "baselineOutcome": "review-required",
         "findings": [],
         "capabilities": [
+          "installer",
           "service-management"
         ],
-        "reviewedBaselineCheckedAt": "2026-12-25T07:48:49.341Z",
-        "requestEventId": 40844115834,
-        "requestedAt": "2026-12-27T03:06:14Z",
-        "reviewedAt": "2026-12-27T03:08:50.399Z",
+        "reviewedBaselineCheckedAt": "2026-12-31T07:44:31.529Z",
+        "requestEventId": 41513417220,
+        "requestedAt": "2027-01-02T02:41:36Z",
+        "reviewedAt": "2027-01-02T03:00:14.280Z",
         "reviewer": "HANCORE-linux"
       }
     },
