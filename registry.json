@@ -467686,8 +467686,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-24",
       "listedAt": "2026-12-24T04:25:50.257Z",
-      "listingValidatedCommit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
-      "listingValidatedAt": "2026-12-24T04:25:50.257Z",
+      "listingValidatedCommit": "17a957256fd7d6979fa9b3f7b45c1e6b466f07f8",
+      "listingValidatedAt": "2027-01-02T04:44:00.134Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -467696,35 +467696,14 @@
         "pluginIds": [
           "io.github.felipejohnf.spotify-bar"
         ],
-        "commit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
-        "checkedAt": "2026-12-24T04:25:50.090Z",
+        "commit": "17a957256fd7d6979fa9b3f7b45c1e6b466f07f8",
+        "checkedAt": "2027-01-02T04:44:00.134Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "felipejohnf/omarchy-spotify-bar",
-        "pluginIds": [
-          "io.github.felipejohnf.spotify-bar"
-        ],
-        "commit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-24T04:25:50.090Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-24T03:56:53.088Z",
-        "requestEventId": 40526535579,
-        "requestedAt": "2026-12-24T04:13:37Z",
-        "reviewedAt": "2026-12-24T04:25:50.090Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "io.github.felipejohnf.spotify-bar": {
@@ -467734,7 +467713,73 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "felipejohnf/omarchy-spotify-bar",
+        "pluginIds": [
+          "io.github.felipejohnf.spotify-bar"
+        ],
+        "commit": "17a957256fd7d6979fa9b3f7b45c1e6b466f07f8",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:44:00.134Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T19:43:26.118Z",
+        "requestEventId": 41519011867,
+        "requestedAt": "2027-01-02T04:25:03Z",
+        "reviewedAt": "2027-01-02T04:44:00.134Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
+          "validatedAt": "2026-12-24T04:25:50.257Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T04:44:00.134Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "felipejohnf/omarchy-spotify-bar",
+            "pluginIds": [
+              "io.github.felipejohnf.spotify-bar"
+            ],
+            "commit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
+            "checkedAt": "2026-12-24T04:25:50.090Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "felipejohnf/omarchy-spotify-bar",
+            "pluginIds": [
+              "io.github.felipejohnf.spotify-bar"
+            ],
+            "commit": "91dcafc13ea76cebd0e3d13b569c2d0a613dec84",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-24T04:25:50.090Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-24T03:56:53.088Z",
+            "requestEventId": 40526535579,
+            "requestedAt": "2026-12-24T04:13:37Z",
+            "reviewedAt": "2026-12-24T04:25:50.090Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor",
