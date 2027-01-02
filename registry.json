@@ -485164,6 +485164,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/GruperTal/omarchy-oref-alert",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T13:19:54.538Z",
+      "listingValidatedCommit": "82c7fb0b6a7fb81fdf5d1502241f3506d2726810",
+      "listingValidatedAt": "2027-01-02T13:19:54.538Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "grupertal/omarchy-oref-alert",
+        "pluginIds": [
+          "gruper.oref-alert"
+        ],
+        "commit": "82c7fb0b6a7fb81fdf5d1502241f3506d2726810",
+        "checkedAt": "2027-01-02T13:19:54.310Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "gruper.oref-alert": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
