@@ -356997,8 +356997,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-06",
       "listedAt": "2026-11-06T01:44:45.255Z",
-      "listingValidatedCommit": "36912d031d36e9a223709843446617a3b1400bcd",
-      "listingValidatedAt": "2026-11-06T01:44:45.255Z",
+      "listingValidatedCommit": "da4ba43cc8b2029829a8a10e9aaee5d34eae415e",
+      "listingValidatedAt": "2027-01-02T03:25:16.333Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -357007,35 +357007,14 @@
         "pluginIds": [
           "bogen.portrait-background"
         ],
-        "commit": "36912d031d36e9a223709843446617a3b1400bcd",
-        "checkedAt": "2026-11-06T01:44:45.100Z",
+        "commit": "da4ba43cc8b2029829a8a10e9aaee5d34eae415e",
+        "checkedAt": "2027-01-02T03:25:16.333Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
         "capabilities": [
           "remote-build"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "marselnenaj/omarchy-portrait-background",
-        "pluginIds": [
-          "bogen.portrait-background"
-        ],
-        "commit": "36912d031d36e9a223709843446617a3b1400bcd",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-11-06T01:44:45.100Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "remote-build"
-        ],
-        "reviewedBaselineCheckedAt": "2026-11-05T22:04:22.966Z",
-        "requestEventId": 35303496475,
-        "requestedAt": "2026-11-06T01:09:46Z",
-        "reviewedAt": "2026-11-06T01:44:45.100Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "bogen.portrait-background": {
@@ -357051,7 +357030,73 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "marselnenaj/omarchy-portrait-background",
+        "pluginIds": [
+          "bogen.portrait-background"
+        ],
+        "commit": "da4ba43cc8b2029829a8a10e9aaee5d34eae415e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:25:16.333Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T12:01:48.420Z",
+        "requestEventId": 41514984109,
+        "requestedAt": "2027-01-02T03:09:28Z",
+        "reviewedAt": "2027-01-02T03:25:16.333Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "36912d031d36e9a223709843446617a3b1400bcd",
+          "validatedAt": "2026-11-06T01:44:45.255Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T03:25:16.333Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "marselnenaj/omarchy-portrait-background",
+            "pluginIds": [
+              "bogen.portrait-background"
+            ],
+            "commit": "36912d031d36e9a223709843446617a3b1400bcd",
+            "checkedAt": "2026-11-06T01:44:45.100Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "marselnenaj/omarchy-portrait-background",
+            "pluginIds": [
+              "bogen.portrait-background"
+            ],
+            "commit": "36912d031d36e9a223709843446617a3b1400bcd",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-11-06T01:44:45.100Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "remote-build"
+            ],
+            "reviewedBaselineCheckedAt": "2026-11-05T22:04:22.966Z",
+            "requestEventId": 35303496475,
+            "requestedAt": "2026-11-06T01:09:46Z",
+            "reviewedAt": "2026-11-06T01:44:45.100Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/tom-jagus/legacy-workspace-plus",
