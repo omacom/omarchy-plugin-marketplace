@@ -484305,6 +484305,44 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/merc-merclabs/omarchy-obsbot",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T10:01:54.711Z",
+      "listingValidatedCommit": "04c013df259060eafc17d83d6994fd6c0ebf358a",
+      "listingValidatedAt": "2027-01-02T10:01:54.711Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "merc-merclabs/omarchy-obsbot",
+        "pluginIds": [
+          "merc.obsbot"
+        ],
+        "commit": "04c013df259060eafc17d83d6994fd6c0ebf358a",
+        "checkedAt": "2027-01-02T10:01:54.530Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "merc.obsbot": {
+          "category": "Hardware",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
