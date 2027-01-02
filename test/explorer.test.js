@@ -891,8 +891,9 @@ test("growth projection extends the chart to year end at the Quattro pace", () =
   assert.ok(weekly.length > 0 && perDay > 0);
   assert.match(script, /const slowest = Math\.min\(perDay, \.\.\.weeklyPaces\);\s*const fastest = Math\.max\(perDay, \.\.\.weeklyPaces\);/);
   const at = (pace, date) => completed.total + pace * days(completed.date, date);
-  assert.ok(at(Math.min(perDay, ...weekly), "2026-12-31") <= at(perDay, "2026-12-31"));
-  assert.ok(at(perDay, "2026-12-31") <= at(Math.max(perDay, ...weekly), "2026-12-31"));
+  const yearEnd = `${completed.date.slice(0, 4)}-12-31`;
+  assert.ok(at(Math.min(perDay, ...weekly), yearEnd) <= at(perDay, yearEnd));
+  assert.ok(at(perDay, yearEnd) <= at(Math.max(perDay, ...weekly), yearEnd));
   assert.equal(at(perDay, completed.date), completed.total);
 });
 
