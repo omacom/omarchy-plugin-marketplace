@@ -484114,6 +484114,40 @@
           }
         }
       ]
+    },
+    {
+      "repo": "https://github.com/specSach/omarchy-bar-workspaces-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T09:45:32.365Z",
+      "listingValidatedCommit": "2589f3d56ad3e90e2f72bafda3946797f83f083b",
+      "listingValidatedAt": "2027-01-02T09:45:32.365Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "specsach/omarchy-bar-workspaces-plugin",
+        "pluginIds": [
+          "bar.workspaces_nt"
+        ],
+        "commit": "2589f3d56ad3e90e2f72bafda3946797f83f083b",
+        "checkedAt": "2027-01-02T09:45:32.134Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "bar.workspaces_nt": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "workspaces",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
