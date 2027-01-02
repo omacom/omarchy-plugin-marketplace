@@ -423468,8 +423468,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-05",
       "listedAt": "2026-12-05T02:04:05.394Z",
-      "listingValidatedCommit": "29c369ef304e871685c594a43561cc213143f316",
-      "listingValidatedAt": "2026-12-16T12:14:21.080Z",
+      "listingValidatedCommit": "0b94fe49e1be85cfee87ae4e79a5410455f2f63f",
+      "listingValidatedAt": "2027-01-02T03:27:18.633Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -423478,8 +423478,8 @@
         "pluginIds": [
           "io.github.marselnenaj.console-capture"
         ],
-        "commit": "29c369ef304e871685c594a43561cc213143f316",
-        "checkedAt": "2026-12-16T12:14:21.080Z",
+        "commit": "0b94fe49e1be85cfee87ae4e79a5410455f2f63f",
+        "checkedAt": "2027-01-02T03:27:18.633Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -423500,30 +423500,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "marselnenaj/omarchy-console",
-        "pluginIds": [
-          "io.github.marselnenaj.console-capture"
-        ],
-        "commit": "29c369ef304e871685c594a43561cc213143f316",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-16T12:14:21.080Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management",
-          "installer",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-16T12:10:38.791Z",
-        "requestEventId": 39575226702,
-        "requestedAt": "2026-12-16T12:13:22Z",
-        "reviewedAt": "2026-12-16T12:14:21.080Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -423574,8 +423550,81 @@
             "reviewedAt": "2026-12-05T02:04:05.228Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "29c369ef304e871685c594a43561cc213143f316",
+          "validatedAt": "2026-12-16T12:14:21.080Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T03:27:18.633Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "marselnenaj/omarchy-console",
+            "pluginIds": [
+              "io.github.marselnenaj.console-capture"
+            ],
+            "commit": "29c369ef304e871685c594a43561cc213143f316",
+            "checkedAt": "2026-12-16T12:14:21.080Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "marselnenaj/omarchy-console",
+            "pluginIds": [
+              "io.github.marselnenaj.console-capture"
+            ],
+            "commit": "29c369ef304e871685c594a43561cc213143f316",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-16T12:14:21.080Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management",
+              "installer",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-16T12:10:38.791Z",
+            "requestEventId": 39575226702,
+            "requestedAt": "2026-12-16T12:13:22Z",
+            "reviewedAt": "2026-12-16T12:14:21.080Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "marselnenaj/omarchy-console",
+        "pluginIds": [
+          "io.github.marselnenaj.console-capture"
+        ],
+        "commit": "0b94fe49e1be85cfee87ae4e79a5410455f2f63f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:27:18.633Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-29T12:02:06.601Z",
+        "requestEventId": 41515094887,
+        "requestedAt": "2027-01-02T03:11:32Z",
+        "reviewedAt": "2027-01-02T03:27:18.633Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/nmyers217/omarchy-omen",
