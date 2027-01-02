@@ -470374,8 +470374,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-26",
       "listedAt": "2026-12-26T10:16:30.488Z",
-      "listingValidatedCommit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
-      "listingValidatedAt": "2026-12-26T10:16:30.488Z",
+      "listingValidatedCommit": "475ee48b50dfc171d60a35ed34e5f04c616a864d",
+      "listingValidatedAt": "2027-01-02T04:09:33.367Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -470384,8 +470384,8 @@
         "pluginIds": [
           "beyond.daifuku"
         ],
-        "commit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
-        "checkedAt": "2026-12-26T10:16:30.262Z",
+        "commit": "475ee48b50dfc171d60a35ed34e5f04c616a864d",
+        "checkedAt": "2027-01-02T04:09:33.367Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -470393,28 +470393,6 @@
           "privilege",
           "package-manager"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "beyonddreadful/omarchy-daifuku",
-        "pluginIds": [
-          "beyond.daifuku"
-        ],
-        "commit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-26T10:16:30.262Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-26T10:06:10.942Z",
-        "requestEventId": 40777321619,
-        "requestedAt": "2026-12-26T10:12:41Z",
-        "reviewedAt": "2026-12-26T10:16:30.262Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "beyond.daifuku": {
@@ -470430,7 +470408,76 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "beyonddreadful/omarchy-daifuku",
+        "pluginIds": [
+          "beyond.daifuku"
+        ],
+        "commit": "475ee48b50dfc171d60a35ed34e5f04c616a864d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:09:33.367Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T14:05:41.894Z",
+        "requestEventId": 41517100043,
+        "requestedAt": "2027-01-02T03:49:15Z",
+        "reviewedAt": "2027-01-02T04:09:33.367Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
+          "validatedAt": "2026-12-26T10:16:30.488Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T04:09:33.367Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "beyonddreadful/omarchy-daifuku",
+            "pluginIds": [
+              "beyond.daifuku"
+            ],
+            "commit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
+            "checkedAt": "2026-12-26T10:16:30.262Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "beyonddreadful/omarchy-daifuku",
+            "pluginIds": [
+              "beyond.daifuku"
+            ],
+            "commit": "1ec2b686e95e66caa1cc44493fda6bc4fa2677c4",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-26T10:16:30.262Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-26T10:06:10.942Z",
+            "requestEventId": 40777321619,
+            "requestedAt": "2026-12-26T10:12:41Z",
+            "reviewedAt": "2026-12-26T10:16:30.262Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/HoTWinGs06/omarchy-ai-status",
