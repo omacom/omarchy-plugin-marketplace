@@ -219068,8 +219068,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-29",
       "listedAt": "2026-09-29T00:11:40.949Z",
-      "listingValidatedCommit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
-      "listingValidatedAt": "2026-10-02T08:51:04.399Z",
+      "listingValidatedCommit": "e791ef388c6942bb8fb16e6f8b6a034d439a305b",
+      "listingValidatedAt": "2027-01-02T04:12:26.477Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -219078,8 +219078,8 @@
         "pluginIds": [
           "ridgetopai.wobble-party"
         ],
-        "commit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
-        "checkedAt": "2026-10-02T08:51:04.399Z",
+        "commit": "e791ef388c6942bb8fb16e6f8b6a034d439a305b",
+        "checkedAt": "2027-01-02T04:12:26.477Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -219100,27 +219100,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ridgetopai/wobble-party",
-        "pluginIds": [
-          "ridgetopai.wobble-party"
-        ],
-        "commit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-02T08:51:04.399Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-02T00:52:53.861Z",
-        "requestEventId": 32321070909,
-        "requestedAt": "2026-10-02T08:50:37Z",
-        "reviewedAt": "2026-10-02T08:51:04.399Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -219165,8 +219144,72 @@
             "reviewedAt": "2026-09-29T00:11:40.837Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
+          "validatedAt": "2026-10-02T08:51:04.399Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T04:12:26.477Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ridgetopai/wobble-party",
+            "pluginIds": [
+              "ridgetopai.wobble-party"
+            ],
+            "commit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
+            "checkedAt": "2026-10-02T08:51:04.399Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ridgetopai/wobble-party",
+            "pluginIds": [
+              "ridgetopai.wobble-party"
+            ],
+            "commit": "f7ef8f83efa0372566748721c9a6342fa2196e9f",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-02T08:51:04.399Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-02T00:52:53.861Z",
+            "requestEventId": 32321070909,
+            "requestedAt": "2026-10-02T08:50:37Z",
+            "reviewedAt": "2026-10-02T08:51:04.399Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ridgetopai/wobble-party",
+        "pluginIds": [
+          "ridgetopai.wobble-party"
+        ],
+        "commit": "e791ef388c6942bb8fb16e6f8b6a034d439a305b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:12:26.477Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T04:24:27.561Z",
+        "requestEventId": 41517353069,
+        "requestedAt": "2027-01-02T03:54:08Z",
+        "reviewedAt": "2027-01-02T04:12:26.477Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/heinsk/omarchy-devops-monitor",
