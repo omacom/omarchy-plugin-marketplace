@@ -480848,6 +480848,43 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/machadoah/omarchy-plugin-pr-aias",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:51:27.988Z",
+      "listingValidatedCommit": "f342b0dd16ce9646c556b1fad1f5a19b09a222b7",
+      "listingValidatedAt": "2027-01-02T02:51:27.988Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "machadoah/omarchy-plugin-pr-aias",
+        "pluginIds": [
+          "io.github.machadoah.omarchy-plugin-pr-aias"
+        ],
+        "commit": "f342b0dd16ce9646c556b1fad1f5a19b09a222b7",
+        "checkedAt": "2027-01-02T02:51:27.771Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.machadoah.omarchy-plugin-pr-aias": {
+          "category": "Developer Tools",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
