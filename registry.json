@@ -484219,6 +484219,72 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/gabrielandre-math/zeno-assistant",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T09:54:08.721Z",
+      "listingValidatedCommit": "f11c65452102caa0eb12cbf78feb0419594968d3",
+      "listingValidatedAt": "2027-01-02T09:54:08.721Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gabrielandre-math/zeno-assistant",
+        "pluginIds": [
+          "io.github.gabrielandre-math.zeno-assistant"
+        ],
+        "commit": "f11c65452102caa0eb12cbf78feb0419594968d3",
+        "checkedAt": "2027-01-02T09:54:08.544Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "package-manager",
+          "service-management",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gabrielandre-math/zeno-assistant",
+        "pluginIds": [
+          "io.github.gabrielandre-math.zeno-assistant"
+        ],
+        "commit": "f11c65452102caa0eb12cbf78feb0419594968d3",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T09:54:08.544Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "package-manager",
+          "service-management",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T09:48:11.190Z",
+        "requestEventId": 41536051736,
+        "requestedAt": "2027-01-02T09:51:18Z",
+        "reviewedAt": "2027-01-02T09:54:08.544Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.gabrielandre-math.zeno-assistant": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
