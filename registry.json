@@ -483871,6 +483871,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/Hantok/omarchy-nightcap",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T08:57:24.228Z",
+      "listingValidatedCommit": "ee31bf2b1674e3017c6c69d3bdef202f1dfa7552",
+      "listingValidatedAt": "2027-01-02T08:57:24.228Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "hantok/omarchy-nightcap",
+        "pluginIds": [
+          "hantok.nightcap"
+        ],
+        "commit": "ee31bf2b1674e3017c6c69d3bdef202f1dfa7552",
+        "checkedAt": "2027-01-02T08:57:24.040Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "hantok/omarchy-nightcap",
+        "pluginIds": [
+          "hantok.nightcap"
+        ],
+        "commit": "ee31bf2b1674e3017c6c69d3bdef202f1dfa7552",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T08:57:24.040Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T08:50:58.191Z",
+        "requestEventId": 41533051747,
+        "requestedAt": "2027-01-02T08:56:46Z",
+        "reviewedAt": "2027-01-02T08:57:24.040Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "hantok.nightcap": {
+          "category": "System",
+          "tags": [
+            "bar",
+            "power-management",
+            "system"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
