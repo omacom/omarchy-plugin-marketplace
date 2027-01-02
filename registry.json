@@ -485690,6 +485690,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/enosh-s-borges/omarchy-ai-usage",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T15:26:10.359Z",
+      "listingValidatedCommit": "507bcd3fd1d9d3a19224e2d6c31a3c8d514dd58d",
+      "listingValidatedAt": "2027-01-02T15:26:10.359Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "enosh-s-borges/omarchy-ai-usage",
+        "pluginIds": [
+          "io.github.enosh-s-borges.ai-usage"
+        ],
+        "commit": "507bcd3fd1d9d3a19224e2d6c31a3c8d514dd58d",
+        "checkedAt": "2027-01-02T15:26:10.185Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "enosh-s-borges/omarchy-ai-usage",
+        "pluginIds": [
+          "io.github.enosh-s-borges.ai-usage"
+        ],
+        "commit": "507bcd3fd1d9d3a19224e2d6c31a3c8d514dd58d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T15:26:10.185Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T15:08:37.767Z",
+        "requestEventId": 41556026474,
+        "requestedAt": "2027-01-02T15:22:53Z",
+        "reviewedAt": "2027-01-02T15:26:10.185Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.enosh-s-borges.ai-usage": {
+          "category": "Widgets",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
