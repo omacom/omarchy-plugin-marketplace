@@ -481918,6 +481918,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/gabrielandre-math/skerry",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T03:53:47.494Z",
+      "listingValidatedCommit": "848e44d39890ffef9dd6792c28589319fab3e99b",
+      "listingValidatedAt": "2027-01-02T03:53:47.494Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "gabrielandre-math/skerry",
+        "pluginIds": [
+          "io.github.gabrielandre-math.skerry"
+        ],
+        "commit": "848e44d39890ffef9dd6792c28589319fab3e99b",
+        "checkedAt": "2027-01-02T03:53:47.361Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer",
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "gabrielandre-math/skerry",
+        "pluginIds": [
+          "io.github.gabrielandre-math.skerry"
+        ],
+        "commit": "848e44d39890ffef9dd6792c28589319fab3e99b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:53:47.361Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "installer",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T03:31:48.573Z",
+        "requestEventId": 41516271299,
+        "requestedAt": "2027-01-02T03:33:42Z",
+        "reviewedAt": "2027-01-02T03:53:47.361Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.gabrielandre-math.skerry": {
+          "category": "Desktop",
+          "tags": [
+            "bar",
+            "launcher",
+            "hyprland"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
