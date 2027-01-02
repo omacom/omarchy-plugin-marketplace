@@ -482542,6 +482542,73 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/dataforxyz/omaXCompose",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T04:31:51.654Z",
+      "listingValidatedCommit": "95dbb7734199fd3620f027052b9c2f348e5898b9",
+      "listingValidatedAt": "2027-01-02T04:31:51.654Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dataforxyz/omaxcompose",
+        "pluginIds": [
+          "omaxcompose"
+        ],
+        "commit": "95dbb7734199fd3620f027052b9c2f348e5898b9",
+        "checkedAt": "2027-01-02T04:31:51.468Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dataforxyz/omaxcompose",
+        "pluginIds": [
+          "omaxcompose"
+        ],
+        "commit": "95dbb7734199fd3620f027052b9c2f348e5898b9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:31:51.468Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T04:10:02.593Z",
+        "requestEventId": 41518317125,
+        "requestedAt": "2027-01-02T04:11:58Z",
+        "reviewedAt": "2027-01-02T04:31:51.469Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "omaxcompose": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "quickshell",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
