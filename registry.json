@@ -147128,8 +147128,8 @@
       "type": "plugin-source",
       "addedAt": "2026-09-18",
       "listedAt": "2026-09-18T18:25:14.420Z",
-      "listingValidatedCommit": "3245914dd5e384c83950731c63ce46311a3016cc",
-      "listingValidatedAt": "2026-10-01T09:01:36.336Z",
+      "listingValidatedCommit": "bdd5b1face4bf75632ac492c324d044e6336a777",
+      "listingValidatedAt": "2027-01-02T03:22:48.777Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -147138,8 +147138,8 @@
         "pluginIds": [
           "user.duolingo"
         ],
-        "commit": "3245914dd5e384c83950731c63ce46311a3016cc",
-        "checkedAt": "2026-10-01T09:01:36.336Z",
+        "commit": "bdd5b1face4bf75632ac492c324d044e6336a777",
+        "checkedAt": "2027-01-02T03:22:48.777Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -147157,28 +147157,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "danielxxomg/omarchy-duolingo",
-        "pluginIds": [
-          "user.duolingo"
-        ],
-        "commit": "3245914dd5e384c83950731c63ce46311a3016cc",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-01T09:01:36.336Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-09-27T05:29:17.715Z",
-        "requestEventId": 32236907775,
-        "requestedAt": "2026-10-01T09:01:02Z",
-        "reviewedAt": "2026-10-01T09:01:36.336Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -147225,8 +147203,75 @@
             "reviewedAt": "2026-09-18T18:25:14.325Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "3245914dd5e384c83950731c63ce46311a3016cc",
+          "validatedAt": "2026-10-01T09:01:36.336Z",
+          "branch": "master",
+          "supersededAt": "2027-01-02T03:22:48.777Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "danielxxomg/omarchy-duolingo",
+            "pluginIds": [
+              "user.duolingo"
+            ],
+            "commit": "3245914dd5e384c83950731c63ce46311a3016cc",
+            "checkedAt": "2026-10-01T09:01:36.336Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "danielxxomg/omarchy-duolingo",
+            "pluginIds": [
+              "user.duolingo"
+            ],
+            "commit": "3245914dd5e384c83950731c63ce46311a3016cc",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-01T09:01:36.336Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-09-27T05:29:17.715Z",
+            "requestEventId": 32236907775,
+            "requestedAt": "2026-10-01T09:01:02Z",
+            "reviewedAt": "2026-10-01T09:01:36.336Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "danielxxomg/omarchy-duolingo",
+        "pluginIds": [
+          "user.duolingo"
+        ],
+        "commit": "bdd5b1face4bf75632ac492c324d044e6336a777",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:22:48.777Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T14:38:58.051Z",
+        "requestEventId": 41514929283,
+        "requestedAt": "2027-01-02T03:08:25Z",
+        "reviewedAt": "2027-01-02T03:22:48.777Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/lionel-arnaud/tts-clip",
