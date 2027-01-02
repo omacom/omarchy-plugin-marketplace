@@ -482434,6 +482434,71 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/johnagan/omarchy-somafm",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T04:26:53.264Z",
+      "listingValidatedCommit": "f5cd5cd12a20b89d49eb8b3b1babbdf93f696e71",
+      "listingValidatedAt": "2027-01-02T04:26:53.264Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "johnagan/omarchy-somafm",
+        "pluginIds": [
+          "johnagan.somafm"
+        ],
+        "commit": "f5cd5cd12a20b89d49eb8b3b1babbdf93f696e71",
+        "checkedAt": "2027-01-02T04:26:53.050Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "johnagan/omarchy-somafm",
+        "pluginIds": [
+          "johnagan.somafm"
+        ],
+        "commit": "f5cd5cd12a20b89d49eb8b3b1babbdf93f696e71",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:26:53.050Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T04:01:23.206Z",
+        "requestEventId": 41518220292,
+        "requestedAt": "2027-01-02T04:10:22Z",
+        "reviewedAt": "2027-01-02T04:26:53.050Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "johnagan.somafm": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
