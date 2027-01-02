@@ -482849,6 +482849,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/thismortalshade-crypto/omarchy-fortune-cookie",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T04:53:30.115Z",
+      "listingValidatedCommit": "97c3edecb95846987506ca802c3b1ed6c18c9d25",
+      "listingValidatedAt": "2027-01-02T04:53:30.115Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thismortalshade-crypto/omarchy-fortune-cookie",
+        "pluginIds": [
+          "io.github.thismortalshade-crypto.fortune-cookie"
+        ],
+        "commit": "97c3edecb95846987506ca802c3b1ed6c18c9d25",
+        "checkedAt": "2027-01-02T04:53:29.919Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "thismortalshade-crypto/omarchy-fortune-cookie",
+        "pluginIds": [
+          "io.github.thismortalshade-crypto.fortune-cookie"
+        ],
+        "commit": "97c3edecb95846987506ca802c3b1ed6c18c9d25",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T04:53:29.919Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T04:39:46.374Z",
+        "requestEventId": 41519858845,
+        "requestedAt": "2027-01-02T04:41:47Z",
+        "reviewedAt": "2027-01-02T04:53:29.919Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.thismortalshade-crypto.fortune-cookie": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
