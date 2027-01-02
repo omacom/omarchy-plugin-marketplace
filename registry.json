@@ -475991,8 +475991,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-29",
       "listedAt": "2026-12-29T17:16:45.570Z",
-      "listingValidatedCommit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
-      "listingValidatedAt": "2026-12-30T19:39:08.408Z",
+      "listingValidatedCommit": "d8c14f9bfe57064c7e537cfc3bbf104114b8c0dd",
+      "listingValidatedAt": "2027-01-02T02:27:10.292Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -476001,8 +476001,8 @@
         "pluginIds": [
           "cloudflare.zero-trust"
         ],
-        "commit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
-        "checkedAt": "2026-12-30T19:39:08.408Z",
+        "commit": "d8c14f9bfe57064c7e537cfc3bbf104114b8c0dd",
+        "checkedAt": "2027-01-02T02:27:10.292Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -476025,28 +476025,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "ozdil/omarchy-zerotrust",
-        "pluginIds": [
-          "cloudflare.zero-trust"
-        ],
-        "commit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-30T19:39:08.408Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-30T18:28:01.028Z",
-        "requestEventId": 41286709670,
-        "requestedAt": "2026-12-30T19:37:11Z",
-        "reviewedAt": "2026-12-30T19:39:08.408Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -476093,8 +476071,75 @@
             "reviewedAt": "2026-12-29T17:16:45.430Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
+          "validatedAt": "2026-12-30T19:39:08.408Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T02:27:10.292Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "ozdil/omarchy-zerotrust",
+            "pluginIds": [
+              "cloudflare.zero-trust"
+            ],
+            "commit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
+            "checkedAt": "2026-12-30T19:39:08.408Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "ozdil/omarchy-zerotrust",
+            "pluginIds": [
+              "cloudflare.zero-trust"
+            ],
+            "commit": "e3d1922032d7680e25536b88fe5a957ade5e9551",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-30T19:39:08.408Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-30T18:28:01.028Z",
+            "requestEventId": 41286709670,
+            "requestedAt": "2026-12-30T19:37:11Z",
+            "reviewedAt": "2026-12-30T19:39:08.408Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ozdil/omarchy-zerotrust",
+        "pluginIds": [
+          "cloudflare.zero-trust"
+        ],
+        "commit": "d8c14f9bfe57064c7e537cfc3bbf104114b8c0dd",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:27:10.292Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T10:22:09.781Z",
+        "requestEventId": 41511659326,
+        "requestedAt": "2027-01-02T02:09:20Z",
+        "reviewedAt": "2027-01-02T02:27:10.292Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/vahiidl/omarchy-nvidia-broadcast",
