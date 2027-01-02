@@ -480367,6 +480367,63 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/yass-gr/omarchy-net-speed",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:29:01.069Z",
+      "listingValidatedCommit": "3546b3bb7771de41cc265746ed6f1085eca4ccc0",
+      "listingValidatedAt": "2027-01-02T02:29:01.069Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yass-gr/omarchy-net-speed",
+        "pluginIds": [
+          "io.github.yass-gr.net-speed"
+        ],
+        "commit": "3546b3bb7771de41cc265746ed6f1085eca4ccc0",
+        "checkedAt": "2027-01-02T02:29:00.834Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yass-gr/omarchy-net-speed",
+        "pluginIds": [
+          "io.github.yass-gr.net-speed"
+        ],
+        "commit": "3546b3bb7771de41cc265746ed6f1085eca4ccc0",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:29:00.834Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-01T16:57:28.517Z",
+        "requestEventId": 41511778241,
+        "requestedAt": "2027-01-02T02:11:28Z",
+        "reviewedAt": "2027-01-02T02:29:00.834Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.yass-gr.net-speed": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "system",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
