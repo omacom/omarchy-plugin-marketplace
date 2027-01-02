@@ -479727,6 +479727,70 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/malinuxyz/omarchy-remote",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T01:48:18.987Z",
+      "listingValidatedCommit": "579295481fab65bbd8c17c2d06ed74e7eef41d1e",
+      "listingValidatedAt": "2027-01-02T01:48:18.987Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "malinuxyz/omarchy-remote",
+        "pluginIds": [
+          "io.github.malinuxyz.omarchy-remote"
+        ],
+        "commit": "579295481fab65bbd8c17c2d06ed74e7eef41d1e",
+        "checkedAt": "2027-01-02T01:48:18.796Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "malinuxyz/omarchy-remote",
+        "pluginIds": [
+          "io.github.malinuxyz.omarchy-remote"
+        ],
+        "commit": "579295481fab65bbd8c17c2d06ed74e7eef41d1e",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T01:48:18.796Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "installer",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T03:57:25.258Z",
+        "requestEventId": 41510092175,
+        "requestedAt": "2027-01-02T01:42:04Z",
+        "reviewedAt": "2027-01-02T01:48:18.796Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.malinuxyz.omarchy-remote": {
+          "category": "Hardware",
+          "tags": [
+            "media",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
