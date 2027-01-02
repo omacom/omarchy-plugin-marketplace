@@ -485454,6 +485454,39 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/thefreshoffice/omarchy-nextcloud",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T14:35:25.351Z",
+      "listingValidatedCommit": "cbec70f075587887eadc99b9781dcf7cab63f110",
+      "listingValidatedAt": "2027-01-02T14:35:25.351Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "thefreshoffice/omarchy-nextcloud",
+        "pluginIds": [
+          "io.github.thefreshoffice.nextcloud"
+        ],
+        "commit": "cbec70f075587887eadc99b9781dcf7cab63f110",
+        "checkedAt": "2027-01-02T14:35:25.121Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.thefreshoffice.nextcloud": {
+          "category": "Widgets",
+          "tags": [
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
