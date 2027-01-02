@@ -484924,6 +484924,62 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/xxtj1xx/projects-plugin",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T12:29:34.134Z",
+      "listingValidatedCommit": "4b690190266c200eea8c7005d7fb54194ae5f9eb",
+      "listingValidatedAt": "2027-01-02T12:29:34.134Z",
+      "listingValidatedBranch": "master",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xxtj1xx/projects-plugin",
+        "pluginIds": [
+          "io.github.xxtj1xx.projects"
+        ],
+        "commit": "4b690190266c200eea8c7005d7fb54194ae5f9eb",
+        "checkedAt": "2027-01-02T12:29:33.971Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xxtj1xx/projects-plugin",
+        "pluginIds": [
+          "io.github.xxtj1xx.projects"
+        ],
+        "commit": "4b690190266c200eea8c7005d7fb54194ae5f9eb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T12:29:33.971Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T12:23:49.039Z",
+        "requestEventId": 41544855521,
+        "requestedAt": "2027-01-02T12:26:03Z",
+        "reviewedAt": "2027-01-02T12:29:33.971Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xxtj1xx.projects": {
+          "category": "Developer Tools",
+          "tags": [
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
