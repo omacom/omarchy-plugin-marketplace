@@ -479652,6 +479652,44 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/deeno13/basalt-tray",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T01:44:09.350Z",
+      "listingValidatedCommit": "9a00a271dc1335a7a1dba2760470f2897febb1d7",
+      "listingValidatedAt": "2027-01-02T01:44:09.350Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "deeno13/basalt-tray",
+        "pluginIds": [
+          "io.github.deeno13.basalt-tray"
+        ],
+        "commit": "9a00a271dc1335a7a1dba2760470f2897febb1d7",
+        "checkedAt": "2027-01-02T01:44:09.155Z",
+        "outcome": "passed",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": []
+      },
+      "plugins": {
+        "io.github.deeno13.basalt-tray": {
+          "category": "System",
+          "tags": [
+            "ai",
+            "bar",
+            "system"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
