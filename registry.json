@@ -483812,6 +483812,65 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/RuffBudda/omarchy-spotlight",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T08:41:46.989Z",
+      "listingValidatedCommit": "cdf526974f33528339fa663ad6387e66696b86c9",
+      "listingValidatedAt": "2027-01-02T08:41:46.989Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ruffbudda/omarchy-spotlight",
+        "pluginIds": [
+          "io.github.ruffbudda.spotlight"
+        ],
+        "commit": "cdf526974f33528339fa663ad6387e66696b86c9",
+        "checkedAt": "2027-01-02T08:41:46.801Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ruffbudda/omarchy-spotlight",
+        "pluginIds": [
+          "io.github.ruffbudda.spotlight"
+        ],
+        "commit": "cdf526974f33528339fa663ad6387e66696b86c9",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T08:41:46.801Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T08:36:47.564Z",
+        "requestEventId": 41532112680,
+        "requestedAt": "2027-01-02T08:38:50Z",
+        "reviewedAt": "2027-01-02T08:41:46.801Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ruffbudda.spotlight": {
+          "category": "Productivity",
+          "tags": [
+            "launcher",
+            "quickshell",
+            "ai"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
