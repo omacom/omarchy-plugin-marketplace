@@ -479825,6 +479825,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/th3-Rocha/omarchy-pet",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T01:52:53.841Z",
+      "listingValidatedCommit": "6cfec372cc214898bbaa7404fbab502eb640580b",
+      "listingValidatedAt": "2027-01-02T01:52:53.841Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "th3-rocha/omarchy-pet",
+        "pluginIds": [
+          "rocha.pet"
+        ],
+        "commit": "6cfec372cc214898bbaa7404fbab502eb640580b",
+        "checkedAt": "2027-01-02T01:52:53.648Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "th3-rocha/omarchy-pet",
+        "pluginIds": [
+          "rocha.pet"
+        ],
+        "commit": "6cfec372cc214898bbaa7404fbab502eb640580b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T01:52:53.648Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "package-manager",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-31T17:33:38.436Z",
+        "requestEventId": 41510165747,
+        "requestedAt": "2027-01-02T01:43:22Z",
+        "reviewedAt": "2027-01-02T01:52:53.648Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "rocha.pet": {
+          "category": "Desktop",
+          "tags": [
+            "ai",
+            "bar",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
