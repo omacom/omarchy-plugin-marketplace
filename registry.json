@@ -478882,8 +478882,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-29",
       "listedAt": "2026-12-29T17:24:15.838Z",
-      "listingValidatedCommit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
-      "listingValidatedAt": "2026-12-29T17:24:15.838Z",
+      "listingValidatedCommit": "c71766eea2f425e2a8a36c5153042089a23c0aeb",
+      "listingValidatedAt": "2027-01-02T13:45:46.095Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -478892,12 +478892,14 @@
         "pluginIds": [
           "io.github.pathogen-dev.workspace-layouts"
         ],
-        "commit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
-        "checkedAt": "2026-12-29T17:24:15.648Z",
-        "outcome": "passed",
+        "commit": "c71766eea2f425e2a8a36c5153042089a23c0aeb",
+        "checkedAt": "2027-01-02T13:45:46.095Z",
+        "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
-        "capabilities": []
+        "capabilities": [
+          "service-management"
+        ]
       },
       "plugins": {
         "io.github.pathogen-dev.workspace-layouts": {
@@ -478909,7 +478911,50 @@
           ],
           "manifestPath": "manifest.json"
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "pathogen-dev/omarchy-workspace-layouts",
+        "pluginIds": [
+          "io.github.pathogen-dev.workspace-layouts"
+        ],
+        "commit": "c71766eea2f425e2a8a36c5153042089a23c0aeb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T13:45:46.095Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T13:24:56.199Z",
+        "requestEventId": 41549643246,
+        "requestedAt": "2027-01-02T13:44:58Z",
+        "reviewedAt": "2027-01-02T13:45:46.095Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
+          "validatedAt": "2026-12-29T17:24:15.838Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T13:45:46.095Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "pathogen-dev/omarchy-workspace-layouts",
+            "pluginIds": [
+              "io.github.pathogen-dev.workspace-layouts"
+            ],
+            "commit": "95e6ef2049a8d31d7c652cea01f74b0552554775",
+            "checkedAt": "2026-12-29T17:24:15.648Z",
+            "outcome": "passed",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": []
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/JeffCortez23/omarchy-pie",
