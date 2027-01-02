@@ -480576,6 +480576,67 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/yuiitsu0/omarchy-power-tab",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:38:28.491Z",
+      "listingValidatedCommit": "25028ce3efbd8d3aef234766ef38433fb88a3bcc",
+      "listingValidatedAt": "2027-01-02T02:38:28.491Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "yuiitsu0/omarchy-power-tab",
+        "pluginIds": [
+          "io.github.yuiitsu0.power-tab"
+        ],
+        "commit": "25028ce3efbd8d3aef234766ef38433fb88a3bcc",
+        "checkedAt": "2027-01-02T02:38:28.272Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "yuiitsu0/omarchy-power-tab",
+        "pluginIds": [
+          "io.github.yuiitsu0.power-tab"
+        ],
+        "commit": "25028ce3efbd8d3aef234766ef38433fb88a3bcc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:38:28.272Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T02:14:41.750Z",
+        "requestEventId": 41512137750,
+        "requestedAt": "2027-01-02T02:17:59Z",
+        "reviewedAt": "2027-01-02T02:38:28.272Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.yuiitsu0.power-tab": {
+          "category": "System",
+          "tags": [
+            "hyprland",
+            "power-management",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
