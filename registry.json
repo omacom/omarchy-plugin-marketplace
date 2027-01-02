@@ -480746,6 +480746,63 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/dataforxyz/omarchy-parley",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T02:47:20.725Z",
+      "listingValidatedCommit": "b0e64159b287ac22096efbbdeb7eb0428fc5953b",
+      "listingValidatedAt": "2027-01-02T02:47:20.725Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "dataforxyz/omarchy-parley",
+        "pluginIds": [
+          "dataforxyz.parley"
+        ],
+        "commit": "b0e64159b287ac22096efbbdeb7eb0428fc5953b",
+        "checkedAt": "2027-01-02T02:47:20.563Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "dataforxyz/omarchy-parley",
+        "pluginIds": [
+          "dataforxyz.parley"
+        ],
+        "commit": "b0e64159b287ac22096efbbdeb7eb0428fc5953b",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T02:47:20.563Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T02:14:26.742Z",
+        "requestEventId": 41512680832,
+        "requestedAt": "2027-01-02T02:27:58Z",
+        "reviewedAt": "2027-01-02T02:47:20.563Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "dataforxyz.parley": {
+          "category": "Productivity",
+          "tags": [
+            "ai",
+            "bar",
+            "media"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
