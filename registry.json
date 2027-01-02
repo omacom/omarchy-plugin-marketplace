@@ -382989,8 +382989,8 @@
       "type": "plugin-source",
       "addedAt": "2026-11-19",
       "listedAt": "2026-11-19T11:52:53.486Z",
-      "listingValidatedCommit": "348de35e9c808634b30045b905e7ff4ac033fd48",
-      "listingValidatedAt": "2026-12-05T16:02:07.734Z",
+      "listingValidatedCommit": "463d232db49070cb7ace210d322e694244f3d4e4",
+      "listingValidatedAt": "2027-01-02T03:31:48.941Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -382999,8 +382999,8 @@
         "pluginIds": [
           "io.github.bahman777.control-center"
         ],
-        "commit": "348de35e9c808634b30045b905e7ff4ac033fd48",
-        "checkedAt": "2026-12-05T16:02:07.734Z",
+        "commit": "463d232db49070cb7ace210d322e694244f3d4e4",
+        "checkedAt": "2027-01-02T03:31:48.941Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -383019,28 +383019,6 @@
           ],
           "manifestPath": "manifest.json"
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "bahman777/omarchy-control-center",
-        "pluginIds": [
-          "io.github.bahman777.control-center"
-        ],
-        "commit": "348de35e9c808634b30045b905e7ff4ac033fd48",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-05T16:02:07.734Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "service-management"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-05T15:20:16.784Z",
-        "requestEventId": 38324816897,
-        "requestedAt": "2026-12-05T15:44:17Z",
-        "reviewedAt": "2026-12-05T16:02:07.734Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -383087,8 +383065,75 @@
             "reviewedAt": "2026-11-19T11:52:53.295Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "348de35e9c808634b30045b905e7ff4ac033fd48",
+          "validatedAt": "2026-12-05T16:02:07.734Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T03:31:48.941Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "bahman777/omarchy-control-center",
+            "pluginIds": [
+              "io.github.bahman777.control-center"
+            ],
+            "commit": "348de35e9c808634b30045b905e7ff4ac033fd48",
+            "checkedAt": "2026-12-05T16:02:07.734Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "bahman777/omarchy-control-center",
+            "pluginIds": [
+              "io.github.bahman777.control-center"
+            ],
+            "commit": "348de35e9c808634b30045b905e7ff4ac033fd48",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-05T16:02:07.734Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "service-management"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-05T15:20:16.784Z",
+            "requestEventId": 38324816897,
+            "requestedAt": "2026-12-05T15:44:17Z",
+            "reviewedAt": "2026-12-05T16:02:07.734Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "bahman777/omarchy-control-center",
+        "pluginIds": [
+          "io.github.bahman777.control-center"
+        ],
+        "commit": "463d232db49070cb7ace210d322e694244f3d4e4",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:31:48.941Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-30T16:37:06.443Z",
+        "requestEventId": 41515296766,
+        "requestedAt": "2027-01-02T03:15:19Z",
+        "reviewedAt": "2027-01-02T03:31:48.941Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/manish0467/omarchy-latency-monitor",
