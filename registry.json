@@ -484691,6 +484691,67 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/RuffBudda/omarchy-display-switcher",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T12:04:02.072Z",
+      "listingValidatedCommit": "d68f77cf5215efb9190515832cefd3444b7b0ebb",
+      "listingValidatedAt": "2027-01-02T12:04:02.072Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "ruffbudda/omarchy-display-switcher",
+        "pluginIds": [
+          "io.github.ruffbudda.display-switcher"
+        ],
+        "commit": "d68f77cf5215efb9190515832cefd3444b7b0ebb",
+        "checkedAt": "2027-01-02T12:04:01.849Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "ruffbudda/omarchy-display-switcher",
+        "pluginIds": [
+          "io.github.ruffbudda.display-switcher"
+        ],
+        "commit": "d68f77cf5215efb9190515832cefd3444b7b0ebb",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T12:04:01.849Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T12:00:56.331Z",
+        "requestEventId": 41543509045,
+        "requestedAt": "2027-01-02T12:03:28Z",
+        "reviewedAt": "2027-01-02T12:04:01.849Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.ruffbudda.display-switcher": {
+          "category": "Hardware",
+          "tags": [
+            "hyprland",
+            "quickshell",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
