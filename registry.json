@@ -485000,6 +485000,71 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/trollieske/bookiro-linux",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T12:52:17.591Z",
+      "listingValidatedCommit": "5ac46d3e8eb890aaddf319daa305dbd74582e96f",
+      "listingValidatedAt": "2027-01-02T12:52:17.591Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "trollieske/bookiro-linux",
+        "pluginIds": [
+          "io.github.trollieske.bookiro"
+        ],
+        "commit": "5ac46d3e8eb890aaddf319daa305dbd74582e96f",
+        "checkedAt": "2027-01-02T12:52:17.393Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "trollieske/bookiro-linux",
+        "pluginIds": [
+          "io.github.trollieske.bookiro"
+        ],
+        "commit": "5ac46d3e8eb890aaddf319daa305dbd74582e96f",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T12:52:17.393Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager",
+          "remote-build"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T12:44:53.961Z",
+        "requestEventId": 41546326334,
+        "requestedAt": "2027-01-02T12:50:39Z",
+        "reviewedAt": "2027-01-02T12:52:17.393Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.trollieske.bookiro": {
+          "category": "Productivity",
+          "tags": [
+            "bar",
+            "media",
+            "quickshell"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
