@@ -484862,6 +484862,68 @@
           }
         }
       }
+    },
+    {
+      "repo": "https://github.com/xxtj1xx/bounty-board",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T12:27:17.541Z",
+      "listingValidatedCommit": "fd44d88d58d282b28302538828ad9c6a72b88c3d",
+      "listingValidatedAt": "2027-01-02T12:27:17.541Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xxtj1xx/bounty-board",
+        "pluginIds": [
+          "io.github.xxtj1xx.bounty-board"
+        ],
+        "commit": "fd44d88d58d282b28302538828ad9c6a72b88c3d",
+        "checkedAt": "2027-01-02T12:27:17.386Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "privilege"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xxtj1xx/bounty-board",
+        "pluginIds": [
+          "io.github.xxtj1xx.bounty-board"
+        ],
+        "commit": "fd44d88d58d282b28302538828ad9c6a72b88c3d",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T12:27:17.386Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "installer",
+          "privilege"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T12:24:17.768Z",
+        "requestEventId": 41544864755,
+        "requestedAt": "2027-01-02T12:26:12Z",
+        "reviewedAt": "2027-01-02T12:27:17.386Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xxtj1xx.bounty-board": {
+          "category": "Developer Tools",
+          "tags": [
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
+          }
+        }
+      }
     }
   ],
   "builtInSources": [
