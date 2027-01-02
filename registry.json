@@ -136587,7 +136587,11 @@
           "tags": [
             "games"
           ],
-          "manifestPath": "manifest.json"
+          "manifestPath": "manifest.json",
+          "installation": {
+            "mode": "manual",
+            "note": "Omarcade requires a Rust toolchain (cargo) to build its four native games before launching them. Follow the upstream README instructions after adding the plugin."
+          }
         }
       },
       "maintainerVerificationReview": {
