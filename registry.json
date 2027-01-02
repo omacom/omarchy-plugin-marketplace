@@ -484486,6 +484486,64 @@
           "manifestPath": "manifest.json"
         }
       }
+    },
+    {
+      "repo": "https://github.com/xxtj1xx/known-issues-for-my-machine",
+      "type": "plugin-source",
+      "addedAt": "2027-01-02",
+      "listedAt": "2027-01-02T10:55:18.004Z",
+      "listingValidatedCommit": "ac12bea156177ce98d9be85d938a7f66d12ed2bc",
+      "listingValidatedAt": "2027-01-02T10:55:18.004Z",
+      "listingValidatedBranch": "main",
+      "automatedSecurityBaseline": {
+        "schemaVersion": 1,
+        "version": "3",
+        "repository": "xxtj1xx/known-issues-for-my-machine",
+        "pluginIds": [
+          "io.github.xxtj1xx.known-issues"
+        ],
+        "commit": "ac12bea156177ce98d9be85d938a7f66d12ed2bc",
+        "checkedAt": "2027-01-02T10:55:17.774Z",
+        "outcome": "review-required",
+        "enforcementMode": "selective",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ]
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "xxtj1xx/known-issues-for-my-machine",
+        "pluginIds": [
+          "io.github.xxtj1xx.known-issues"
+        ],
+        "commit": "ac12bea156177ce98d9be85d938a7f66d12ed2bc",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T10:55:17.774Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T10:53:07.401Z",
+        "requestEventId": 41539603034,
+        "requestedAt": "2027-01-02T10:54:43Z",
+        "reviewedAt": "2027-01-02T10:55:17.774Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "plugins": {
+        "io.github.xxtj1xx.known-issues": {
+          "category": "Hardware",
+          "tags": [
+            "system",
+            "bar"
+          ],
+          "manifestPath": "manifest.json"
+        }
+      }
     }
   ],
   "builtInSources": [
