@@ -276451,8 +276451,8 @@
       "type": "plugin-source",
       "addedAt": "2026-10-09",
       "listedAt": "2026-10-09T12:49:37.876Z",
-      "listingValidatedCommit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
-      "listingValidatedAt": "2026-10-26T10:49:36.035Z",
+      "listingValidatedCommit": "725191bb0931ceb91487de8760dd8ad0fa247537",
+      "listingValidatedAt": "2027-01-02T03:10:20.955Z",
       "listingValidatedBranch": "main",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -276461,8 +276461,8 @@
         "pluginIds": [
           "rfdegroot.omaremote"
         ],
-        "commit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
-        "checkedAt": "2026-10-26T10:49:36.035Z",
+        "commit": "725191bb0931ceb91487de8760dd8ad0fa247537",
+        "checkedAt": "2027-01-02T03:10:20.955Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -276484,28 +276484,6 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "rfdegroot/omarchy-omaremote",
-        "pluginIds": [
-          "rfdegroot.omaremote"
-        ],
-        "commit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-10-26T10:49:36.035Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "privilege",
-          "package-manager"
-        ],
-        "reviewedBaselineCheckedAt": "2026-10-22T17:42:46.713Z",
-        "requestEventId": 34249273307,
-        "requestedAt": "2026-10-26T10:42:44Z",
-        "reviewedAt": "2026-10-26T10:49:36.035Z",
-        "reviewer": "HANCORE-linux"
       },
       "listingValidationHistory": [
         {
@@ -276552,8 +276530,75 @@
             "reviewedAt": "2026-10-09T12:49:37.737Z",
             "reviewer": "HANCORE-linux"
           }
+        },
+        {
+          "commit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
+          "validatedAt": "2026-10-26T10:49:36.035Z",
+          "branch": "main",
+          "supersededAt": "2027-01-02T03:10:20.955Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "rfdegroot/omarchy-omaremote",
+            "pluginIds": [
+              "rfdegroot.omaremote"
+            ],
+            "commit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
+            "checkedAt": "2026-10-26T10:49:36.035Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "rfdegroot/omarchy-omaremote",
+            "pluginIds": [
+              "rfdegroot.omaremote"
+            ],
+            "commit": "eb30c13b87d63cbf796a1494ef24cd2a23abbb5e",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-10-26T10:49:36.035Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "privilege",
+              "package-manager"
+            ],
+            "reviewedBaselineCheckedAt": "2026-10-22T17:42:46.713Z",
+            "requestEventId": 34249273307,
+            "requestedAt": "2026-10-26T10:42:44Z",
+            "reviewedAt": "2026-10-26T10:49:36.035Z",
+            "reviewer": "HANCORE-linux"
+          }
         }
-      ]
+      ],
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "rfdegroot/omarchy-omaremote",
+        "pluginIds": [
+          "rfdegroot.omaremote"
+        ],
+        "commit": "725191bb0931ceb91487de8760dd8ad0fa247537",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T03:10:20.955Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "privilege",
+          "package-manager"
+        ],
+        "reviewedBaselineCheckedAt": "2026-12-28T15:17:25.551Z",
+        "requestEventId": 41513994032,
+        "requestedAt": "2027-01-02T02:51:33Z",
+        "reviewedAt": "2027-01-02T03:10:20.955Z",
+        "reviewer": "HANCORE-linux"
+      }
     },
     {
       "repo": "https://github.com/mtesseract/omarchy-hebrew-keyboard-overlay",
