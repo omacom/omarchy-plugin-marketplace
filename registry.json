@@ -459297,8 +459297,8 @@
       "type": "plugin-source",
       "addedAt": "2026-12-20",
       "listedAt": "2026-12-20T14:05:03.205Z",
-      "listingValidatedCommit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
-      "listingValidatedAt": "2026-12-20T14:05:03.205Z",
+      "listingValidatedCommit": "02d41e9862b192e0e6618123a681a211d1f2c1e7",
+      "listingValidatedAt": "2027-01-02T05:57:36.392Z",
       "listingValidatedBranch": "master",
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
@@ -459307,8 +459307,8 @@
         "pluginIds": [
           "viper1d.systemop"
         ],
-        "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
-        "checkedAt": "2026-12-20T14:05:03.030Z",
+        "commit": "02d41e9862b192e0e6618123a681a211d1f2c1e7",
+        "checkedAt": "2027-01-02T05:57:36.392Z",
         "outcome": "review-required",
         "enforcementMode": "selective",
         "findings": [],
@@ -459318,30 +459318,6 @@
           "package-manager",
           "installer"
         ]
-      },
-      "maintainerVerificationReview": {
-        "schemaVersion": 1,
-        "repository": "viper1d/omarchy-systemop-plugin",
-        "pluginIds": [
-          "viper1d.systemop"
-        ],
-        "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
-        "baselineVersion": "3",
-        "enforcementMode": "selective",
-        "baselineCheckedAt": "2026-12-20T14:05:03.030Z",
-        "baselineOutcome": "review-required",
-        "findings": [],
-        "capabilities": [
-          "service-management",
-          "privilege",
-          "package-manager",
-          "installer"
-        ],
-        "reviewedBaselineCheckedAt": "2026-12-20T13:31:08.194Z",
-        "requestEventId": 40023254317,
-        "requestedAt": "2026-12-20T13:49:32Z",
-        "reviewedAt": "2026-12-20T14:05:03.030Z",
-        "reviewer": "HANCORE-linux"
       },
       "plugins": {
         "viper1d.systemop": {
@@ -459357,7 +459333,82 @@
             "note": "This plugin requires additional setup before it can be enabled. Follow the upstream installation instructions."
           }
         }
-      }
+      },
+      "maintainerVerificationReview": {
+        "schemaVersion": 1,
+        "repository": "viper1d/omarchy-systemop-plugin",
+        "pluginIds": [
+          "viper1d.systemop"
+        ],
+        "commit": "02d41e9862b192e0e6618123a681a211d1f2c1e7",
+        "baselineVersion": "3",
+        "enforcementMode": "selective",
+        "baselineCheckedAt": "2027-01-02T05:57:36.392Z",
+        "baselineOutcome": "review-required",
+        "findings": [],
+        "capabilities": [
+          "service-management",
+          "privilege",
+          "package-manager",
+          "installer"
+        ],
+        "reviewedBaselineCheckedAt": "2027-01-02T03:13:22.113Z",
+        "requestEventId": 41523757524,
+        "requestedAt": "2027-01-02T05:56:56Z",
+        "reviewedAt": "2027-01-02T05:57:36.392Z",
+        "reviewer": "HANCORE-linux"
+      },
+      "listingValidationHistory": [
+        {
+          "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+          "validatedAt": "2026-12-20T14:05:03.205Z",
+          "branch": "master",
+          "supersededAt": "2027-01-02T05:57:36.392Z",
+          "automatedSecurityBaseline": {
+            "schemaVersion": 1,
+            "version": "3",
+            "repository": "viper1d/omarchy-systemop-plugin",
+            "pluginIds": [
+              "viper1d.systemop"
+            ],
+            "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+            "checkedAt": "2026-12-20T14:05:03.030Z",
+            "outcome": "review-required",
+            "enforcementMode": "selective",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ]
+          },
+          "maintainerVerificationReview": {
+            "schemaVersion": 1,
+            "repository": "viper1d/omarchy-systemop-plugin",
+            "pluginIds": [
+              "viper1d.systemop"
+            ],
+            "commit": "68ce8d54a5d026465fb76bbc621e1e9cb049fb79",
+            "baselineVersion": "3",
+            "enforcementMode": "selective",
+            "baselineCheckedAt": "2026-12-20T14:05:03.030Z",
+            "baselineOutcome": "review-required",
+            "findings": [],
+            "capabilities": [
+              "service-management",
+              "privilege",
+              "package-manager",
+              "installer"
+            ],
+            "reviewedBaselineCheckedAt": "2026-12-20T13:31:08.194Z",
+            "requestEventId": 40023254317,
+            "requestedAt": "2026-12-20T13:49:32Z",
+            "reviewedAt": "2026-12-20T14:05:03.030Z",
+            "reviewer": "HANCORE-linux"
+          }
+        }
+      ]
     },
     {
       "repo": "https://github.com/Rafi-Sama/omarchy-sleep-doctor",
